@@ -348,3 +348,12 @@ Cobrem:
 
 A conexão real com a Overpass e a prévia no seu banco precisam
 ser confirmadas pelos testes locais.
+
+## Reutilização explícita de fonte arquivada
+
+A operação controlada aceita opcionalmente fonte_run_id, fonte_artefato_id e
+fonte_sha256. Os três campos juntos selecionam uma captura conferida do mesmo
+repositório/main, sem nova chamada Overpass. Município, data, manifesto e bytes
+continuam validados. Sem esses campos, mantém a captura nova. Consulte
+[operacao_osm_fonte_arquivada.md](../docs/operacao_osm_fonte_arquivada.md) para
+referência conferida e as barreiras de aplicação que continuam obrigatórias.
