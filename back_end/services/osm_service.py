@@ -19,7 +19,10 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import Request
+from services.transporte_overpass import abrir_overpass as urlopen
+from services.fontes_overpass import servidores_configurados
+from services.validacao_fonte_osm import rejeitar_constante
 
 from services.grid_postos import BBox, ResultadoBusca
 
@@ -82,7 +85,8 @@ def interpretar_retry_after(valor):
         except (TypeError, ValueError, OverflowError):
             segundos = 30
 
-    return max(1, segundos)
+    # 301 é sentinela: acima do teto de espera aceito, não antecipar a cota.
+    return max(1, min(301, segundos))
 
 
 def user_agent_configurado():
@@ -105,62 +109,10 @@ def user_agent_configurado():
 
 def urls_configuradas():
     bruto = os.getenv("OSM_OVERPASS_URLS", "").strip()
-
-    if bruto:
-        urls = [
-            parte.strip()
-            for parte in bruto.split(",")
-            if parte.strip()
-        ]
-    else:
-        principal = (
-            os.getenv("OSM_OVERPASS_URL", "").strip()
-            or OVERPASS_URL
-        )
-        urls = [principal, *MIRRORS_PADRAO]
-
-    urls = list(dict.fromkeys(urls))
-
-    if not 1 <= len(urls) <= 3:
-        raise ValueError(
-            "Configure de um a três URLs Overpass."
-        )
-
-    for url in urls:
-        partes = urlsplit(url)
-        caminho = partes.path.rstrip("/")
-
-        # Aceita o caminho habitual e o endpoint
-        # específico identificado no Overpass Turbo.
-        caminho_valido = (
-            caminho == "/api/interpreter"
-            or (
-                partes.hostname == "api.overpass-turbo.eu"
-                and caminho == "/interpreter"
-            )
-        )
-
-        if (
-            partes.scheme != "https"
-            or not partes.hostname
-            or partes.username
-            or partes.password
-            or partes.query
-            or partes.fragment
-            or partes.port not in (None, 443)
-            or not caminho_valido
-            or any(
-                ord(caractere) < 33
-                or ord(caractere) > 126
-                for caractere in url
-            )
-        ):
-            raise ValueError(
-                "Configure URLs HTTPS Overpass com "
-                "caminho permitido e sem credenciais."
-            )
-
-    return urls
+    if not bruto:
+        principal = os.getenv("OSM_OVERPASS_URL", "").strip()
+        bruto = principal if principal else None
+    return list(servidores_configurados(bruto))
 
 
 def _validar_bbox(bbox) -> BBox:
@@ -424,7 +376,7 @@ def validar_municipio(corpo):
     ):
         raise OSMIndisponivel(
             "Resposta municipal incompleta.",
-            transitoria=True,
+            transitoria=False,
         )
 
     areas = [
@@ -438,7 +390,7 @@ def validar_municipio(corpo):
         raise OSMIndisponivel(
             "Área administrativa ausente ou ambígua; "
             "nenhuma importação autorizada.",
-            transitoria=True,
+            transitoria=False,
         )
 
     area = areas[0]
@@ -497,9 +449,11 @@ def _consultar_overpass(
             requisicao,
             timeout=limite_tempo,
         ) as resposta:
+            if resposta.getcode() != 200:
+                raise OSMIndisponivel("Status HTTP incompatível com uma fonte Overpass.")
             dados = resposta.read(MAX_RESPOSTA_BYTES + 1)
 
-        if len(dados) > MAX_RESPOSTA_BYTES:
+        if not dados or len(dados) > MAX_RESPOSTA_BYTES:
             raise OSMIndisponivel(
                 "Resposta muito grande; "
                 "reduza a área consultada."
@@ -526,7 +480,6 @@ def _consultar_overpass(
             status_http=status,
             retry_after=espera,
             transitoria=status in (
-                406,
                 408,
                 429,
                 500,
@@ -589,9 +542,9 @@ def _consultar_overpass(
         ) from None
 
     try:
-        corpo = json.loads(dados)
+        corpo = json.loads(dados, parse_constant=rejeitar_constante)
     except (
-        json.JSONDecodeError,
+        ValueError,
         UnicodeDecodeError,
     ) as erro:
         log.warning(
@@ -602,7 +555,7 @@ def _consultar_overpass(
         raise OSMIndisponivel(
             "A Overpass retornou uma resposta "
             "que não é JSON válido.",
-            transitoria=True,
+            transitoria=False,
         ) from None
 
     if (
@@ -617,7 +570,7 @@ def _consultar_overpass(
         raise OSMIndisponivel(
             "A Overpass não retornou uma "
             "resposta completa.",
-            transitoria=True,
+            transitoria=False,
         )
 
     return corpo
@@ -633,7 +586,9 @@ def consultar_com_contingencia(
 ):
     """Limita tentativas e respeita a espera antes de trocar de mirror."""
     if (
-        not 1 <= tentativas <= 3
+        type(tentativas) is not int
+        or type(max_espera) is not int
+        or not 1 <= tentativas <= 3
         or not 0 <= max_espera <= 300
     ):
         raise ValueError(

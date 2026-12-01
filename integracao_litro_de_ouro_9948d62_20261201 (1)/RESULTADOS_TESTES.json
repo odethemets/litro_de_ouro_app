@@ -1,0 +1,32 @@
+{
+  "test_importadores_seed.py": {
+    "casos": 20,
+    "falhas": 0,
+    "erros": 0,
+    "aprovado": true
+  },
+  "test_infra_banco.py": {
+    "casos": 23,
+    "falhas": 0,
+    "erros": 0,
+    "aprovado": true
+  },
+  "test_completar_catalogo_osm.py": {
+    "casos": 33,
+    "falhas": 0,
+    "erros": 0,
+    "aprovado": true
+  },
+  "test_osm_bbox_consulta_unica.py": {
+    "casos": 2,
+    "falhas": 0,
+    "erros": 0,
+    "aprovado": true
+  },
+  "test_osm_batch.py": {
+    "casos": 20,
+    "falhas": 0,
+    "erros": 0,
+    "aprovado": true
+  }
+}

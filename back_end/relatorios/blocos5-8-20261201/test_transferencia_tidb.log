@@ -1,0 +1,218 @@
+EEF.E.EE...................
+======================================================================
+ERROR: test_copy_preserves_ids_password_hash_dates_prices_karma_and_sql_backup (__main__.CopyTests.test_copy_preserves_ids_password_hash_dates_prices_karma_and_sql_backup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\litro_de_ouro\back_end\tests\test_transferencia_tidb.py", line 350, in test_copy_preserves_ids_password_hash_dates_prices_karma_and_sql_backup
+    result = self.run_copy(
+        apply=True,
+        expected_database="ensaio",
+    )
+  File "C:\litro_de_ouro\back_end\tests\test_transferencia_tidb.py", line 328, in run_copy
+    return core.transfer(
+           ~~~~~~~~~~~~~^
+        self.origin_cfg,
+        ^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "C:\litro_de_ouro\back_end\services\transferencia_banco.py", line 801, in transfer
+    state["backup_arquivo"] = write_backup(
+                              ~~~~~~~~~~~~^
+        source,
+        ^^^^^^^
+        captured,
+        ^^^^^^^^^
+        backup_folder,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\litro_de_ouro\back_end\services\transferencia_banco.py", line 638, in write_backup
+    os.link(temp_name, path)
+    ~~~~~~~^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] Acesso negado: 'C:\\Users\\ph_sa\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{aec9de20-f713-4265-9176-986e3344f6c1}\\Temp\\tmpmvzxge0n\\.backup-gexz4b1r.tmp' -> 'C:\\Users\\ph_sa\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{aec9de20-f713-4265-9176-986e3344f6c1}\\Temp\\tmpmvzxge0n\\aiven_20261201T200510Z_c479b2d1.sql'
+
+======================================================================
+ERROR: test_insert_failure_rolls_back_all_data_but_keeps_created_structure (__main__.CopyTests.test_insert_failure_rolls_back_all_data_but_keeps_created_structure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\litro_de_ouro\back_end\tests\test_transferencia_tidb.py", line 406, in test_insert_failure_rolls_back_all_data_but_keeps_created_structure
+    self.run_copy(
+    ~~~~~~~~~~~~~^
+        apply=True,
+        ^^^^^^^^^^^
+        expected_database="ensaio",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        state=state,
+        ^^^^^^^^^^^^
+    )
+    ^
+  File "C:\litro_de_ouro\back_end\tests\test_transferencia_tidb.py", line 328, in run_copy
+    return core.transfer(
+           ~~~~~~~~~~~~~^
+        self.origin_cfg,
+        ^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "C:\litro_de_ouro\back_end\services\transferencia_banco.py", line 801, in transfer
+    state["backup_arquivo"] = write_backup(
+                              ~~~~~~~~~~~~^
+        source,
+        ^^^^^^^
+        captured,
+        ^^^^^^^^^
+        backup_folder,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\litro_de_ouro\back_end\services\transferencia_banco.py", line 638, in write_backup
+    os.link(temp_name, path)
+    ~~~~~~~^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] Acesso negado: 'C:\\Users\\ph_sa\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{aec9de20-f713-4265-9176-986e3344f6c1}\\Temp\\tmpm4mvjd81\\.backup-ohm_5p1p.tmp' -> 'C:\\Users\\ph_sa\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{aec9de20-f713-4265-9176-986e3344f6c1}\\Temp\\tmpm4mvjd81\\aiven_20261201T200510Z_e7eb108f.sql'
+
+======================================================================
+ERROR: test_partial_ddl_is_not_auto_deleted (__main__.CopyTests.test_partial_ddl_is_not_auto_deleted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\litro_de_ouro\back_end\tests\test_transferencia_tidb.py", line 433, in test_partial_ddl_is_not_auto_deleted
+    self.run_copy(
+    ~~~~~~~~~~~~~^
+        apply=True,
+        ^^^^^^^^^^^
+        expected_database="ensaio",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\litro_de_ouro\back_end\tests\test_transferencia_tidb.py", line 328, in run_copy
+    return core.transfer(
+           ~~~~~~~~~~~~~^
+        self.origin_cfg,
+        ^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "C:\litro_de_ouro\back_end\services\transferencia_banco.py", line 801, in transfer
+    state["backup_arquivo"] = write_backup(
+                              ~~~~~~~~~~~~^
+        source,
+        ^^^^^^^
+        captured,
+        ^^^^^^^^^
+        backup_folder,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\litro_de_ouro\back_end\services\transferencia_banco.py", line 638, in write_backup
+    os.link(temp_name, path)
+    ~~~~~~~^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] Acesso negado: 'C:\\Users\\ph_sa\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{aec9de20-f713-4265-9176-986e3344f6c1}\\Temp\\tmpd3ag9iro\\.backup-jt6oz17y.tmp' -> 'C:\\Users\\ph_sa\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{aec9de20-f713-4265-9176-986e3344f6c1}\\Temp\\tmpd3ag9iro\\aiven_20261201T200510Z_158071ce.sql'
+
+======================================================================
+ERROR: test_readback_difference_blocks_commit (__main__.CopyTests.test_readback_difference_blocks_commit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\litro_de_ouro\back_end\tests\test_transferencia_tidb.py", line 504, in test_readback_difference_blocks_commit
+    self.run_copy(
+    ~~~~~~~~~~~~~^
+        apply=True,
+        ^^^^^^^^^^^
+        expected_database="ensaio",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\litro_de_ouro\back_end\tests\test_transferencia_tidb.py", line 328, in run_copy
+    return core.transfer(
+           ~~~~~~~~~~~~~^
+        self.origin_cfg,
+        ^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "C:\litro_de_ouro\back_end\services\transferencia_banco.py", line 801, in transfer
+    state["backup_arquivo"] = write_backup(
+                              ~~~~~~~~~~~~^
+        source,
+        ^^^^^^^
+        captured,
+        ^^^^^^^^^
+        backup_folder,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\litro_de_ouro\back_end\services\transferencia_banco.py", line 638, in write_backup
+    os.link(temp_name, path)
+    ~~~~~~~^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] Acesso negado: 'C:\\Users\\ph_sa\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{aec9de20-f713-4265-9176-986e3344f6c1}\\Temp\\tmp60nsrbz5\\.backup-8x5ql4fg.tmp' -> 'C:\\Users\\ph_sa\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{aec9de20-f713-4265-9176-986e3344f6c1}\\Temp\\tmp60nsrbz5\\aiven_20261201T200510Z_46c738e5.sql'
+
+======================================================================
+ERROR: test_source_change_blocks_commit (__main__.CopyTests.test_source_change_blocks_commit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\litro_de_ouro\back_end\tests\test_transferencia_tidb.py", line 461, in test_source_change_blocks_commit
+    self.run_copy(
+    ~~~~~~~~~~~~~^
+        apply=True,
+        ^^^^^^^^^^^
+        expected_database="ensaio",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        state=state,
+        ^^^^^^^^^^^^
+    )
+    ^
+  File "C:\litro_de_ouro\back_end\tests\test_transferencia_tidb.py", line 328, in run_copy
+    return core.transfer(
+           ~~~~~~~~~~~~~^
+        self.origin_cfg,
+        ^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "C:\litro_de_ouro\back_end\services\transferencia_banco.py", line 801, in transfer
+    state["backup_arquivo"] = write_backup(
+                              ~~~~~~~~~~~~^
+        source,
+        ^^^^^^^
+        captured,
+        ^^^^^^^^^
+        backup_folder,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\litro_de_ouro\back_end\services\transferencia_banco.py", line 638, in write_backup
+    os.link(temp_name, path)
+    ~~~~~~~^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] Acesso negado: 'C:\\Users\\ph_sa\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{aec9de20-f713-4265-9176-986e3344f6c1}\\Temp\\tmpjzqfxff2\\.backup-vu_nm2lc.tmp' -> 'C:\\Users\\ph_sa\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{aec9de20-f713-4265-9176-986e3344f6c1}\\Temp\\tmpjzqfxff2\\aiven_20261201T200510Z_3c956b05.sql'
+
+======================================================================
+FAIL: test_lost_commit_ack_is_reported_as_unknown_not_as_rolled_back (__main__.CopyTests.test_lost_commit_ack_is_reported_as_unknown_not_as_rolled_back)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\litro_de_ouro\back_end\tests\test_transferencia_tidb.py", line 487, in test_lost_commit_ack_is_reported_as_unknown_not_as_rolled_back
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        state["etapa"],
+        ^^^^^^^^^^^^^^^
+        "confirmar_commit",
+        ^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 'backup_local' != 'confirmar_commit'
+- backup_local
++ confirmar_commit
+
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.183s
+
+FAILED (failures=1, errors=5)

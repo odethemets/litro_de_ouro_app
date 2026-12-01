@@ -1,0 +1,4 @@
+-- SCRIPT LEGADO DESATIVADO EM 01/12/2026.
+-- Nenhum comando de gravacao permanece neste arquivo.
+-- Usar a previa de importar_catalogo_eletropostos.py para cadastro.
+-- Medias/referencias nao devem ser gravadas como precos observados.

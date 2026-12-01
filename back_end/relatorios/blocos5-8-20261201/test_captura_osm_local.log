@@ -1,0 +1,18 @@
+test_fonte_antiga_futura_sem_fuso_ou_sem_data (__main__.CapturaLocalTests.test_fonte_antiga_futura_sem_fuso_ou_sem_data) ... ok
+test_geometria_fora_do_recorte_e_booleanos (__main__.CapturaLocalTests.test_geometria_fora_do_recorte_e_booleanos) ... ok
+test_html_e_nan_sao_recusados (__main__.CapturaLocalTests.test_html_e_nan_sao_recusados) ... ok
+test_http2_nao_e_confirmacao_do_perfil (__main__.CapturaLocalTests.test_http2_nao_e_confirmacao_do_perfil) ... ok
+test_identificador_booleano_e_duplicado (__main__.CapturaLocalTests.test_identificador_booleano_e_duplicado) ... ok
+test_ipv6_solicitado_precisa_ser_confirmado (__main__.CapturaLocalTests.test_ipv6_solicitado_precisa_ser_confirmado) ... ok
+test_limites_de_bytes_e_elementos (__main__.CapturaLocalTests.test_limites_de_bytes_e_elementos) ... ok
+test_municipio_errado_e_area_ausente (__main__.CapturaLocalTests.test_municipio_errado_e_area_ausente) ... ok
+test_remark_impede_arquivamento (__main__.CapturaLocalTests.test_remark_impede_arquivamento) ... ok
+test_saida_existente_preserva_conteudo (__main__.CapturaLocalTests.test_saida_existente_preserva_conteudo) ... ok
+test_sucesso_preserva_bytes_hash_e_perfil (__main__.CapturaLocalTests.test_sucesso_preserva_bytes_hash_e_perfil) ... ok
+test_timeout_nao_publica_fonte (__main__.CapturaLocalTests.test_timeout_nao_publica_fonte) ... ok
+test_way_com_centro_valido (__main__.CapturaLocalTests.test_way_com_centro_valido) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.223s
+
+OK

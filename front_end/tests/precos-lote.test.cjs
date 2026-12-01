@@ -288,6 +288,7 @@ test(
 
 for (const [status, esperado] of [
   [401, "sessao"],
+  [409, "rejeitado"],
   [429, "rejeitado"],
   [408, "incerto"],
   [503, "incerto"],
@@ -325,6 +326,23 @@ for (const [status, esperado] of [
     });
   }
 }
+
+test("recusa de disponibilidade do lote identifica o produto sem reenvio", async () => {
+  let chamadas = 0;
+  const mensagem = "Etanol está marcado como indisponível. Revise a seleção.";
+  const t = preparar({
+    postar: async () => {
+      chamadas++;
+      return { status: 409, data: { error: mensagem, codigo: "PRODUTO_INDISPONIVEL" } };
+    },
+  });
+  await assert.rejects(t.fluxo.enviar(pedido()), (e) => {
+    assert.equal(e.tipo, "rejeitado");
+    assert.equal(e.message, mensagem);
+    return true;
+  });
+  assert.equal(chamadas, 1);
+});
 
 test("falha de rede fica incerta e nao repete o lote", async () => {
   let chamadas = 0;

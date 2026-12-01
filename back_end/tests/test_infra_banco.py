@@ -1,3 +1,4 @@
+
 """Testes simulados: nenhuma dependencia de banco ou de rede."""
 from __future__ import annotations
 
@@ -187,6 +188,8 @@ class ConfigurationTests(unittest.TestCase):
         cursors = types.ModuleType("pymysql.cursors")
         driver: Any = types.ModuleType("pymysql")
         cursors: Any = types.ModuleType("pymysql.cursors")
+        cursors.DictCursor = object
+        driver.cursors, driver.connect = cursors, Mock(return_value=conn)
         with patch.dict(sys.modules, {"pymysql": driver, "pymysql.cursors": cursors}):
             self.assertIs(database.get_db_connection(read_only=True, time_zone="+00:00", config=config), conn)
         kwargs = driver.connect.call_args.kwargs

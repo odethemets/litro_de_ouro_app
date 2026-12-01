@@ -120,6 +120,12 @@ test("confirma HTTP 201 e envia o preço normalizado", async () => {
 
 const casosHttp = [
   {
+    status: 409,
+    tipo: "rejeitado",
+    erro: "Gasolina Comum está marcado como indisponível. Revise a seleção.",
+    mensagem: /Gasolina Comum.*indisponível/,
+  },
+  {
     status: 429,
     tipo: "rejeitado",
     erro: "Aguarde 15 minutos.",

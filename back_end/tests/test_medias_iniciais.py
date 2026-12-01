@@ -11,6 +11,7 @@ import sqlite3
 import sys
 import tempfile
 import unittest
+import unicodedata
 from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -67,6 +68,12 @@ class Banco:
     def __init__(self):
         self.conn = sqlite3.connect(":memory:")
         self.conn.row_factory = sqlite3.Row
+        def normalizar(valor):
+            return "".join(c for c in unicodedata.normalize("NFKD", valor.casefold())
+                           if not unicodedata.combining(c))
+        self.conn.create_collation("utf8mb4_bin", lambda a, b: (a > b) - (a < b))
+        self.conn.create_collation("utf8mb4_unicode_ci", lambda a, b:
+            (normalizar(a) > normalizar(b)) - (normalizar(a) < normalizar(b)))
 
         self.conn.executescript("""
         CREATE TABLE postos(
@@ -101,6 +108,8 @@ class Banco:
             id INTEGER PRIMARY KEY,
             nome TEXT
         );
+
+        CREATE TABLE eventos_preco(registo_id INTEGER PRIMARY KEY,criado_em TEXT);
 
         CREATE TABLE registos_preco(
             id INTEGER PRIMARY KEY,
@@ -247,6 +256,10 @@ class Cursor:
                         row["data_registro"]
                     )
                 )
+
+            for campo in ("publicado_em_utc", "data_original"):
+                if isinstance(row.get(campo), str):
+                    row[campo] = datetime.fromisoformat(row[campo])
 
         return resultado
 

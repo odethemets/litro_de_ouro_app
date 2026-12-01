@@ -1,0 +1,4 @@
+-- SCRIPT LEGADO DESATIVADO.
+-- Este arquivo nao executa gravacoes.
+-- Usar importar_catalogo_eletropostos.py para previa e cadastro.
+-- Medias nao devem ser gravadas como precos observados.

@@ -33,9 +33,9 @@ class Banco:
     def __exit__(self,*args): pass
     def execute(self, sql, params):
         sql=" ".join(sql.split())
-        if not sql.startswith("SELECT "): raise AssertionError("Escrita inesperada")
+        if not sql.startswith(("SELECT ", "WITH ")): raise AssertionError("Escrita inesperada")
         self.sql.append((sql,params))
-        self.resultado = self.ofertas if "FROM postos_combustiveis" in sql else self.precos if "FROM registos_preco r " in sql else self.postos
+        self.resultado = self.postos if sql.startswith("WITH ") else self.ofertas if "FROM postos_combustiveis" in sql else self.precos if "FROM registos_preco r " in sql else self.postos
     def fetchall(self):
         return copy.deepcopy(self.resultado)
     def close(self):
@@ -89,7 +89,7 @@ class CatalogoTests(unittest.TestCase):
     def test_consulta_em_lote_sem_n_mais_um_ou_escrita(self):
         banco=Banco(); self.consulta(banco=banco)
         self.assertEqual(len(banco.sql),3)
-        self.assertTrue(all(sql.startswith("SELECT ") for sql,_ in banco.sql))
+        self.assertTrue(all(sql.startswith(("SELECT ", "WITH ")) for sql,_ in banco.sql))
     def test_coordenadas_invalidas_ignoradas(self):
         banco=Banco(); banco.postos[0]["latitude"]=None
         self.assertNotIn(1,[p["id"] for p in self.consulta(banco=banco)])

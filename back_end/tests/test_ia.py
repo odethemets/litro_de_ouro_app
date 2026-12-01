@@ -1,3 +1,4 @@
+
 """Testa app/rotas/ia.py com Flask real, Pillow real e SDK/banco/Dropbox simulados."""
 import io, os, sys, types, logging
 from functools import wraps
@@ -16,6 +17,9 @@ def token_required(f):
     def w(*a, **k): return f(USUARIO[0], *a, **k)
     return w
 dec: Any = types.ModuleType("app.utils.decorator")
+db.get_db_connection = lambda: None
+dec.token_required = token_required
+sys.modules.update({"app.db": db, "app.utils.decorator": dec})
 # ---- SDK google-genai simulado
 class _Obj:
     def __init__(self, **kw): self.__dict__.update(kw)
@@ -27,6 +31,7 @@ gtypes: Any = types.ModuleType("google.genai.types")
 gtypes.GenerateContentConfig = lambda **kw: _Obj(**kw)
 gtypes.ThinkingConfig = lambda **kw: _Obj(**kw)
 gtypes.HttpOptions = lambda **kw: _Obj(**kw)
+gtypes.Part = Part
 chamadas, clientes = [], []
 RESP = {"texto": '{"Gasolina Comum": 6.29, "Etanol": 4.59}', "erro": None}
 class _Modelos:
@@ -38,6 +43,7 @@ class Client:
     def __init__(self, api_key, http_options): clientes.append(_Obj(api_key=api_key, http_options=http_options)); self.models = _Modelos()
 genai: Any = types.ModuleType("google.genai")
 google: Any = types.ModuleType("google")
+genai.Client, genai.types, google.genai = Client, gtypes, genai
 sys.modules.update({"google": google, "google.genai": genai, "google.genai.types": gtypes})
 
 uploads = []
@@ -45,6 +51,8 @@ dbx = types.ModuleType("services.dropbox_services")
 def upload_foto_totem(stream, nome): 
     uploads.append((stream.read(), nome)); return "https://dropbox/prova.jpg"
 dbx: Any = types.ModuleType("services.dropbox_services")
+dbx.upload_foto_totem = upload_foto_totem
+sys.modules["services.dropbox_services"] = dbx
 os.environ["GEMINI_API_KEY"] = "chave-teste"
 from flask import Flask
 from PIL import Image

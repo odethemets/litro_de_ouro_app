@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 from datetime import datetime, timezone
 import ssl
+from typing import Any
 
 
 class DestinoIncorreto(ValueError):
@@ -80,15 +81,19 @@ class FalhaExecucao(RuntimeError):
         self.transitoria = transitorio(erro)
         self.confirmados = confirmados
         self.incerta = incerta
+        self.variaveis = getattr(erro, "variaveis", ())
 
     def dados(self):
-        return {
+        dados: dict[str, Any] = {
             "erro_tipo": self.tipo,
             "codigo_mysql": self.codigo,
             "transitoria": self.transitoria,
             "eventos_confirmados_minimos": self.confirmados,
             "ultima_operacao_incerta": self.incerta,
         }
+        if self.variaveis:
+            dados["variaveis_configuracao"] = list(self.variaveis)
+        return dados
 
 
 # Confere a mesma conexão que será entregue ao processador.

@@ -1,3 +1,5 @@
+import { formatarData, instanteExplicito } from "./datas";
+
 export const COMBUSTIVEIS = [
   {
     codigo: "gasolina_comum",
@@ -198,21 +200,13 @@ export function descricaoPreco(oferta: OfertaPosto) {
   );
 }
 
-// Respeita o fuso explícito ou o horário legado de Fortaleza.
+// Converte apenas instantes com offset; não presume o fuso dos legados.
 export function dataPublicacao(valor: string | null) {
   if (!valor) {
     return "Atualização não informada";
   }
 
-  const iso = /(?:Z|[+-]\d{2}:\d{2})$/.test(valor) ? valor : valor + "-03:00";
-
-  const data = new Date(iso);
-
-  return Number.isFinite(data.getTime())
-    ? data.toLocaleString("pt-BR", {
-        timeZone: "America/Fortaleza",
-      })
-    : "Atualização não informada";
+  return formatarData(valor, "Atualização não informada");
 }
 
 // Compara somente preços registrados e recentes da mesma referência.
@@ -241,9 +235,7 @@ export function classificarPreco(
       return false;
     }
 
-    const instante = new Date(
-      /(?:Z|[+-]\d{2}:\d{2})$/.test(data) ? data : data + "-03:00",
-    ).getTime();
+    const instante = instanteExplicito(data);
 
     return (
       Number.isFinite(instante) &&

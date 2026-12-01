@@ -1,0 +1,66 @@
+{
+  "itens": 12,
+  "fonte_sha256": "ea1a36aaea5f821cf41fb955be772f40a4fe984a1637fb3ce8e87e4f89a3e82f",
+  "horarios": [
+    {
+      "chave": "manual:eletroposto:joy_energy_manaira",
+      "horario_funcionamento": "Todos os dias, das 7h às 19h",
+      "horario_fonte_original": "Todos os dias, das 7h às 19h"
+    },
+    {
+      "chave": "manual:eletroposto:lb_cargasolar_cabo_branco",
+      "horario_funcionamento": "24 horas",
+      "horario_fonte_original": "24 horas"
+    },
+    {
+      "chave": "manual:eletroposto:zon_charge_costa_e_silva",
+      "horario_funcionamento": "24 horas",
+      "horario_fonte_original": "24 horas"
+    },
+    {
+      "chave": "manual:eletroposto:posto_pichilau_corredor_verde",
+      "horario_funcionamento": "24 horas",
+      "horario_fonte_original": "24 horas"
+    },
+    {
+      "chave": "manual:eletroposto:br101_mario_covas_315",
+      "horario_funcionamento": "24 horas",
+      "horario_fonte_original": "24 horas"
+    },
+    {
+      "chave": "manual:eletroposto:vapt_bairro_dos_estados",
+      "horario_funcionamento": "24 horas",
+      "horario_fonte_original": "24 horas"
+    },
+    {
+      "chave": "manual:eletroposto:camilo_de_holanda_centro",
+      "horario_funcionamento": "24 horas",
+      "horario_fonte_original": "24 horas"
+    },
+    {
+      "chave": "manual:eletroposto:sinapse_solar_cuia",
+      "horario_funcionamento": "24 horas",
+      "horario_fonte_original": "24 horas"
+    },
+    {
+      "chave": "manual:eletroposto:pg_prime_epitacio_pessoa",
+      "horario_funcionamento": "24 horas",
+      "horario_fonte_original": "24 horas"
+    },
+    {
+      "chave": "manual:eletroposto:tupi_br230_cristo",
+      "horario_funcionamento": "24 horas",
+      "horario_fonte_original": "24 horas"
+    },
+    {
+      "chave": "manual:eletroposto:mangabeira_shopping",
+      "horario_funcionamento": "Seg a sáb 10h-22h; dom 11h30-22h",
+      "horario_fonte_original": "Segunda a sábado das 10h às 22h; domingo das 11h30 às 22h"
+    },
+    {
+      "chave": "manual:eletroposto:manaira_shopping",
+      "horario_funcionamento": "Seg a sáb 10h-22h; dom 12h-22h",
+      "horario_fonte_original": "Segunda a sábado das 10h às 22h; domingo das 12h às 22h"
+    }
+  ]
+}

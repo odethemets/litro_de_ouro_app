@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import math
 import unicodedata
-from datetime import date, datetime
 
-from services.grid_postos import delta_graus
+from services.consultas_precos import precos_classificados
+from services.selecao_catalogo import selecionar_postos_sql
+from services.datas import serializar_data
 
 
 CATALOGO = {
@@ -133,9 +134,7 @@ def _estado(valor):
 
 
 def _data(valor):
-    if isinstance(valor, (datetime, date)):
-        return valor.isoformat()
-    return None
+    return serializar_data(valor)
 
 
 def consultar_catalogo(
@@ -149,42 +148,15 @@ def consultar_catalogo(
     incluir_estimativas=False,
 ):
     selecionados, referencia, marca, ordem = filtros
-    parametros = []
-    where = ""
-
-    if centro:
-        dlat, dlon = delta_graus(
-            centro[0], raio_km
-        )
-
-        where = (
-            "WHERE p.latitude BETWEEN %s AND %s "
-            "AND p.longitude BETWEEN %s AND %s"
-        )
-
-        parametros.extend((
-            centro[0] - dlat,
-            centro[0] + dlat,
-            centro[1] - dlon,
-            centro[1] + dlon,
-        ))
+    sql, parametros = selecionar_postos_sql(
+        centro, raio_km, limite, filtros, CATALOGO, incluir_estimativas
+    )
 
     with conn.cursor() as cursor:
-        cursor.execute(
-            """
-            SELECT
-                p.id, p.nome, p.bairro, p.endereco,
-                p.latitude, p.longitude,
-                p.horario_funcionamento,
-                p.tipo_posto, p.marca, p.marca_origem
-            FROM postos p
-            """
-            + where
-            + " ORDER BY p.id LIMIT %s",
-            [*parametros, limite],
-        )
+        cursor.execute(sql, parametros)
 
         postos = cursor.fetchall()
+        selecao_no_banco = all("preco_ordem" in posto for posto in postos)
         validos = []
 
         for posto in postos:
@@ -208,9 +180,9 @@ def consultar_catalogo(
             )
 
             if centro:
-                distancia = distancia_m(
-                    *centro, lat, lon
-                )
+                distancia = _numero(posto.get("distancia_exata"))
+                if distancia is None:
+                    distancia = distancia_m(*centro, lat, lon)
 
                 if distancia > raio_km * 1000:
                     continue
@@ -219,6 +191,8 @@ def consultar_catalogo(
                     distancia
                 )
 
+            for campo_interno in ("distancia_exata", "marca_filtro", "preco_ordem", "estimativa_ordem"):
+                posto.pop(campo_interno, None)
             validos.append(posto)
 
         if not validos:
@@ -256,32 +230,16 @@ def consultar_catalogo(
             for row in cursor.fetchall()
         }
 
+        classificados = precos_classificados(
+            "r.posto_id IN (" + placeholders + ")"
+        )
         cursor.execute(
-            """
-            SELECT
-                r.id, r.posto_id, r.tipo_combustivel,
-                r.preco, r.data_registro,
-                u.nome AS autor_nome
-            FROM registos_preco r
-            LEFT JOIN usuarios u
-              ON u.id = r.usuario_id
-            WHERE r.posto_id IN (
-            """
-            + placeholders
-            + """
-            )
-              AND r.id = (
-                SELECT r2.id
-                FROM registos_preco r2
-                WHERE r2.posto_id = r.posto_id
-                  AND r2.tipo_combustivel = r.tipo_combustivel
-                ORDER BY
-                    r2.data_registro DESC,
-                    r2.id DESC
-                LIMIT 1
-              )
-            ORDER BY r.data_registro DESC, r.id DESC
-            """,
+            "SELECT r.id,r.posto_id,r.tipo_combustivel,r.preco,r.data_registro,"
+            "u.nome AS autor_nome,e.criado_em AS publicado_em_utc FROM (" + classificados + ") r "
+            "LEFT JOIN usuarios u ON u.id=r.usuario_id "
+            "LEFT JOIN eventos_preco e ON e.registo_id=r.id "
+            "WHERE r.ordem_recente=1 "
+            "ORDER BY r.data_registro DESC,r.id DESC",
             ids,
         )
 
@@ -397,6 +355,8 @@ def consultar_catalogo(
                 "preco": registro.get("preco"),
                 "atualizado_em": _data(
                     registro.get("data_registro")
+                ) if registro.get("publicado_em_utc") is None else serializar_data(
+                    registro["publicado_em_utc"], origem_utc=True
                 ),
                 "autor_nome": registro.get("autor_nome"),
                 "registo_id": registro.get("id"),
@@ -454,6 +414,9 @@ def consultar_catalogo(
 
         resultado.append(posto)
 
+    if selecao_no_banco:
+        return resultado[:limite]
+
     if ordem == "preco":
         resultado.sort(
             key=lambda posto: (
@@ -479,4 +442,4 @@ def consultar_catalogo(
             )
         )
 
-    return resultado
+    return resultado[:limite]

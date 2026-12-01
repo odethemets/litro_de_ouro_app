@@ -4,6 +4,8 @@ from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 import re
+from pathlib import Path
+from typing import Any
 from urllib.request import Request, urlopen
 
 from services.admin_reports import json_default
@@ -12,6 +14,37 @@ from services.osm_online import ErroOSM
 
 class ErroOperacao(ErroOSM):
     """Código controlado, sem credenciais ou mensagens do driver."""
+
+
+def capturar_fonte(pasta, *, tentativas=2, max_espera=60, dormir=None) -> dict[str, Any]:
+    """Captura e arquiva em pasta nova; não compara nem aplica dados no banco."""
+    from services.osm_service import buscar_municipio
+    from services.validacao_fonte_osm import validar_fonte
+    destino = Path(pasta)
+    destino.mkdir(parents=True, exist_ok=False)
+    relatorio = dict(status="iniciado", mysql_consultado=False,
+        gravacao_banco_habilitada=False, capturado_em_utc=datetime.now(timezone.utc).isoformat())
+    try:
+        opcoes: dict[str, Any] = dict(tentativas=tentativas, max_espera=max_espera)
+        if dormir is not None:
+            opcoes["dormir"] = dormir
+        corpo, meta = buscar_municipio(**opcoes)
+        bruto = (json.dumps(corpo, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
+        relatorio.update(validar_fonte(bruto))
+        relatorio.update(meta)
+        # A validação completa precede qualquer arquivo chamado fonte.json.
+        with (destino / "fonte.json").open("xb") as stream:
+            stream.write(bruto)
+        relatorio["status"] = "ok"
+        (destino / "manifesto.json").write_text(json.dumps(
+            dict(sha256={"fonte.json": relatorio["sha256_fonte"]}, status="ok"), indent=2), encoding="utf-8")
+    except Exception as erro:
+        relatorio.update(status="falha", erro_tipo=type(erro).__name__)
+        raise
+    finally:
+        with (destino / "relatorio.json").open("x", encoding="utf-8") as stream:
+            json.dump(relatorio, stream, ensure_ascii=False, indent=2)
+    return relatorio
 
 
 def canonico(valor):

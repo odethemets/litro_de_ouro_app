@@ -1,0 +1,20 @@
+C:\litro_de_ouro\back_end\venv\Lib\site-packages\dropbox\session.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+C:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py:62: DeprecationWarning: The default timestamp converter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+  self.rows = [dict(r) for r in cur.fetchall()] if cur.description else []
+.C:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py:168: DeprecationWarning: The default timestamp converter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+  o = self.db.execute("SELECT * FROM postos_combustiveis").fetchone()
+..[2026-12-01 17:05:03,678] WARNING in servicos: Não foi possível confirmar a revisão de serviço.
+.[2026-12-01 17:05:03,707] WARNING in servicos: Não foi possível confirmar a solicitação de serviço.
+...[2026-12-01 17:05:03,799] WARNING in servicos: Não foi possível confirmar a solicitação de serviço.
+.[2026-12-01 17:05:03,832] WARNING in servicos: Não foi possível confirmar a revisão de serviço.
+..[2026-12-01 17:05:04,099] WARNING in servicos: Comprovante de serviço indisponível.
+............C:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py:294: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  self.db.execute("UPDATE solicitacoes_servicos SET criado_em=?", (datetime.utcnow() - timedelta(days=31),)); self.db.commit()
+C:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py:294: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+  self.db.execute("UPDATE solicitacoes_servicos SET criado_em=?", (datetime.utcnow() - timedelta(days=31),)); self.db.commit()
+...
+----------------------------------------------------------------------
+Ran 25 tests in 1.259s
+
+OK

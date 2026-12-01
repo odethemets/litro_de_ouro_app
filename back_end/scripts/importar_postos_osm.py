@@ -1,3 +1,4 @@
+
 """Catálogo OSM administrativo. Prévia por padrão; nunca atualiza postos existentes."""
 from __future__ import annotations
 
@@ -545,12 +546,6 @@ def main(
                     raise ValueError(
                         "Bbox fora da área de prévia configurada."
                     )
-
-                corpo, meta = osm.consultar_com_contingencia(
-                    osm.montar_consulta(bbox),
-                    args.tentativas,
-                    args.max_espera,
-                )
 
                 corpo, meta = osm.consultar_com_contingencia(
                     osm.montar_consulta(bbox),

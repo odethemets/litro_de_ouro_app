@@ -131,6 +131,39 @@ def validar_lote(dados, regras, administrativo=False):
 def _conferir_itens(
     cursor, usuario_id, posto_id, posto, itens, regras
 ):
+    # Reconhece contribuições recentes antes de reavaliar a oferta atual.
+    # Cooldown não é recuperação idempotente do resultado original.
+    if regras.COOLDOWN_MINUTOS:
+        for item in itens:
+            tipo = item["tipo"]
+            cursor.execute("""
+                SELECT 1
+                FROM registos_preco r
+                LEFT JOIN eventos_preco e ON e.registo_id=r.id
+                WHERE r.usuario_id=%s
+                  AND r.posto_id=%s
+                  AND r.tipo_combustivel=%s
+                  AND COALESCE(e.criado_em,r.data_registro) >
+                      UTC_TIMESTAMP() - INTERVAL %s MINUTE
+                LIMIT 1
+                FOR UPDATE
+            """, (
+                usuario_id,
+                posto_id,
+                tipo,
+                regras.COOLDOWN_MINUTOS,
+            ))
+
+            if cursor.fetchone():
+                raise RecusaLote(
+                    "Você já registrou " + tipo
+                    + " neste posto há menos de "
+                    + str(regras.COOLDOWN_MINUTOS)
+                    + " minutos. Confira sua atividade antes de reenviar.",
+                    429,
+                    "REGISTRO_RECENTE",
+                )
+
     for item in itens:
         tipo = item["tipo"]
 
@@ -165,33 +198,6 @@ def _conferir_itens(
                 "PRODUTO_INDISPONIVEL",
             )
 
-        if regras.COOLDOWN_MINUTOS:
-            cursor.execute("""
-                SELECT 1
-                FROM registos_preco
-                WHERE usuario_id=%s
-                  AND posto_id=%s
-                  AND tipo_combustivel=%s
-                  AND data_registro >
-                      NOW() - INTERVAL %s MINUTE
-                LIMIT 1
-            """, (
-                usuario_id,
-                posto_id,
-                tipo,
-                regras.COOLDOWN_MINUTOS,
-            ))
-
-            if cursor.fetchone():
-                raise RecusaLote(
-                    "Você já registrou " + tipo
-                    + " neste posto há menos de "
-                    + str(regras.COOLDOWN_MINUTOS)
-                    + " minutos. Revise o lote.",
-                    429,
-                    "REGISTRO_RECENTE",
-                )
-
 
 def _gravar(
     cursor, usuario_id, posto_id, item, regras, karma_ganho=5
@@ -216,7 +222,7 @@ def _gravar(
             foto_url,
             data_registro
         )
-        VALUES (%s, %s, %s, %s, 1, %s, NOW())
+        VALUES (%s, %s, %s, %s, 1, %s, UTC_TIMESTAMP())
     """, (
         posto_id,
         usuario_id,

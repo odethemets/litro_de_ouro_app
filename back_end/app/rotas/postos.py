@@ -15,6 +15,8 @@ from ..utils.geofence import (
 from .precos import registrar_preco_validado
 
 from services.grid_postos import delta_graus
+from services.consultas_precos import precos_classificados
+from services.datas import historico_publico
 from services.catalogo_postos import (
     consultar_catalogo,
     validar_filtros,
@@ -208,6 +210,12 @@ def historico_precos(posto_id):
         "tipo_combustivel",
         "Gasolina Comum",
     )
+    tipos = (
+        ("Recarga Elétrica", "Recarga Elétrica (kWh)")
+        if tipo_combustivel in ("Recarga Elétrica", "Recarga Elétrica (kWh)")
+        else (tipo_combustivel,)
+    )
+    marcadores = ",".join(["%s"] * len(tipos))
 
     conn = None
 
@@ -216,29 +224,32 @@ def historico_precos(posto_id):
 
         with conn.cursor() as cursor:
             cursor.execute(
-                """
+                f"""
                 SELECT
-                    id AS registo_id,
-                    preco,
+                    r.id AS registo_id,
+                    r.preco,r.data_registro AS data_original,
+                    e.criado_em AS publicado_em_utc,
                     DATE_FORMAT(
-                        data_registro,
+                        r.data_registro,
                         '%%d/%%m/%%Y %%H:%%i'
                     ) AS data_formatada
-                FROM registos_preco
-                WHERE posto_id = %s
-                  AND tipo_combustivel = %s
-                ORDER BY data_registro DESC
+                FROM registos_preco r
+                LEFT JOIN eventos_preco e ON e.registo_id=r.id
+                WHERE r.posto_id = %s
+                  AND r.tipo_combustivel IN ({marcadores})
+                ORDER BY r.data_registro DESC, r.id DESC
                 LIMIT 5
                 """,
                 (
                     posto_id,
-                    tipo_combustivel,
+                    *tipos,
                 ),
             )
 
             historico = cursor.fetchall()
 
             for registro in historico:
+                historico_publico(registro)
                 registro["preco"] = float(
                     registro["preco"]
                 )
@@ -274,22 +285,20 @@ def precos_atuais_posto(posto_id):
         conn = get_db_connection()
 
         with conn.cursor() as cursor:
+            classificados = precos_classificados("r.posto_id = %s")
             cursor.execute(
-                """
+                f"""
                 SELECT
-                    tipo_combustivel,
-                    preco,
+                    r.tipo_combustivel,
+                    r.preco,r.data_registro AS data_original,
+                    e.criado_em AS publicado_em_utc,
                     DATE_FORMAT(
-                        data_registro,
+                        r.data_registro,
                         '%%d/%%m/%%Y'
                     ) AS data_formatada
-                FROM registos_preco
-                WHERE id IN (
-                    SELECT MAX(id)
-                    FROM registos_preco
-                    WHERE posto_id = %s
-                    GROUP BY tipo_combustivel
-                )
+                FROM ({classificados}) r
+                LEFT JOIN eventos_preco e ON e.registo_id=r.id
+                WHERE ordem_recente = 1
                 ORDER BY tipo_combustivel
                 """,
                 (posto_id,),
@@ -298,6 +307,7 @@ def precos_atuais_posto(posto_id):
             precos = cursor.fetchall()
 
             for registro in precos:
+                historico_publico(registro, somente_dia=True)
                 registro["preco"] = float(
                     registro["preco"]
                 )

@@ -1,0 +1,133 @@
+--- scripts/importar_catalogo_eletropostos.py (antes da tarefa)
++++ scripts/importar_catalogo_eletropostos.py
+@@ -10,6 +10,8 @@
+ from typing import Any
+ import unicodedata
+ 
++from pymysql.err import MySQLError
++
+ ROOT = Path(__file__).resolve().parents[1]
+ if str(ROOT) not in sys.path:
+     sys.path.insert(0, str(ROOT))
+@@ -19,8 +21,15 @@
+ 
+ COLUNAS = (
+     "mapbox_id", "nome", "endereco", "bairro", "cidade", "uf", "latitude",
+-    "longitude", "horario", "tipo_posto", "marca", "marca_origem",
++    "longitude", "horario_funcionamento", "tipo_posto", "marca", "marca_origem",
+ )
++
++HORARIOS_ABREVIADOS = {
++    "Segunda a sábado das 10h às 22h; domingo das 11h30 às 22h":
++        "Seg a sáb 10h-22h; dom 11h30-22h",
++    "Segunda a sábado das 10h às 22h; domingo das 12h às 22h":
++        "Seg a sáb 10h-22h; dom 12h-22h",
++}
+ 
+ 
+ class RecusaImportacao(ValueError):
+@@ -119,6 +128,22 @@
+     return str(numero.quantize(Decimal("0.000001")))
+ 
+ 
++def horario_para_banco(original):
++    """Abrevia apenas os dois textos aprovados; recusa outros acima de 50."""
++    if original is None:
++        return None
++    valor = (
++        HORARIOS_ABREVIADOS.get(original, original)
++        if isinstance(original, str)
++        else original
++    )
++    if isinstance(valor, str) and len(valor.strip()) > 50:
++        raise RecusaImportacao(
++            "horario_funcionamento excede 50 caracteres; revisão explícita necessária."
++        )
++    return texto(valor, 50)
++
++
+ def carregar_fonte(caminho):
+     dados, bruto = ler_json(caminho)
+     if not isinstance(dados, list) or not 1 <= len(dados) <= 100:
+@@ -182,6 +207,11 @@
+                 "Conjunto limitado a João Pessoa/PB."
+             )
+ 
++        horario_original = (
++            linha["horario"]
++            if "horario" in linha
++            else linha.get("horario_funcionamento")
++        )
+         posto = dict(
+             mapbox_id=chave,
+             nome=texto(linha.get("nome"), 100),
+@@ -191,12 +221,7 @@
+             uf="PB",
+             latitude=coordenada(linha.get("latitude"), 90),
+             longitude=coordenada(linha.get("longitude"), 180),
+-            horario=texto(
+-                linha.get("horario")
+-                or linha.get("horario_funcionamento"),
+-                255,
+-                True,
+-            ),
++            horario_funcionamento=horario_para_banco(horario_original),
+             tipo_posto="Eletroposto",
+             marca=texto(linha.get("marca"), 120, True),
+             marca_origem="manual",
+@@ -217,6 +242,7 @@
+         itens.append(
+             dict(
+                 posto=posto,
++                horario_fonte_original=horario_original,
+                 referencia_nao_aplicada=referencia,
+             )
+         )
+@@ -413,6 +439,7 @@
+             decisoes.append(
+                 dict(
+                     dados=esperado,
++                    horario_fonte_original=item["horario_fonte_original"],
+                     estado_posto=atual,
+                     estado_oferta=oferta,
+                     inserir_posto=atual is None,
+@@ -424,7 +451,7 @@
+             )
+ 
+     return dict(
+-        versao=1,
++        versao=2,
+         fonte_sha256=fonte_sha,
+         servidor_sha256=identidade,
+         banco=banco,
+@@ -691,16 +718,23 @@
+                     status=status,
+                     etapa=etapa,
+                     erro_tipo=type(erro).__name__,
++                    codigo_mysql=(
++                        erro.args[0]
++                        if isinstance(erro, MySQLError)
++                        and erro.args
++                        and type(erro.args[0]) is int
++                        else None
++                    ),
+                     commit_tentado=commit_tentado,
+                     commit_confirmado=commit_confirmado,
+                     orientacao=(
+                         str(erro)
+                         if isinstance(erro, RecusaImportacao)
+-                        else "Detalhes de conexão omitidos."
++                        else "Detalhes técnicos omitidos."
+                     ),
+                     mensagem=(
+                         "Confira o estado antes de repetir; "
+-                        "detalhes de conexão omitidos."
++                        "detalhes técnicos omitidos."
+                     ),
+                 )
+             )
+@@ -721,4 +755,4 @@
+ 
+ 
+ if __name__ == "__main__":
+-    raise SystemExit(main())+    raise SystemExit(main())

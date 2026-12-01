@@ -111,7 +111,10 @@ OSM_OVERPASS_URLS=https://overpass-api.de/api/interpreter,https://overpass.priva
 OSM_USER_AGENT=LitroDeOuro/1.1 (+https://github.com/odethemets/litro_de_ouro_app)
 ```
 
-São aceitos de um a três URLs HTTPS /api/interpreter.
+São aceitos somente os endpoints explícitos de `services/fontes_overpass.py`:
+overpass-api.de, overpass.private.coffee e maps.mail.ru no caminho registrado.
+Uma URL HTTPS arbitrária não é aceita. A configuração pode selecionar até três
+entradas dessa lista; não habilita um domínio fora dela.
 
 A variável antiga OSM_OVERPASS_URL continua sendo aceita como
 endpoint principal quando OSM_OVERPASS_URLS não estiver definida.
@@ -125,6 +128,69 @@ O importador não troca de mirror para contornar essa espera.
 
 Falhas de TLS não desativam a verificação do certificado.
 
+## Captura compartilhada para workflow — atualização de 01/12/2026
+
+Entrada recomendada, dentro de `back_end` e com uma pasta de saída nova:
+
+```powershell
+.\venv\Scripts\python.exe -B scripts/capturar_fonte_osm.py --saida relatorios/osm-fonte-NOVA --tentativas 2 --max-espera 60
+```
+
+De outro diretório, utilize os caminhos absolutos do Python da venv e do script.
+O comando não possui modo de aplicação ou consulta de banco. Reutiliza o serviço
+de captura existente em `osm_service.py`, orquestrado por `operacao_osm.py`.
+O validador municipal foi extraído para `validacao_fonte_osm.py` e também é usado
+pelo diagnóstico `capturar_osm_local.py`; não há uma cópia nova desse validador.
+
+Conexão/TLS: timeout de 10 s; leitura: 45 s no fluxo municipal, sem ampliar o
+timeout anterior. São timeouts de conexão e inatividade de leitura, não garantia
+de duração total sob um servidor que entregue bytes continuamente. Tamanho do
+HTTP continua limitado a 4 MiB no serviço, e o validador de arquivo mantém seu
+teto preexistente de 16 MiB, 5.000 elementos e os demais limites geográficos.
+
+No máximo três tentativas. Repete somente timeout/conexão e HTTP
+408/429/500/502/503/504. Não repete 400/403/406, erro TLS, JSON incompatível,
+`remark`, município inválido ou JSON não finito. Esperas usam backoff de 30/60 s
+e Retry-After validado. Valor superior a 300 s impede nova tentativa; não é
+encurtado para contornar a instrução do servidor. `--max-espera` limita cada
+espera; a quantidade de tentativas também é limitada. Redirecionamentos são
+recusados e o proxy/configuração de confiança herdados são preservados.
+
+Somente depois da validação completa são publicados `fonte.json`, seu SHA-256,
+`manifesto.json` e `relatorio.json`. O hash identifica os bytes JSON arquivados,
+não uma promessa de equivalência byte a byte com o corpo HTTP antes de interpretar
+JSON. A data-base, captura e servidor são registrados. A execução usa pasta nova;
+uma falha não sobrescreve fonte anterior nem autoriza escrita no banco.
+
+A captura é separada de `revisar_osm.py` (preparação/comparação) e da operação
+transacional de aplicação com backup. Prioridade manual, hashes, limites e
+reconstrução do plano de aplicação continuam vigentes. Não há exclusão de postos
+em resposta a uma captura falha ou vazia.
+
+O diagnóstico HTTP/1.1/IPv6 antigo permanece disponível para inspecionar a
+negociação de transporte; não é uma segunda implementação de captura agendada.
+
+### Integração pendente no GitHub
+
+`.github/workflows/osm_fonte.yml` ainda contém captura/validação inline. Deve ser
+alterado posteriormente para checkout + Python + dependências específicas e
+execução do comando acima, preservando outputs e upload de artefato. O CLI escreve
+`sha256_fonte` em GITHUB_OUTPUT quando esse arquivo é fornecido pelo runner.
+O artefato deve conter a pasta validada e a operação consumir exatamente esses
+bytes/hash. Preservar `concurrency` atual e não habilitar escrita/cron como efeito
+colateral. Workflows de diagnóstico devem continuar distinguindo diagnóstico de
+captura. Nenhum workflow foi editado: a duplicação inline **ainda não foi eliminada**.
+
+Pastas novas impedem colisão local no mesmo caminho, mas não coordenam máquinas
+diferentes. Os grupos de concorrência dos workflows e a coordenação transacional
+da aplicação continuam sendo os mecanismos relevantes; não se criou lock local
+com pretensão de proteção distribuída.
+
+Validação desta etapa: 11 testes novos de captura robusta, 20 de OSM batch,
+13 do diagnóstico local, 21 de operação e 11 de revisão aprovados; Pyright sem
+erros. HTTP e esperas foram simulados. Nenhuma fonte externa nova foi validada
+por esta execução e nenhuma captura antiga é apresentada como nova.
+
 ## Dependências para consultar o banco
 
 ```powershell
@@ -133,7 +199,7 @@ python -m pip install -r requirements-osm.txt
 
 Os modos --teste-conexao e --somente-fonte não precisam do MySQL.
 
-## Conexão com a Aiven
+## Conexão com o banco esperado
 
 O importador tem conexão própria, sem iniciar o Flask.
 Não modifica app/db.py.
@@ -141,17 +207,17 @@ Não modifica app/db.py.
 Variáveis locais, preenchidas com os dados reais do seu serviço:
 
 ```dotenv
-DB_HOST=host-do-seu-servico
-DB_PORT=26841
-DB_USER=avnadmin
-DB_NAME=defaultdb
-DB_PASSWORD=senha-configurada-localmente
-DB_SSL_CA=C:/caminho/para/ca.pem
+DB_HOST=HOST_DO_PROVEDOR
+DB_PORT=PORTA_DO_PROVEDOR
+DB_USER=USUARIO_DO_BANCO
+DB_NAME=NOME_EXATO_DO_BANCO
+DB_PASSWORD=SENHA_CONFIGURADA_LOCALMENTE
+DB_SSL_CA=CAMINHO_LOCAL_DA_CA
 ```
 
 Use host, porta, usuário e nome do banco efetivos do seu serviço.
 
-Obtenha o certificado CA no painel da Aiven e informe seu caminho
+Quando necessário, obtenha o certificado CA no painel do provedor e informe seu caminho
 em DB_SSL_CA. Se a cadeia já for confiável no sistema, o caminho
 pode ser omitido.
 

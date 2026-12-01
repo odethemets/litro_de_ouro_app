@@ -1,0 +1,2009 @@
+--- /dev/null
++++ b/back_end/scripts/importar_catalogo_eletropostos.py
+@@ -0,0 +1,315 @@
++"""Prévia e cadastro transacional de eletropostos validados pelo responsável."""
++import argparse
++from datetime import datetime, timedelta, timezone
++from decimal import Decimal
++import hashlib
++import json
++from pathlib import Path
++import re
++import sys
++from typing import Any
++import unicodedata
++
++ROOT = Path(__file__).resolve().parents[1]
++if str(ROOT) not in sys.path:
++    sys.path.insert(0, str(ROOT))
++
++from services.database import get_db_connection, load_config
++from services.servicos_postos import administradores
++
++COLUNAS = (
++    "mapbox_id", "nome", "endereco", "bairro", "cidade", "uf", "latitude",
++    "longitude", "horario", "tipo_posto", "marca", "marca_origem",
++)
++
++
++class RecusaImportacao(ValueError):
++    pass
++
++
++def sem_repetidas(pares):
++    resultado = {}
++    for chave, valor in pares:
++        if chave in resultado:
++            raise RecusaImportacao("Chave JSON repetida.")
++        resultado[chave] = valor
++    return resultado
++
++
++def recusar_numero(_):
++    raise RecusaImportacao("Número JSON não finito.")
++
++
++def ler_json(caminho):
++    with Path(caminho).open("rb") as arquivo:
++        bruto = arquivo.read(2 * 1024 * 1024 + 1)
++    if len(bruto) > 2 * 1024 * 1024:
++        raise RecusaImportacao("Arquivo excede 2 MB.")
++    return json.loads(bruto.decode("utf-8-sig"), parse_float=Decimal,
++                      parse_constant=recusar_numero, object_pairs_hook=sem_repetidas), bruto
++
++
++def serializar(valor):
++    if isinstance(valor, Decimal) and valor.is_finite():
++        return str(valor)
++    if isinstance(valor, datetime):
++        return valor.isoformat()
++    raise TypeError("Valor não serializável.")
++
++
++def normalizar_json(valor):
++    if isinstance(valor, float):
++        return serializar(Decimal(str(valor)))
++    if isinstance(valor, dict):
++        return {chave: normalizar_json(item) for chave, item in valor.items()}
++    if isinstance(valor, (list, tuple)):
++        return [normalizar_json(item) for item in valor]
++    return valor
++
++
++def canonico(valor):
++    return json.dumps(normalizar_json(valor), ensure_ascii=False, sort_keys=True,
++                      default=serializar, allow_nan=False)
++
++
++def salvar(caminho, valor):
++    texto = canonico(valor) + "\n"
++    caminho.parent.mkdir(parents=True, exist_ok=True)
++    with caminho.open("x", encoding="utf-8", newline="\n") as arquivo:
++        arquivo.write(texto)
++    return hashlib.sha256(texto.encode("utf-8")).hexdigest()
++
++
++def texto(valor, limite, opcional=False):
++    if opcional and valor is None:
++        return None
++    if not isinstance(valor, str) or not valor.strip() or len(valor.strip()) > limite:
++        raise RecusaImportacao("Campo textual ausente ou fora do limite.")
++    if any(ord(c) < 32 or ord(c) == 127 for c in valor):
++        raise RecusaImportacao("Texto contém caracteres de controle.")
++    return valor.strip()
++
++
++def coordenada(valor, limite):
++    if isinstance(valor, bool) or not isinstance(valor, (int, Decimal)):
++        raise RecusaImportacao("Coordenada deve ser numérica.")
++    numero = Decimal(valor)
++    if not numero.is_finite() or not -limite <= numero <= limite:
++        raise RecusaImportacao("Coordenada inválida.")
++    return str(numero.quantize(Decimal("0.000001")))
++
++
++def carregar_fonte(caminho):
++    dados, bruto = ler_json(caminho)
++    if not isinstance(dados, list) or not 1 <= len(dados) <= 100:
++        raise RecusaImportacao("Esperada lista de 1 a 100 eletropostos.")
++    itens: list[dict[str, Any]] = []
++    chaves = set()
++    for linha in dados:
++        if not isinstance(linha, dict):
++            raise RecusaImportacao("Estação inválida.")
++        chave = texto(linha.get("mapbox_id"), 100)
++        if not re.fullmatch(r"manual:eletroposto:[a-z0-9_-]+", chave or "") or chave in chaves:
++            raise RecusaImportacao("Identificador externo inválido ou duplicado.")
++        oferta = linha.get("oferta")
++        if not isinstance(oferta, dict) or oferta.get("combustivel_codigo") != "recarga_eletrica":
++            raise RecusaImportacao("Produto deve ser recarga elétrica.")
++        if type(oferta.get("disponivel_manual")) is not int or oferta["disponivel_manual"] != 1:
++            raise RecusaImportacao("Este conjunto exige oferta manual validada positiva.")
++        if oferta.get("disponivel_osm") is not None or linha.get("tipo_posto") != "Eletroposto":
++            raise RecusaImportacao("Origem ou tipo de estação incompatível.")
++        cidade = texto(linha.get("cidade"), 100)
++        normal = unicodedata.normalize("NFKD", cidade or "").encode("ascii", "ignore").decode().upper()
++        if normal != "JOAO PESSOA" or linha.get("uf") != "PB":
++            raise RecusaImportacao("Conjunto limitado a João Pessoa/PB.")
++        posto = dict(
++            mapbox_id=chave, nome=texto(linha.get("nome"), 100),
++            endereco=texto(linha.get("endereco"), 255), bairro=texto(linha.get("bairro"), 100, True),
++            cidade=cidade, uf="PB", latitude=coordenada(linha.get("latitude"), 90),
++            longitude=coordenada(linha.get("longitude"), 180),
++            horario=texto(linha.get("horario") or linha.get("horario_funcionamento"), 255, True),
++            tipo_posto="Eletroposto", marca=texto(linha.get("marca"), 120, True), marca_origem="manual",
++        )
++        referencia = linha.get("referencia_kwh")
++        if referencia is not None:
++            if type(referencia) not in (int, Decimal):
++                raise RecusaImportacao("Referência monetária inválida.")
++            referencia = Decimal(referencia)
++            if not referencia.is_finite() or not 0 < referencia <= 25:
++                raise RecusaImportacao("Referência monetária fora do limite.")
++        itens.append(dict(posto=posto, referencia_nao_aplicada=referencia))
++        chaves.add(chave)
++    return itens, hashlib.sha256(bruto).hexdigest()
++
++
++def abrir(banco, admin_id, leitura):
++    config = load_config()
++    if config.database != banco or admin_id not in administradores():
++        raise RecusaImportacao("Confira banco esperado e ADMIN_USUARIO_IDS do servidor.")
++    identidade = hashlib.sha256(canonico([config.host, config.port, config.user, config.database]).encode()).hexdigest()
++    conn = get_db_connection(config=config, read_only=leitura, time_zone="+00:00")
++    return conn, identidade
++
++
++def construir_plano(conn, itens, fonte_sha, identidade, banco, admin_id, aplicar) -> dict[str, Any]:
++    with conn.cursor() as c:
++        c.execute("SELECT DATABASE() AS banco, VERSION() AS versao")
++        destino = c.fetchone()
++        if not destino or destino["banco"] != banco or "tidb" not in destino["versao"].lower():
++            raise RecusaImportacao("Destino incompatível com o TiDB esperado.")
++        c.execute("SELECT TABLE_NAME,ENGINE FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() "
++                  "AND TABLE_NAME IN ('postos','postos_combustiveis','usuarios')")
++        engines = {r["TABLE_NAME"]: r["ENGINE"] for r in c.fetchall()}
++        if any(str(engines.get(t, "")).lower() != "innodb" for t in ("postos", "postos_combustiveis", "usuarios")):
++            raise RecusaImportacao("Tabelas transacionais não confirmadas.")
++        c.execute("SELECT INDEX_NAME,NON_UNIQUE,COLUMN_NAME,SEQ_IN_INDEX FROM information_schema.STATISTICS "
++                  "WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='postos' ORDER BY INDEX_NAME,SEQ_IN_INDEX")
++        indices: dict[str, list[dict[str, Any]]] = {}
++        for r in c.fetchall():
++            indices.setdefault(r["INDEX_NAME"], []).append(r)
++        if not any(len(v) == 1 and v[0]["NON_UNIQUE"] == 0 and v[0]["COLUMN_NAME"] == "mapbox_id" for v in indices.values()):
++            raise RecusaImportacao("Índice único de identificador externo ausente.")
++        c.execute("SELECT unidade FROM combustiveis WHERE codigo='recarga_eletrica'")
++        produto = c.fetchone()
++        if not produto or produto["unidade"] != "kWh":
++            raise RecusaImportacao("Produto/unidade kWh não confirmado.")
++        lock = " FOR UPDATE" if aplicar else ""
++        c.execute("SELECT id,email_verificado FROM usuarios WHERE id=%s" + lock, (admin_id,))
++        usuario = c.fetchone()
++        if not usuario or usuario["email_verificado"] != 1:
++            raise RecusaImportacao("Conta administrativa verificada não encontrada.")
++        decisoes: list[dict[str, Any]] = []
++        for item in itens:
++            esperado = item["posto"]
++            c.execute("SELECT id," + ",".join(COLUNAS) + " FROM postos WHERE mapbox_id=%s" + lock,
++                      (esperado["mapbox_id"],))
++            rows = c.fetchall()
++            if len(rows) > 1:
++                raise RecusaImportacao("Identificador externo duplicado no banco.")
++            atual = rows[0] if rows else None
++            oferta = None
++            if atual:
++                comparavel = {k: atual[k] for k in COLUNAS}
++                for k in ("latitude", "longitude"):
++                    comparavel[k] = str(Decimal(str(comparavel[k])).quantize(Decimal("0.000001")))
++                if comparavel != esperado:
++                    raise RecusaImportacao("Estação existente diverge; revisão individual necessária.")
++                c.execute("SELECT posto_id,combustivel_codigo,disponivel_osm,disponivel_manual,"
++                          "manual_atualizado_em,manual_atualizado_por FROM postos_combustiveis "
++                          "WHERE posto_id=%s AND combustivel_codigo='recarga_eletrica'" + lock, (atual["id"],))
++                oferta = c.fetchone()
++            decisoes.append(dict(dados=esperado, estado_posto=atual, estado_oferta=oferta,
++                                 inserir_posto=atual is None, inserir_oferta=oferta is None,
++                                 referencia_nao_aplicada=item["referencia_nao_aplicada"]))
++    return dict(versao=1, fonte_sha256=fonte_sha, servidor_sha256=identidade,
++                banco=banco, admin_id=admin_id, itens=decisoes)
++
++
++def gravar(conn, plano):
++    mapeamento = []
++    with conn.cursor() as c:
++        for item in plano["itens"]:
++            dados = item["dados"]
++            if item["inserir_posto"]:
++                c.execute("INSERT INTO postos (" + ",".join(COLUNAS) + ") VALUES (" +
++                          ",".join(["%s"] * len(COLUNAS)) + ")", tuple(dados[k] for k in COLUNAS))
++                posto_id = c.lastrowid
++                if type(posto_id) is not int or posto_id <= 0:
++                    raise RecusaImportacao("ID gerado não confirmado.")
++            else:
++                posto_id = item["estado_posto"]["id"]
++            if item["inserir_oferta"]:
++                c.execute("INSERT INTO postos_combustiveis (posto_id,combustivel_codigo,disponivel_manual,"
++                          "manual_atualizado_por,manual_atualizado_em) "
++                          "VALUES (%s,'recarga_eletrica',1,%s,UTC_TIMESTAMP())", (posto_id, plano["admin_id"]))
++            mapeamento.append(dict(id=posto_id, mapbox_id=dados["mapbox_id"]))
++    return mapeamento
++
++
++def main(argv=None):
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--arquivo", type=Path, default=ROOT / "scripts/eletropostos_joao_pessoa_seed.json")
++    parser.add_argument("--banco", required=True)
++    parser.add_argument("--admin-id", type=int, required=True)
++    parser.add_argument("--plano", type=Path, required=True)
++    parser.add_argument("--aplicar", action="store_true")
++    parser.add_argument("--sha256")
++    parser.add_argument("--backup", type=Path)
++    parser.add_argument("--relatorio", type=Path)
++    args = parser.parse_args(argv)
++    conn = None
++    commit_tentado = commit_confirmado = False
++    etapa = "validar_arquivos"
++    try:
++        if args.admin_id <= 0 or not args.banco.strip():
++            raise RecusaImportacao("Informe banco e conta válidos.")
++        itens, fonte_sha = carregar_fonte(args.arquivo)
++        esperado = None
++        if args.aplicar:
++            if not args.backup or not args.relatorio or not args.sha256:
++                raise RecusaImportacao("Aplicação exige hash da prévia, backup e relatório novos.")
++            esperado, bruto = ler_json(args.plano)
++            if hashlib.sha256(bruto).hexdigest() != args.sha256.lower():
++                raise RecusaImportacao("Hash da prévia diverge.")
++            instante = datetime.fromisoformat(esperado["gerado_em_utc"])
++            agora = datetime.now(timezone.utc)
++            if instante.tzinfo is None or not agora - timedelta(hours=24) <= instante <= agora + timedelta(minutes=5):
++                raise RecusaImportacao("Prévia expirada ou com data inválida.")
++            destinos = [args.backup, args.relatorio]
++        else:
++            destinos = [args.plano]
++        if len({p.resolve() for p in destinos + [args.arquivo, args.plano]}) != len(destinos) + (1 if not args.aplicar else 2):
++            raise RecusaImportacao("Caminhos de entrada/saída devem ser distintos.")
++        if any(p.exists() or p.suffix.lower() != ".json" for p in destinos):
++            raise RecusaImportacao("Escolha arquivos JSON novos.")
++        etapa = "conectar_e_conferir"
++        conn, identidade = abrir(args.banco, args.admin_id, not args.aplicar)
++        if args.aplicar:
++            conn.begin()
++        plano = construir_plano(conn, itens, fonte_sha, identidade, args.banco, args.admin_id, args.aplicar)
++        if args.aplicar:
++            if esperado is None or canonico(plano) != canonico(esperado["plano"]):
++                raise RecusaImportacao("Fonte, destino ou estado mudou; gere outra prévia.")
++            etapa = "salvar_backup"
++            salvar(args.backup, dict(plano=plano, plano_sha256=args.sha256, finalidade="estado_anterior"))
++            etapa = "gravar_catalogo"
++            mapeamento = gravar(conn, plano)
++            etapa = "commit"
++            commit_tentado = True
++            conn.commit()
++            commit_confirmado = True
++            etapa = "salvar_relatorio"
++            salvar(args.relatorio, dict(status="aplicado", fonte_sha256=fonte_sha,
++                mapeamento=mapeamento, precos_inseridos=0, karma_adicionado=0, eventos_preco=0))
++            print(json.dumps(dict(status="aplicado", postos_inseridos=sum(i["inserir_posto"] for i in plano["itens"]),
++                                  ofertas_inseridas=sum(i["inserir_oferta"] for i in plano["itens"]), precos_inseridos=0)))
++        else:
++            conn.rollback()
++            etapa = "salvar_previa"
++            digest = salvar(args.plano, dict(gerado_em_utc=datetime.now(timezone.utc).isoformat(), plano=plano))
++            print(json.dumps(dict(status="previa", itens=len(itens), sha256_plano=digest,
++                                  postos_a_inserir=sum(i["inserir_posto"] for i in plano["itens"]))))
++        return 0
++    except Exception as erro:
++        print(json.dumps(dict(status="aplicado_relatorio_pendente" if commit_confirmado else
++                              "resultado_incerto" if commit_tentado else "interrompido",
++                              etapa=etapa, erro_tipo=type(erro).__name__, commit_tentado=commit_tentado,
++                              commit_confirmado=commit_confirmado,
++                              orientacao=str(erro) if isinstance(erro, RecusaImportacao) else "Detalhes de conexão omitidos.",
++                              mensagem="Confira o estado antes de repetir; detalhes de conexão omitidos.")))
++        return 2
++    finally:
++        if conn is not None:
++            if not commit_confirmado:
++                try:
++                    conn.rollback()
++                except Exception:
++                    pass
++            try:
++                conn.close()
++            except Exception:
++                pass
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+--- a/back_end/scripts/importar_diesel_medio_seed.py
++++ b/back_end/scripts/importar_diesel_medio_seed.py
+@@ -1,342 +1,15 @@
+-#!/usr/bin/env python3
+-"""
+-Importacao controlada do preco medio de Diesel (Diesel S10 - R$ 7,08/L) nos postos convencionais
+-via conta Admin no TiDB/MySQL do Litro de Ouro.
+-- Por padrao roda em modo --dry-run (somente validacao, sem escrita).
+-- Com --apply: garante oferta 'diesel' em postos_combustiveis e publica preco 'Diesel'
+-  em registos_preco pela conta administrativa (sem somar Karma).
+-"""
+-from __future__ import annotations
+-
+-import argparse
++"""Entrada legada desativada: médias não devem virar preços observados."""
+ import json
+-import os
+-import sys
+-from pathlib import Path
+-
+-ROOT = Path(__file__).resolve().parents[1]
+-if str(ROOT) not in sys.path:
+-    sys.path.insert(0, str(ROOT))
+-
+-from services.database import DatabaseConfigError, get_db_connection
+-
+-TIPO_COMBUSTIVEL_DIESEL = "Diesel"
+-CODIGO_COMBUSTIVEL_DIESEL = "diesel"
+ 
+ 
+-def carregar_dados(caminho_json: Path) -> list[dict]:
+-    with caminho_json.open("r", encoding="utf-8") as f:
+-        dados = json.load(f)
+-    if not isinstance(dados, list) or not dados:
+-        raise ValueError("O arquivo JSON deve conter uma lista nao vazia de registros de diesel.")
+-    return dados
+-
+-
+-def validar_registros(dados: list[dict]) -> None:
+-    postos_vistos: set[int] = set()
+-    for item in dados:
+-        if isinstance(item.get("posto_id"), bool):
+-            raise ValueError(f"posto_id booleano invalido no JSON: {item.get('posto_id')}")
+-        posto_id = int(item["posto_id"])
+-        if posto_id <= 0 or posto_id in postos_vistos:
+-            raise ValueError(f"posto_id invalido ou duplicado no JSON: {posto_id}")
+-        postos_vistos.add(posto_id)
+-
+-        if item.get("combustivel_codigo") != CODIGO_COMBUSTIVEL_DIESEL:
+-            raise ValueError(
+-                f"Codigo invalido em {item.get('nome')}: {item.get('combustivel_codigo')} (esperado: '{CODIGO_COMBUSTIVEL_DIESEL}')"
+-            )
+-
+-        if isinstance(item.get("valor"), bool):
+-            raise ValueError(f"Valor booleano invalido em {item.get('nome')}.")
+-        val = float(item["valor"])
+-        if not (0.01 <= val <= 25.00):
+-            raise ValueError(f"Valor fora da faixa permitida (0.01..25.00) em {item.get('nome')}: {val}")
+-
+-
+-def resolver_conta_admin(cur, admin_id: int | None, admin_email: str) -> tuple[int, str]:
+-    email_esperado = admin_email.strip().lower()
+-    if not email_esperado:
+-        raise ValueError("Informe um --admin-email valido para validar a conta administrativa.")
+-
+-    if admin_id is not None:
+-        cur.execute(
+-            "SELECT id, nome, email, karma, email_verificado FROM usuarios WHERE id = %s LIMIT 1",
+-            (admin_id,),
+-        )
+-        admin_row = cur.fetchone()
+-        if not admin_row:
+-            raise ValueError(f"Usuario Admin ID {admin_id} nao encontrado na tabela usuarios.")
+-        email_banco = str(admin_row.get("email") or "").strip().lower()
+-        if email_banco != email_esperado:
+-            raise ValueError(
+-                f"Divergencia na conta Admin ID {admin_id}: esperado '{email_esperado}', encontrado '{email_banco}'."
+-            )
+-    else:
+-        cur.execute(
+-            "SELECT id, nome, email, karma, email_verificado FROM usuarios WHERE LOWER(TRIM(email)) = %s LIMIT 2",
+-            (email_esperado,),
+-        )
+-        linhas = cur.fetchall()
+-        if not linhas:
+-            raise ValueError(
+-                f"Nenhuma conta encontrada para o e-mail administrativo '{email_esperado}'."
+-            )
+-        if len(linhas) > 1:
+-            raise ValueError(
+-                f"Mais de uma conta encontrada para '{email_esperado}'; informe --admin-id explicitamente."
+-            )
+-        admin_row = linhas[0]
+-        email_banco = str(admin_row.get("email") or "").strip().lower()
+-
+-    if int(admin_row.get("email_verificado") or 0) != 1:
+-        raise ValueError(
+-            f"A conta Admin ID {admin_row['id']} ({email_banco}) precisa estar com email_verificado = 1."
+-        )
+-
+-    return int(admin_row["id"]), email_banco
+-
+-
+-def admin_configurado_no_runtime(admin_id: int) -> bool:
+-    bruto = os.getenv("ADMIN_USUARIO_IDS", "").strip()
+-    if not bruto:
+-        return False
+-    ids = {p.strip() for p in bruto.split(",") if p.strip().isdigit()}
+-    return str(admin_id) in ids
+-
+-
+-def emitir_relatorio(relatorio: dict, caminho_relatorio: str | None) -> None:
+-    texto = json.dumps(relatorio, ensure_ascii=False, indent=2)
+-    if caminho_relatorio:
+-        destino = Path(caminho_relatorio)
+-        if not destino.is_absolute():
+-            destino = ROOT / destino
+-        if destino.exists() or destino.suffix.lower() != ".json":
+-            raise ValueError("Escolha um arquivo .json novo para --relatorio (nao sobrescreve).")
+-        destino.parent.mkdir(parents=True, exist_ok=True)
+-        with destino.open("x", encoding="utf-8") as arq:
+-            arq.write(texto + "\n")
+-    print(texto)
+-
+-
+-def main(argv: list[str] | None = None) -> int:
+-    parser = argparse.ArgumentParser(
+-        description="Importador controlado de Diesel Medio Admin (Litro de Ouro)"
+-    )
+-    parser.add_argument(
+-        "--json",
+-        default="scripts/diesel_medio_joao_pessoa_seed.json",
+-        help="Caminho do arquivo JSON de diesel medio",
+-    )
+-    parser.add_argument(
+-        "--apply",
+-        action="store_true",
+-        help="Executa a gravacao no banco (sem esta flag, roda apenas --dry-run)",
+-    )
+-    parser.add_argument(
+-        "--admin-id",
+-        type=int,
+-        default=None,
+-        help="ID da conta Admin (opcional; se omitido, resolve automaticamente pelo --admin-email)",
+-    )
+-    parser.add_argument(
+-        "--admin-email",
+-        default="litrodeourooficial@gmail.com",
+-        help="E-mail esperado da conta Admin para validacao de seguranca",
+-    )
+-    parser.add_argument(
+-        "--relatorio",
+-        help="Novo arquivo JSON de relatorio; arquivos existentes nao sao sobrescritos.",
+-    )
+-    args = parser.parse_args(argv)
+-
+-    caminho = Path(args.json)
+-    if not caminho.is_absolute() and not caminho.exists():
+-        caminho = ROOT / caminho
+-    if not caminho.is_file():
+-        print(
+-            json.dumps(
+-                {"status": "interrompido", "erro": f"Arquivo JSON nao encontrado: {args.json}"},
+-                ensure_ascii=False,
+-                indent=2,
+-            ),
+-            file=sys.stderr,
+-        )
+-        return 1
+-
+-    conn = None
+-    etapa = "validar_json"
+-    try:
+-        if args.relatorio:
+-            destino_teste = Path(args.relatorio)
+-            if not destino_teste.is_absolute():
+-                destino_teste = ROOT / destino_teste
+-            if destino_teste.exists() or destino_teste.suffix.lower() != ".json":
+-                raise ValueError("Escolha um arquivo .json novo para --relatorio.")
+-
+-        dados = carregar_dados(caminho)
+-        validar_registros(dados)
+-
+-        if not args.apply:
+-            relatorio = {
+-                "status": "ok",
+-                "modo": "dry-run",
+-                "total_registros": len(dados),
+-                "tipo_combustivel": TIPO_COMBUSTIVEL_DIESEL,
+-                "valor_referencia": round(float(dados[0]["valor"]), 2),
+-                "admin_id_configurado": args.admin_id,
+-                "admin_email_esperado": args.admin_email,
+-                "amostra": [
+-                    {
+-                        "posto_id": item["posto_id"],
+-                        "nome": item["nome"],
+-                        "preco": round(float(item["valor"]), 2),
+-                        "variante_referencia": item.get("variante_referencia"),
+-                    }
+-                    for item in dados[:5]
+-                ],
+-            }
+-            emitir_relatorio(relatorio, args.relatorio)
+-            return 0
+-
+-        etapa = "abrir_conexao"
+-        conn = get_db_connection(read_only=False, time_zone="-03:00")
+-        conn.begin()
+-
+-        with conn.cursor() as cur:
+-            etapa = "validar_conta_admin"
+-            admin_id_resolvido, email_banco = resolver_conta_admin(
+-                cur,
+-                args.admin_id,
+-                args.admin_email,
+-            )
+-
+-            etapa = "gravar_ofertas_e_precos_diesel"
+-            ofertas_ativadas = 0
+-            precos_inseridos = 0
+-            precos_ja_existentes = 0
+-            postos_ignorados = []
+-
+-            for item in dados:
+-                posto_id = int(item["posto_id"])
+-                cur.execute(
+-                    "SELECT id, nome, tipo_posto FROM postos WHERE id = %s LIMIT 1",
+-                    (posto_id,),
+-                )
+-                posto = cur.fetchone()
+-                if not posto:
+-                    postos_ignorados.append({"posto_id": posto_id, "motivo": "nao_encontrado"})
+-                    continue
+-
+-                if posto.get("tipo_posto") != "Convencional":
+-                    postos_ignorados.append(
+-                        {"posto_id": posto_id, "motivo": f"tipo_posto={posto.get('tipo_posto')}"}
+-                    )
+-                    continue
+-
+-                cur.execute(
+-                    """
+-                    INSERT INTO postos_combustiveis (
+-                        posto_id, combustivel_codigo, disponivel_osm, disponivel_manual,
+-                        manual_atualizado_em, manual_atualizado_por
+-                    ) VALUES (%s, %s, NULL, 1, UTC_TIMESTAMP(), %s)
+-                    ON DUPLICATE KEY UPDATE
+-                        disponivel_manual = COALESCE(disponivel_manual, 1),
+-                        manual_atualizado_em = COALESCE(manual_atualizado_em, UTC_TIMESTAMP()),
+-                        manual_atualizado_por = COALESCE(manual_atualizado_por, VALUES(manual_atualizado_por))
+-                    """,
+-                    (posto_id, CODIGO_COMBUSTIVEL_DIESEL, admin_id_resolvido),
+-                )
+-                ofertas_ativadas += 1
+-
+-                cur.execute(
+-                    """
+-                    SELECT id FROM registos_preco
+-                    WHERE posto_id = %s AND usuario_id = %s AND tipo_combustivel = %s
+-                    LIMIT 1
+-                    """,
+-                    (posto_id, admin_id_resolvido, TIPO_COMBUSTIVEL_DIESEL),
+-                )
+-                if cur.fetchone():
+-                    precos_ja_existentes += 1
+-                else:
+-                    cur.execute(
+-                        """
+-                        INSERT INTO registos_preco (
+-                            posto_id, usuario_id, tipo_combustivel, preco,
+-                            confianca_score, data_registro
+-                        )
+-                        VALUES (%s, %s, %s, %s, 1, NOW())
+-                        """,
+-                        (
+-                            posto_id,
+-                            admin_id_resolvido,
+-                            TIPO_COMBUSTIVEL_DIESEL,
+-                            round(float(item["valor"]), 2),
+-                        ),
+-                    )
+-                    precos_inseridos += 1
+-
+-        etapa = "commit"
+-        conn.commit()
+-        relatorio = {
+-            "status": "aplicado",
+-            "modo": "apply",
+-            "admin_id": admin_id_resolvido,
+-            "admin_email": email_banco,
+-            "admin_configurado_no_runtime": admin_configurado_no_runtime(admin_id_resolvido),
+-            "karma_adicionado": 0,
+-            "eventos_alerta_enfileirados": 0,
+-            "ofertas_diesel_garantidas": ofertas_ativadas,
+-            "precos_diesel_inseridos": precos_inseridos,
+-            "precos_diesel_ja_existentes": precos_ja_existentes,
+-            "postos_ignorados": postos_ignorados,
+-        }
+-        emitir_relatorio(relatorio, args.relatorio)
+-        return 0
+-
+-    except (ValueError, DatabaseConfigError) as exc:
+-        if conn is not None:
+-            try:
+-                conn.rollback()
+-            except Exception:
+-                pass
+-        print(
+-            json.dumps(
+-                {"status": "interrompido", "etapa": etapa, "erro": str(exc)},
+-                ensure_ascii=False,
+-                indent=2,
+-            ),
+-            file=sys.stderr,
+-        )
+-        return 1
+-    except Exception as exc:
+-        if conn is not None:
+-            try:
+-                conn.rollback()
+-            except Exception:
+-                pass
+-        print(
+-            json.dumps(
+-                {
+-                    "status": "interrompido",
+-                    "etapa": getattr(exc, "etapa_banco", etapa),
+-                    "erro_tipo": type(exc).__name__,
+-                    "erro": "Falha durante a importacao de diesel medio; transacao revertida (ROLLBACK).",
+-                },
+-                ensure_ascii=False,
+-                indent=2,
+-            ),
+-            file=sys.stderr,
+-        )
+-        return 1
+-    finally:
+-        if conn is not None:
+-            try:
+-                conn.close()
+-            except Exception:
+-                pass
++def main(argv=None):
++    print(json.dumps({
++        "status": "legado_desativado",
++        "gravacao_habilitada": False,
++        "mensagem": 'Média diesel exige fluxo de referência separado; este importador não grava preços observados.',
++    }, ensure_ascii=False))
++    return 2
+ 
+ 
+ if __name__ == "__main__":
+-    raise SystemExit(main())
+\ No newline at end of file
++    raise SystemExit(main())
+--- a/back_end/scripts/importar_eletropostos_seed.py
++++ b/back_end/scripts/importar_eletropostos_seed.py
+@@ -1,401 +1,15 @@
+-#!/usr/bin/env python3
+-"""
+-Importacao controlada de Eletropostos e tarifas iniciais (conta Admin) no TiDB/MySQL.
+-- Por padrao roda em modo --dry-run (somente validacao, sem escrita).
+-- Com --apply: grava postos ('Eletroposto'), ofertas ('recarga_eletrica') e precos iniciais
+-  ('Recarga Elétrica (kWh)') publicados pela conta administrativa (sem somar Karma).
+-"""
+-from __future__ import annotations
+-
+-import argparse
++"""Entrada legada desativada: médias não devem virar preços observados."""
+ import json
+-import os
+-import sys
+-from pathlib import Path
+-
+-ROOT = Path(__file__).resolve().parents[1]
+-if str(ROOT) not in sys.path:
+-    sys.path.insert(0, str(ROOT))
+-
+-from services.database import DatabaseConfigError, get_db_connection
+-
+-TIPO_COMBUSTIVEL_RECARGA = "Recarga Elétrica (kWh)"
+-CODIGO_COMBUSTIVEL_RECARGA = "recarga_eletrica"
+ 
+ 
+-def carregar_dados(caminho_json: Path) -> list[dict]:
+-    with caminho_json.open("r", encoding="utf-8") as f:
+-        dados = json.load(f)
+-    if not isinstance(dados, list) or not dados:
+-        raise ValueError("O arquivo JSON deve conter uma lista nao vazia de eletropostos.")
+-    return dados
+-
+-
+-def validar_registros(dados: list[dict]) -> None:
+-    ids_vistos: set[int] = set()
+-    mapbox_ids: set[str] = set()
+-    for item in dados:
+-        if isinstance(item.get("id"), bool):
+-            raise ValueError(f"ID booleano invalido no JSON: {item.get('id')}")
+-        posto_id = int(item["id"])
+-        if posto_id <= 0 or posto_id in ids_vistos:
+-            raise ValueError(f"ID invalido ou duplicado no JSON: {posto_id}")
+-        ids_vistos.add(posto_id)
+-
+-        if item.get("tipo_posto") != "Eletroposto":
+-            raise ValueError(f"Posto {item.get('nome')} deve ter tipo_posto='Eletroposto'.")
+-
+-        oferta = item.get("oferta") or {}
+-        if oferta.get("combustivel_codigo") != CODIGO_COMBUSTIVEL_RECARGA:
+-            raise ValueError(
+-                f"Eletroposto {item.get('nome')} deve ofertar '{CODIGO_COMBUSTIVEL_RECARGA}'."
+-            )
+-
+-        mid = str(item.get("mapbox_id") or "").strip()
+-        if not mid or mid in mapbox_ids:
+-            raise ValueError(f"mapbox_id invalido ou duplicado: {mid}")
+-        mapbox_ids.add(mid)
+-
+-        lat, lng = float(item["latitude"]), float(item["longitude"])
+-        if not (-90 <= lat <= 90 and -180 <= lng <= 180) or (lat == 0 and lng == 0):
+-            raise ValueError(f"Coordenadas invalidas em {item.get('nome')}: ({lat}, {lng})")
+-
+-        ref_kwh = item.get("referencia_kwh")
+-        if ref_kwh is not None:
+-            if isinstance(ref_kwh, bool):
+-                raise ValueError(f"Tarifa kWh booleana invalida em {item.get('nome')}.")
+-            preco = float(ref_kwh)
+-            if not (0.01 <= preco <= 25.00):
+-                raise ValueError(
+-                    f"Tarifa kWh fora da faixa permitida (0.01..25.00) em {item.get('nome')}: {preco}"
+-                )
+-
+-
+-def resolver_conta_admin(cur, admin_id: int | None, admin_email: str) -> tuple[int, str]:
+-    email_esperado = admin_email.strip().lower()
+-    if not email_esperado:
+-        raise ValueError("Informe um --admin-email valido para validar a conta administrativa.")
+-
+-    if admin_id is not None:
+-        cur.execute(
+-            "SELECT id, nome, email, karma, email_verificado FROM usuarios WHERE id = %s LIMIT 1",
+-            (admin_id,),
+-        )
+-        admin_row = cur.fetchone()
+-        if not admin_row:
+-            raise ValueError(f"Usuario Admin ID {admin_id} nao encontrado na tabela usuarios.")
+-        email_banco = str(admin_row.get("email") or "").strip().lower()
+-        if email_banco != email_esperado:
+-            raise ValueError(
+-                f"Divergencia na conta Admin ID {admin_id}: esperado '{email_esperado}', encontrado '{email_banco}'."
+-            )
+-    else:
+-        cur.execute(
+-            "SELECT id, nome, email, karma, email_verificado FROM usuarios WHERE LOWER(TRIM(email)) = %s LIMIT 2",
+-            (email_esperado,),
+-        )
+-        linhas = cur.fetchall()
+-        if not linhas:
+-            raise ValueError(
+-                f"Nenhuma conta encontrada para o e-mail administrativo '{email_esperado}'."
+-            )
+-        if len(linhas) > 1:
+-            raise ValueError(
+-                f"Mais de uma conta encontrada para '{email_esperado}'; informe --admin-id explicitamente."
+-            )
+-        admin_row = linhas[0]
+-        email_banco = str(admin_row.get("email") or "").strip().lower()
+-
+-    if int(admin_row.get("email_verificado") or 0) != 1:
+-        raise ValueError(
+-            f"A conta Admin ID {admin_row['id']} ({email_banco}) precisa estar com email_verificado = 1."
+-        )
+-
+-    return int(admin_row["id"]), email_banco
+-
+-
+-def admin_configurado_no_runtime(admin_id: int) -> bool:
+-    bruto = os.getenv("ADMIN_USUARIO_IDS", "").strip()
+-    if not bruto:
+-        return False
+-    ids = {p.strip() for p in bruto.split(",") if p.strip().isdigit()}
+-    return str(admin_id) in ids
+-
+-
+-def emitir_relatorio(relatorio: dict, caminho_relatorio: str | None) -> None:
+-    texto = json.dumps(relatorio, ensure_ascii=False, indent=2)
+-    if caminho_relatorio:
+-        destino = Path(caminho_relatorio)
+-        if not destino.is_absolute():
+-            destino = ROOT / destino
+-        if destino.exists() or destino.suffix.lower() != ".json":
+-            raise ValueError("Escolha um arquivo .json novo para --relatorio (nao sobrescreve).")
+-        destino.parent.mkdir(parents=True, exist_ok=True)
+-        with destino.open("x", encoding="utf-8") as arq:
+-            arq.write(texto + "\n")
+-    print(texto)
+-
+-
+-def main(argv: list[str] | None = None) -> int:
+-    parser = argparse.ArgumentParser(
+-        description="Importador controlado de Eletropostos + Tarifas Admin (Litro de Ouro)"
+-    )
+-    parser.add_argument(
+-        "--json",
+-        default="scripts/eletropostos_joao_pessoa_seed.json",
+-        help="Caminho do arquivo JSON de eletropostos",
+-    )
+-    parser.add_argument(
+-        "--apply",
+-        action="store_true",
+-        help="Executa a gravacao no banco (sem esta flag, roda apenas --dry-run)",
+-    )
+-    parser.add_argument(
+-        "--admin-id",
+-        type=int,
+-        default=None,
+-        help="ID da conta Admin (opcional; se omitido, resolve automaticamente pelo --admin-email)",
+-    )
+-    parser.add_argument(
+-        "--admin-email",
+-        default="litrodeourooficial@gmail.com",
+-        help="E-mail esperado da conta Admin para validacao de seguranca",
+-    )
+-    parser.add_argument(
+-        "--relatorio",
+-        help="Novo arquivo JSON de relatorio; arquivos existentes nao sao sobrescritos.",
+-    )
+-    args = parser.parse_args(argv)
+-
+-    caminho = Path(args.json)
+-    if not caminho.is_absolute() and not caminho.exists():
+-        caminho = ROOT / caminho
+-    if not caminho.is_file():
+-        print(
+-            json.dumps(
+-                {"status": "interrompido", "erro": f"Arquivo JSON nao encontrado: {args.json}"},
+-                ensure_ascii=False,
+-                indent=2,
+-            ),
+-            file=sys.stderr,
+-        )
+-        return 1
+-
+-    conn = None
+-    etapa = "validar_json"
+-    try:
+-        if args.relatorio:
+-            destino_teste = Path(args.relatorio)
+-            if not destino_teste.is_absolute():
+-                destino_teste = ROOT / destino_teste
+-            if destino_teste.exists() or destino_teste.suffix.lower() != ".json":
+-                raise ValueError("Escolha um arquivo .json novo para --relatorio.")
+-
+-        dados = carregar_dados(caminho)
+-        validar_registros(dados)
+-        com_preco = [d for d in dados if d.get("referencia_kwh") is not None]
+-
+-        if not args.apply:
+-            relatorio = {
+-                "status": "ok",
+-                "modo": "dry-run",
+-                "total_eletropostos": len(dados),
+-                "com_tarifa_kwh": len(com_preco),
+-                "sem_tarifa_fixa": len(dados) - len(com_preco),
+-                "admin_id_configurado": args.admin_id,
+-                "admin_email_esperado": args.admin_email,
+-                "itens": [
+-                    {
+-                        "id": item["id"],
+-                        "nome": item["nome"],
+-                        "bairro": item["bairro"],
+-                        "tipo_combustivel": TIPO_COMBUSTIVEL_RECARGA,
+-                        "preco_kwh": item.get("referencia_kwh"),
+-                    }
+-                    for item in dados
+-                ],
+-            }
+-            emitir_relatorio(relatorio, args.relatorio)
+-            return 0
+-
+-        etapa = "abrir_conexao"
+-        conn = get_db_connection(read_only=False, time_zone="-03:00")
+-        conn.begin()
+-
+-        with conn.cursor() as cur:
+-            etapa = "validar_conta_admin"
+-            admin_id_resolvido, email_banco = resolver_conta_admin(
+-                cur,
+-                args.admin_id,
+-                args.admin_email,
+-            )
+-
+-            etapa = "gravar_eletropostos_e_precos"
+-            postos_processados = 0
+-            ofertas_confirmadas = 0
+-            precos_inseridos = 0
+-            precos_ja_existentes = 0
+-
+-            for item in dados:
+-                horario = item.get("horario") or item.get("horario_funcionamento")
+-                marca_origem = (
+-                    item.get("marca_origem")
+-                    if item.get("marca_origem") in ("osm", "manual")
+-                    else "manual"
+-                )
+-
+-                cur.execute(
+-                    """
+-                    INSERT INTO postos (
+-                        id, mapbox_id, nome, endereco, bairro, cidade, uf,
+-                        latitude, longitude, horario, tipo_posto, marca, marca_origem
+-                    ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+-                    ON DUPLICATE KEY UPDATE
+-                        nome = VALUES(nome),
+-                        endereco = VALUES(endereco),
+-                        bairro = VALUES(bairro),
+-                        cidade = VALUES(cidade),
+-                        uf = VALUES(uf),
+-                        latitude = VALUES(latitude),
+-                        longitude = VALUES(longitude),
+-                        horario = VALUES(horario),
+-                        tipo_posto = VALUES(tipo_posto),
+-                        marca = VALUES(marca),
+-                        marca_origem = VALUES(marca_origem)
+-                    """,
+-                    (
+-                        int(item["id"]),
+-                        item["mapbox_id"],
+-                        item["nome"],
+-                        item["endereco"],
+-                        item["bairro"],
+-                        item["cidade"],
+-                        item["uf"],
+-                        float(item["latitude"]),
+-                        float(item["longitude"]),
+-                        horario,
+-                        "Eletroposto",
+-                        item.get("marca"),
+-                        marca_origem,
+-                    ),
+-                )
+-                postos_processados += 1
+-
+-                cur.execute(
+-                    "SELECT id FROM postos WHERE mapbox_id = %s LIMIT 1",
+-                    (item["mapbox_id"],),
+-                )
+-                posto_row = cur.fetchone()
+-                if posto_row is None:
+-                    raise RuntimeError(
+-                        f"Posto nao encontrado apos insercao: {item['mapbox_id']}"
+-                    )
+-                posto_id = int(posto_row["id"])
+-
+-                cur.execute(
+-                    """
+-                    INSERT INTO postos_combustiveis (
+-                        posto_id, combustivel_codigo, disponivel_osm, disponivel_manual,
+-                        manual_atualizado_em, manual_atualizado_por
+-                    ) VALUES (%s, %s, NULL, 1, UTC_TIMESTAMP(), %s)
+-                    ON DUPLICATE KEY UPDATE
+-                        disponivel_manual = 1,
+-                        manual_atualizado_em = UTC_TIMESTAMP(),
+-                        manual_atualizado_por = VALUES(manual_atualizado_por)
+-                    """,
+-                    (posto_id, CODIGO_COMBUSTIVEL_RECARGA, admin_id_resolvido),
+-                )
+-                ofertas_confirmadas += 1
+-
+-                if item.get("referencia_kwh") is not None:
+-                    cur.execute(
+-                        """
+-                        SELECT id FROM registos_preco
+-                        WHERE posto_id = %s AND usuario_id = %s AND tipo_combustivel = %s
+-                        LIMIT 1
+-                        """,
+-                        (posto_id, admin_id_resolvido, TIPO_COMBUSTIVEL_RECARGA),
+-                    )
+-                    if cur.fetchone():
+-                        precos_ja_existentes += 1
+-                    else:
+-                        cur.execute(
+-                            """
+-                            INSERT INTO registos_preco (
+-                                posto_id, usuario_id, tipo_combustivel, preco,
+-                                confianca_score, data_registro
+-                            )
+-                            VALUES (%s, %s, %s, %s, 1, NOW())
+-                            """,
+-                            (
+-                                posto_id,
+-                                admin_id_resolvido,
+-                                TIPO_COMBUSTIVEL_RECARGA,
+-                                round(float(item["referencia_kwh"]), 2),
+-                            ),
+-                        )
+-                        precos_inseridos += 1
+-
+-        etapa = "commit"
+-        conn.commit()
+-        relatorio = {
+-            "status": "aplicado",
+-            "modo": "apply",
+-            "admin_id": admin_id_resolvido,
+-            "admin_email": email_banco,
+-            "admin_configurado_no_runtime": admin_configurado_no_runtime(admin_id_resolvido),
+-            "karma_adicionado": 0,
+-            "eventos_alerta_enfileirados": 0,
+-            "postos_processados": postos_processados,
+-            "ofertas_recarga_confirmadas": ofertas_confirmadas,
+-            "precos_kwh_inseridos": precos_inseridos,
+-            "precos_kwh_ja_existentes": precos_ja_existentes,
+-        }
+-        emitir_relatorio(relatorio, args.relatorio)
+-        return 0
+-
+-    except (ValueError, DatabaseConfigError) as exc:
+-        if conn is not None:
+-            try:
+-                conn.rollback()
+-            except Exception:
+-                pass
+-        print(
+-            json.dumps(
+-                {"status": "interrompido", "etapa": etapa, "erro": str(exc)},
+-                ensure_ascii=False,
+-                indent=2,
+-            ),
+-            file=sys.stderr,
+-        )
+-        return 1
+-    except Exception as exc:
+-        if conn is not None:
+-            try:
+-                conn.rollback()
+-            except Exception:
+-                pass
+-        print(
+-            json.dumps(
+-                {
+-                    "status": "interrompido",
+-                    "etapa": getattr(exc, "etapa_banco", etapa),
+-                    "erro_tipo": type(exc).__name__,
+-                    "erro": "Falha durante a importacao de eletropostos; transacao revertida (ROLLBACK).",
+-                },
+-                ensure_ascii=False,
+-                indent=2,
+-            ),
+-            file=sys.stderr,
+-        )
+-        return 1
+-    finally:
+-        if conn is not None:
+-            try:
+-                conn.close()
+-            except Exception:
+-                pass
++def main(argv=None):
++    print(json.dumps({
++        "status": "legado_desativado",
++        "gravacao_habilitada": False,
++        "mensagem": 'Use importar_catalogo_eletropostos.py para prévia e cadastro por chave externa.',
++    }, ensure_ascii=False))
++    return 2
+ 
+ 
+ if __name__ == "__main__":
+-    raise SystemExit(main())
+\ No newline at end of file
++    raise SystemExit(main())
+--- a/back_end/scripts/importar_postos_osm.py
++++ b/back_end/scripts/importar_postos_osm.py
+@@ -552,12 +552,6 @@
+                     args.max_espera,
+                 )
+ 
+-                corpo, meta = osm.consultar_com_contingencia(
+-                    osm.montar_consulta(bbox),
+-                    args.tentativas,
+-                    args.max_espera,
+-                )
+-
+                 relatorio.update(meta)
+ 
+             if args.aplicar and municipio is None:
+--- a/back_end/scripts/seed_diesel_medio_joao_pessoa.sql
++++ b/back_end/scripts/seed_diesel_medio_joao_pessoa.sql
+@@ -1,60 +1,4 @@
+--- Carga controlada de Preço Médio de Diesel (Diesel S10 — R$ 7,08/L) via Conta Admin
+--- Referência: Levantamento ANP João Pessoa/PB (15/11/2026 a 21/11/2026 — Diesel S10)
+--- Compatível com MySQL 8.4 e TiDB (schema_base + migrações 001..006).
+-
+-START TRANSACTION;
+-
+--- Resolve o ID real da conta administrativa pelo e-mail oficial verificado.
+-SET @admin_id = (
+-  SELECT `id`
+-  FROM `usuarios`
+-  WHERE LOWER(TRIM(`email`)) = 'litrodeourooficial@gmail.com'
+-    AND `email_verificado` = 1
+-  LIMIT 1
+-);
+-
+--- 1. Garante vínculo de oferta `diesel` (disponivel_manual = 1) nos postos convencionais
+-INSERT INTO `postos_combustiveis` (
+-  `posto_id`, `combustivel_codigo`, `disponivel_osm`, `disponivel_manual`,
+-  `manual_atualizado_em`, `manual_atualizado_por`
+-)
+-SELECT
+-  `id`, 'diesel', NULL, 1, UTC_TIMESTAMP(), @admin_id
+-FROM `postos`
+-WHERE `tipo_posto` = 'Convencional'
+-ON DUPLICATE KEY UPDATE
+-  `disponivel_manual` = COALESCE(`disponivel_manual`, 1),
+-  `manual_atualizado_em` = COALESCE(`manual_atualizado_em`, UTC_TIMESTAMP()),
+-  `manual_atualizado_por` = COALESCE(`manual_atualizado_por`, VALUES(`manual_atualizado_por`));
+-
+--- 2. Publicação idempotente do preço médio de referência (Diesel = R$ 7,08) pela conta Admin
+-INSERT INTO `registos_preco` (
+-  `posto_id`, `usuario_id`, `tipo_combustivel`, `preco`, `confianca_score`, `data_registro`
+-)
+-SELECT
+-  p.`id`,
+-  @admin_id,
+-  'Diesel',
+-  7.08,
+-  1,
+-  NOW()
+-FROM `postos` p
+-WHERE p.`tipo_posto` = 'Convencional'
+-  AND @admin_id IS NOT NULL
+-  AND NOT EXISTS (
+-    SELECT 1
+-    FROM `registos_preco` rp
+-    WHERE rp.`posto_id` = p.`id`
+-      AND rp.`usuario_id` = @admin_id
+-      AND rp.`tipo_combustivel` = 'Diesel'
+-  );
+-
+--- Auditoria antes do COMMIT
+-SELECT
+-  @admin_id AS admin_id_resolvido,
+-  COUNT(*) AS total_postos_com_diesel
+-FROM `postos_combustiveis`
+-WHERE `combustivel_codigo` = 'diesel'
+-  AND `disponivel_manual` = 1;
+-
+-COMMIT;
+\ No newline at end of file
++-- SCRIPT LEGADO DESATIVADO EM 01/12/2026.
++-- Nenhum comando de gravacao permanece neste arquivo.
++-- Usar a previa de importar_catalogo_eletropostos.py para cadastro.
++-- Medias/referencias nao devem ser gravadas como precos observados.
+--- a/back_end/scripts/seed_eletropostos_joao_pessoa.sql
++++ b/back_end/scripts/seed_eletropostos_joao_pessoa.sql
+@@ -1,102 +1,4 @@
+--- Carga controlada de Eletropostos + Preços Iniciais via Conta Admin (João Pessoa - PB)
+--- Compatível com MySQL 8.4 e TiDB (schema_base + migrações 001..006).
+--- Regra da conta Admin: não recebe Karma (+0), não dispara notificações em massa e dispensa geofence.
+-
+-START TRANSACTION;
+-
+--- Resolve o ID real da conta administrativa pelo e-mail oficial verificado.
+-SET @admin_id = (
+-  SELECT `id`
+-  FROM `usuarios`
+-  WHERE LOWER(TRIM(`email`)) = 'litrodeourooficial@gmail.com'
+-    AND `email_verificado` = 1
+-  LIMIT 1
+-);
+-
+--- 1. Inserção/Atualização idempotente na tabela `postos` (IDs 56..67)
+-INSERT INTO `postos` (
+-  `id`, `mapbox_id`, `nome`, `endereco`, `bairro`, `cidade`, `uf`,
+-  `latitude`, `longitude`, `horario`, `tipo_posto`, `marca`, `marca_origem`
+-) VALUES
+-(56, 'manual:eletroposto:joy_energy_manaira', 'Joy Energy Manaíra', 'Av. Monteiro da Franca, 45', 'Manaíra', 'João Pessoa', 'PB', -7.10864200, -34.83295400, 'Todos os dias, das 7h às 19h', 'Eletroposto', 'Joy Energy', 'manual'),
+-(57, 'manual:eletroposto:lb_cargasolar_cabo_branco', 'LB CargaSolar - Eletroposto', 'Av. Antônio Lira, 830', 'Cabo Branco', 'João Pessoa', 'PB', -7.14152100, -34.81534200, '24 horas', 'Eletroposto', 'Tupimob', 'manual'),
+-(58, 'manual:eletroposto:zon_charge_costa_e_silva', 'Estação Zon Charge Costa e Silva', 'R. Industrial Luís Carlos Crispim Pímentel, 483-619', 'Costa e Silva', 'João Pessoa', 'PB', -7.16842000, -34.87581000, '24 horas', 'Eletroposto', 'Tupimob', 'manual'),
+-(59, 'manual:eletroposto:posto_pichilau_corredor_verde', 'Eletroposto Posto Pichilau (Corredor Verde)', 'R. Industrial Luís Carlos Crispim Pímentel, 483', 'Costa e Silva', 'João Pessoa', 'PB', -7.16865000, -34.87605000, '24 horas', 'Eletroposto', 'Neoenergia', 'manual'),
+-(60, 'manual:eletroposto:br101_mario_covas_315', 'Eletroposto Rodovia Mário Covas (BR-101)', 'Rod. Gov. Mário Covas, 315', 'Costa e Silva', 'João Pessoa', 'PB', -7.16589000, -34.87692000, '24 horas', 'Eletroposto', 'Independente', 'manual'),
+-(61, 'manual:eletroposto:vapt_bairro_dos_estados', 'Estação de Carregamento VAPT', 'Av. Piauí, 623', 'Estados', 'João Pessoa', 'PB', -7.11498000, -34.85341000, '24 horas', 'Eletroposto', 'VAPT', 'manual'),
+-(62, 'manual:eletroposto:camilo_de_holanda_centro', 'Eletroposto Av. Camilo de Holanda', 'Av. Camilo de Holanda, 670', 'Centro', 'João Pessoa', 'PB', -7.12284000, -34.87812000, '24 horas', 'Eletroposto', 'Independente', 'manual'),
+-(63, 'manual:eletroposto:sinapse_solar_cuia', 'Estação Sinapse Solar (Viella Móveis)', 'R. Abelardo Targino da Fonseca, 375', 'Cuiá', 'João Pessoa', 'PB', -7.18543000, -34.85674000, '24 horas', 'Eletroposto', 'Tupimob', 'manual'),
+-(64, 'manual:eletroposto:pg_prime_epitacio_pessoa', 'Eletroposto PG Prime João Pessoa', 'Av. Pres. Epitácio Pessoa, 2060', 'Cabo Branco', 'João Pessoa', 'PB', -7.11942000, -34.84615000, '24 horas', 'Eletroposto', 'PG Prime', 'manual'),
+-(65, 'manual:eletroposto:tupi_br230_cristo', 'Estação Tupi BR-230 (Cristo Redentor)', 'BR-230, KM 27,1, s/n, loja 101', 'Cristo Redentor', 'João Pessoa', 'PB', -7.15268000, -34.87241000, '24 horas', 'Eletroposto', 'Tupimob', 'manual'),
+-(66, 'manual:eletroposto:mangabeira_shopping', 'Eletroposto Mangabeira Shopping', 'Av. Hilton Souto Maior', 'Mangabeira', 'João Pessoa', 'PB', -7.16748000, -34.83749000, 'Segunda a sábado das 10h às 22h; domingo das 11h30 às 22h', 'Eletroposto', 'Mangabeira Shopping', 'manual'),
+-(67, 'manual:eletroposto:manaira_shopping', 'Eletroposto Manaíra Shopping', 'R. Manoel Arruda Cavalcante, 805', 'Manaíra', 'João Pessoa', 'PB', -7.09725000, -34.84498000, 'Segunda a sábado das 10h às 22h; domingo das 12h às 22h', 'Eletroposto', 'Manaíra Shopping', 'manual')
+-ON DUPLICATE KEY UPDATE
+-  `nome` = VALUES(`nome`),
+-  `endereco` = VALUES(`endereco`),
+-  `bairro` = VALUES(`bairro`),
+-  `cidade` = VALUES(`cidade`),
+-  `uf` = VALUES(`uf`),
+-  `latitude` = VALUES(`latitude`),
+-  `longitude` = VALUES(`longitude`),
+-  `horario` = VALUES(`horario`),
+-  `tipo_posto` = VALUES(`tipo_posto`),
+-  `marca` = VALUES(`marca`),
+-  `marca_origem` = VALUES(`marca_origem`);
+-
+--- 2. Vínculo de oferta exclusiva `recarga_eletrica` (disponivel_manual = 1)
+-INSERT INTO `postos_combustiveis` (
+-  `posto_id`, `combustivel_codigo`, `disponivel_osm`, `disponivel_manual`,
+-  `manual_atualizado_em`, `manual_atualizado_por`
+-)
+-SELECT
+-  `id`, 'recarga_eletrica', NULL, 1, UTC_TIMESTAMP(), @admin_id
+-FROM `postos`
+-WHERE `tipo_posto` = 'Eletroposto'
+-  AND `mapbox_id` LIKE 'manual:eletroposto:%'
+-ON DUPLICATE KEY UPDATE
+-  `disponivel_manual` = 1,
+-  `manual_atualizado_em` = UTC_TIMESTAMP(),
+-  `manual_atualizado_por` = COALESCE(VALUES(`manual_atualizado_por`), `manual_atualizado_por`);
+-
+--- 3. Inserção idempotente das tarifas iniciais em kWh (apenas se @admin_id existir)
+-INSERT INTO `registos_preco` (
+-  `posto_id`, `usuario_id`, `tipo_combustivel`, `preco`, `confianca_score`, `data_registro`
+-)
+-SELECT
+-  v.`posto_id`,
+-  @admin_id,
+-  'Recarga Elétrica (kWh)',
+-  v.`preco`,
+-  1,
+-  NOW()
+-FROM (
+-  SELECT 56 AS `posto_id`, 2.15 AS `preco`
+-  UNION ALL SELECT 57, 1.95
+-  UNION ALL SELECT 58, 2.00
+-  UNION ALL SELECT 59, 1.90
+-  UNION ALL SELECT 60, 2.05
+-  UNION ALL SELECT 61, 2.10
+-  UNION ALL SELECT 62, 2.00
+-  UNION ALL SELECT 63, 1.98
+-  UNION ALL SELECT 64, 1.90
+-  UNION ALL SELECT 65, 1.99
+-) AS v
+-INNER JOIN `postos` p ON p.`id` = v.`posto_id`
+-WHERE @admin_id IS NOT NULL
+-  AND NOT EXISTS (
+-    SELECT 1
+-    FROM `registos_preco` rp
+-    WHERE rp.`posto_id` = v.`posto_id`
+-      AND rp.`usuario_id` = @admin_id
+-      AND rp.`tipo_combustivel` = 'Recarga Elétrica (kWh)'
+-  );
+-
+--- Auditoria antes do COMMIT
+-SELECT
+-  @admin_id AS admin_id_resolvido,
+-  COUNT(*) AS total_eletropostos_ativos
+-FROM `postos`
+-WHERE `tipo_posto` = 'Eletroposto'
+-  AND `mapbox_id` LIKE 'manual:eletroposto:%';
+-
+-COMMIT;
+\ No newline at end of file
++-- SCRIPT LEGADO DESATIVADO EM 01/12/2026.
++-- Nenhum comando de gravacao permanece neste arquivo.
++-- Usar a previa de importar_catalogo_eletropostos.py para cadastro.
++-- Medias/referencias nao devem ser gravadas como precos observados.
+--- a/back_end/tests/test_completar_catalogo_osm.py
++++ b/back_end/tests/test_completar_catalogo_osm.py
+@@ -105,10 +105,11 @@
+         with self.assertRaises(cli.ErroCatalogo):
+             cli.planejar(fonte(), [posto(), posto(ident=6)], [])
+ 
+-def fixtures(self) -> list[dict[str, Any]]:            return [dict(id=i, mapbox_id=None, nome=n, latitude=lat, longitude=lon, tipo_posto=t, marca=None, marca_origem=None)
++    def fixtures(self) -> list[dict[str, Any]]:
++        return [dict(id=i, mapbox_id=None, nome=n, latitude=lat, longitude=lon, tipo_posto=t, marca=None, marca_origem=None)
+                 for i, (n, lat, lon, t, _) in cli.FIXTURES.items()]
+ 
+-def test_fixtures_sao_opcionais_e_nao_derivadas_dos_precos(self):
++    def test_fixtures_sao_opcionais_e_nao_derivadas_dos_precos(self):
+         fixtures = self.fixtures()
+         self.assertEqual(cli.planejar(fonte(marca=None), fixtures, [])[0], [])
+         plano, _ = cli.planejar(fonte(marca=None), fixtures, [], True)
+@@ -116,7 +117,7 @@
+         self.assertTrue(all(p["tipo"] == "oferta_teste" for p in plano))
+         self.assertTrue(any(p["posto_id"] == 4 for p in plano))
+ 
+-def test_fixtures_alteradas_bloqueiam_antes_da_escrita(self):
++    def test_fixtures_alteradas_bloqueiam_antes_da_escrita(self):
+         for campo, valor in (("nome", "Posto real"), ("latitude", -8), ("mapbox_id", "osm:node:100"), ("tipo_posto", "Eletroposto")):
+             fixtures = self.fixtures(); fixtures[0][campo] = valor
+             with self.subTest(campo=campo), self.assertRaises(cli.ErroCatalogo):
+--- a/back_end/tests/test_ia.py
++++ b/back_end/tests/test_ia.py
+@@ -16,6 +16,9 @@
+     def w(*a, **k): return f(USUARIO[0], *a, **k)
+     return w
+ dec: Any = types.ModuleType("app.utils.decorator")
++db.get_db_connection = lambda: None
++dec.token_required = token_required
++sys.modules.update({"app.db": db, "app.utils.decorator": dec})
+ # ---- SDK google-genai simulado
+ class _Obj:
+     def __init__(self, **kw): self.__dict__.update(kw)
+@@ -27,6 +30,7 @@
+ gtypes.GenerateContentConfig = lambda **kw: _Obj(**kw)
+ gtypes.ThinkingConfig = lambda **kw: _Obj(**kw)
+ gtypes.HttpOptions = lambda **kw: _Obj(**kw)
++gtypes.Part = Part
+ chamadas, clientes = [], []
+ RESP = {"texto": '{"Gasolina Comum": 6.29, "Etanol": 4.59}', "erro": None}
+ class _Modelos:
+@@ -38,6 +42,7 @@
+     def __init__(self, api_key, http_options): clientes.append(_Obj(api_key=api_key, http_options=http_options)); self.models = _Modelos()
+ genai: Any = types.ModuleType("google.genai")
+ google: Any = types.ModuleType("google")
++genai.Client, genai.types, google.genai = Client, gtypes, genai
+ sys.modules.update({"google": google, "google.genai": genai, "google.genai.types": gtypes})
+ 
+ uploads = []
+@@ -45,6 +50,8 @@
+ def upload_foto_totem(stream, nome): 
+     uploads.append((stream.read(), nome)); return "https://dropbox/prova.jpg"
+ dbx: Any = types.ModuleType("services.dropbox_services")
++dbx.upload_foto_totem = upload_foto_totem
++sys.modules["services.dropbox_services"] = dbx
+ os.environ["GEMINI_API_KEY"] = "chave-teste"
+ from flask import Flask
+ from PIL import Image
+--- a/back_end/tests/test_importadores_seed.py
++++ b/back_end/tests/test_importadores_seed.py
+@@ -1,74 +1,98 @@
+-"""Testes offline dos importadores administrativos de eletropostos e diesel medio."""
+-from __future__ import annotations
+-
++"""Contrato novo: catálogo validado e nenhuma média como preço observado."""
++import contextlib
+ import copy
++from datetime import datetime, timedelta, timezone
++import hashlib
+ import io
+ import json
+ import os
++from pathlib import Path
+ import sys
+ import tempfile
++from types import SimpleNamespace
++from typing import Any
+ import unittest
+-from contextlib import redirect_stderr, redirect_stdout
+-from pathlib import Path
+ from unittest.mock import patch
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+ if str(ROOT) not in sys.path:
+     sys.path.insert(0, str(ROOT))
+-
+-from scripts import importar_diesel_medio_seed as imp_diesel
+-from scripts import importar_eletropostos_seed as imp_eletro
+-
+-
+-class BancoSeedSimulado:
++from scripts import importar_catalogo_eletropostos as cli
++from scripts import importar_diesel_medio_seed, importar_eletropostos_seed
++
++
++class Banco:
+     def __init__(self):
+-        self.salvo = {
+-            "usuarios": {
+-                30001: {
+-                    "id": 30001,
+-                    "nome": "Litro de Ouro Oficial",
+-                    "email": "litrodeourooficial@gmail.com",
+-                    "karma": 0,
+-                    "email_verificado": 1,
+-                },
+-                2: {
+-                    "id": 2,
+-                    "nome": "Motorista Comum",
+-                    "email": "motorista@exemplo.com",
+-                    "karma": 15,
+-                    "email_verificado": 1,
+-                },
+-            },
+-            "postos": {
+-                posto_id: {
+-                    "id": posto_id,
+-                    "mapbox_id": f"osm:node:{1000 + posto_id}",
+-                    "nome": f"Posto Convencional {posto_id}",
+-                    "tipo_posto": "Convencional",
+-                }
+-                for posto_id in range(1, 56)
+-            },
+-            "ofertas": {},
+-            "precos": [],
+-        }
++        self.salvo: dict[str, Any] = dict(postos={}, ofertas={})
+         self.trabalho = copy.deepcopy(self.salvo)
+-        self.commits = 0
+-        self.rollbacks = 0
+-        self.fechamentos = 0
+-        self.inicios = 0
+-        self.consultas: list[tuple[str, tuple]] = []
+-        self.falhar_no_insert_preco: int | None = None
++        self.sql = []
++        self.lastrowid = 0
++        self.rows = []
++        self.commits = self.rollbacks = self.fechamentos = 0
++        self.banco, self.versao = "ensaio", "TiDB simulado"
++        self.engine, self.unico, self.verificado = "InnoDB", True, 1
++        self.unidade = "kWh"
++        self.falhar_insert = self.commit_incerto = False
+ 
+     def begin(self):
+-        self.inicios += 1
+         self.trabalho = copy.deepcopy(self.salvo)
+ 
+     def cursor(self):
+-        return CursorSeedSimulado(self)
++        return self
++
++    def __enter__(self):
++        return self
++
++    def __exit__(self, *_):
++        return False
++
++    def fetchall(self):
++        return copy.deepcopy(self.rows)
++
++    def fetchone(self):
++        return copy.deepcopy(self.rows[0]) if self.rows else None
++
++    def execute(self, sql, params=()):
++        q = " ".join(sql.split())
++        self.sql.append((q, params))
++        self.rows = []
++        for proibido in ("registos_preco", "historico_karma", "eventos_preco", "UPDATE ", "DELETE ", "CREATE ", "ALTER "):
++            if proibido in q:
++                raise AssertionError("SQL fora do contrato de catálogo.")
++        if q.startswith("SELECT DATABASE()"):
++            self.rows = [dict(banco=self.banco, versao=self.versao)]
++        elif "information_schema.TABLES" in q:
++            self.rows = [dict(TABLE_NAME=t, ENGINE=self.engine) for t in ("postos", "postos_combustiveis", "usuarios")]
++        elif "information_schema.STATISTICS" in q:
++            self.rows = [dict(INDEX_NAME="uq_chave", NON_UNIQUE=0, COLUMN_NAME="mapbox_id", SEQ_IN_INDEX=1)] if self.unico else []
++        elif "FROM combustiveis" in q:
++            self.rows = [dict(unidade=self.unidade)]
++        elif "FROM usuarios" in q:
++            self.rows = [dict(id=params[0], email_verificado=self.verificado)]
++        elif "FROM postos WHERE" in q:
++            self.rows = [p for p in self.trabalho["postos"].values() if p["mapbox_id"] == params[0]]
++        elif "FROM postos_combustiveis" in q:
++            oferta = self.trabalho["ofertas"].get(params[0])
++            self.rows = [oferta] if oferta else []
++        elif q.startswith("INSERT INTO postos ("):
++            campos = q.split("(", 1)[1].split(")", 1)[0].split(",")
++            assert "id" not in campos
++            if self.falhar_insert and self.trabalho["postos"]:
++                raise RuntimeError("falha-sintetica")
++            self.lastrowid = max([1000, *self.trabalho["postos"]]) + 1
++            self.trabalho["postos"][self.lastrowid] = dict(zip(cli.COLUNAS, params), id=self.lastrowid)
++        elif q.startswith("INSERT INTO postos_combustiveis"):
++            self.trabalho["ofertas"][params[0]] = dict(posto_id=params[0], combustivel_codigo="recarga_eletrica",
++                disponivel_osm=None, disponivel_manual=1, manual_atualizado_por=params[1],
++                manual_atualizado_em=datetime(2026, 12, 1))
++        else:
++            raise AssertionError("SQL inesperado.")
+ 
+     def commit(self):
+         self.commits += 1
+         self.salvo = copy.deepcopy(self.trabalho)
++        if self.commit_incerto:
++            raise RuntimeError("resposta-sintetica-perdida")
+ 
+     def rollback(self):
+         self.rollbacks += 1
+@@ -78,245 +102,228 @@
+         self.fechamentos += 1
+ 
+ 
+-class CursorSeedSimulado:
+-    def __init__(self, conn: BancoSeedSimulado):
+-        self.conn = conn
+-        self._linhas: list[dict] = []
+-        self._indice = 0
+-
+-    def __enter__(self):
+-        return self
+-
+-    def __exit__(self, *_):
+-        return False
+-
+-    def fetchone(self):
+-        if self._indice >= len(self._linhas):
+-            return None
+-        linha = self._linhas[self._indice]
+-        self._indice += 1
+-        return copy.deepcopy(linha)
+-
+-    def fetchall(self):
+-        restantes = self._linhas[self._indice :]
+-        self._indice = len(self._linhas)
+-        return copy.deepcopy(restantes)
+-
+-    def execute(self, sql: str, params: tuple = ()):
+-        q = " ".join(sql.split()).lower()
+-        self.conn.consultas.append((q, params))
+-        self._linhas = []
+-        self._indice = 0
+-
+-        if "historico_karma" in q or q.startswith("update usuarios"):
+-            raise AssertionError("Carga administrativa nao pode alterar Karma ou historico_karma.")
+-
+-        if q.startswith("select id, nome, email, karma, email_verificado from usuarios where id ="):
+-            usuario = self.conn.trabalho["usuarios"].get(int(params[0]))
+-            self._linhas = [usuario] if usuario else []
+-
+-        elif q.startswith("select id, nome, email, karma, email_verificado from usuarios where lower(trim(email)) ="):
+-            alvo = str(params[0]).strip().lower()
+-            self._linhas = [
+-                u
+-                for u in self.conn.trabalho["usuarios"].values()
+-                if u["email"].strip().lower() == alvo
+-            ]
+-
+-        elif q.startswith("insert into postos ("):
+-            posto_id = int(params[0])
+-            self.conn.trabalho["postos"][posto_id] = {
+-                "id": posto_id,
+-                "mapbox_id": params[1],
+-                "nome": params[2],
+-                "endereco": params[3],
+-                "bairro": params[4],
+-                "cidade": params[5],
+-                "uf": params[6],
+-                "latitude": params[7],
+-                "longitude": params[8],
+-                "horario": params[9],
+-                "tipo_posto": params[10],
+-                "marca": params[11],
+-                "marca_origem": params[12],
+-            }
+-
+-        elif q.startswith("select id from postos where mapbox_id ="):
+-            mid = params[0]
+-            self._linhas = [
+-                {"id": p["id"]}
+-                for p in self.conn.trabalho["postos"].values()
+-                if p.get("mapbox_id") == mid
+-            ]
+-
+-        elif q.startswith("select id, nome, tipo_posto from postos where id ="):
+-            posto = self.conn.trabalho["postos"].get(int(params[0]))
+-            self._linhas = [
+-                {
+-                    "id": posto["id"],
+-                    "nome": posto["nome"],
+-                    "tipo_posto": posto["tipo_posto"],
+-                }
+-            ] if posto else []
+-
+-        elif q.startswith("insert into postos_combustiveis"):
+-            chave = (int(params[0]), str(params[1]))
+-            atual = self.conn.trabalho["ofertas"].get(chave)
+-            if atual is None:
+-                self.conn.trabalho["ofertas"][chave] = {
+-                    "posto_id": chave[0],
+-                    "combustivel_codigo": chave[1],
+-                    "disponivel_manual": 1,
+-                    "manual_atualizado_por": int(params[2]),
+-                }
+-            elif "disponivel_manual = 1" in q:
+-                atual["disponivel_manual"] = 1
+-                atual["manual_atualizado_por"] = int(params[2])
+-
+-        elif q.startswith("select id from registos_preco where posto_id ="):
+-            posto_id, usuario_id, tipo_comb = int(params[0]), int(params[1]), str(params[2])
+-            self._linhas = [
+-                {"id": idx + 1}
+-                for idx, reg in enumerate(self.conn.trabalho["precos"])
+-                if reg["posto_id"] == posto_id
+-                and reg["usuario_id"] == usuario_id
+-                and reg["tipo_combustivel"] == tipo_comb
+-            ]
+-
+-        elif q.startswith("insert into registos_preco"):
+-            if (
+-                self.conn.falhar_no_insert_preco is not None
+-                and len(self.conn.trabalho["precos"]) + 1 == self.conn.falhar_no_insert_preco
+-            ):
+-                raise RuntimeError("Falha simulada durante insercao de preco")
+-            self.conn.trabalho["precos"].append(
+-                {
+-                    "posto_id": int(params[0]),
+-                    "usuario_id": int(params[1]),
+-                    "tipo_combustivel": str(params[2]),
+-                    "preco": float(params[3]),
+-                }
+-            )
+-
+-        else:
+-            raise AssertionError(f"SQL inesperado nos testes de seed: {q}")
+-
+-
+ class ImportadoresSeedTests(unittest.TestCase):
+     def setUp(self):
+-        self.conn = BancoSeedSimulado()
+-        for remendo in (
+-            patch.object(imp_eletro, "get_db_connection", return_value=self.conn),
+-            patch.object(imp_diesel, "get_db_connection", return_value=self.conn),
+-            patch.dict(os.environ, {"ADMIN_USUARIO_IDS": "30001"}),
+-        ):
+-            remendo.start()
+-            self.addCleanup(remendo.stop)
+-
+-    def executar(self, modulo, argv: list[str]) -> tuple[int, str, str]:
+-        out, err = io.StringIO(), io.StringIO()
+-        with redirect_stdout(out), redirect_stderr(err):
+-            codigo = modulo.main(argv)
+-        return codigo, out.getvalue(), err.getvalue()
+-
+-    def test_dry_run_eletropostos_e_diesel_validam_seeds_reais_sem_abrir_banco(self):
+-        cod_e, out_e, _ = self.executar(imp_eletro, [])
+-        self.assertEqual(cod_e, 0)
+-        rel_e = json.loads(out_e)
+-        self.assertEqual(rel_e["status"], "ok")
+-        self.assertEqual(rel_e["modo"], "dry-run")
+-        self.assertEqual(rel_e["total_eletropostos"], 12)
+-        self.assertEqual(rel_e["com_tarifa_kwh"], 10)
+-        self.assertEqual(rel_e["sem_tarifa_fixa"], 2)
+-
+-        cod_d, out_d, _ = self.executar(imp_diesel, [])
+-        self.assertEqual(cod_d, 0)
+-        rel_d = json.loads(out_d)
+-        self.assertEqual(rel_d["status"], "ok")
+-        self.assertEqual(rel_d["modo"], "dry-run")
+-        self.assertEqual(rel_d["total_registros"], 55)
+-        self.assertEqual(rel_d["valor_referencia"], 7.08)
+-        self.assertEqual(self.conn.inicios, 0)
+-
+-    def test_apply_eletropostos_resolve_admin_por_email_e_garante_idempotencia(self):
+-        cod1, out1, _ = self.executar(imp_eletro, ["--apply"])
+-        self.assertEqual(cod1, 0)
+-        rel1 = json.loads(out1)
+-        self.assertEqual(rel1["status"], "aplicado")
+-        self.assertEqual(rel1["admin_id"], 30001)
+-        self.assertTrue(rel1["admin_configurado_no_runtime"])
+-        self.assertEqual(rel1["karma_adicionado"], 0)
+-        self.assertEqual(rel1["eventos_alerta_enfileirados"], 0)
+-        self.assertEqual(rel1["postos_processados"], 12)
+-        self.assertEqual(rel1["ofertas_recarga_confirmadas"], 12)
+-        self.assertEqual(rel1["precos_kwh_inseridos"], 10)
+-        self.assertEqual(rel1["precos_kwh_ja_existentes"], 0)
+-        self.assertEqual(self.conn.salvo["usuarios"][30001]["karma"], 0)
+-
+-        # Segunda execução deve ser 100% idempotente
+-        cod2, out2, _ = self.executar(imp_eletro, ["--apply"])
+-        self.assertEqual(cod2, 0)
+-        rel2 = json.loads(out2)
+-        self.assertEqual(rel2["precos_kwh_inseridos"], 0)
+-        self.assertEqual(rel2["precos_kwh_ja_existentes"], 10)
+-        self.assertEqual(len(self.conn.salvo["precos"]), 10)
+-
+-    def test_apply_diesel_medio_garante_ofertas_e_idempotencia_sem_karma(self):
+-        cod1, out1, _ = self.executar(imp_diesel, ["--apply"])
+-        self.assertEqual(cod1, 0)
+-        rel1 = json.loads(out1)
+-        self.assertEqual(rel1["status"], "aplicado")
+-        self.assertEqual(rel1["admin_id"], 30001)
+-        self.assertEqual(rel1["karma_adicionado"], 0)
+-        self.assertEqual(rel1["ofertas_diesel_garantidas"], 55)
+-        self.assertEqual(rel1["precos_diesel_inseridos"], 55)
+-        self.assertEqual(rel1["precos_diesel_ja_existentes"], 0)
+-        self.assertEqual(rel1["postos_ignorados"], [])
+-
+-        cod2, out2, _ = self.executar(imp_diesel, ["--apply", "--admin-id", "30001"])
+-        self.assertEqual(cod2, 0)
+-        rel2 = json.loads(out2)
+-        self.assertEqual(rel2["precos_diesel_inseridos"], 0)
+-        self.assertEqual(rel2["precos_diesel_ja_existentes"], 55)
+-        self.assertEqual(len(self.conn.salvo["precos"]), 55)
+-
+-    def test_recusa_divergencia_entre_admin_id_e_admin_email_com_rollback(self):
+-        cod, _, err = self.executar(
+-            imp_eletro,
+-            ["--apply", "--admin-id", "2", "--admin-email", "litrodeourooficial@gmail.com"],
+-        )
+-        self.assertEqual(cod, 1)
+-        falha = json.loads(err)
+-        self.assertEqual(falha["status"], "interrompido")
+-        self.assertEqual(falha["etapa"], "validar_conta_admin")
+-        self.assertEqual(self.conn.commits, 0)
+-        self.assertEqual(self.conn.rollbacks, 1)
+-
+-    def test_recusa_conta_admin_nao_verificada(self):
+-        self.conn.salvo["usuarios"][30001]["email_verificado"] = 0
+-        cod, _, err = self.executar(imp_diesel, ["--apply"])
+-        self.assertEqual(cod, 1)
+-        self.assertIn("email_verificado = 1", json.loads(err)["erro"])
+-        self.assertEqual(self.conn.commits, 0)
+-
+-    def test_falha_no_meio_da_gravacao_reverte_toda_transacao(self):
+-        self.conn.falhar_no_insert_preco = 4
+-        cod, _, err = self.executar(imp_eletro, ["--apply"])
+-        self.assertEqual(cod, 1)
+-        self.assertEqual(json.loads(err)["status"], "interrompido")
+-        self.assertEqual(self.conn.commits, 0)
+-        self.assertEqual(self.conn.rollbacks, 1)
+-        self.assertEqual(self.conn.salvo["precos"], [])
+-        self.assertNotIn(56, self.conn.salvo["postos"])
+-
+-    def test_relatorio_nao_sobrescreve_arquivo_existente(self):
+-        with tempfile.TemporaryDirectory() as pasta:
+-            destino = Path(pasta) / "relatorio_existente.json"
+-            destino.write_text("{}", encoding="utf-8")
+-            cod, _, err = self.executar(imp_eletro, ["--relatorio", str(destino)])
+-            self.assertEqual(cod, 1)
+-            self.assertIn("relatorio", json.loads(err)["erro"])
++        tmp = tempfile.TemporaryDirectory()
++        self.addCleanup(tmp.cleanup)
++        self.root = Path(tmp.name)
++        self.fonte, self.plano = self.root / "fonte.json", self.root / "plano.json"
++        self.backup, self.relatorio = self.root / "antes.json", self.root / "depois.json"
++        self.dados = [dict(id=56, mapbox_id="manual:eletroposto:teste", nome="Estação de teste",
++            endereco="Rua de teste, 1", bairro="Centro", cidade="João Pessoa", uf="PB",
++            latitude=-7.12, longitude=-34.88, horario_funcionamento="24 horas", tipo_posto="Eletroposto",
++            marca="Rede de teste", oferta=dict(combustivel_codigo="recarga_eletrica", disponivel_manual=1,
++            disponivel_osm=None), referencia_kwh=2.15)]
++        self.atualizar_fonte()
++        self.db = Banco()
++        self.patch_abrir = patch.object(cli, "abrir", return_value=(self.db, "servidor-sintetico"))
++        self.abrir = self.patch_abrir.start()
++        self.addCleanup(self.patch_abrir.stop)
++
++    def atualizar_fonte(self):
++        self.fonte.write_text(json.dumps(self.dados, ensure_ascii=False), encoding="utf-8")
++
++    def executar(self, aplicar=False, extra=()):
++        args = ["--arquivo", str(self.fonte), "--banco", "ensaio", "--admin-id", "7", "--plano", str(self.plano)]
++        if aplicar:
++            digest = hashlib.sha256(self.plano.read_bytes()).hexdigest()
++            args += ["--aplicar", "--sha256", digest, "--backup", str(self.backup), "--relatorio", str(self.relatorio)]
++        saida = io.StringIO()
++        with contextlib.redirect_stdout(saida):
++            codigo = cli.main([*args, *extra])
++        return codigo, json.loads(saida.getvalue())
++
++    def previa(self):
++        self.assertEqual(self.executar()[0], 0)
++
++    def test_previa_nao_grava_e_preserva_referencia_fora_do_preco(self):
++        self.previa()
++        p = json.loads(self.plano.read_text(encoding="utf-8"))
++        self.assertEqual(p["plano"]["itens"][0]["referencia_nao_aplicada"], "2.15")
++        self.assertEqual(self.db.salvo["postos"], {})
++        self.assertEqual(self.db.commits, 0)
++        self.assertTrue(all(q.startswith("SELECT ") for q, _ in self.db.sql))
++
++    def test_insercao_usa_id_gerado_backup_e_nenhum_preco(self):
++        self.previa()
++        codigo, r = self.executar(True)
++        self.assertEqual(codigo, 0)
++        self.assertEqual(r["precos_inseridos"], 0)
++        self.assertEqual(list(self.db.salvo["postos"]), [1001])
++        self.assertTrue(self.backup.exists())
++        self.assertTrue(self.relatorio.exists())
++        self.assertEqual(self.db.salvo["ofertas"][1001]["disponivel_manual"], 1)
++
++    def test_colisao_com_id_do_seed_nao_altera_outro_posto(self):
++        self.db.salvo["postos"][56] = dict(id=56, mapbox_id="osm:node:123", nome="Posto preservado")
++        self.db.begin()
++        self.previa()
++        self.assertEqual(self.executar(True)[0], 0)
++        self.assertEqual(self.db.salvo["postos"][56]["nome"], "Posto preservado")
++
++    def test_reexecucao_com_nova_previa_nao_duplica(self):
++        self.previa()
++        self.assertEqual(self.executar(True)[0], 0)
++        self.plano = self.root / "plano2.json"
++        self.backup, self.relatorio = self.root / "antes2.json", self.root / "depois2.json"
++        self.previa()
++        codigo, r = self.executar(True)
++        self.assertEqual(codigo, 0)
++        self.assertEqual(r["postos_inseridos"], 0)
++        self.assertEqual(r["ofertas_inseridas"], 0)
++        self.assertEqual(len(self.db.salvo["postos"]), 1)
++
++    def test_previa_reconstruida_preserva_coordenadas_float_do_driver(self):
++        self.previa()
++        self.assertEqual(self.executar(True)[0], 0)
++        for campo in ("latitude", "longitude"):
++            self.db.salvo["postos"][1001][campo] = float(self.db.salvo["postos"][1001][campo])
++        self.db.begin()
++        self.plano = self.root / "plano2.json"
++        self.backup, self.relatorio = self.root / "antes2.json", self.root / "depois2.json"
++        self.previa()
++        codigo, r = self.executar(True)
++        self.assertEqual(codigo, 0)
++        self.assertEqual(r["postos_inseridos"], 0)
++        self.assertEqual(len(self.db.salvo["postos"]), 1)
++
++    def test_disponibilidade_negativa_existente_e_preservada(self):
++        self.previa()
++        self.assertEqual(self.executar(True)[0], 0)
++        self.db.salvo["ofertas"][1001]["disponivel_manual"] = 0
++        self.db.begin()
++        self.plano = self.root / "plano2.json"
++        self.backup, self.relatorio = self.root / "antes2.json", self.root / "depois2.json"
++        self.previa()
++        self.assertEqual(self.executar(True)[0], 0)
++        self.assertEqual(self.db.salvo["ofertas"][1001]["disponivel_manual"], 0)
++
++    def test_estacao_existente_divergente_recusa_sobrescrita(self):
++        self.previa()
++        self.assertEqual(self.executar(True)[0], 0)
++        self.db.salvo["postos"][1001]["nome"] = "Nome divergente"
++        self.db.begin()
++        self.plano = self.root / "nova.json"
++        self.assertEqual(self.executar()[0], 2)
++        self.assertFalse(self.plano.exists())
++
++    def test_mudanca_de_fonte_entre_previa_e_aplicacao_recusa(self):
++        self.previa()
++        self.dados[0]["nome"] = "Outro nome"
++        self.atualizar_fonte()
++        self.assertEqual(self.executar(True)[0], 2)
++        self.assertEqual(self.db.commits, 0)
++
++    def test_rehash_de_plano_alterado_nao_substitui_reconstrucao(self):
++        self.previa()
++        p = json.loads(self.plano.read_text(encoding="utf-8"))
++        p["plano"]["itens"][0]["dados"]["nome"] = "Fraude sintética"
++        self.plano.write_text(json.dumps(p), encoding="utf-8")
++        self.assertEqual(self.executar(True)[0], 2)
++
++    def test_falha_no_segundo_insert_reverte_primeiro(self):
++        self.dados.append({**self.dados[0], "mapbox_id": "manual:eletroposto:segundo"})
++        self.atualizar_fonte()
++        self.previa()
++        self.db.falhar_insert = True
++        self.assertEqual(self.executar(True)[0], 2)
++        self.assertEqual(self.db.salvo["postos"], {})
++        self.assertEqual(self.db.trabalho["postos"], {})
++        self.assertEqual(self.db.commits, 0)
++
++    def test_commit_incerto_nao_alega_reversao(self):
++        self.previa()
++        self.db.commit_incerto = True
++        codigo, r = self.executar(True)
++        self.assertEqual(codigo, 2)
++        self.assertEqual(r["status"], "resultado_incerto")
++        self.assertEqual(len(self.db.salvo["postos"]), 1)
++        self.assertNotIn("ROLLBACK", json.dumps(r))
++
++    def test_falha_de_relatorio_apos_commit_preserva_confirmacao(self):
++        self.previa()
++        real = cli.salvar
++        def salvar(caminho, valor):
++            if caminho == self.relatorio:
++                raise OSError("detalhe-privado")
++            return real(caminho, valor)
++        with patch.object(cli, "salvar", side_effect=salvar):
++            codigo, r = self.executar(True)
++        self.assertEqual(codigo, 2)
++        self.assertTrue(r["commit_confirmado"])
++        self.assertEqual(r["status"], "aplicado_relatorio_pendente")
++        self.assertNotIn("detalhe-privado", json.dumps(r))
++
++    def test_backup_existente_bloqueia_antes_da_conexao(self):
++        self.previa()
++        self.abrir.reset_mock()
++        self.backup.write_text("preservar")
++        self.assertEqual(self.executar(True)[0], 2)
++        self.abrir.assert_not_called()
++        self.assertEqual(self.backup.read_text(), "preservar")
++
++    def test_previa_expirada_recusada(self):
++        self.previa()
++        p = json.loads(self.plano.read_text(encoding="utf-8"))
++        p["gerado_em_utc"] = (datetime.now(timezone.utc) - timedelta(days=2)).isoformat()
++        self.plano.write_text(json.dumps(p), encoding="utf-8")
++        self.abrir.reset_mock()
++        self.assertEqual(self.executar(True)[0], 2)
++        self.abrir.assert_not_called()
++
++    def test_destino_engine_indice_unidade_e_conta_conferidos(self):
++        for campo, valor in (("banco", "outro"), ("versao", "MySQL"), ("engine", "MyISAM"),
++                             ("unico", False), ("unidade", "L"), ("verificado", 0)):
++            with self.subTest(campo=campo):
++                db = Banco()
++                setattr(db, campo, valor)
++                self.abrir.return_value = (db, "servidor-sintetico")
++                self.assertEqual(self.executar()[0], 2)
++                self.assertEqual(db.commits, 0)
++
++    def test_dados_invalidos_recusados_antes_da_conexao(self):
++        original = copy.deepcopy(self.dados)
++        for campo, valor in (("latitude", True), ("longitude", -999), ("uf", "PE"), ("tipo_posto", "Convencional")):
++            with self.subTest(campo=campo):
++                self.dados = copy.deepcopy(original)
++                self.dados[0][campo] = valor
++                self.atualizar_fonte()
++                self.abrir.reset_mock()
++                self.assertEqual(self.executar()[0], 2)
++                self.abrir.assert_not_called()
++
++    def test_hash_errado_e_caminhos_repetidos_recusados(self):
++        self.previa()
++        self.assertEqual(self.executar(True, ["--sha256", "0" * 64])[0], 2)
++        self.backup = self.fonte
++        self.assertEqual(self.executar(True)[0], 2)
++
++    def test_identificadores_duplicados_e_json_nan_recusados(self):
++        self.dados *= 2
++        self.atualizar_fonte()
++        self.assertEqual(self.executar()[0], 2)
++        self.fonte.write_text('[{"latitude": NaN}]')
++        self.assertEqual(self.executar()[0], 2)
++
++    def test_legados_recusam_apply_e_sql_legado_nao_grava(self):
++        for modulo in (importar_diesel_medio_seed, importar_eletropostos_seed):
++            saida = io.StringIO()
++            with contextlib.redirect_stdout(saida):
++                codigo = modulo.main(["--apply"])
++            self.assertEqual(codigo, 2)
++            self.assertFalse(json.loads(saida.getvalue())["gravacao_habilitada"])
++        for nome in ("seed_diesel_medio_joao_pessoa.sql", "seed_eletropostos_joao_pessoa.sql"):
++            linhas = (ROOT / "scripts" / nome).read_text().splitlines()
++            self.assertTrue(all(not l.strip() or l.lstrip().startswith("--") for l in linhas))
++
++    def test_abrir_recusa_conta_fora_da_lista_antes_da_conexao(self):
++        self.patch_abrir.stop()
++        config = SimpleNamespace(database="ensaio", host="host-sintetico", port=4000)
++        with patch.object(cli, "load_config", return_value=config), patch.dict(os.environ, {"ADMIN_USUARIO_IDS": "9"}), patch.object(cli, "get_db_connection") as conectar:
++            with self.assertRaises(cli.RecusaImportacao):
++                cli.abrir("ensaio", 7, True)
++            conectar.assert_not_called()
+ 
+ 
+ if __name__ == "__main__":
+-    unittest.main()
+\ No newline at end of file
++    unittest.main()
+--- a/back_end/tests/test_infra_banco.py
++++ b/back_end/tests/test_infra_banco.py
+@@ -187,6 +187,8 @@
+         cursors = types.ModuleType("pymysql.cursors")
+         driver: Any = types.ModuleType("pymysql")
+         cursors: Any = types.ModuleType("pymysql.cursors")
++        cursors.DictCursor = object
++        driver.cursors, driver.connect = cursors, Mock(return_value=conn)
+         with patch.dict(sys.modules, {"pymysql": driver, "pymysql.cursors": cursors}):
+             self.assertIs(database.get_db_connection(read_only=True, time_zone="+00:00", config=config), conn)
+         kwargs = driver.connect.call_args.kwargs
+--- /dev/null
++++ b/back_end/tests/test_osm_bbox_consulta_unica.py
+@@ -0,0 +1,37 @@
++"""Execução real do CLI bbox; fonte simulada, sem rede e sem banco."""
++import contextlib
++import io
++from pathlib import Path
++import sys
++import unittest
++from unittest.mock import patch
++
++ROOT = Path(__file__).resolve().parents[1]
++if str(ROOT) not in sys.path:
++    sys.path.insert(0, str(ROOT))
++from scripts import importar_postos_osm as cli
++
++
++class ConsultaBboxTests(unittest.TestCase):
++    def rodar(self):
++        with contextlib.redirect_stdout(io.StringIO()), patch.object(
++            cli.osm, "area_configurada", return_value=(-7.30, -35.05, -6.95, -34.75),
++        ):
++            return cli.main(["--buscar", "--bbox=-7.15,-34.9,-7.1,-34.85", "--somente-fonte"],
++                            get_conn=lambda: self.fail("Banco proibido."))
++
++    def test_primeira_resposta_nao_e_descartada_por_segunda_chamada(self):
++        sucesso = ({"elements": []}, {"tentativas": 1})
++        falha = cli.osm.OSMIndisponivel("Não deveria consultar outra vez.")
++        with patch.object(cli.osm, "consultar_com_contingencia", side_effect=[sucesso, falha]) as consulta:
++            self.assertEqual(self.rodar(), 0)
++        consulta.assert_called_once()
++
++    def test_falha_da_fonte_nao_provoca_segunda_consulta_no_cli(self):
++        with patch.object(cli.osm, "consultar_com_contingencia", side_effect=cli.osm.OSMIndisponivel("Falha sintética.")) as consulta:
++            self.assertEqual(self.rodar(), 2)
++        consulta.assert_called_once()
++
++
++if __name__ == "__main__":
++    unittest.main()

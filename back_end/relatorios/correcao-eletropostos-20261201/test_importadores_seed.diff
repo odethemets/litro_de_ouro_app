@@ -1,0 +1,167 @@
+--- tests/test_importadores_seed.py (antes da tarefa)
++++ tests/test_importadores_seed.py
+@@ -7,6 +7,7 @@
+ import io
+ import json
+ import os
++import re
+ from pathlib import Path
+ import sys
+ import tempfile
+@@ -15,6 +16,8 @@
+ import unittest
+ from unittest.mock import patch
+ 
++from pymysql.err import MySQLError, OperationalError
++
+ ROOT = Path(__file__).resolve().parents[1]
+ if str(ROOT) not in sys.path:
+     sys.path.insert(0, str(ROOT))
+@@ -28,7 +31,7 @@
+         self.trabalho = copy.deepcopy(self.salvo)
+         self.sql = []
+         self.lastrowid = 0
+-        self.rows = []
++        self.rows: list[dict[str, Any]] = []
+         self.commits = self.rollbacks = self.fechamentos = 0
+         self.banco, self.versao = "ensaio", "TiDB simulado"
+         self.engine, self.unico, self.verificado = "InnoDB", True, 1
+@@ -81,7 +84,7 @@
+             if self.falhar_insert and self.trabalho["postos"]:
+                 raise RuntimeError("falha-sintetica")
+             self.lastrowid = max([1000, *self.trabalho["postos"]]) + 1
+-            self.trabalho["postos"][self.lastrowid] = dict(zip(cli.COLUNAS, params), id=self.lastrowid)
++            self.trabalho["postos"][self.lastrowid] = dict(zip(campos, params), id=self.lastrowid)
+         elif q.startswith("INSERT INTO postos_combustiveis"):
+             self.trabalho["ofertas"][params[0]] = dict(posto_id=params[0], combustivel_codigo="recarga_eletrica",
+                 disponivel_osm=None, disponivel_manual=1, manual_atualizado_por=params[1],
+@@ -125,7 +128,7 @@
+         executar_original = self.db.execute
+ 
+         for numero, (valor, codigo_esperado) in enumerate(
+-            (("0", 0), ("1", 2))
++            ((0, 0), ("0", 0), (1, 2), ("1", 2))
+         ):
+             with self.subTest(non_unique=valor):
+                 self.plano = self.root / f"plano-indice-{numero}.json"
+@@ -149,6 +152,115 @@
+                     codigo_esperado == 0,
+                 )
+                 self.assertEqual(self.db.commits, 0)
++
++    def test_colunas_conferidas_contra_schema_e_migracoes(self):
++        """Usa DDL do projeto como contrato independente do mock/importador."""
++        schema = (ROOT / "docker/schema_base.sql").read_text(encoding="utf-8")
++        bloco = re.search(r"CREATE TABLE postos\s*\((.*?)\) ENGINE", schema, re.S)
++        self.assertIsNotNone(bloco)
++        assert bloco is not None
++        colunas = set(re.findall(
++            r"(?:^|,)\s*`?(\w+)`?\s+(?:INT|VARCHAR|DECIMAL|ENUM)\b",
++            bloco[1], re.I,
++        ))
++        for arquivo in sorted((ROOT / "migrations").glob("*.sql")):
++            ddl = arquivo.read_text(encoding="utf-8")
++            for alteracao in re.findall(r"ALTER TABLE `?postos`?\s+(.*?);", ddl, re.S | re.I):
++                colunas.update(re.findall(r"ADD COLUMN `?(\w+)`?", alteracao, re.I))
++                self.assertNotRegex(alteracao, r"(?i)(?:DROP|MODIFY|CHANGE)\s+(?:COLUMN\s+)?`?horario_funcionamento\b")
++        self.assertLessEqual(set(cli.COLUNAS), colunas)
++        self.assertRegex(bloco[1], r"horario_funcionamento\s+VARCHAR\(50\)")
++        self.assertIn("horario_funcionamento", cli.COLUNAS)
++        self.assertNotIn("horario", cli.COLUNAS)
++        self.previa()
++        self.assertEqual(self.executar(True)[0], 0)
++        for sql, _ in self.db.sql:
++            if "FROM postos WHERE" in sql or sql.startswith("INSERT INTO postos ("):
++                self.assertIn("horario_funcionamento", sql)
++                self.assertNotRegex(sql, r"\bhorario\b")
++
++    def test_horarios_aprovados_preservam_original_e_intervalos(self):
++        horarios = (
++            ("Segunda a sábado das 10h às 22h; domingo das 11h30 às 22h",
++             "Seg a sáb 10h-22h; dom 11h30-22h"),
++            ("Segunda a sábado das 10h às 22h; domingo das 12h às 22h",
++             "Seg a sáb 10h-22h; dom 12h-22h"),
++        )
++        self.dados = [{**self.dados[0], "mapbox_id": f"manual:eletroposto:horario-{i}",
++                       "horario": original} for i, (original, _) in enumerate(horarios)]
++        self.atualizar_fonte()
++        self.previa()
++        plano = json.loads(self.plano.read_text(encoding="utf-8"))["plano"]
++        for item, (original, abreviado) in zip(plano["itens"], horarios):
++            self.assertEqual(item["horario_fonte_original"], original)
++            self.assertEqual(item["dados"]["horario_funcionamento"], abreviado)
++            self.assertLessEqual(len(abreviado), 50)
++            self.assertNotIn("horario_fonte_original", item["dados"])
++        self.assertEqual(self.executar(True)[0], 0)
++        for posto, (_, abreviado) in zip(self.db.salvo["postos"].values(), horarios):
++            self.assertEqual(posto["horario_funcionamento"], abreviado)
++            self.assertNotIn("horario_fonte_original", posto)
++
++    def test_horario_longo_nao_aprovado_recusa_sem_cortar(self):
++        self.dados[0]["horario"] = "Horário não aprovado " + "x" * 51
++        self.atualizar_fonte()
++        codigo, resultado = self.executar()
++        self.assertEqual(codigo, 2)
++        self.assertIn("50 caracteres", resultado["orientacao"])
++        self.assertIsNone(resultado["codigo_mysql"])
++        self.abrir.assert_not_called()
++
++    def test_horario_no_limite_preserva_texto_e_original(self):
++        original = "a" * 50
++        self.dados[0]["horario"] = original
++        self.atualizar_fonte()
++        self.previa()
++        item = json.loads(self.plano.read_text(encoding="utf-8"))["plano"]["itens"][0]
++        self.assertEqual(item["dados"]["horario_funcionamento"], original)
++        self.assertEqual(item["horario_fonte_original"], original)
++
++    def test_horario_vazio_nao_e_substituido_silenciosamente(self):
++        self.dados[0]["horario"] = ""
++        self.atualizar_fonte()
++        self.assertEqual(self.executar()[0], 2)
++        self.abrir.assert_not_called()
++
++    def test_erro_mysql_expoe_so_codigo_numerico(self):
++        for numero in (1045, 1054, 2003):
++            with self.subTest(codigo=numero):
++                self.abrir.side_effect = OperationalError(numero, "senha-host-privados")
++                codigo, resultado = self.executar()
++                self.assertEqual(codigo, 2)
++                self.assertEqual(resultado["codigo_mysql"], numero)
++                self.assertEqual(resultado["etapa"], "conectar_e_conferir")
++                self.assertEqual(resultado["erro_tipo"], "OperationalError")
++                self.assertFalse(resultado["commit_tentado"])
++                self.assertFalse(resultado["commit_confirmado"])
++                self.assertNotIn("senha-host-privados", json.dumps(resultado))
++
++    def test_codigo_mysql_nulo_sem_inteiro_ou_sem_driver(self):
++        for erro in (MySQLError(), OperationalError("1045", "privado"), RuntimeError(1045, "privado")):
++            with self.subTest(erro=type(erro).__name__, args=erro.args[:1]):
++                self.abrir.side_effect = erro
++                codigo, resultado = self.executar()
++                self.assertEqual(codigo, 2)
++                self.assertIsNone(resultado["codigo_mysql"])
++                self.assertNotIn("privado", json.dumps(resultado))
++
++    def test_indice_composto_nao_substitui_unicidade_da_chave(self):
++        executar_original = self.db.execute
++
++        def executar_sql(sql, params=()):
++            executar_original(sql, params)
++            if "information_schema.STATISTICS" in sql:
++                self.db.rows.append(dict(INDEX_NAME="uq_chave", NON_UNIQUE=0,
++                                         COLUMN_NAME="nome", SEQ_IN_INDEX=2))
++
++        with patch.object(self.db, "execute", side_effect=executar_sql):
++            self.assertEqual(self.executar()[0], 2)
++        self.assertFalse(self.plano.exists())
++        self.assertEqual(self.db.commits, 0)
++
+     def atualizar_fonte(self):
+         self.fonte.write_text(json.dumps(self.dados, ensure_ascii=False), encoding="utf-8")
+ 
+@@ -355,4 +467,4 @@
+ 
+ 
+ if __name__ == "__main__":
+-    unittest.main()+    unittest.main()

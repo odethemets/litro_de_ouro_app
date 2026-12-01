@@ -5,6 +5,7 @@ from flask import Blueprint, current_app, jsonify, request
 from app.db import get_db_connection
 from app.utils.decorator import token_required
 from services.catalogo_postos import CATALOGO
+from services.datas import serializar_data
 
 
 participacao_bp = Blueprint("participacao", __name__)
@@ -292,7 +293,7 @@ def notificacoes(usuario_id):
                     else None
                 )
 
-            item["criado_em"] = item["criado_em"].isoformat() + "Z"
+            item["criado_em"] = serializar_data(item["criado_em"], origem_utc=True)
             item["lida"] = item.pop("lida_em") is not None
 
         cursor.execute(
@@ -378,7 +379,7 @@ def karma(usuario_id):
         itens = cursor.fetchall()
 
         for item in itens:
-            item["criado_em"] = item["criado_em"].isoformat() + "Z"
+            item["criado_em"] = serializar_data(item["criado_em"], origem_utc=True)
 
         return jsonify(saldo=saldo, itens=itens), 200
 

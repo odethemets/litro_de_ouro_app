@@ -1,0 +1,22 @@
+{
+  "LEIA_PRIMEIRO.md": "7cf4333c46e71d70fe269e583fbb14cf1fd232d794d764f56b1c883a7aa08d57",
+  "PYRIGHT.json": "4db157719e75e7756119bcd7cd7f681581ebbfb15645ff143f81fcc1dacf3680",
+  "RESULTADOS_TESTES.json": "5b83427b314c49b7ba6944538f4eb20a37d98171b7d894be6f18de95c07d65f9",
+  "APLICAR_CATALOGO.ps1": "9d3b0028f62497666fb208b90e3ac8477ca4cb8166f9d5fbdf14bfc63fe5f7c9",
+  "CONFERIR_APOS.sql": "01c1543d4d74c9e8866a2ae9c9650c3d703e5ef2322f3ce5b4e78c23d2b1dd3e",
+  "TESTAR_BLOCOS.ps1": "25d539b414872c378707699ec155b971ef98de9306597e52badb71ccf9d468f6",
+  "INTEGRACAO.patch": "7b1ece4b8b5bfeb365ef17a7a47158996b06a2a9e5410a865dde955fdb2be2c8",
+  "GERAR_PREVIA.ps1": "1dc0c26963453d3f26ad2cbb2bc63dbc10d9a453d303c55b6393e9d0ad79b8ee",
+  "CODIGOS_COMPLETOS.md": "7689adb61b3a606e869b8fc6bf08f5a046c4d2727a771981323ac3b205781090",
+  "CODIGOS/back_end/scripts/importar_postos_osm.py": "e2ecfd1123ddb530dc649fba49396030587a47fa9c3b5c60d8a4f3d30256894c",
+  "CODIGOS/back_end/scripts/importar_diesel_medio_seed.py": "6ada055f31ea6b134f25562e27a461f5543ed5be6de5c5787fe3f05bd8139cd1",
+  "CODIGOS/back_end/scripts/importar_catalogo_eletropostos.py": "942650d87d97560295791d112fc76ca47697c54f117cbec91a2c00a4a368f5f0",
+  "CODIGOS/back_end/scripts/importar_eletropostos_seed.py": "e392abe3736a7fde5207fb64f8dbda01fb4b9eac5c00a3616714e12a4a0767cb",
+  "CODIGOS/back_end/scripts/seed_diesel_medio_joao_pessoa.sql": "0ff9e157af37891da543c9c346cb196eb5615bbf3fb14379d29d3800651680e8",
+  "CODIGOS/back_end/scripts/seed_eletropostos_joao_pessoa.sql": "0ff9e157af37891da543c9c346cb196eb5615bbf3fb14379d29d3800651680e8",
+  "CODIGOS/back_end/tests/test_osm_bbox_consulta_unica.py": "9eda1679acfe3d2050baadd94edbaa709c9b4979265457ce3b4181fff23cbb71",
+  "CODIGOS/back_end/tests/test_infra_banco.py": "3b4135a179ac223fc400f717591d6a518b848ce3a007e09d26d491a2d947ad53",
+  "CODIGOS/back_end/tests/test_ia.py": "cdde9324fdec4cd07e89b712f3be6759a12d1fb9c459c6d5123cf53aa4108c0a",
+  "CODIGOS/back_end/tests/test_importadores_seed.py": "754f58592155fb5b9f386fe1cdb12353bbadfbc271c44dea38762ee14a14c22c",
+  "CODIGOS/back_end/tests/test_completar_catalogo_osm.py": "f47088053cddf7e1ab2681cc0fa765797484ffa8102f4317741bb1549727e626"
+}

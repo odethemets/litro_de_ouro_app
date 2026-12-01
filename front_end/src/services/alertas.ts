@@ -8,6 +8,7 @@ import {
   type FavoritosConta,
 } from "./participacao";
 import { lerTokenAtivo } from "./sessao";
+import { instanteExplicito } from "./datas";
 
 export const INTERVALOS_ALERTAS = [0, 15, 30, 60, 120, 1440] as const;
 
@@ -41,7 +42,7 @@ function avisoValido(valor: unknown): valor is AvisoPreco {
     (valor.preco_anterior === null || precoValido(valor.preco_anterior)) &&
     precoValido(valor.preco_novo) &&
     typeof valor.criado_em === "string" &&
-    Number.isFinite(Date.parse(valor.criado_em)) &&
+    Number.isFinite(instanteExplicito(valor.criado_em)) &&
     typeof valor.lida === "boolean"
   );
 }

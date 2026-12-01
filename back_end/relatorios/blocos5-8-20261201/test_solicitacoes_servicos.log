@@ -1,0 +1,22 @@
+C:\litro_de_ouro\back_end\venv\Lib\site-packages\dropbox\session.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+C:\litro_de_ouro\back_end\tests\test_solicitacoes_servicos.py:85: DeprecationWarning: The default timestamp converter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+  dict(r) for r in cur.fetchall()
+.C:\litro_de_ouro\back_end\tests\test_solicitacoes_servicos.py:332: DeprecationWarning: The default timestamp converter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+  ).fetchone()
+..[2026-12-01 17:05:08,021] WARNING in servicos: Não foi possível confirmar a revisão de serviço.
+.[2026-12-01 17:05:08,039] WARNING in servicos: Não foi possível confirmar a solicitação de serviço.
+.[2026-12-01 17:05:08,057] WARNING in servicos: Não foi possível confirmar a solicitação de serviço.
+...[2026-12-01 17:05:08,135] WARNING in servicos: Não foi possível confirmar a solicitação de serviço.
+.[2026-12-01 17:05:08,173] WARNING in servicos: Não foi possível confirmar a revisão de serviço.
+..[2026-12-01 17:05:08,442] WARNING in servicos: Comprovante de serviço indisponível.
+..[2026-12-01 17:05:08,502] WARNING in servicos: Não foi possível confirmar a revisão de serviço.
+.[2026-12-01 17:05:08,528] WARNING in servicos: Não foi possível confirmar a solicitação de serviço.
+...........[2026-12-01 17:05:08,846] WARNING in servicos: Não foi possível confirmar a solicitação de serviço.
+.C:\litro_de_ouro\back_end\tests\test_solicitacoes_servicos.py:595: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+  self.db.execute(
+....
+----------------------------------------------------------------------
+Ran 30 tests in 1.150s
+
+OK

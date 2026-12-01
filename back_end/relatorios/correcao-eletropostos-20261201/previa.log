@@ -1,0 +1,1 @@
+{"status": "interrompido", "etapa": "conectar_e_conferir", "erro_tipo": "OperationalError", "codigo_mysql": 2003, "commit_tentado": false, "commit_confirmado": false, "orientacao": "Detalhes de conex\u00e3o omitidos.", "mensagem": "Confira o estado antes de repetir; detalhes de conex\u00e3o omitidos."}

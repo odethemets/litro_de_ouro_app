@@ -1,4 +1,5 @@
 import { COMBUSTIVEIS, type Combustivel } from "./catalogoPostos";
+import { formatarData } from "./datas";
 
 export interface FavoritosConta {
   postos: number[];
@@ -62,11 +63,5 @@ export function favoritosValidos(valor: unknown): FavoritosConta {
 }
 
 export function dataEvento(valor: string) {
-  const data = new Date(valor);
-
-  return Number.isFinite(data.getTime())
-    ? data.toLocaleString("pt-BR", {
-        timeZone: "America/Fortaleza",
-      })
-    : "Data indisponível";
+  return formatarData(valor);
 }

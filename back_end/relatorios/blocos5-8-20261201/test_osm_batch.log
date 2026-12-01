@@ -1,0 +1,9 @@
+.Overpass: etapa=conexao_leitura tipo=URLError causa=SSLCertVerificationError errno=1 tls_codigo=None
+..ERROR: Rotina interrompida: tipo=RuntimeError. Dados de conexão foram omitidos.
+.WARNING: Overpass indisponível; próxima tentativa 2/2 após 75s.
+....ERROR: Rotina interrompida: tipo=ValueError. Dados de conexão foram omitidos.
+............
+----------------------------------------------------------------------
+Ran 20 tests in 0.180s
+
+OK

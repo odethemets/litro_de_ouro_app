@@ -10,6 +10,12 @@ const source = fs.readFileSync(
   "utf8",
 );
 const modulo = { exports: {} };
+const datas = {};
+const datasJs = ts.transpileModule(fs.readFileSync(
+  path.join(__dirname, "../src/services/datas.ts"), "utf8"), {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+}).outputText;
+vm.runInNewContext("(function(exports){" + datasJs + "\n})", { Date, Number })(datas);
 const js = ts.transpileModule(source, {
   compilerOptions: {
     module: ts.ModuleKind.CommonJS,
@@ -21,6 +27,10 @@ vm.runInNewContext("(function(exports){" + js + "\n})", {
   Date,
   Number,
   Set,
+  require(alvo) {
+    if (alvo === "./datas") return datas;
+    throw new Error("Dependência inesperada: " + alvo);
+  },
 })(modulo.exports);
 const c = modulo.exports;
 const simples = (v) => JSON.parse(JSON.stringify(v));
@@ -128,7 +138,7 @@ test("paleta preserva seis identidades e unidades", () => {
   assert.equal(c.produto("recarga_eletrica").unidade, "kWh");
 });
 const agora = Date.parse("2026-11-11T15:00:00Z");
-function recente(id, valor, data = "2026-11-11T09:30:00") {
+function recente(id, valor, data = "2026-11-11T09:30:00-03:00") {
   const p = posto();
   p.id = id;
   p.preco_referencia = valor;
@@ -141,6 +151,12 @@ test("classificacao usa tercos do intervalo de precos recentes da referencia", (
   assert.equal(c.classificarPreco(lista[0], lista, agora).cor, "#166534");
   assert.equal(c.classificarPreco(lista[1], lista, agora).cor, "#8A6500");
   assert.equal(c.classificarPreco(lista[2], lista, agora).cor, "#B42318");
+});
+
+test("horario legado sem origem nao ganha classificacao de instante recente", () => {
+  const legado = recente(1, 5, "2026-11-11T09:30:00");
+  assert.equal(c.classificarPreco(legado, [legado], agora).cor, "#596273");
+  assert.match(c.dataPublicacao("2026-11-11T09:30:00"), /fuso não informado/);
 });
 test("preco antigo ou sem atualizacao nao distorce classificacao", () => {
   const lista = [

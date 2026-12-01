@@ -9,6 +9,12 @@ const ts = require("typescript");
 const arquivo = path.join(__dirname, "../src/services/catalogoPostos.ts");
 
 const modulo = { exports: {} };
+const datas = { exports: {} };
+const datasJs = ts.transpileModule(fs.readFileSync(
+  path.join(__dirname, "../src/services/datas.ts"), "utf8"), {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+}).outputText;
+vm.runInNewContext(datasJs, { module: datas, exports: datas.exports, Date, Number });
 
 const js = ts.transpileModule(fs.readFileSync(arquivo, "utf8"), {
   compilerOptions: {
@@ -22,6 +28,10 @@ vm.runInNewContext(js, {
   exports: modulo.exports,
   Date,
   Number,
+  require(alvo) {
+    if (alvo === "./datas") return datas.exports;
+    throw new Error("Dependência inesperada: " + alvo);
+  },
 });
 
 const c = modulo.exports;

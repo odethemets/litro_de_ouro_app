@@ -1,0 +1,31 @@
+test_cli_com_falhas_salva_relatorio_e_retorna_2 (__main__.CLITests.test_cli_com_falhas_salva_relatorio_e_retorna_2) ... ok
+test_cli_resposta_minima_valida_nunca_aplica_carga (__main__.CLITests.test_cli_resposta_minima_valida_nunca_aplica_carga) ... ok
+test_erro_de_configuracao_sanitizado (__main__.CLITests.test_erro_de_configuracao_sanitizado) ... ok
+test_saida_existente_nao_e_sobrescrita (__main__.CLITests.test_saida_existente_nao_e_sobrescrita) ... ok
+test_diagnostico_vazio_testa_tres_candidatos (__main__.ConfiguracaoTests.test_diagnostico_vazio_testa_tres_candidatos) ... ok
+test_ipv4_explicito_validado_sem_coagir_valores (__main__.ConfiguracaoTests.test_ipv4_explicito_validado_sem_coagir_valores) ... ok
+test_ordem_terceiro_e_maximo_tres_tentativas (__main__.ConfiguracaoTests.test_ordem_terceiro_e_maximo_tres_tentativas) ... ok
+test_padrao_da_captura_preservado_sem_terceiro_automatico (__main__.ConfiguracaoTests.test_padrao_da_captura_preservado_sem_terceiro_automatico) ... ok
+test_um_servidor_explicito_tem_tres_tentativas_limitadas (__main__.ConfiguracaoTests.test_um_servidor_explicito_tem_tres_tentativas_limitadas) ... ok
+test_url_arbitraria_credenciais_e_parametros_sao_rejeitados (__main__.ConfiguracaoTests.test_url_arbitraria_credenciais_e_parametros_sao_rejeitados) ... ok
+test_502_e_tls_zero_nao_sao_resposta_valida (__main__.RedeTests.test_502_e_tls_zero_nao_sao_resposta_valida) ... ok
+test_alvo_e_perfil_arbitrarios_nao_geram_comando (__main__.RedeTests.test_alvo_e_perfil_arbitrarios_nao_geram_comando) ... ok
+test_certificado_rejeitado_nao_e_contornado_em_ipv4 (__main__.RedeTests.test_certificado_rejeitado_nao_e_contornado_em_ipv4) ... ok
+test_configuracao_invalida_impede_toda_rede (__main__.RedeTests.test_configuracao_invalida_impede_toda_rede) ... ok
+test_curl7_sem_http_nao_e_falha_do_metodo_ou_sucesso_tls (__main__.RedeTests.test_curl7_sem_http_nao_e_falha_do_metodo_ou_sucesso_tls) ... ok
+test_diagnostico_completo_tem_nove_sondas_sem_banco_ou_mudar_env (__main__.RedeTests.test_diagnostico_completo_tem_nove_sondas_sem_banco_ou_mudar_env) ... ok
+test_get_ipv4_preserva_tls_limites_e_consulta_minima (__main__.RedeTests.test_get_ipv4_preserva_tls_limites_e_consulta_minima) ... ok
+test_html_vazio_remark_nan_e_grande_nao_sao_sucesso_http200 (__main__.RedeTests.test_html_vazio_remark_nan_e_grande_nao_sao_sucesso_http200) ... ok
+test_metadados_invalidos_nao_imprimem_corpo_ou_stderr (__main__.RedeTests.test_metadados_invalidos_nao_imprimem_corpo_ou_stderr) ... ok
+test_proxy_aparece_so_como_booleano (__main__.RedeTests.test_proxy_aparece_so_como_booleano) ... ok
+test_resumo_nao_afirma_validacao_municipal (__main__.RedeTests.test_resumo_nao_afirma_validacao_municipal) ... ok
+test_retryafter_ou_recusa_interrompe_perfis_do_host (__main__.RedeTests.test_retryafter_ou_recusa_interrompe_perfis_do_host) ... ok
+test_sem_resposta_nao_e_rotulado_saudavel (__main__.RedeTests.test_sem_resposta_nao_e_rotulado_saudavel) ... ok
+test_sucesso_precisa_json_overpass_e_nao_valida_municipio (__main__.RedeTests.test_sucesso_precisa_json_overpass_e_nao_valida_municipio) ... ok
+test_timeout_com_ip_ipv4_nao_e_explica_por_ipv6 (__main__.RedeTests.test_timeout_com_ip_ipv4_nao_e_explica_por_ipv6) ... ok
+test_timeout_processo_e_executor_indisponivel_sao_reportados (__main__.RedeTests.test_timeout_processo_e_executor_indisponivel_sao_reportados) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.597s
+
+OK

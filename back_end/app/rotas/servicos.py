@@ -2,6 +2,7 @@
 import base64
 from datetime import datetime, timedelta, timezone
 import hashlib
+from services.datas import serializar_data
 
 from flask import Blueprint, current_app, jsonify, request
 
@@ -76,7 +77,7 @@ def _publico(item, revisor=None):
 
     for campo in ("criado_em", "revisado_em"):
         data = item.get(campo)
-        resultado[campo] = data.isoformat() + "Z" if data is not None else None
+        resultado[campo] = serializar_data(data, origem_utc=True)
 
     resultado["pode_revisar"] = (
         revisor is not None

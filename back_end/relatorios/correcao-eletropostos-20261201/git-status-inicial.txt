@@ -1,0 +1,17 @@
+## main...origin/main
+ M back_end/scripts/importar_diesel_medio_seed.py
+ M back_end/scripts/importar_eletropostos_seed.py
+ M back_end/scripts/importar_postos_osm.py
+ M back_end/scripts/seed_diesel_medio_joao_pessoa.sql
+ M back_end/scripts/seed_eletropostos_joao_pessoa.sql
+ M back_end/tests/test_completar_catalogo_osm.py
+ M back_end/tests/test_ia.py
+ M back_end/tests/test_importadores_seed.py
+ M back_end/tests/test_infra_banco.py
+?? back_end/relatorios/backup-sql-legados-20261201-151843-436/
+?? back_end/relatorios/backup-sql-legados-20261201-151900-660/
+?? back_end/relatorios/correcao-eletropostos-20261201/
+?? back_end/scripts/importar_catalogo_eletropostos.py
+?? back_end/tests/test_osm_bbox_consulta_unica.py
+?? front_end/scripts/diagnosticar-notificacoes.js
+?? "integracao_litro_de_ouro_9948d62_20261201 (1)/"

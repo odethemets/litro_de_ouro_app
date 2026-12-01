@@ -265,6 +265,7 @@ class AutomacaoTests(unittest.TestCase):
 
     def test_http_user_agent_e_tls_padrao(self):
         response = MagicMock()
+        response.__enter__.return_value.getcode.return_value = 200
         response.__enter__.return_value.read.return_value = (
             b'{"elements":[]}'
         )

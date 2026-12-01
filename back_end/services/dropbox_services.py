@@ -21,12 +21,15 @@ def upload_foto_totem(file_stream, filename):
         dbx.files_upload(file_stream.read(), caminho_dropbox)
         
         # Cria o link de visualização da prova
-        link = dbx.sharing_create_shared_link(caminho_dropbox).url
+        resposta = dbx.sharing_create_shared_link(caminho_dropbox)
+        if resposta is None or not isinstance(resposta.url, str):
+            return None
+        link = resposta.url
         
         # Troca 'dl=0' por 'raw=1' para renderizar direto na web se precisarmos
         link_direto = link.replace("?dl=0", "?raw=1")
         
         return link_direto
     except Exception as e:
-        print(f"Erro no Dropbox: {e}")
+        print(f"Erro no Dropbox: {type(e).__name__}")
         return None

@@ -1,3 +1,4 @@
+
 """Regras de enriquecimento e guardas locais; nao conecta a servicos externos."""
 import contextlib
 import copy
@@ -105,10 +106,11 @@ class PlanoTests(unittest.TestCase):
         with self.assertRaises(cli.ErroCatalogo):
             cli.planejar(fonte(), [posto(), posto(ident=6)], [])
 
-def fixtures(self) -> list[dict[str, Any]]:            return [dict(id=i, mapbox_id=None, nome=n, latitude=lat, longitude=lon, tipo_posto=t, marca=None, marca_origem=None)
+    def fixtures(self) -> list[dict[str, Any]]:
+        return [dict(id=i, mapbox_id=None, nome=n, latitude=lat, longitude=lon, tipo_posto=t, marca=None, marca_origem=None)
                 for i, (n, lat, lon, t, _) in cli.FIXTURES.items()]
 
-def test_fixtures_sao_opcionais_e_nao_derivadas_dos_precos(self):
+    def test_fixtures_sao_opcionais_e_nao_derivadas_dos_precos(self):
         fixtures = self.fixtures()
         self.assertEqual(cli.planejar(fonte(marca=None), fixtures, [])[0], [])
         plano, _ = cli.planejar(fonte(marca=None), fixtures, [], True)
@@ -116,7 +118,7 @@ def test_fixtures_sao_opcionais_e_nao_derivadas_dos_precos(self):
         self.assertTrue(all(p["tipo"] == "oferta_teste" for p in plano))
         self.assertTrue(any(p["posto_id"] == 4 for p in plano))
 
-def test_fixtures_alteradas_bloqueiam_antes_da_escrita(self):
+    def test_fixtures_alteradas_bloqueiam_antes_da_escrita(self):
         for campo, valor in (("nome", "Posto real"), ("latitude", -8), ("mapbox_id", "osm:node:100"), ("tipo_posto", "Eletroposto")):
             fixtures = self.fixtures(); fixtures[0][campo] = valor
             with self.subTest(campo=campo), self.assertRaises(cli.ErroCatalogo):

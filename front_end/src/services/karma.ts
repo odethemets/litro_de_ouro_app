@@ -1,5 +1,6 @@
 import { api } from "./API";
 import type { DadosKarma, EventoKarma } from "./participacao";
+import { instanteExplicito } from "./datas";
 
 export interface ParticipanteRanking {
   nome: string;
@@ -28,7 +29,7 @@ function eventoValido(valor: unknown): valor is EventoKarma {
     inteiro(valor.saldo_apos) &&
     (valor.registo_id === null || idValido(valor.registo_id)) &&
     typeof valor.criado_em === "string" &&
-    Number.isFinite(Date.parse(valor.criado_em))
+    Number.isFinite(instanteExplicito(valor.criado_em))
   );
 }
 

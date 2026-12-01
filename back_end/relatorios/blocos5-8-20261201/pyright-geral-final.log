@@ -1,0 +1,232 @@
+c:\litro_de_ouro\back_end\tests\integracao_participacao.py
+  c:\litro_de_ouro\back_end\tests\integracao_participacao.py:35:16 - error: Object of type "None" is not subscriptable (reportOptionalSubscript)
+c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py
+  c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py:107:26 - error: Argument of type "Literal['precos_compativeis_por_valor']" cannot be assigned to parameter "key" of type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" in function "__getitem__"
+    Type "Literal['precos_compativeis_por_valor']" is not assignable to type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]"
+      "Literal['precos_compativeis_por_valor']" is incompatible with protocol "SupportsIndex"
+        "__index__" is not present
+      "Literal['precos_compativeis_por_valor']" is not assignable to "slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" (reportArgumentType)
+  c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py:107:26 - error: No overloads for "__getitem__" match the provided arguments (reportCallIssue)
+  c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py:107:26 - error: Argument of type "Literal['precos_compativeis_por_valor']" cannot be assigned to parameter "s" of type "slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" in function "__getitem__"
+    "Literal['precos_compativeis_por_valor']" is not assignable to "slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" (reportArgumentType)
+  c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py:108:26 - error: Argument of type "Literal[0]" cannot be assigned to parameter "key" of type "str" in function "__getitem__"
+    "Literal[0]" is not assignable to "str" (reportArgumentType)
+  c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py:108:26 - error: Argument of type "Literal['estado']" cannot be assigned to parameter "key" of type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" in function "__getitem__"
+    Type "Literal['estado']" is not assignable to type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]"
+      "Literal['estado']" is incompatible with protocol "SupportsIndex"
+        "__index__" is not present
+      "Literal['estado']" is not assignable to "slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" (reportArgumentType)
+  c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py:108:26 - error: "__getitem__" method not defined on type "int" (reportIndexIssue)
+  c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py:109:46 - error: Argument of type "Literal[0]" cannot be assigned to parameter "key" of type "str" in function "__getitem__"
+    "Literal[0]" is not assignable to "str" (reportArgumentType)
+  c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py:109:46 - error: Argument of type "str | int | dict[Unknown, int]" cannot be assigned to parameter "container" of type "Iterable[Any] | Container[Any]" in function "assertIn"
+    Type "str | int | dict[Unknown, int]" is not assignable to type "Iterable[Any] | Container[Any]"
+      Type "int" is not assignable to type "Iterable[Any] | Container[Any]"
+        "int" is incompatible with protocol "Iterable[Any]"
+          "__iter__" is not present
+        "int" is incompatible with protocol "Container[Any]"
+          "__contains__" is not present (reportArgumentType)
+  c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py:116:13 - error: Argument of type "Literal[0]" cannot be assigned to parameter "key" of type "str" in function "__getitem__"
+    "Literal[0]" is not assignable to "str" (reportArgumentType)
+  c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py:117:26 - error: Argument of type "Literal['estado']" cannot be assigned to parameter "key" of type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" in function "__getitem__"
+    Type "Literal['estado']" is not assignable to type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]"
+      "Literal['estado']" is incompatible with protocol "SupportsIndex"
+        "__index__" is not present
+      "Literal['estado']" is not assignable to "slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" (reportArgumentType)
+  c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py:117:26 - error: "__getitem__" method not defined on type "int" (reportIndexIssue)
+  c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py:118:26 - error: Argument of type "Literal['ids_encontrados_pela_chave']" cannot be assigned to parameter "key" of type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" in function "__getitem__"
+    Type "Literal['ids_encontrados_pela_chave']" is not assignable to type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]"
+      "Literal['ids_encontrados_pela_chave']" is incompatible with protocol "SupportsIndex"
+        "__index__" is not present
+      "Literal['ids_encontrados_pela_chave']" is not assignable to "slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" (reportArgumentType)
+  c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py:118:26 - error: "__getitem__" method not defined on type "int" (reportIndexIssue)
+  c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py:125:26 - error: Argument of type "Literal[0]" cannot be assigned to parameter "key" of type "str" in function "__getitem__"
+    "Literal[0]" is not assignable to "str" (reportArgumentType)
+  c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py:125:26 - error: Argument of type "Literal['estado']" cannot be assigned to parameter "key" of type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" in function "__getitem__"
+    Type "Literal['estado']" is not assignable to type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]"
+      "Literal['estado']" is incompatible with protocol "SupportsIndex"
+        "__index__" is not present
+      "Literal['estado']" is not assignable to "slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" (reportArgumentType)
+  c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py:125:26 - error: "__getitem__" method not defined on type "int" (reportIndexIssue)
+  c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py:126:26 - error: Argument of type "Literal[1]" cannot be assigned to parameter "key" of type "str" in function "__getitem__"
+    "Literal[1]" is not assignable to "str" (reportArgumentType)
+  c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py:126:26 - error: Argument of type "Literal['estado']" cannot be assigned to parameter "key" of type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" in function "__getitem__"
+    Type "Literal['estado']" is not assignable to type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]"
+      "Literal['estado']" is incompatible with protocol "SupportsIndex"
+        "__index__" is not present
+      "Literal['estado']" is not assignable to "slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" (reportArgumentType)
+  c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py:126:26 - error: "__getitem__" method not defined on type "int" (reportIndexIssue)
+  c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py:130:26 - error: Argument of type "Literal[0]" cannot be assigned to parameter "key" of type "str" in function "__getitem__"
+    "Literal[0]" is not assignable to "str" (reportArgumentType)
+  c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py:130:26 - error: Argument of type "Literal['estado']" cannot be assigned to parameter "key" of type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" in function "__getitem__"
+    Type "Literal['estado']" is not assignable to type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]"
+      "Literal['estado']" is incompatible with protocol "SupportsIndex"
+        "__index__" is not present
+      "Literal['estado']" is not assignable to "slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" (reportArgumentType)
+  c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py:130:26 - error: "__getitem__" method not defined on type "int" (reportIndexIssue)
+  c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py:137:26 - error: Argument of type "Literal[1]" cannot be assigned to parameter "key" of type "str" in function "__getitem__"
+    "Literal[1]" is not assignable to "str" (reportArgumentType)
+  c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py:137:26 - error: Argument of type "Literal['usuario_id']" cannot be assigned to parameter "key" of type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" in function "__getitem__"
+    Type "Literal['usuario_id']" is not assignable to type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]"
+      "Literal['usuario_id']" is incompatible with protocol "SupportsIndex"
+        "__index__" is not present
+      "Literal['usuario_id']" is not assignable to "slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" (reportArgumentType)
+  c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py:137:26 - error: "__getitem__" method not defined on type "int" (reportIndexIssue)
+  c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py:138:26 - error: Argument of type "Literal[1]" cannot be assigned to parameter "key" of type "str" in function "__getitem__"
+    "Literal[1]" is not assignable to "str" (reportArgumentType)
+  c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py:138:26 - error: Argument of type "Literal['referencias_compativeis_por_valor']" cannot be assigned to parameter "key" of type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" in function "__getitem__"
+    Type "Literal['referencias_compativeis_por_valor']" is not assignable to type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]"
+      "Literal['referencias_compativeis_por_valor']" is incompatible with protocol "SupportsIndex"
+        "__index__" is not present
+      "Literal['referencias_compativeis_por_valor']" is not assignable to "slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" (reportArgumentType)
+  c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py:138:26 - error: "__getitem__" method not defined on type "int" (reportIndexIssue)
+  c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py:145:26 - error: Argument of type "Literal[1]" cannot be assigned to parameter "key" of type "str" in function "__getitem__"
+    "Literal[1]" is not assignable to "str" (reportArgumentType)
+  c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py:145:26 - error: Argument of type "Literal['referencias_compativeis_por_valor']" cannot be assigned to parameter "key" of type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" in function "__getitem__"
+    Type "Literal['referencias_compativeis_por_valor']" is not assignable to type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]"
+      "Literal['referencias_compativeis_por_valor']" is incompatible with protocol "SupportsIndex"
+        "__index__" is not present
+      "Literal['referencias_compativeis_por_valor']" is not assignable to "slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" (reportArgumentType)
+  c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py:145:26 - error: "__getitem__" method not defined on type "int" (reportIndexIssue)
+  c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py:152:26 - error: Argument of type "Literal['itens_seed']" cannot be assigned to parameter "key" of type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" in function "__getitem__"
+    Type "Literal['itens_seed']" is not assignable to type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]"
+      "Literal['itens_seed']" is incompatible with protocol "SupportsIndex"
+        "__index__" is not present
+      "Literal['itens_seed']" is not assignable to "slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" (reportArgumentType)
+  c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py:152:26 - error: No overloads for "__getitem__" match the provided arguments (reportCallIssue)
+  c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py:152:26 - error: Argument of type "Literal['itens_seed']" cannot be assigned to parameter "s" of type "slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" in function "__getitem__"
+    "Literal['itens_seed']" is not assignable to "slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" (reportArgumentType)
+  c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py:158:20 - error: Cannot assign to attribute "precos" for class "Banco"
+    Expression of type "list[dict[str, int | str | Decimal]]" cannot be assigned to attribute "precos" of class "Banco"
+      "list[dict[str, int | str | Decimal]]" is not assignable to "list[dict[str, int | str | Decimal | datetime]]"
+        Type parameter "_T@list" is invariant, but "dict[str, int | str | Decimal]" is not the same as "dict[str, int | str | Decimal | datetime]"
+        Consider switching from "list" to "Sequence" which is covariant (reportAttributeAccessIssue)
+  c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py:160:26 - error: Argument of type "Literal['precos_compativeis_por_valor']" cannot be assigned to parameter "key" of type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" in function "__getitem__"
+    Type "Literal['precos_compativeis_por_valor']" is not assignable to type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]"
+      "Literal['precos_compativeis_por_valor']" is incompatible with protocol "SupportsIndex"
+        "__index__" is not present
+      "Literal['precos_compativeis_por_valor']" is not assignable to "slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" (reportArgumentType)
+  c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py:160:26 - error: No overloads for "__getitem__" match the provided arguments (reportCallIssue)
+  c:\litro_de_ouro\back_end\tests\test_auditar_cargas_seed.py:160:26 - error: Argument of type "Literal['precos_compativeis_por_valor']" cannot be assigned to parameter "s" of type "slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" in function "__getitem__"
+    "Literal['precos_compativeis_por_valor']" is not assignable to "slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" (reportArgumentType)
+c:\litro_de_ouro\back_end\tests\test_captura_overpass.py
+  c:\litro_de_ouro\back_end\tests\test_captura_overpass.py:86:28 - error: Object of type "ModuleType" is not callable
+    Attribute "__call__" is unknown (reportCallIssue)
+  c:\litro_de_ouro\back_end\tests\test_captura_overpass.py:98:32 - error: Object of type "ModuleType" is not callable
+    Attribute "__call__" is unknown (reportCallIssue)
+  c:\litro_de_ouro\back_end\tests\test_captura_overpass.py:108:21 - error: Object of type "ModuleType" is not callable
+    Attribute "__call__" is unknown (reportCallIssue)
+  c:\litro_de_ouro\back_end\tests\test_captura_overpass.py:119:21 - error: Object of type "ModuleType" is not callable
+    Attribute "__call__" is unknown (reportCallIssue)
+  c:\litro_de_ouro\back_end\tests\test_captura_overpass.py:123:13 - error: Object of type "ModuleType" is not callable
+    Attribute "__call__" is unknown (reportCallIssue)
+  c:\litro_de_ouro\back_end\tests\test_captura_overpass.py:179:27 - error: Operator "+" not supported for types "Literal['Retry-After: ']" and "int | Unknown"
+    Operator "+" not supported for types "Literal['Retry-After: ']" and "int" when expected type is "str" (reportOperatorIssue)
+  c:\litro_de_ouro\back_end\tests\test_captura_overpass.py:183:13 - error: Argument of type "int | str | Unknown" cannot be assigned to parameter "data" of type "str" in function "write_text"
+    Type "int | str | Unknown" is not assignable to type "str"
+      "int" is not assignable to "str" (reportArgumentType)
+c:\litro_de_ouro\back_end\tests\test_executor_alertas.py
+  c:\litro_de_ouro\back_end\tests\test_executor_alertas.py:50:26 - error: Object of type "None" is not subscriptable (reportOptionalSubscript)
+  c:\litro_de_ouro\back_end\tests\test_executor_alertas.py:52:13 - error: Object of type "None" is not subscriptable (reportOptionalSubscript)
+c:\litro_de_ouro\back_end\tests\test_prever_osm_github.py
+  c:\litro_de_ouro\back_end\tests\test_prever_osm_github.py:82:23 - error: Argument of type "str | None" cannot be assigned to parameter "args" of type "StrPath" in function "__new__"
+    Type "str | None" is not assignable to type "StrPath"
+      Type "None" is not assignable to type "StrPath"
+        "None" is not assignable to "str"
+        "None" is incompatible with protocol "PathLike[str]"
+          "__fspath__" is not present (reportArgumentType)
+  c:\litro_de_ouro\back_end\tests\test_prever_osm_github.py:82:23 - error: Argument of type "str | None" cannot be assigned to parameter "args" of type "StrPath" in function "__init__"
+    Type "str | None" is not assignable to type "StrPath"
+      Type "None" is not assignable to type "StrPath"
+        "None" is not assignable to "str"
+        "None" is incompatible with protocol "PathLike[str]"
+          "__fspath__" is not present (reportArgumentType)
+c:\litro_de_ouro\back_end\tests\test_revisar_osm.py
+  c:\litro_de_ouro\back_end\tests\test_revisar_osm.py:201:33 - error: Argument of type "None" cannot be assigned to parameter "nome" of type "str" in function "posto"
+    "None" is not assignable to "str" (reportArgumentType)
+c:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py
+  c:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py:157:26 - error: Object of type "None" is not subscriptable (reportOptionalSubscript)
+  c:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py:158:27 - error: Object of type "None" is not subscriptable (reportOptionalSubscript)
+  c:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py:159:25 - error: Object of type "None" is not subscriptable (reportOptionalSubscript)
+  c:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py:167:26 - error: Object of type "None" is not subscriptable (reportOptionalSubscript)
+  c:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py:177:26 - error: Object of type "None" is not subscriptable (reportOptionalSubscript)
+  c:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py:183:42 - error: Object of type "None" is not subscriptable (reportOptionalSubscript)
+  c:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py:195:26 - error: Object of type "None" is not subscriptable (reportOptionalSubscript)
+  c:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py:196:25 - error: Object of type "None" is not subscriptable (reportOptionalSubscript)
+  c:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py:202:57 - error: Object of type "None" is not subscriptable (reportOptionalSubscript)
+  c:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py:202:71 - error: Object of type "None" is not subscriptable (reportOptionalSubscript)
+  c:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py:208:26 - error: Object of type "None" is not subscriptable (reportOptionalSubscript)
+  c:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py:214:26 - error: Object of type "None" is not subscriptable (reportOptionalSubscript)
+  c:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py:214:49 - error: Object of type "None" is not subscriptable (reportOptionalSubscript)
+  c:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py:220:19 - error: Cannot assign to attribute "falha" for class "Conexao"
+    Expression of type "Literal['UPDATE solicitacoes_servicos SET estado=']" cannot be assigned to attribute "falha" of class "Conexao"
+      "Literal['UPDATE solicitacoes_servicos SET estado=']" is not assignable to "None" (reportAttributeAccessIssue)
+  c:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py:228:42 - error: Object of type "None" is not subscriptable (reportOptionalSubscript)
+  c:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py:236:26 - error: Object of type "None" is not subscriptable (reportOptionalSubscript)
+  c:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py:238:26 - error: Object of type "None" is not subscriptable (reportOptionalSubscript)
+  c:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py:241:19 - error: Cannot assign to attribute "falha" for class "Conexao"
+    Expression of type "Literal['INSERT INTO solicitacoes_servicos']" cannot be assigned to attribute "falha" of class "Conexao"
+      "Literal['INSERT INTO solicitacoes_servicos']" is not assignable to "None" (reportAttributeAccessIssue)
+  c:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py:250:26 - error: Object of type "None" is not subscriptable (reportOptionalSubscript)
+  c:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py:260:36 - error: Argument of type "Any | None" cannot be assigned to parameter "container" of type "Iterable[Any] | Container[Any]" in function "assertNotIn"
+    Type "Any | None" is not assignable to type "Iterable[Any] | Container[Any]"
+      Type "None" is not assignable to type "Iterable[Any] | Container[Any]"
+        "None" is incompatible with protocol "Iterable[Any]"
+          "__iter__" is not present
+        "None" is incompatible with protocol "Container[Any]"
+          "__contains__" is not present (reportArgumentType)
+  c:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py:264:30 - error: Object of type "None" is not subscriptable (reportOptionalSubscript)
+  c:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py:265:26 - error: Object of type "None" is not subscriptable (reportOptionalSubscript)
+  c:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py:267:25 - error: Object of type "None" is not subscriptable (reportOptionalSubscript)
+  c:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py:295:26 - error: Object of type "None" is not subscriptable (reportOptionalSubscript)
+  c:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py:307:26 - error: Object of type "None" is not subscriptable (reportOptionalSubscript)
+  c:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py:317:77 - error: Object of type "None" is not subscriptable (reportOptionalSubscript)
+  c:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py:318:31 - error: Object of type "None" is not subscriptable (reportOptionalSubscript)
+  c:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py:318:48 - error: Object of type "None" is not subscriptable (reportOptionalSubscript)
+  c:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py:319:44 - error: Object of type "None" is not subscriptable (reportOptionalSubscript)
+  c:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py:319:76 - error: Object of type "None" is not subscriptable (reportOptionalSubscript)
+c:\litro_de_ouro\back_end\tests\test_transferencia_tidb.py
+  c:\litro_de_ouro\back_end\tests\test_transferencia_tidb.py:129:22 - error: Cannot assign to attribute "server_status" for class "Connection"
+    Attribute "server_status" is unknown (reportAttributeAccessIssue)
+  c:\litro_de_ouro\back_end\tests\test_transferencia_tidb.py:204:17 - error: No overloads for "__init__" match the provided arguments (reportCallIssue)
+  c:\litro_de_ouro\back_end\tests\test_transferencia_tidb.py:204:22 - error: Argument of type "zip[Unknown]" cannot be assigned to parameter "iterable" of type "Iterable[list[bytes]]" in function "__init__"
+    "zip[Unknown]" is incompatible with protocol "Iterable[list[bytes]]"
+      "__iter__" is an incompatible type
+        Type "() -> zip[Unknown]" is not assignable to type "() -> Iterator[_T_co@Iterable]"
+          Function return type "zip[Unknown]" is incompatible with type "Iterator[_T_co@Iterable]"
+            "zip[Unknown]" is incompatible with protocol "Iterator[_T_co@Iterable]" (reportArgumentType)
+  c:\litro_de_ouro\back_end\tests\test_transferencia_tidb.py:204:34 - error: Argument of type "Unknown | None" cannot be assigned to parameter "iter2" of type "Iterable[_T2@__new__]" in function "__new__"
+    Type "Unknown | None" is not assignable to type "Iterable[_T2@__new__]"
+      "None" is incompatible with protocol "Iterable[_T2@__new__]"
+        "__iter__" is not present (reportArgumentType)
+  c:\litro_de_ouro\back_end\tests\test_transferencia_tidb.py:331:27 - error: Argument of type "str" cannot be assigned to parameter "backup_folder" of type "Path" in function "transfer"
+    "str" is not assignable to "Path" (reportArgumentType)
+  c:\litro_de_ouro\back_end\tests\test_transferencia_tidb.py:402:21 - error: Cannot assign to attribute "fail_insert" for class "MemoryConnection"
+    Expression of type "Literal['registos_preco']" cannot be assigned to attribute "fail_insert" of class "MemoryConnection"
+      "Literal['registos_preco']" is not assignable to "None" (reportAttributeAccessIssue)
+  c:\litro_de_ouro\back_end\tests\test_transferencia_tidb.py:430:21 - error: Cannot assign to attribute "fail_ddl" for class "MemoryConnection"
+    Expression of type "Literal['usuarios']" cannot be assigned to attribute "fail_ddl" of class "MemoryConnection"
+      "Literal['usuarios']" is not assignable to "None" (reportAttributeAccessIssue)
+c:\litro_de_ouro\back_end\tests\transferencia_tidb.py
+  c:\litro_de_ouro\back_end\tests\transferencia_tidb.py:65:22 - error: Cannot assign to attribute "server_status" for class "Connection"
+    Attribute "server_status" is unknown (reportAttributeAccessIssue)
+  c:\litro_de_ouro\back_end\tests\transferencia_tidb.py:120:45 - error: No overloads for "__init__" match the provided arguments (reportCallIssue)
+  c:\litro_de_ouro\back_end\tests\transferencia_tidb.py:120:50 - error: Argument of type "zip[Unknown]" cannot be assigned to parameter "iterable" of type "Iterable[list[bytes]]" in function "__init__"
+    "zip[Unknown]" is incompatible with protocol "Iterable[list[bytes]]"
+      "__iter__" is an incompatible type
+        Type "() -> zip[Unknown]" is not assignable to type "() -> Iterator[_T_co@Iterable]"
+          Function return type "zip[Unknown]" is incompatible with type "Iterator[_T_co@Iterable]"
+            "zip[Unknown]" is incompatible with protocol "Iterator[_T_co@Iterable]" (reportArgumentType)
+  c:\litro_de_ouro\back_end\tests\transferencia_tidb.py:120:62 - error: Argument of type "Unknown | None" cannot be assigned to parameter "iter2" of type "Iterable[_T2@__new__]" in function "__new__"
+    Type "Unknown | None" is not assignable to type "Iterable[_T2@__new__]"
+      "None" is incompatible with protocol "Iterable[_T2@__new__]"
+        "__iter__" is not present (reportArgumentType)
+  c:\litro_de_ouro\back_end\tests\transferencia_tidb.py:157:74 - error: Argument of type "str" cannot be assigned to parameter "backup_folder" of type "Path" in function "transfer"
+    "str" is not assignable to "Path" (reportArgumentType)
+  c:\litro_de_ouro\back_end\tests\transferencia_tidb.py:191:21 - error: Cannot assign to attribute "fail_insert" for class "MemoryConnection"
+    Expression of type "Literal['registos_preco']" cannot be assigned to attribute "fail_insert" of class "MemoryConnection"
+      "Literal['registos_preco']" is not assignable to "None" (reportAttributeAccessIssue)
+  c:\litro_de_ouro\back_end\tests\transferencia_tidb.py:200:21 - error: Cannot assign to attribute "fail_ddl" for class "MemoryConnection"
+    Expression of type "Literal['usuarios']" cannot be assigned to attribute "fail_ddl" of class "MemoryConnection"
+      "Literal['usuarios']" is not assignable to "None" (reportAttributeAccessIssue)
+95 errors, 0 warnings, 0 informations

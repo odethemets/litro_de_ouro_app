@@ -1,0 +1,1 @@
+{"modo": "cliente_flask_local_com_banco_real_somente_leitura", "resultados": [{"estacoes_conferidas": 12, "incluir_estimativas": 0, "preco_referencia_nulo": true, "status_http": 200, "unidade": "kWh"}, {"estacoes_conferidas": 12, "incluir_estimativas": 1, "preco_referencia_nulo": true, "status_http": 200, "unidade": "kWh"}], "rota": "GET /postos", "status": "ok"}

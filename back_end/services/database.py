@@ -10,7 +10,10 @@ from urllib.parse import parse_qsl, unquote, urlsplit
 
 
 class DatabaseConfigError(ValueError):
-    pass
+    def __init__(self, mensagem, variaveis=()):
+        super().__init__(mensagem)
+        permitidas = {"DATABASE_URL", "DB_HOST", "DB_PORT", "DB_USER", "DB_PASSWORD", "DB_NAME", "DB_SSL_CA"}
+        self.variaveis = tuple(v for v in variaveis if v in permitidas)
 
 
 @dataclass(frozen=True)
@@ -56,14 +59,16 @@ def config_from_mapping(env: Mapping[str, str]) -> DatabaseConfig:
         except (TypeError, ValueError):
             raise DatabaseConfigError(
                 "DATABASE_URL invalida. Use mysql://usuario:senha@host:porta/banco; "
-                "codifique caracteres especiais e configure a CA em DB_SSL_CA."
+                "codifique caracteres especiais e configure a CA em DB_SSL_CA.",
+                ("DATABASE_URL",),
             ) from None
     else:
         required = ("DB_HOST", "DB_PORT", "DB_USER", "DB_PASSWORD", "DB_NAME")
-        if any(not env.get(k, "").strip() for k in required):
+        ausentes = tuple(k for k in required if not env.get(k, "").strip())
+        if ausentes:
             raise DatabaseConfigError(
                 "Configure DATABASE_URL ou todos os campos: "
-                + ", ".join(required)
+                + ", ".join(ausentes), ausentes
             )
         host = env["DB_HOST"].strip()
         user = env["DB_USER"].strip()
@@ -73,7 +78,7 @@ def config_from_mapping(env: Mapping[str, str]) -> DatabaseConfig:
             port = int(env["DB_PORT"])
         except (TypeError, ValueError):
             raise DatabaseConfigError(
-                "DB_PORT deve ser uma porta numerica valida."
+                "DB_PORT deve ser uma porta numerica valida.", ("DB_PORT",)
             ) from None
 
     if (
@@ -112,7 +117,7 @@ def tls_context(config: DatabaseConfig) -> ssl.SSLContext:
         context = ssl.create_default_context(cafile=config.ca_file)
     except (OSError, ssl.SSLError):
         raise DatabaseConfigError(
-            "Nao foi possivel carregar a CA configurada em DB_SSL_CA."
+            "Nao foi possivel carregar a CA configurada em DB_SSL_CA.", ("DB_SSL_CA",)
         ) from None
     context.check_hostname = True
     context.verify_mode = ssl.CERT_REQUIRED
@@ -123,10 +128,10 @@ def tls_context(config: DatabaseConfig) -> ssl.SSLContext:
 def get_db_connection(
     *,
     read_only: bool = False,
-    time_zone: str = "-03:00",
+    time_zone: str = "+00:00",
     config: DatabaseConfig | None = None,
 ):
-    """Metadados novos usam UTC; o app conserva UTC-3 para seu historico atual."""
+    """Novas sessões usam UTC. DATETIME legado não é convertido pela conexão."""
     conn = None
     stage = "configuracao"
     try:

@@ -1,0 +1,17 @@
+......................E
+======================================================================
+ERROR: test_report_preserves_existing_file (__main__.PreviewTests.test_report_preserves_existing_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\litro_de_ouro\back_end\tests\test_infra_banco.py", line 374, in test_report_preserves_existing_file
+    emit_report({"versao": 1}, str(path))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\litro_de_ouro\back_end\services\admin_reports.py", line 53, in emit_report
+    os.link(name, path)
+    ~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] Acesso negado: 'C:\\Users\\ph_sa\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{aec9de20-f713-4265-9176-986e3344f6c1}\\Temp\\tmpwngfrrqk\\.relatorio-kxntsyst.tmp' -> 'C:\\Users\\ph_sa\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{aec9de20-f713-4265-9176-986e3344f6c1}\\Temp\\tmpwngfrrqk\\relatorio.json'
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.176s
+
+FAILED (errors=1)

@@ -1,0 +1,11 @@
+{"status": "ok", "fase": "previa_importacao_sem_gravacao", "apto_importacao": false, "resumo": {"linhas_revisadas": 1, "observacoes": 1, "por_acao": {"aguardando_snapshot": 1}}, "sha256_previa": "5c2889da5fffc6211ab3a180ee42e900277430564990e3767ee83672fdcec25f"}
+{"status": "ok", "fase": "previa_importacao_sem_gravacao", "apto_importacao": false, "resumo": {"linhas_revisadas": 1, "observacoes": 1, "por_acao": {"candidata_a_importacao_futura": 1}}, "sha256_previa": "c6f7a5937a3943804f70ad0553561ec7dd6177a30dfe01873ff0c920ed86028b"}
+.{"status": "erro", "error": "O plano diverge do hash esperado."}
+{"status": "erro", "error": "Saída já existe; preserve a revisão anterior."}
+.{"status": "erro", "error": "Os bytes da fonte divergem da preparação."}
+..{"status": "erro", "error": "A reconstrução diverge; confira fonte, catálogo e vínculos."}
+...............
+----------------------------------------------------------------------
+Ran 19 tests in 0.362s
+
+OK

@@ -1,0 +1,25 @@
+Overpass: etapa=http status=400
+Overpass: etapa=http status=403
+Overpass: etapa=http status=406
+.Overpass: etapa=http status=429
+Overpass indisponível; próxima tentativa 2/2 após 45s.
+.Overpass: etapa=http status=503
+Overpass indisponível; próxima tentativa 2/2 após 30s.
+Overpass: etapa=conexao_leitura tipo=URLError causa=ConnectionResetError errno=None tls_codigo=None
+Overpass indisponível; próxima tentativa 2/2 após 30s.
+.Overpass: etapa=conexao_leitura tipo=TimeoutError causa=TimeoutError errno=None tls_codigo=None
+.Overpass: etapa=json tipo=JSONDecodeError
+Overpass: etapa=resposta_incompleta
+Overpass: etapa=resposta_incompleta
+Overpass: etapa=json tipo=ErroCaptura
+..Overpass: etapa=http status=429
+...Overpass: etapa=conexao_leitura tipo=TimeoutError causa=TimeoutError errno=None tls_codigo=None
+Overpass indisponível; próxima tentativa 2/3 após 30s.
+Overpass: etapa=conexao_leitura tipo=TimeoutError causa=TimeoutError errno=None tls_codigo=None
+Overpass indisponível; próxima tentativa 3/3 após 60s.
+Overpass: etapa=conexao_leitura tipo=TimeoutError causa=TimeoutError errno=None tls_codigo=None
+..
+----------------------------------------------------------------------
+Ran 11 tests in 0.127s
+
+OK
