@@ -14,8 +14,19 @@ def main(env=None, executar=None):
     banco = env.get("ALERTAS_BANCO_ESPERADO", "").strip()
     processar = env.get("ALERTAS_PROCESSAR", "false").lower()
 
-    if not banco or not env.get("DATABASE_URL", "").strip():
-        print(json.dumps({"status": "configuracao_incompleta"}))
+    ausentes = []
+
+    if not env.get("DATABASE_URL", "").strip():
+        ausentes.append("ALERTAS_DATABASE_URL")
+
+    if not banco:
+        ausentes.append("AL fetaERTAS_BANCO_ESPERADO")
+
+    if ausentes:
+        print(json.dumps({
+            "status": "configuracao_incompleta",
+            "ausentes": ausentes,
+        }))
         return 2
 
     if processar not in {"true", "false"}:
