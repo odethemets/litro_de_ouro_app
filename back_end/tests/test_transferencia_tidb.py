@@ -12,6 +12,7 @@ from contextlib import ExitStack, redirect_stdout
 from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
+from typing import Any
 from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -111,18 +112,23 @@ def captured():
     return result
 
 
+class ConexaoOffline(pymysql.Connection):
+    server_status: int = 0
+
+
 class MemoryConnection:
     def __init__(self, origin=False):
         self.origin = origin
         self.tables = set(core.TABLES) if origin else set()
-        self.data = {t: [] for t in core.TABLES}
+        self.data: dict[str, list[dict[str, Any]]] = {t: [] for t in core.TABLES}
         self.pending = None
         self.log = []
-        self.fail_ddl = self.fail_insert = None
+        self.fail_ddl: str | None = None
+        self.fail_insert: str | None = None
         self.lose_ack = False
         self.closed = False
 
-        self.offline = pymysql.Connection(
+        self.offline = ConexaoOffline(
             defer_connect=True,
             charset="utf8mb4",
         )
@@ -201,7 +207,7 @@ class MemoryCursor:
             ]
 
             self.conn.pending[table].append(
-                dict(zip(fields, params))
+                dict(zip(fields, params or ()))
             )
 
         else:
@@ -328,7 +334,7 @@ class CopyTests(unittest.TestCase):
         return core.transfer(
             self.origin_cfg,
             self.dest_cfg,
-            backup_folder=self.tmp.name,
+            backup_folder=Path(self.tmp.name),
             **kwargs,
         )
 

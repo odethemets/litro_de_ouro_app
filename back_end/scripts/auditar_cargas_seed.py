@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import re
 import sys
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -102,7 +103,7 @@ def ler(cursor, sql, params=()):
     return linhas
 
 
-def auditar(conn, itens, fontes, banco):
+def auditar(conn, itens, fontes, banco) -> dict[str, Any]:
     if not isinstance(banco, str) or not banco.strip() or not itens:
         raise ValueError("Informe destino e itens esperados.")
     ids = sorted({i["id_seed"] for i in itens})

@@ -12,6 +12,7 @@ from contextlib import ExitStack, redirect_stdout
 from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
+from typing import Any
 from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,17 +52,22 @@ def captured():
     return result
 
 
+class ConexaoOffline(pymysql.Connection):
+    server_status: int = 0
+
+
 class MemoryConnection:
     def __init__(self, origin=False):
         self.origin = origin
         self.tables = set(core.TABLES) if origin else set()
-        self.data = {t: [] for t in core.TABLES}
+        self.data: dict[str, list[dict[str, Any]]] = {t: [] for t in core.TABLES}
         self.pending = None
         self.log = []
-        self.fail_ddl = self.fail_insert = None
+        self.fail_ddl: str | None = None
+        self.fail_insert: str | None = None
         self.lose_ack = False
         self.closed = False
-        self.offline = pymysql.Connection(defer_connect=True, charset='utf8mb4')
+        self.offline = ConexaoOffline(defer_connect=True, charset='utf8mb4')
         self.offline.server_status = 0
 
     def cursor(self):
@@ -117,7 +123,7 @@ class MemoryCursor:
                 raise RuntimeError("insercao rejeitada")
             fields = sql.split('(',1)[1].split(')',1)[0]
             fields = [c.strip().strip('`') for c in fields.split(',')]
-            self.conn.pending[table].append(dict(zip(fields, params)))
+            self.conn.pending[table].append(dict(zip(fields, params or ())))
         else:
             raise AssertionError("SQL inesperado no simulador: " + n)
 
@@ -154,7 +160,7 @@ class CopyTests(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
 
     def run_copy(self, **kwargs):
-        return core.transfer(self.origin_cfg,self.dest_cfg,backup_folder=self.tmp.name,**kwargs)
+        return core.transfer(self.origin_cfg,self.dest_cfg,backup_folder=Path(self.tmp.name),**kwargs)
 
     def test_preview_has_no_ddl_dml_or_backup(self):
         result=self.run_copy()

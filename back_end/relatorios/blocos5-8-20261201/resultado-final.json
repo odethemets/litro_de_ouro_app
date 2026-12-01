@@ -1,0 +1,343 @@
+{
+  "referencia": "2026-12-01",
+  "registrado_em_utc": "2026-12-01T20:29:05.241283+00:00",
+  "main_remota_sha": "ca2c2fa8bd6f67484dabf70d3e24c91fa7ad1205",
+  "backend": {
+    "suites_unittest": 48,
+    "casos_unittest": 742,
+    "scripts_assertivas": 2,
+    "resultados": [
+      {
+        "suite": "test_alertas_agendados.py",
+        "codigo": 0,
+        "casos": 7,
+        "log_final": "test_alertas_agendados.log"
+      },
+      {
+        "suite": "test_alertas_configuracao.py",
+        "codigo": 0,
+        "casos": 5,
+        "log_final": "test_alertas_configuracao.log"
+      },
+      {
+        "suite": "test_auditar_cargas_seed.py",
+        "codigo": 0,
+        "casos": 22,
+        "log_final": "test_auditar_cargas_seed.log"
+      },
+      {
+        "suite": "test_auditar_catalogo_eletropostos.py",
+        "codigo": 0,
+        "casos": 6,
+        "log_final": "test_auditar_catalogo_eletropostos.log"
+      },
+      {
+        "suite": "test_auditoria_medias.py",
+        "codigo": 0,
+        "casos": 11,
+        "log_final": "test_auditoria_medias.log"
+      },
+      {
+        "suite": "test_auth_regressoes.py",
+        "codigo": 0,
+        "casos": 13,
+        "log_final": "test_auth_regressoes.log"
+      },
+      {
+        "suite": "test_captura_osm_local.py",
+        "codigo": 0,
+        "casos": 13,
+        "log_final": "test_captura_osm_local.log"
+      },
+      {
+        "suite": "test_captura_osm_robusta.py",
+        "codigo": 0,
+        "casos": 11,
+        "log_final": "test_captura_osm_robusta.log"
+      },
+      {
+        "suite": "test_captura_overpass.py",
+        "codigo": 0,
+        "casos": 19,
+        "log_final": "test_captura_overpass.log"
+      },
+      {
+        "suite": "test_catalogo_postos.py",
+        "codigo": 0,
+        "casos": 25,
+        "log_final": "test_catalogo_postos.log"
+      },
+      {
+        "suite": "test_completar_catalogo_osm.py",
+        "codigo": 0,
+        "casos": 33,
+        "log_final": "test_completar_catalogo_osm.log"
+      },
+      {
+        "suite": "test_consulta_catalogo_sql.py",
+        "codigo": 0,
+        "casos": 16,
+        "log_final": "test_consulta_catalogo_sql.log"
+      },
+      {
+        "suite": "test_correcao_transcricao_voz.py",
+        "codigo": 0,
+        "casos": 19,
+        "log_final": "test_correcao_transcricao_voz.log"
+      },
+      {
+        "suite": "test_datas.py",
+        "codigo": 0,
+        "casos": 7,
+        "log_final": "test_datas.log"
+      },
+      {
+        "suite": "test_diagnostico_overpass.py",
+        "codigo": 0,
+        "casos": 26,
+        "log_final": "test_diagnostico_overpass.log"
+      },
+      {
+        "suite": "test_disponibilidade_precos.py",
+        "codigo": 0,
+        "casos": 14,
+        "log_final": "test_disponibilidade_precos.log"
+      },
+      {
+        "suite": "test_entradas_operacionais.py",
+        "codigo": 0,
+        "casos": 6,
+        "log_final": "test_entradas_operacionais.log"
+      },
+      {
+        "suite": "test_executar_alertas_cli.py",
+        "codigo": 0,
+        "casos": 9,
+        "log_final": "test_executar_alertas_cli.log"
+      },
+      {
+        "suite": "test_executar_job_osm.py",
+        "codigo": 0,
+        "casos": 13,
+        "log_final": "test_executar_job_osm.log"
+      },
+      {
+        "suite": "test_executor_alertas.py",
+        "codigo": 0,
+        "casos": 17,
+        "log_final": "test_executor_alertas.log"
+      },
+      {
+        "suite": "test_fotos_servicos.py",
+        "codigo": 0,
+        "casos": 7,
+        "log_final": "test_fotos_servicos.log"
+      },
+      {
+        "suite": "test_geofence.py",
+        "codigo": 0,
+        "casos": null,
+        "log_final": "test_geofence.log"
+      },
+      {
+        "suite": "test_http11_overpass.py",
+        "codigo": 0,
+        "casos": 11,
+        "log_final": "test_http11_overpass.log"
+      },
+      {
+        "suite": "test_ia.py",
+        "codigo": 0,
+        "casos": null,
+        "log_final": "test_ia.log"
+      },
+      {
+        "suite": "test_importadores_seed.py",
+        "codigo": 0,
+        "casos": 29,
+        "log_final": "test_importadores_seed.log"
+      },
+      {
+        "suite": "test_infra_banco.py",
+        "codigo": 0,
+        "casos": 23,
+        "codigo_inicial": 1,
+        "log_final": "test_infra_banco-final.log"
+      },
+      {
+        "suite": "test_infra_web.py",
+        "codigo": 0,
+        "casos": 17,
+        "log_final": "test_infra_web.log"
+      },
+      {
+        "suite": "test_leitura_totem.py",
+        "codigo": 0,
+        "casos": 8,
+        "log_final": "test_leitura_totem.log"
+      },
+      {
+        "suite": "test_medias_iniciais.py",
+        "codigo": 0,
+        "casos": 19,
+        "log_final": "test_medias_iniciais.log"
+      },
+      {
+        "suite": "test_migracao_servicos.py",
+        "codigo": 0,
+        "casos": 4,
+        "log_final": "test_migracao_servicos.log"
+      },
+      {
+        "suite": "test_operacao_osm.py",
+        "codigo": 0,
+        "casos": 21,
+        "log_final": "test_operacao_osm.log"
+      },
+      {
+        "suite": "test_osm_batch.py",
+        "codigo": 0,
+        "casos": 20,
+        "log_final": "test_osm_batch.log"
+      },
+      {
+        "suite": "test_osm_bbox_consulta_unica.py",
+        "codigo": 0,
+        "casos": 2,
+        "codigo_inicial": 0,
+        "log_final": "test_osm_bbox_consulta_unica-final.log"
+      },
+      {
+        "suite": "test_osm_online.py",
+        "codigo": 0,
+        "casos": 22,
+        "log_final": "test_osm_online.log"
+      },
+      {
+        "suite": "test_precos_admin.py",
+        "codigo": 0,
+        "casos": 21,
+        "log_final": "test_precos_admin.log"
+      },
+      {
+        "suite": "test_precos_lote.py",
+        "codigo": 0,
+        "casos": 15,
+        "log_final": "test_precos_lote.log"
+      },
+      {
+        "suite": "test_preparacao_anp.py",
+        "codigo": 0,
+        "casos": 42,
+        "log_final": "test_preparacao_anp.log"
+      },
+      {
+        "suite": "test_preparar_banco_novo.py",
+        "codigo": 0,
+        "casos": 17,
+        "log_final": "test_preparar_banco_novo.log"
+      },
+      {
+        "suite": "test_preparar_revisao_osm.py",
+        "codigo": 0,
+        "casos": 5,
+        "log_final": "test_preparar_revisao_osm.log"
+      },
+      {
+        "suite": "test_prever_osm_github.py",
+        "codigo": 0,
+        "casos": 11,
+        "log_final": "test_prever_osm_github.log"
+      },
+      {
+        "suite": "test_previa_importacao_anp.py",
+        "codigo": 0,
+        "casos": 19,
+        "log_final": "test_previa_importacao_anp.log"
+      },
+      {
+        "suite": "test_reconciliacao_servicos.py",
+        "codigo": 0,
+        "casos": 13,
+        "log_final": "test_reconciliacao_servicos.log"
+      },
+      {
+        "suite": "test_revisar_osm.py",
+        "codigo": 0,
+        "casos": 11,
+        "log_final": "test_revisar_osm.log"
+      },
+      {
+        "suite": "test_solicitacoes_servico.py",
+        "codigo": 0,
+        "casos": 25,
+        "log_final": "test_solicitacoes_servico.log"
+      },
+      {
+        "suite": "test_solicitacoes_servicos.py",
+        "codigo": 0,
+        "casos": 30,
+        "log_final": "test_solicitacoes_servicos.log"
+      },
+      {
+        "suite": "test_transcricao_voz.py",
+        "codigo": 0,
+        "casos": 9,
+        "log_final": "test_transcricao_voz.log"
+      },
+      {
+        "suite": "test_transferencia_tidb.py",
+        "codigo": 0,
+        "casos": 27,
+        "codigo_inicial": 1,
+        "log_final": "test_transferencia_tidb-final.log"
+      },
+      {
+        "suite": "test_verificar_assistente.py",
+        "codigo": 0,
+        "casos": 8,
+        "log_final": "test_verificar_assistente.log"
+      },
+      {
+        "suite": "test_votos_karma.py",
+        "codigo": 0,
+        "casos": 11,
+        "log_final": "test_votos_karma.log"
+      },
+      {
+        "suite": "test_dropbox_totem.py",
+        "codigo": 0,
+        "casos": 3,
+        "log_final": "test_dropbox_totem.log"
+      }
+    ]
+  },
+  "frontend": {
+    "casos": 299,
+    "aprovados": 299,
+    "falhas": 0,
+    "ignorados": 0
+  },
+  "typescript_exit": 0,
+  "lint_exit": 0,
+  "export_web_exit": 0,
+  "export_runtime_aprovado": false,
+  "pyright_alterados_erros": 0,
+  "pyright_geral_erros": 95,
+  "navegador": {
+    "ambiente": "desenvolvimento local e API ficticia",
+    "viewports": [
+      "1280x800",
+      "390x844"
+    ],
+    "aparelho_fisico": false,
+    "producao": false,
+    "tiles": "403 observado",
+    "data_observada": "2026-12-01T12:00:00Z -> 01/12/2026 09:00:00 America/Fortaleza"
+  },
+  "main_sha_inicial": "9948d6297424857453e0782eb5b4cddc6350c39a",
+  "codigo_testes_publicados_na_main": true,
+  "relatorio_consolidado_publicado": false,
+  "commit_push_executado_pelo_agente": false,
+  "deploy_verificado": false
+}
