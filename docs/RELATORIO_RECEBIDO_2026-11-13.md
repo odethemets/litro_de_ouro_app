@@ -1,5 +1,9 @@
 # Litro de Ouro — relatório completo e passagem para o Codex local
 
+> Registro histórico de 13/11/2026. Resultados e pendências atuais dos blocos
+> 5 a 8 estão na [validação de 01/12/2026](VALIDACAO_BLOCOS_5_A_8_2026-12-01.md).
+> Evidências antigas não comprovam publicação das mudanças atuais.
+
 **Atualizado em:** 13/11/2026, referência de horário America/Fortaleza.  
 **Projeto local informado:** `C:\litro_de_ouro`.  
 **Destinatários:** responsável pelo projeto, parceiro de grupo, Gemini e Codex executado na máquina do responsável.  

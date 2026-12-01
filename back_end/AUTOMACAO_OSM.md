@@ -1,5 +1,10 @@
 # Automação OSM — Litro de Ouro
 
+Validação atual: [blocos 5 a 8, em 01/12/2026](../docs/VALIDACAO_BLOCOS_5_A_8_2026-12-01.md).
+As seções de `osm_sync.yml` descrevem a compatibilidade legada. A integração
+nova fonte/operação está em “Captura compartilhada para workflow”; não confundir
+os secrets legados desse importador com o destino TiDB atual.
+
 ## Objetivo
 
 Importar postos e eletropostos disponíveis na OSM dentro da área
