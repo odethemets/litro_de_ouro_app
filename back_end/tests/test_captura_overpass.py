@@ -1,340 +1,233 @@
-"""Testa recuperação HTTP e validade temporal sem acessar a rede."""
-
-import ast
+"""Captura compartilhada e contrato do CLI do workflow; sem rede ou banco."""
+from contextlib import redirect_stdout
+from datetime import datetime, timedelta, timezone
+from email.message import Message
+from email.utils import format_datetime
+import hashlib
 import io
 import json
-import subprocess
-import tempfile
-import textwrap
-import unittest
-from datetime import datetime, timedelta, timezone
-from email.utils import format_datetime
+import os
 from pathlib import Path
-from types import SimpleNamespace
-from unittest.mock import Mock, patch
+import tempfile
+import unittest
+from unittest.mock import patch
+from urllib.error import HTTPError, URLError
+
+from scripts import capturar_fonte_osm as cli
+from services import osm_service as osm
+from services.operacao_osm import capturar_fonte
+from services.validacao_fonte_osm import ErroCaptura, validar_fonte
+from test_captura_osm_local import fonte
 
 
-URL = "https://overpass-api.de/api/interpreter"
-ALTERNATIVO = "https://overpass.private.coffee/api/interpreter"
+class Resposta:
+    def __init__(self, corpo=None, bruto=None):
+        self.bruto = json.dumps(fonte() if corpo is None else corpo).encode("utf-8") if bruto is None else bruto
+
+    def __enter__(self): return self
+    def __exit__(self, *_): return False
+    def getcode(self): return 200
+    def read(self, limite): return self.bruto[:limite]
 
 
-def carregar_funcoes(ambiente):
-    raiz = Path(__file__).resolve().parents[2]
-    arquivo = raiz / ".github/workflows/osm_fonte.yml"
-    linhas = arquivo.read_text(encoding="utf-8-sig").splitlines()
-
-    referencia = next(
-        linha for linha in linhas
-        if linha.lstrip().startswith("def rejeitar_constante(")
-    )
-    recuo_esperado = len(referencia) - len(referencia.lstrip())
-
-    for nome in (
-        "rejeitar_constante",
-        "validar_data_fonte",
-        "consultar_overpass",
-    ):
-        inicio = next(
-            i for i, linha in enumerate(linhas)
-            if linha.lstrip().startswith(f"def {nome}(")
-        )
-        recuo = len(linhas[inicio]) - len(linhas[inicio].lstrip())
-        if recuo != recuo_esperado:
-            raise ValueError(f"Alinhamento incorreto de {nome}.")
-
-        fim = inicio + 1
-        while fim < len(linhas):
-            linha = linhas[fim]
-            if linha.strip():
-                atual = len(linha) - len(linha.lstrip())
-                if atual <= recuo:
-                    break
-            fim += 1
-
-        codigo = textwrap.dedent("\n".join(linhas[inicio:fim]))
-        exec(compile(ast.parse(codigo), str(arquivo), "exec"), ambiente)
-
-    return ambiente
-
-
-def fonte_json(data=None, marcador="nova"):
-    if data is None:
-        data = datetime.now(timezone.utc) - timedelta(minutes=1)
-    return json.dumps({
-        "osm3s": {"timestamp_osm_base": data.isoformat()},
-        "marcador": marcador,
-    })
+def erro_http(status, espera=None):
+    headers = Message()
+    if espera is not None:
+        headers["Retry-After"] = espera
+    return HTTPError(osm.MIRRORS_PADRAO[0], status, "falha simulada", headers, io.BytesIO())
 
 
 class DataFonteTests(unittest.TestCase):
     def setUp(self):
-        ambiente = carregar_funcoes({"json": json})
-        self.validar = ambiente["validar_data_fonte"]
-        self.agora = datetime(2026, 11, 18, 12, tzinfo=timezone.utc)
-        saida = patch("sys.stdout", new=io.StringIO())
-        saida.start()
-        self.addCleanup(saida.stop)
+        self.agora = datetime(2026, 12, 1, 12, tzinfo=timezone.utc)
+
+    def validar(self, valor):
+        dados = fonte(self.agora)
+        dados["osm3s"]["timestamp_osm_base"] = valor
+        return validar_fonte(json.dumps(dados).encode("utf-8"), agora=self.agora)
 
     def test_recente_com_z_e_offset(self):
         data = self.agora - timedelta(minutes=1)
-        valores = (
-            data.isoformat().replace("+00:00", "Z"),
-            data.astimezone(timezone(timedelta(hours=-3))).isoformat(),
-        )
-        for valor in valores:
+        for valor in (data.isoformat().replace("+00:00", "Z"), data.astimezone(timezone(timedelta(hours=-3))).isoformat()):
             with self.subTest(valor=valor):
-                _, idade = self.validar(
-                    {"osm3s": {"timestamp_osm_base": valor}},
-                    agora=self.agora,
-                )
-                self.assertEqual(idade, 60)
+                self.assertEqual(self.validar(valor)["data_base_fonte_utc"], data.isoformat())
 
     def test_limites_exatos(self):
         for idade in (-300, 30 * 86400):
             with self.subTest(idade=idade):
-                corpo = json.loads(fonte_json(
-                    self.agora - timedelta(seconds=idade)
-                ))
-                _, calculada = self.validar(corpo, agora=self.agora)
-                self.assertEqual(calculada, idade)
+                self.assertTrue(self.validar((self.agora - timedelta(seconds=idade)).isoformat())["consulta_municipal_validada"])
 
     def test_rejeita_fora_da_janela(self):
         for idade in (-301, 30 * 86400 + 1):
-            with self.subTest(idade=idade):
-                corpo = json.loads(fonte_json(
-                    self.agora - timedelta(seconds=idade)
-                ))
-                with self.assertRaisesRegex(ValueError, "fora do intervalo"):
-                    self.validar(corpo, agora=self.agora)
+            with self.subTest(idade=idade), self.assertRaises(ErroCaptura):
+                self.validar((self.agora - timedelta(seconds=idade)).isoformat())
 
     def test_rejeita_data_ausente_ou_sem_fuso(self):
-        corpos = (
-            {},
-            {"osm3s": {}},
-            {"osm3s": {"timestamp_osm_base": "2026-11-18T12:00:00"}},
-        )
-        for corpo in corpos:
-            with self.subTest(corpo=corpo):
-                with self.assertRaises(ValueError):
-                    self.validar(corpo, agora=self.agora)
+        for valor in (None, "2026-12-01T12:00:00"):
+            with self.subTest(valor=valor), self.assertRaises(ErroCaptura):
+                self.validar(valor)
 
     def test_rejeita_formato_invalido(self):
-        with self.assertRaises(ValueError):
-            self.validar(
-                {"osm3s": {"timestamp_osm_base": "data-invalida"}},
-                agora=self.agora,
-            )
+        with self.assertRaises(ErroCaptura):
+            self.validar("data-invalida")
 
 
 class CapturaOverpassTests(unittest.TestCase):
     def setUp(self):
-        temporario = tempfile.TemporaryDirectory()
-        self.addCleanup(temporario.cleanup)
-        self.pasta = Path(temporario.name)
-        self.corpo = self.pasta / "resposta.tmp"
-        self.relatorio = {}
-        self.respostas = []
-        self.sobras = []
-
-        processo = SimpleNamespace(
-            run=Mock(side_effect=self.responder),
-            TimeoutExpired=subprocess.TimeoutExpired,
-        )
-        self.processo = processo
-
-        ambiente = carregar_funcoes({
-            "json": json,
-            "subprocess": processo,
-            "URL": URL,
-            "LIMITE": 1024 * 1024,
-            "pasta": self.pasta,
-            "temporario": self.corpo,
-            "relatorio": self.relatorio,
-        })
-        self.consultar = ambiente["consultar_overpass"]
-
-        pausa = patch("time.sleep")
-        self.pausa = pausa.start()
-        self.addCleanup(pausa.stop)
-
-        relogio = patch("time.monotonic", return_value=0)
-        relogio.start()
-        self.addCleanup(relogio.stop)
-
-        saida = patch("sys.stdout", new=io.StringIO())
-        saida.start()
-        self.addCleanup(saida.stop)
-
-    def responder(self, comando, *args, **kwargs):
-        self.sobras.append(self.corpo.exists())
-        resposta = self.respostas.pop(0)
-
-        if isinstance(resposta, BaseException):
-            raise resposta
-
-        http = resposta.get("http", 200)
-        cabecalho = Path(comando[comando.index("--dump-header") + 1])
-        linhas = [f"HTTP/2 {http}"]
-        if "retry_after" in resposta:
-            linhas.append("Retry-After: " + resposta["retry_after"])
-
-        cabecalho.write_text("\n".join(linhas), encoding="utf-8")
-        self.corpo.write_text(
-            resposta.get("corpo", fonte_json()),
-            encoding="utf-8",
-        )
-
-        return subprocess.CompletedProcess(
-            comando,
-            resposta.get("codigo", 0),
-            stdout=json.dumps({
-                "response_code": http,
-                "ssl_verify_result": 0,
-                "time_total": 0.1,
-            }),
-            stderr="",
-        )
-
-    def executar(self):
-        return self.consultar(
-            [
-                "curl",
-                "--proto", "=https",
-                "--max-time", "180",
-                "--max-filesize", "1024",
-                "--retry", "0",
-                "--data-urlencode", "data=CONSULTA_ORIGINAL",
-                "--output", str(self.corpo),
-                "--write-out", "%{json}",
-                URL,
-            ],
-            capture_output=True,
-            text=True,
-            timeout=200,
-            check=False,
-        )
+        env = patch.dict(os.environ, {"OSM_OVERPASS_URLS": ",".join(osm.MIRRORS_PADRAO)})
+        env.start()
+        self.addCleanup(env.stop)
 
     def test_sucesso_sem_repetir(self):
-        self.respostas = [{"http": 200}]
-        self.assertEqual(self.executar().returncode, 0)
-        self.assertEqual(self.processo.run.call_count, 1)
-        self.pausa.assert_not_called()
+        with patch.object(osm, "urlopen", return_value=Resposta()) as abrir:
+            self.assertEqual(osm.buscar_municipio(dormir=lambda _: self.fail("Espera indevida"))[1]["tentativas"], 1)
+            self.assertEqual(abrir.call_count, 1)
 
     def test_502_usa_alternativo_preservando_requisicao(self):
-        self.respostas = [{"http": 502}, {"http": 200}]
-        self.executar()
-        chamada = self.processo.run.call_args
-        comando = chamada.args[0]
-        self.assertIn(ALTERNATIVO, comando)
-        self.assertIn("data=CONSULTA_ORIGINAL", comando)
-        self.assertEqual(comando[comando.index("--proto") + 1], "=https")
-        self.assertEqual(comando[comando.index("--max-time") + 1], "120")
-        self.assertEqual(chamada.kwargs["timeout"], 150)
-        self.pausa.assert_called_once_with(30)
+        esperas = []
+        with patch.object(osm, "urlopen", side_effect=[erro_http(502), Resposta()]) as abrir:
+            osm.buscar_municipio(dormir=esperas.append)
+        primeira, segunda = (chamada.args[0] for chamada in abrir.call_args_list)
+        self.assertEqual(primeira.data, segunda.data)
+        self.assertNotEqual(primeira.full_url, segunda.full_url)
+        self.assertTrue(segunda.full_url.startswith("https://"))
+        self.assertIn(segunda.full_url, osm.MIRRORS_PADRAO)
+        self.assertEqual(esperas, [30])
 
     def test_tres_falhas_tem_limite(self):
-        self.respostas = [{"http": 502}] * 3
-        resultado = self.executar()
-        self.assertEqual(json.loads(resultado.stdout)["response_code"], 502)
-        self.assertEqual(self.processo.run.call_count, 3)
-        self.assertEqual(
-            [chamada.args[0] for chamada in self.pausa.call_args_list],
-            [30, 60],
-        )
+        esperas = []
+        with patch.object(osm, "urlopen", side_effect=erro_http(502)) as abrir:
+            with self.assertRaises(osm.OSMIndisponivel):
+                osm.buscar_municipio(tentativas=3, max_espera=60, dormir=esperas.append)
+        self.assertEqual(abrir.call_count, 3)
+        self.assertEqual(esperas, [30, 60])
 
     def test_400_nao_repete(self):
-        self.respostas = [{"http": 400}]
-        self.executar()
-        self.assertEqual(self.processo.run.call_count, 1)
-        self.pausa.assert_not_called()
+        with patch.object(osm, "urlopen", side_effect=erro_http(400)) as abrir:
+            with self.assertRaises(osm.OSMIndisponivel):
+                osm.buscar_municipio(dormir=lambda _: self.fail("Espera indevida"))
+        self.assertEqual(abrir.call_count, 1)
 
-    def test_timeout_curl_usa_alternativo(self):
-        self.respostas = [{"http": 0, "codigo": 28}, {"http": 200}]
-        self.executar()
-        self.assertEqual(self.processo.run.call_count, 2)
-        self.assertEqual(self.relatorio["servidor"], ALTERNATIVO)
+    def test_timeout_de_leitura_usa_alternativo(self):
+        with patch.object(osm, "urlopen", side_effect=[TimeoutError(), Resposta()]) as abrir:
+            osm.buscar_municipio(dormir=lambda _: None)
+        self.assertEqual(abrir.call_count, 2)
 
-    def test_timeout_processo_usa_alternativo(self):
-        self.respostas = [
-            subprocess.TimeoutExpired("curl", 150),
-            {"http": 200},
-        ]
-        self.executar()
-        self.assertEqual(self.processo.run.call_count, 2)
-        self.pausa.assert_called_once_with(30)
+    def test_falha_de_conexao_usa_alternativo(self):
+        with patch.object(osm, "urlopen", side_effect=[URLError(ConnectionResetError()), Resposta()]) as abrir:
+            osm.buscar_municipio(dormir=lambda _: None)
+        self.assertEqual(abrir.call_count, 2)
 
-    def test_retry_after_e_limpeza(self):
-        self.respostas = [
-            {"http": 503, "retry_after": "45", "corpo": "incompleta"},
-            {"http": 200, "corpo": fonte_json(marcador="nova")},
-        ]
-        self.executar()
-        self.pausa.assert_called_once_with(45)
-        self.assertEqual(self.sobras, [False, False])
-        self.assertEqual(
-            json.loads(self.corpo.read_text(encoding="utf-8"))["marcador"],
-            "nova",
-        )
+    def test_retry_after_e_fonte_final(self):
+        esperas = []
+        with tempfile.TemporaryDirectory() as pasta, patch.object(osm, "urlopen", side_effect=[erro_http(503, "45"), Resposta()]):
+            destino = Path(pasta) / "captura"
+            resultado = capturar_fonte(destino, dormir=esperas.append)
+            self.assertEqual(esperas, [45])
+            self.assertEqual(resultado["sha256_fonte"], hashlib.sha256((destino / "fonte.json").read_bytes()).hexdigest())
 
     def test_retry_after_longo_interrompe(self):
-        self.respostas = [{"http": 503, "retry_after": "120"}]
-        self.executar()
-        self.assertEqual(self.processo.run.call_count, 1)
-        self.pausa.assert_not_called()
+        with patch.object(osm, "urlopen", side_effect=erro_http(503, "120")) as abrir:
+            with self.assertRaises(osm.OSMIndisponivel):
+                osm.buscar_municipio(max_espera=60, dormir=lambda _: self.fail("Espera indevida"))
+        self.assertEqual(abrir.call_count, 1)
 
     def test_retry_after_em_data_interrompe(self):
         futuro = datetime.now(timezone.utc) + timedelta(seconds=120)
-        self.respostas = [{
-            "http": 503,
-            "retry_after": format_datetime(futuro, usegmt=True),
-        }]
-        self.executar()
-        self.assertEqual(self.processo.run.call_count, 1)
-        self.pausa.assert_not_called()
+        with patch.object(osm, "urlopen", side_effect=erro_http(503, format_datetime(futuro, usegmt=True))) as abrir:
+            with self.assertRaises(osm.OSMIndisponivel):
+                osm.buscar_municipio(max_espera=60, dormir=lambda _: self.fail("Espera indevida"))
+        self.assertEqual(abrir.call_count, 1)
 
-    def test_orcamento_excedido_interrompe(self):
-        self.respostas = [{"http": 502}]
-        with patch("time.monotonic", side_effect=[0, 590]):
-            self.executar()
-        self.assertEqual(self.processo.run.call_count, 1)
-        self.pausa.assert_not_called()
+    def test_limite_de_espera_nao_e_contornado(self):
+        with patch.object(osm, "urlopen", side_effect=erro_http(502)) as abrir:
+            with self.assertRaises(osm.OSMIndisponivel):
+                osm.buscar_municipio(max_espera=0, dormir=lambda _: self.fail("Espera indevida"))
+        self.assertEqual(abrir.call_count, 1)
 
-    def test_200_antigo_tenta_outro_servidor(self):
-        antiga = datetime.now(timezone.utc) - timedelta(days=31)
-        self.respostas = [
-            {"http": 200, "corpo": fonte_json(antiga)},
-            {"http": 200},
-        ]
-        self.executar()
-        self.assertEqual(self.processo.run.call_count, 2)
-        self.assertEqual(self.relatorio["servidor"], ALTERNATIVO)
+    def test_fonte_antiga_nao_e_publicada_nem_repetida(self):
+        self.conferir_data_recusada(datetime.now(timezone.utc) - timedelta(days=31))
 
-    def test_200_futuro_tenta_outro_servidor(self):
-        futura = datetime.now(timezone.utc) + timedelta(minutes=10)
-        self.respostas = [
-            {"http": 200, "corpo": fonte_json(futura)},
-            {"http": 200},
-        ]
-        self.executar()
-        self.assertEqual(self.processo.run.call_count, 2)
+    def test_fonte_futura_nao_e_publicada_nem_repetida(self):
+        self.conferir_data_recusada(datetime.now(timezone.utc) + timedelta(minutes=10))
 
-    def test_todas_as_fontes_antigas_sao_rejeitadas(self):
-        antiga = datetime.now(timezone.utc) - timedelta(days=31)
-        self.respostas = [{"http": 200, "corpo": fonte_json(antiga)}] * 3
-        with self.assertRaisesRegex(ValueError, "fonte rejeitada"):
-            self.executar()
-        self.assertEqual(self.processo.run.call_count, 3)
-        self.assertEqual(self.relatorio["etapa"], "validar_fonte")
+    def conferir_data_recusada(self, data):
+        with tempfile.TemporaryDirectory() as pasta, patch.object(osm, "urlopen", return_value=Resposta(fonte(data))) as abrir:
+            destino = Path(pasta) / "captura"
+            with self.assertRaises(ErroCaptura):
+                capturar_fonte(destino, dormir=lambda _: self.fail("Espera indevida"))
+            self.assertFalse((destino / "fonte.json").exists())
+            self.assertEqual(json.loads((destino / "relatorio.json").read_text())["status"], "falha")
+        self.assertEqual(abrir.call_count, 1)
 
-    def test_json_nao_finito_tenta_outro_servidor(self):
-        invalida = json.loads(fonte_json())
-        invalida["extra"] = float("nan")
-        self.respostas = [
-            {"http": 200, "corpo": json.dumps(invalida)},
-            {"http": 200},
-        ]
-        self.executar()
-        self.assertEqual(self.processo.run.call_count, 2)
+    def test_json_nao_finito_nao_e_repetido(self):
+        dados = fonte()
+        dados["extra"] = float("nan")
+        with patch.object(osm, "urlopen", return_value=Resposta(dados)) as abrir:
+            with self.assertRaises(osm.OSMIndisponivel):
+                osm.buscar_municipio(dormir=lambda _: self.fail("Espera indevida"))
+        self.assertEqual(abrir.call_count, 1)
+
+
+class CliFonteTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.pasta = Path(self.temp.name)
+        self.saida = self.pasta / "captura"
+        self.github = self.pasta / "github-output"
+        env = patch.dict(os.environ, {"GITHUB_OUTPUT": str(self.github), "OSM_OVERPASS_URLS": ",".join(osm.MIRRORS_PADRAO)})
+        env.start()
+        self.addCleanup(env.stop)
+
+    def executar(self):
+        saida = io.StringIO()
+        with redirect_stdout(saida):
+            codigo = cli.main(["--saida", str(self.saida), "--tentativas", "1", "--max-espera", "0"])
+        return codigo, json.loads(saida.getvalue())
+
+    def test_cli_exporta_hash_dos_bytes_arquivados_sem_banco(self):
+        with patch.object(osm, "urlopen", return_value=Resposta()), patch("services.database.get_db_connection", side_effect=AssertionError("Banco proibido")):
+            codigo, resultado = self.executar()
+        self.assertEqual(codigo, 0)
+        sha = hashlib.sha256((self.saida / "fonte.json").read_bytes()).hexdigest()
+        self.assertEqual(resultado["sha256_fonte"], sha)
+        self.assertEqual(self.github.read_text(), "sha256_fonte=" + sha + "\n")
+        self.assertEqual(json.loads((self.saida / "manifesto.json").read_text())["sha256"]["fonte.json"], sha)
+        self.assertFalse(resultado["mysql_consultado"])
+        self.assertFalse(resultado["gravacao_banco_habilitada"])
+
+    def test_cli_falha_nao_exporta_hash_e_preserva_relatorio(self):
+        with patch.object(osm, "urlopen", side_effect=TimeoutError()):
+            codigo, resultado = self.executar()
+        self.assertEqual(codigo, 2)
+        self.assertEqual(resultado["status"], "falha")
+        self.assertFalse(self.github.exists())
+        self.assertFalse((self.saida / "fonte.json").exists())
+        self.assertEqual(json.loads((self.saida / "relatorio.json").read_text())["status"], "falha")
+
+    def test_cli_falha_nao_apaga_outputs_anteriores(self):
+        self.github.write_text("saida_anterior=preservada\n")
+        with patch.object(osm, "urlopen", side_effect=TimeoutError()):
+            codigo, _ = self.executar()
+        self.assertEqual(codigo, 2)
+        self.assertEqual(self.github.read_text(), "saida_anterior=preservada\n")
+
+    def test_cli_nao_sobrescreve_pasta_existente(self):
+        self.saida.mkdir()
+        antigo = self.saida / "fonte.json"
+        antigo.write_bytes(b"fonte-anterior")
+        with patch.object(osm, "urlopen") as abrir:
+            codigo, _ = self.executar()
+        self.assertEqual(codigo, 2)
+        self.assertEqual(antigo.read_bytes(), b"fonte-anterior")
+        self.assertFalse(self.github.exists())
+        abrir.assert_not_called()
+
+    def test_cli_sem_github_output_continua_funcionando(self):
+        with patch.dict(os.environ, {"GITHUB_OUTPUT": ""}), patch.object(osm, "urlopen", return_value=Resposta()):
+            self.assertEqual(self.executar()[0], 0)
+        self.assertTrue((self.saida / "fonte.json").is_file())
 
 
 if __name__ == "__main__":

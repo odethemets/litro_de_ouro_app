@@ -22,7 +22,7 @@ class Banco:
     def __init__(self):
         self.destino = [dict(banco="ensaio", versao="TiDB simulado", fuso_sessao="+00:00")]
         self.postos = [dict(id=1, mapbox_id="osm:node:10", nome="Posto sintético")]
-        self.precos = [dict(id=11, posto_id=1, usuario_id=7, tipo_combustivel="Diesel",
+        self.precos: list[dict[str, Any]] = [dict(id=11, posto_id=1, usuario_id=7, tipo_combustivel="Diesel",
                            preco=Decimal("7.08"), data_registro=datetime(2026, 11, 25, 1, 10))]
         self.ofertas = [dict(posto_id=1, combustivel_codigo="diesel", disponivel_osm=None,
                             disponivel_manual=1, manual_atualizado_por=7)]

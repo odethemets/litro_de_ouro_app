@@ -35,7 +35,7 @@ def resposta(*elementos):
     }
 
 
-def posto(ident, lat=-7.11, nome="Posto de teste"):
+def posto(ident, lat=-7.11, nome: str | None="Posto de teste"):
     tags = {"amenity": "fuel"}
     if nome is not None:
         tags["name"] = nome

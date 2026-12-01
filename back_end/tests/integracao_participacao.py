@@ -32,7 +32,8 @@ class IntegracaoParticipacao(unittest.TestCase):
         cls.conn = get_db_connection()
         with cls.conn.cursor() as c:
             c.execute("SELECT DATABASE() AS banco")
-            if c.fetchone()["banco"] != BANCO:
+            destino = c.fetchone()
+            if destino is None or destino["banco"] != BANCO:
                 raise RuntimeError("Destino recusado")
             c.execute("SHOW TABLES")
             if c.fetchall():

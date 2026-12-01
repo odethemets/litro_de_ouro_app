@@ -45,6 +45,7 @@ class RodadaTests(unittest.TestCase):
         conectar = Mock(return_value=conn)
 
         resultado = diagnosticar(Configuracao("dev"), conectar)
+        assert resultado is not None, "Diagnóstico deve retornar resultado"
 
         conectar.assert_called_once_with(read_only=True)
         self.assertEqual(resultado["pendentes"], 3)

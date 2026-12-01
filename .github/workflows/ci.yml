@@ -1,0 +1,76 @@
+name: CI - testes e tipos
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: back_end
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - name: Instalar ambiente de testes
+        run: |
+          python -m venv venv
+          venv/bin/python -m pip install -r requirements-docker.txt
+      - name: Executar suites isoladas e assertivas offline
+        run: venv/bin/python -B scripts/testar_ci.py
+      - name: Checar todos os tipos do backend
+        run: npm exec --yes --package=pyright@1.1.414 -- pyright --project pyrightconfig.json
+      - name: Guardar resultados por suite
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: ci-backend-${{ github.run_id }}-${{ github.run_attempt }}
+          path: back_end/relatorios/ci/
+          if-no-files-found: warn
+          retention-days: 14
+
+  frontend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: front_end
+    env:
+      EXPO_PUBLIC_API_URL: https://litro-de-ouro-app.onrender.com
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: front_end/package-lock.json
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Testar contratos e estados
+        run: node --test tests/*.test.cjs
+      - name: Checar TypeScript
+        run: npm exec -- tsc --noEmit
+      - name: Checar lint
+        run: npm run lint
+      - name: Exportar com API HTTPS
+        run: node scripts/check-vercel-env.cjs && npm run vercel-build

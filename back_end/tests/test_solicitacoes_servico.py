@@ -12,6 +12,7 @@ import secrets
 import sqlite3
 import sys
 import unittest
+from typing import Any
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -21,6 +22,13 @@ from PIL import Image
 from app.rotas import servicos
 from services import fotos_servicos
 from services.servicos_postos import produto_compativel
+
+
+def corpo(resposta) -> dict[str, Any]:
+    dados = resposta.get_json()
+    if not isinstance(dados, dict):
+        raise AssertionError("Resposta deve conter um objeto JSON")
+    return dados
 
 
 class Cursor:
@@ -64,7 +72,8 @@ class Cursor:
 
 class Conexao:
     def __init__(self, db):
-        self.db, self.log, self.falha, self.commit_perdido = db, [], None, False
+        self.db, self.log, self.commit_perdido = db, [], False
+        self.falha: str | None = None
         self.versao = "8.4.0"
 
     def cursor(self):
@@ -154,17 +163,17 @@ class SolicitacoesTests(unittest.TestCase):
     def test_solicitacao_pendente_nao_libera_oferta_preco_ou_karma(self):
         r = self.enviar()
         self.assertEqual(r.status_code, 201)
-        self.assertEqual(r.json["estado"], "pendente")
-        self.assertIsNone(r.json["revisado_em"])
-        self.assertTrue(r.json["criado_em"].endswith("Z"))
+        self.assertEqual(corpo(r)["estado"], "pendente")
+        self.assertIsNone(corpo(r)["revisado_em"])
+        self.assertTrue(corpo(r)["criado_em"].endswith("Z"))
         self.assertEqual(self.db.execute("SELECT COUNT(*) FROM postos_combustiveis").fetchone()[0], 0)
-        self.assertNotRegex(str(r.json), "foto_arquivo|foto_sha256|chave_cliente|usuario_id|Bearer")
+        self.assertNotRegex(str(corpo(r)), "foto_arquivo|foto_sha256|chave_cliente|usuario_id|Bearer")
         self.assertFalse(any(re.search(r"INSERT INTO (registos_preco|historico_karma|eventos_preco)", sql) for sql, _ in self.conn.log))
 
     def test_aprovacao_confirma_recarga_sem_mudar_tipo_do_posto(self):
         self.enviar(); r = self.decidir()
         self.assertEqual(r.status_code, 200)
-        self.assertEqual(r.json["estado"], "aprovada")
+        self.assertEqual(corpo(r)["estado"], "aprovada")
         o = self.db.execute("SELECT * FROM postos_combustiveis").fetchone()
         self.assertEqual((o["disponivel_manual"], o["manual_atualizado_por"]), (1, 2))
         self.assertEqual(self.db.execute("SELECT tipo_posto FROM postos").fetchone()[0], "Convencional")
@@ -174,13 +183,13 @@ class SolicitacoesTests(unittest.TestCase):
         self.assertEqual(self.decidir(decisao="rejeitar", motivo=" ").status_code, 400)
         r = self.decidir(decisao="rejeitar", motivo="Não identifica o posto", foto_revisada=False)
         self.assertEqual(r.status_code, 200)
-        self.assertEqual(r.json["estado"], "rejeitada")
+        self.assertEqual(corpo(r)["estado"], "rejeitada")
         self.assertEqual(self.db.execute("SELECT COUNT(*) FROM postos_combustiveis").fetchone()[0], 0)
 
     def test_admin_nao_pode_revisar_a_propria_solicitacao(self):
         self.enviar(usuario=2)
         r = self.decidir(usuario=2)
-        self.assertEqual((r.status_code, r.json["codigo"]), (409, "REVISAO_PROPRIA"))
+        self.assertEqual((r.status_code, corpo(r)["codigo"]), (409, "REVISAO_PROPRIA"))
         self.assertEqual(self.decidir(usuario=3).status_code, 200)
 
     def test_sem_login_e_sem_admin_nao_acessam_foto_lista_ou_decisao(self):
@@ -192,26 +201,26 @@ class SolicitacoesTests(unittest.TestCase):
         fotos_servicos.ler.assert_not_called()
 
     def test_corpo_nao_concede_privilegio_e_configuracao_invalida_falha_fechada(self):
-        self.assertFalse(self.client.get("/admin/servicos/acesso", headers=self.headers()).json["pode_moderar"])
-        self.assertTrue(self.client.get("/admin/servicos/acesso", headers=self.headers(2)).json["pode_moderar"])
+        self.assertFalse(corpo(self.client.get("/admin/servicos/acesso", headers=self.headers()))["pode_moderar"])
+        self.assertTrue(corpo(self.client.get("/admin/servicos/acesso", headers=self.headers(2)))["pode_moderar"])
         with patch.dict(os.environ, {"ADMIN_USUARIO_IDS": "2,errado"}):
             self.assertEqual(self.client.get("/admin/servicos/acesso", headers=self.headers(2)).status_code, 503)
 
     def test_retry_mesma_chave_e_payload_nao_sobe_ou_insere_outra_foto(self):
         a = self.enviar(); b = self.enviar()
-        self.assertEqual((a.status_code, b.status_code, a.json["id"], b.json["id"]), (201, 200, 1, 1))
+        self.assertEqual((a.status_code, b.status_code, corpo(a)["id"], corpo(b)["id"]), (201, 200, 1, 1))
         fotos_servicos.guardar.assert_called_once()
         self.assertEqual(self.enviar(observacao="Outra descrição").status_code, 409)
 
     def test_outra_chave_nao_cria_duas_pendencias_do_mesmo_produto(self):
         self.enviar()
-        self.assertEqual(self.enviar(chave_cliente="b" * 32).json["codigo"], "SOLICITACAO_PENDENTE")
+        self.assertEqual(corpo(self.enviar(chave_cliente="b" * 32))["codigo"], "SOLICITACAO_PENDENTE")
         fotos_servicos.guardar.assert_called_once()
 
     def test_decisao_repetida_e_conflitante_nao_alteram_auditoria(self):
         self.enviar(); a = self.decidir(); b = self.decidir()
         self.assertEqual((a.status_code, b.status_code), (200, 200))
-        self.assertEqual(a.json["revisado_em"], b.json["revisado_em"])
+        self.assertEqual(corpo(a)["revisado_em"], corpo(b)["revisado_em"])
         self.assertEqual(self.decidir(usuario=3).status_code, 409)
         self.assertEqual(self.decidir(decisao="rejeitar").status_code, 409)
 
@@ -225,7 +234,7 @@ class SolicitacoesTests(unittest.TestCase):
     def test_commit_perdido_preserva_evidencia_e_retry_recupera_solicitacao(self):
         self.conn.commit_perdido = True
         r = self.enviar()
-        self.assertEqual((r.status_code, r.json["codigo"]), (503, "RESULTADO_INCERTO"))
+        self.assertEqual((r.status_code, corpo(r)["codigo"]), (503, "RESULTADO_INCERTO"))
         fotos_servicos.remover.assert_not_called()
         self.conn.commit_perdido = False
         self.assertEqual(self.enviar().status_code, 200)
@@ -233,9 +242,9 @@ class SolicitacoesTests(unittest.TestCase):
 
     def test_commit_perdido_da_revisao_nao_repete_mutacao(self):
         self.enviar(); self.conn.commit_perdido = True
-        self.assertEqual(self.decidir().json["codigo"], "RESULTADO_INCERTO")
+        self.assertEqual(corpo(self.decidir())["codigo"], "RESULTADO_INCERTO")
         self.conn.commit_perdido = False
-        self.assertEqual(self.decidir().json["estado"], "aprovada")
+        self.assertEqual(corpo(self.decidir())["estado"], "aprovada")
 
     def test_falha_antes_do_commit_remove_foto_sem_registro(self):
         self.conn.falha = "INSERT INTO solicitacoes_servicos"
@@ -247,9 +256,9 @@ class SolicitacoesTests(unittest.TestCase):
         self.enviar()
         r = self.client.get("/admin/servicos/solicitacoes/1/foto", headers=self.headers(2))
         self.assertEqual(r.status_code, 200)
-        self.assertEqual(r.json["mime"], "image/jpeg")
+        self.assertEqual(corpo(r)["mime"], "image/jpeg")
         self.assertEqual(r.headers["Cache-Control"], "no-store")
-        self.assertNotIn("http", str(r.json))
+        self.assertNotIn("http", str(corpo(r)))
 
     def test_foto_alterada_no_storage_nao_chega_a_revisao(self):
         self.enviar()
@@ -257,14 +266,14 @@ class SolicitacoesTests(unittest.TestCase):
             self.storage[nome] = b"\xff\xd8\xff\xd9"
         r = self.client.get("/admin/servicos/solicitacoes/1/foto", headers=self.headers(2))
         self.assertEqual(r.status_code, 503)
-        self.assertNotIn("base64", r.json)
+        self.assertNotIn("base64", corpo(r))
 
     def test_minhas_nao_expoe_solicitacao_de_outra_conta(self):
         self.enviar()
-        self.assertEqual(len(self.client.get("/servicos/solicitacoes/minhas", headers=self.headers()).json["itens"]), 1)
-        self.assertEqual(self.client.get("/servicos/solicitacoes/minhas", headers=self.headers(4)).json["itens"], [])
+        self.assertEqual(len(corpo(self.client.get("/servicos/solicitacoes/minhas", headers=self.headers()))["itens"]), 1)
+        self.assertEqual(corpo(self.client.get("/servicos/solicitacoes/minhas", headers=self.headers(4)))["itens"], [])
         r = self.client.get("/admin/servicos/solicitacoes", headers=self.headers(2))
-        self.assertTrue(r.json["itens"][0]["pode_revisar"])
+        self.assertTrue(corpo(r)["itens"][0]["pode_revisar"])
 
     def test_formato_gps_consentimento_e_foto_invalidos_nao_fazem_upload(self):
         for extra in [dict(consentimento="false"), dict(presenca_observada="false"),
@@ -292,7 +301,7 @@ class SolicitacoesTests(unittest.TestCase):
     def test_solicitacao_antiga_nao_aprova_e_exige_nova_evidencia(self):
         self.enviar()
         self.db.execute("UPDATE solicitacoes_servicos SET criado_em=?", (datetime.utcnow() - timedelta(days=31),)); self.db.commit()
-        self.assertEqual(self.decidir().json["codigo"], "EVIDENCIA_ANTIGA")
+        self.assertEqual(corpo(self.decidir())["codigo"], "EVIDENCIA_ANTIGA")
         self.assertEqual(self.decidir(decisao="rejeitar", motivo="Envie foto atual").status_code, 200)
 
     def test_aprovacao_exige_foto_revisada_e_negativa_anterior_e_preservada_ate_aprovar(self):
@@ -304,7 +313,7 @@ class SolicitacoesTests(unittest.TestCase):
 
     def test_servico_confirmado_nao_gera_nova_pendencia(self):
         self.db.execute("INSERT INTO postos_combustiveis VALUES (1,'recarga_eletrica',NULL,1,NULL,NULL)"); self.db.commit()
-        self.assertEqual(self.enviar().json["codigo"], "OFERTA_CONFIRMADA")
+        self.assertEqual(corpo(self.enviar())["codigo"], "OFERTA_CONFIRMADA")
         fotos_servicos.guardar.assert_not_called()
 
     def test_paginacao_e_validacao_de_filtros(self):
@@ -313,8 +322,8 @@ class SolicitacoesTests(unittest.TestCase):
                 chave_cliente,foto_arquivo,foto_sha256,observacao,distancia_m,precisao_m,estado,criado_em)
                 VALUES (1,1,'gnv',?,?,?,'Foto',0,10,'pendente',datetime('now'))""", (str(i), str(i), str(i)))
         self.db.commit()
-        a = self.client.get("/servicos/solicitacoes/minhas", headers=self.headers()).json
-        b = self.client.get("/servicos/solicitacoes/minhas?antes_de=" + str(a["antes_de"]), headers=self.headers()).json
+        a = corpo(self.client.get("/servicos/solicitacoes/minhas", headers=self.headers()))
+        b = corpo(self.client.get("/servicos/solicitacoes/minhas?antes_de=" + str(a["antes_de"]), headers=self.headers()))
         self.assertEqual((len(a["itens"]), len(b["itens"])), (20, 3))
         self.assertFalse({x["id"] for x in a["itens"]} & {x["id"] for x in b["itens"]})
         for q in ["estado=outro", "antes_de=-1", "antes_de=NaN", "antes_de=2147483648"]:

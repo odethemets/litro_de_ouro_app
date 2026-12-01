@@ -175,16 +175,19 @@ em resposta a uma captura falha ou vazia.
 O diagnóstico HTTP/1.1/IPv6 antigo permanece disponível para inspecionar a
 negociação de transporte; não é uma segunda implementação de captura agendada.
 
-### Integração pendente no GitHub
+### Integração no GitHub
 
-`.github/workflows/osm_fonte.yml` ainda contém captura/validação inline. Deve ser
-alterado posteriormente para checkout + Python + dependências específicas e
-execução do comando acima, preservando outputs e upload de artefato. O CLI escreve
-`sha256_fonte` em GITHUB_OUTPUT quando esse arquivo é fornecido pelo runner.
-O artefato deve conter a pasta validada e a operação consumir exatamente esses
-bytes/hash. Preservar `concurrency` atual e não habilitar escrita/cron como efeito
-colateral. Workflows de diagnóstico devem continuar distinguindo diagnóstico de
-captura. Nenhum workflow foi editado: a duplicação inline **ainda não foi eliminada**.
+`.github/workflows/osm_fonte.yml` chama `capturar_fonte_osm.py`, após checkout,
+instalação das dependências específicas e testes offline. O CLI publica
+`sha256_fonte` em GITHUB_OUTPUT somente após a validação. O artefato preserva
+`fonte.json`, `manifesto.json` e `relatorio.json`; as operações seguintes
+consomem exatamente esses bytes e conferem seu hash. O workflow de captura
+não recebe secrets de banco nem tem modo de aplicação.
+
+A suíte `test_captura_overpass.py` agora testa o serviço compartilhado e o CLI,
+em vez de extrair funções do YAML. Diagnósticos HTTP/1.1 permanecem separados.
+Grupos de concorrência e barreiras de habilitação foram preservados. Alterar
+os arquivos do workflow não habilita cron ou escrita por si só.
 
 Pastas novas impedem colisão local no mesmo caminho, mas não coordenam máquinas
 diferentes. Os grupos de concorrência dos workflows e a coordenação transacional
@@ -262,56 +265,63 @@ Se houver falha de comunicação durante a confirmação do commit,
 o resultado pode ficar indeterminado para o cliente. Confira o banco
 antes de repetir a aplicação.
 
-## GitHub Actions
+## GitHub Actions — configuração atual no TiDB
 
-O workflow fica na raiz do repositório:
+Os workflows estão em `.github/workflows/` na raiz:
 
-.github/workflows/osm_sync.yml
+- `osm_fonte.yml`: captura municipal e artefato, sem banco.
+- `osm_sync.yml`: prévia opcional com conexão de leitura.
+- `osm_operacao.yml`: preparação e aplicação controlada, com backup arquivado.
+- `alertas.yml`: diagnóstico ou uma rodada limitada da fila de eventos.
 
-Execução agendada:
-- Segunda-feira, 09:17 UTC.
-- Segunda-feira, 06:17 em João Pessoa.
-- O horário está sujeito ao agendamento do GitHub.
+As actions destes quatro arquivos estão fixadas em commits oficiais de versões
+que usam Node.js 24. Isso não altera a versão Python do executor: continua 3.12.
+O log de sucesso da Vercel é independente da execução destes workflows.
 
-Execução manual:
-- Actions → workflow → Run workflow.
-- aplicar começa desmarcado.
+### Fonte e prévia OSM
 
-O cron executa somente prévia enquanto OSM_SYNC_APPLY não for true.
+Comece em Actions → Fonte OSM - Joao Pessoa - sem banco → Run workflow na main.
+Esse fluxo não precisa de secrets de banco. Revise seu artefato e hash antes
+de habilitar comparação com o banco.
 
-Uma execução manual com aplicar=true solicita gravação explicitamente,
-independentemente do modo configurado para o cron.
+Para comparação somente de leitura, o workflow `osm_sync.yml` espera os secrets:
+`OSM_DB_HOST`, `OSM_DB_PORT`, `OSM_DB_USER`, `OSM_DB_PASSWORD`, `OSM_DB_NAME` e,
+quando necessária para a cadeia TLS, `OSM_DB_CA_PEM`.
 
-O workflow precisa estar na branch padrão para o agendamento.
-Ele não executa deploy.
+As variáveis são `OSM_BANCO_ESPERADO=litro_de_ouro`, `OSM_PREVIA_AGENDADA` e
+`OSM_PREVIA_COM_BANCO`. As duas últimas podem ficar `false` durante a validação.
+A execução manual pode capturar a fonte com comparar_banco desmarcado.
+O cron existente é segunda-feira às 09:17 UTC, 06:17 em Fortaleza/João Pessoa;
+pode sofrer atraso no GitHub e exige o workflow na branch padrão.
 
-## Secrets do GitHub
+### Operação OSM
 
-Em Settings → Secrets and variables → Actions:
+O workflow `osm_operacao.yml` usa os mesmos secrets de leitura. A aplicação
+exige os secrets separados `OSM_WRITE_DB_HOST`, `OSM_WRITE_DB_PORT`,
+`OSM_WRITE_DB_USER`, `OSM_WRITE_DB_PASSWORD`, `OSM_WRITE_DB_NAME` e a CA opcional
+`OSM_WRITE_DB_CA_PEM`. Os usuários reais devem ter as permissões adequadas;
+não são criados ou concedidos privilégios pelo workflow.
 
-- DB_HOST
-- DB_PASSWORD
-- DB_USER, opcional; padrão avnadmin
-- AIVEN_CA_PEM, conteúdo integral do certificado CA
+Mantenha `OSM_OPERACAO_AGENDADA=false` e `OSM_ESCRITA_AGENDADA=false` até concluir
+a validação operacional. `OSM_MAX_NOVOS` e `OSM_MAX_METADADOS` mantêm defaults de
+20 e 1000. Aplicação manual exige aplicar marcado; backup deve ser arquivado
+antes da escrita. Não habilite escrita para simplesmente testar configuração.
 
-O certificado deve incluir as linhas BEGIN e END.
+### Alertas
 
-## Variables do GitHub
+Secrets: `ALERTAS_DATABASE_URL` e CA opcional `ALERTAS_DB_CA_PEM`.
+Variáveis: `ALERTAS_BANCO_ESPERADO=litro_de_ouro` e `ALERTAS_AGENDADOS`.
+O workflow mapeia o secret de conexão para DATABASE_URL somente na etapa do
+executor. Instalação e testes anteriores não recebem esses secrets.
 
-- OSM_DB_PORT, opcional; padrão 26841
-- OSM_DB_NAME, opcional; padrão defaultdb
-- OSM_OVERPASS_URLS, opcional
-- OSM_SYNC_APPLY, começar com false
+Run workflow com processar desmarcado é diagnóstico. Com processar marcado,
+processa uma rodada limitada a 100 eventos. O cron é a cada 10 minutos, nos
+minutos 7/17/27/37/47/57, e só processa com ALERTAS_AGENDADOS=true. O agendamento
+do GitHub pode atrasar e não oferece garantia de execução nesse intervalo.
 
-Ativar OSM_SYNC_APPLY=true habilita gravações no cron.
-
-Comece com uma execução manual em prévia e revise seu relatório.
-
-Os relatórios e a resposta da fonte são guardados como artifacts
-por 30 dias. As execuções do workflow não se sobrepõem.
-
-Se houver restrições de rede na Aiven, o executor precisará ter acesso
-ao serviço conforme a política de rede existente.
+Nenhum secret ou variável foi criado por esta atualização de arquivos.
+Configure os campos em Settings → Secrets and variables → Actions; não use
+nomes antigos da Aiven como instrução para estes workflows do TiDB.
 
 ## Testes offline
 
