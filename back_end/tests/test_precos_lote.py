@@ -64,7 +64,7 @@ class Cursor:
         self.lastrowid = None
 
     def __enter__(self):
-     self.falha: str | None = None    
+        return self
 
     def __exit__(self, *_):
         return False

@@ -36,7 +36,9 @@ class Banco:
         if not sql.startswith("SELECT "): raise AssertionError("Escrita inesperada")
         self.sql.append((sql,params))
         self.resultado = self.ofertas if "FROM postos_combustiveis" in sql else self.precos if "FROM registos_preco r " in sql else self.postos
-def close(self):
+    def fetchall(self):
+        return copy.deepcopy(self.resultado)
+    def close(self):
         self.open = False
 
 class CatalogoTests(unittest.TestCase):

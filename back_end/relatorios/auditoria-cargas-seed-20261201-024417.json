@@ -1,0 +1,1640 @@
+{
+  "status": "ok",
+  "modo": "auditoria_sem_gravacao",
+  "capturado_em_utc": "2026-12-01T05:44:20.724799+00:00",
+  "destino": {
+    "banco": "litro_de_ouro",
+    "versao": "8.0.11-TiDB-v8.5.3-serverless",
+    "fuso_sessao": "+00:00"
+  },
+  "fontes": [
+    {
+      "carga": "diesel",
+      "sha256": "9d36ac17c46afa7c0f9d82775f7667b1056380c9ac6f533d723a4a9b102ddce7",
+      "itens": 55
+    },
+    {
+      "carga": "recarga_eletrica",
+      "sha256": "ea1a36aaea5f821cf41fb955be772f40a4fe984a1637fb3ce8e87e4f89a3e82f",
+      "itens": 12
+    }
+  ],
+  "resumo": {
+    "itens_seed": 67,
+    "postos_encontrados": 55,
+    "precos_listados": 16,
+    "precos_compativeis_por_valor": 0,
+    "ofertas_listadas": 9,
+    "vinculos_por_estado": {
+      "id_e_chave_coincidem_atualmente": 55,
+      "sem_correspondencia": 12
+    }
+  },
+  "limites": [
+    "Compatibilidade de ID/valor não comprova origem nem autoriza excluir registros.",
+    "Coincidência atual de ID/chave não descarta sobrescrita anterior; comparar backups.",
+    "Datas do banco são preservadas sem atribuir fuso ausente ao dado legado.",
+    "Hashes identificam os arquivos lidos; não validam dados externos ou tarifas."
+  ],
+  "vinculos": [
+    {
+      "carga": "diesel",
+      "id_seed": 1,
+      "chave_seed": "osm:node:2789543097",
+      "chave_atual_no_id": "osm:node:2789543097",
+      "ids_encontrados_pela_chave": [
+        1
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 2,
+      "chave_seed": "osm:node:2793876544",
+      "chave_atual_no_id": "osm:node:2793876544",
+      "ids_encontrados_pela_chave": [
+        2
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 3,
+      "chave_seed": "osm:node:2793877773",
+      "chave_atual_no_id": "osm:node:2793877773",
+      "ids_encontrados_pela_chave": [
+        3
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 4,
+      "chave_seed": "osm:node:2793879356",
+      "chave_atual_no_id": "osm:node:2793879356",
+      "ids_encontrados_pela_chave": [
+        4
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 5,
+      "chave_seed": "osm:node:2793885200",
+      "chave_atual_no_id": "osm:node:2793885200",
+      "ids_encontrados_pela_chave": [
+        5
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 6,
+      "chave_seed": "osm:node:2797085773",
+      "chave_atual_no_id": "osm:node:2797085773",
+      "ids_encontrados_pela_chave": [
+        6
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 7,
+      "chave_seed": "osm:node:2885375678",
+      "chave_atual_no_id": "osm:node:2885375678",
+      "ids_encontrados_pela_chave": [
+        7
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 8,
+      "chave_seed": "osm:node:2984979186",
+      "chave_atual_no_id": "osm:node:2984979186",
+      "ids_encontrados_pela_chave": [
+        8
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 9,
+      "chave_seed": "osm:node:3167015861",
+      "chave_atual_no_id": "osm:node:3167015861",
+      "ids_encontrados_pela_chave": [
+        9
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 10,
+      "chave_seed": "osm:node:3297525208",
+      "chave_atual_no_id": "osm:node:3297525208",
+      "ids_encontrados_pela_chave": [
+        10
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 11,
+      "chave_seed": "osm:node:4474393295",
+      "chave_atual_no_id": "osm:node:4474393295",
+      "ids_encontrados_pela_chave": [
+        11
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 12,
+      "chave_seed": "osm:node:4738303559",
+      "chave_atual_no_id": "osm:node:4738303559",
+      "ids_encontrados_pela_chave": [
+        12
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 13,
+      "chave_seed": "osm:node:4738303560",
+      "chave_atual_no_id": "osm:node:4738303560",
+      "ids_encontrados_pela_chave": [
+        13
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 14,
+      "chave_seed": "osm:node:4738304370",
+      "chave_atual_no_id": "osm:node:4738304370",
+      "ids_encontrados_pela_chave": [
+        14
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 15,
+      "chave_seed": "osm:node:4738304371",
+      "chave_atual_no_id": "osm:node:4738304371",
+      "ids_encontrados_pela_chave": [
+        15
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 16,
+      "chave_seed": "osm:node:4738306420",
+      "chave_atual_no_id": "osm:node:4738306420",
+      "ids_encontrados_pela_chave": [
+        16
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 17,
+      "chave_seed": "osm:node:4738306421",
+      "chave_atual_no_id": "osm:node:4738306421",
+      "ids_encontrados_pela_chave": [
+        17
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 18,
+      "chave_seed": "osm:node:5812661112",
+      "chave_atual_no_id": "osm:node:5812661112",
+      "ids_encontrados_pela_chave": [
+        18
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 19,
+      "chave_seed": "osm:node:5940709085",
+      "chave_atual_no_id": "osm:node:5940709085",
+      "ids_encontrados_pela_chave": [
+        19
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 20,
+      "chave_seed": "osm:node:6213466885",
+      "chave_atual_no_id": "osm:node:6213466885",
+      "ids_encontrados_pela_chave": [
+        20
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 21,
+      "chave_seed": "osm:node:6257072263",
+      "chave_atual_no_id": "osm:node:6257072263",
+      "ids_encontrados_pela_chave": [
+        21
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 22,
+      "chave_seed": "osm:node:7275728776",
+      "chave_atual_no_id": "osm:node:7275728776",
+      "ids_encontrados_pela_chave": [
+        22
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 23,
+      "chave_seed": "osm:node:7277909522",
+      "chave_atual_no_id": "osm:node:7277909522",
+      "ids_encontrados_pela_chave": [
+        23
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 24,
+      "chave_seed": "osm:node:7332586513",
+      "chave_atual_no_id": "osm:node:7332586513",
+      "ids_encontrados_pela_chave": [
+        24
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 25,
+      "chave_seed": "osm:way:216815061",
+      "chave_atual_no_id": "osm:way:216815061",
+      "ids_encontrados_pela_chave": [
+        25
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 26,
+      "chave_seed": "osm:way:239198923",
+      "chave_atual_no_id": "osm:way:239198923",
+      "ids_encontrados_pela_chave": [
+        26
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 27,
+      "chave_seed": "osm:way:257826399",
+      "chave_atual_no_id": "osm:way:257826399",
+      "ids_encontrados_pela_chave": [
+        27
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 28,
+      "chave_seed": "osm:way:257934594",
+      "chave_atual_no_id": "osm:way:257934594",
+      "ids_encontrados_pela_chave": [
+        28
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 29,
+      "chave_seed": "osm:way:258128915",
+      "chave_atual_no_id": "osm:way:258128915",
+      "ids_encontrados_pela_chave": [
+        29
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 30,
+      "chave_seed": "osm:way:260524927",
+      "chave_atual_no_id": "osm:way:260524927",
+      "ids_encontrados_pela_chave": [
+        30
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 31,
+      "chave_seed": "osm:way:262150714",
+      "chave_atual_no_id": "osm:way:262150714",
+      "ids_encontrados_pela_chave": [
+        31
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 32,
+      "chave_seed": "osm:way:262296597",
+      "chave_atual_no_id": "osm:way:262296597",
+      "ids_encontrados_pela_chave": [
+        32
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 33,
+      "chave_seed": "osm:way:262487713",
+      "chave_atual_no_id": "osm:way:262487713",
+      "ids_encontrados_pela_chave": [
+        33
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 34,
+      "chave_seed": "osm:way:265700174",
+      "chave_atual_no_id": "osm:way:265700174",
+      "ids_encontrados_pela_chave": [
+        34
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 35,
+      "chave_seed": "osm:way:331465990",
+      "chave_atual_no_id": "osm:way:331465990",
+      "ids_encontrados_pela_chave": [
+        35
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 36,
+      "chave_seed": "osm:way:341080883",
+      "chave_atual_no_id": "osm:way:341080883",
+      "ids_encontrados_pela_chave": [
+        36
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 37,
+      "chave_seed": "osm:way:343276515",
+      "chave_atual_no_id": "osm:way:343276515",
+      "ids_encontrados_pela_chave": [
+        37
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 38,
+      "chave_seed": "osm:way:488276864",
+      "chave_atual_no_id": "osm:way:488276864",
+      "ids_encontrados_pela_chave": [
+        38
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 39,
+      "chave_seed": "osm:way:488276866",
+      "chave_atual_no_id": "osm:way:488276866",
+      "ids_encontrados_pela_chave": [
+        39
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 40,
+      "chave_seed": "osm:way:719116280",
+      "chave_atual_no_id": "osm:way:719116280",
+      "ids_encontrados_pela_chave": [
+        40
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 41,
+      "chave_seed": "osm:way:749962464",
+      "chave_atual_no_id": "osm:way:749962464",
+      "ids_encontrados_pela_chave": [
+        41
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 42,
+      "chave_seed": "osm:way:749962467",
+      "chave_atual_no_id": "osm:way:749962467",
+      "ids_encontrados_pela_chave": [
+        42
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 43,
+      "chave_seed": "osm:way:749962470",
+      "chave_atual_no_id": "osm:way:749962470",
+      "ids_encontrados_pela_chave": [
+        43
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 44,
+      "chave_seed": "osm:way:749962472",
+      "chave_atual_no_id": "osm:way:749962472",
+      "ids_encontrados_pela_chave": [
+        44
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 45,
+      "chave_seed": "osm:way:749962484",
+      "chave_atual_no_id": "osm:way:749962484",
+      "ids_encontrados_pela_chave": [
+        45
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 46,
+      "chave_seed": "osm:way:749962485",
+      "chave_atual_no_id": "osm:way:749962485",
+      "ids_encontrados_pela_chave": [
+        46
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 47,
+      "chave_seed": "osm:way:749962486",
+      "chave_atual_no_id": "osm:way:749962486",
+      "ids_encontrados_pela_chave": [
+        47
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 48,
+      "chave_seed": "osm:way:922769357",
+      "chave_atual_no_id": "osm:way:922769357",
+      "ids_encontrados_pela_chave": [
+        48
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 49,
+      "chave_seed": "osm:way:1278659952",
+      "chave_atual_no_id": "osm:way:1278659952",
+      "ids_encontrados_pela_chave": [
+        49
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 50,
+      "chave_seed": "osm:way:1278659959",
+      "chave_atual_no_id": "osm:way:1278659959",
+      "ids_encontrados_pela_chave": [
+        50
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 51,
+      "chave_seed": "osm:way:1278659960",
+      "chave_atual_no_id": "osm:way:1278659960",
+      "ids_encontrados_pela_chave": [
+        51
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 52,
+      "chave_seed": "osm:way:1278967014",
+      "chave_atual_no_id": "osm:way:1278967014",
+      "ids_encontrados_pela_chave": [
+        52
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 53,
+      "chave_seed": "osm:way:1315416698",
+      "chave_atual_no_id": "osm:way:1315416698",
+      "ids_encontrados_pela_chave": [
+        53
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 54,
+      "chave_seed": "osm:way:1339078293",
+      "chave_atual_no_id": "osm:way:1339078293",
+      "ids_encontrados_pela_chave": [
+        54
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "diesel",
+      "id_seed": 55,
+      "chave_seed": "osm:way:1421070338",
+      "chave_atual_no_id": "osm:way:1421070338",
+      "ids_encontrados_pela_chave": [
+        55
+      ],
+      "estado": "id_e_chave_coincidem_atualmente"
+    },
+    {
+      "carga": "recarga_eletrica",
+      "id_seed": 56,
+      "chave_seed": "manual:eletroposto:joy_energy_manaira",
+      "chave_atual_no_id": null,
+      "ids_encontrados_pela_chave": [],
+      "estado": "sem_correspondencia"
+    },
+    {
+      "carga": "recarga_eletrica",
+      "id_seed": 57,
+      "chave_seed": "manual:eletroposto:lb_cargasolar_cabo_branco",
+      "chave_atual_no_id": null,
+      "ids_encontrados_pela_chave": [],
+      "estado": "sem_correspondencia"
+    },
+    {
+      "carga": "recarga_eletrica",
+      "id_seed": 58,
+      "chave_seed": "manual:eletroposto:zon_charge_costa_e_silva",
+      "chave_atual_no_id": null,
+      "ids_encontrados_pela_chave": [],
+      "estado": "sem_correspondencia"
+    },
+    {
+      "carga": "recarga_eletrica",
+      "id_seed": 59,
+      "chave_seed": "manual:eletroposto:posto_pichilau_corredor_verde",
+      "chave_atual_no_id": null,
+      "ids_encontrados_pela_chave": [],
+      "estado": "sem_correspondencia"
+    },
+    {
+      "carga": "recarga_eletrica",
+      "id_seed": 60,
+      "chave_seed": "manual:eletroposto:br101_mario_covas_315",
+      "chave_atual_no_id": null,
+      "ids_encontrados_pela_chave": [],
+      "estado": "sem_correspondencia"
+    },
+    {
+      "carga": "recarga_eletrica",
+      "id_seed": 61,
+      "chave_seed": "manual:eletroposto:vapt_bairro_dos_estados",
+      "chave_atual_no_id": null,
+      "ids_encontrados_pela_chave": [],
+      "estado": "sem_correspondencia"
+    },
+    {
+      "carga": "recarga_eletrica",
+      "id_seed": 62,
+      "chave_seed": "manual:eletroposto:camilo_de_holanda_centro",
+      "chave_atual_no_id": null,
+      "ids_encontrados_pela_chave": [],
+      "estado": "sem_correspondencia"
+    },
+    {
+      "carga": "recarga_eletrica",
+      "id_seed": 63,
+      "chave_seed": "manual:eletroposto:sinapse_solar_cuia",
+      "chave_atual_no_id": null,
+      "ids_encontrados_pela_chave": [],
+      "estado": "sem_correspondencia"
+    },
+    {
+      "carga": "recarga_eletrica",
+      "id_seed": 64,
+      "chave_seed": "manual:eletroposto:pg_prime_epitacio_pessoa",
+      "chave_atual_no_id": null,
+      "ids_encontrados_pela_chave": [],
+      "estado": "sem_correspondencia"
+    },
+    {
+      "carga": "recarga_eletrica",
+      "id_seed": 65,
+      "chave_seed": "manual:eletroposto:tupi_br230_cristo",
+      "chave_atual_no_id": null,
+      "ids_encontrados_pela_chave": [],
+      "estado": "sem_correspondencia"
+    },
+    {
+      "carga": "recarga_eletrica",
+      "id_seed": 66,
+      "chave_seed": "manual:eletroposto:mangabeira_shopping",
+      "chave_atual_no_id": null,
+      "ids_encontrados_pela_chave": [],
+      "estado": "sem_correspondencia"
+    },
+    {
+      "carga": "recarga_eletrica",
+      "id_seed": 67,
+      "chave_seed": "manual:eletroposto:manaira_shopping",
+      "chave_atual_no_id": null,
+      "ids_encontrados_pela_chave": [],
+      "estado": "sem_correspondencia"
+    }
+  ],
+  "postos": [
+    {
+      "id": 1,
+      "mapbox_id": "osm:node:2789543097",
+      "nome": "Posto Santa Júlia",
+      "tipo_posto": "Convencional",
+      "endereco": "Avenida Presidente Epitácio Pessoa",
+      "bairro": "",
+      "cidade": "João Pessoa",
+      "uf": "",
+      "latitude": "-7.11995670",
+      "longitude": "-34.86216140",
+      "marca": null
+    },
+    {
+      "id": 2,
+      "mapbox_id": "osm:node:2793876544",
+      "nome": "BR",
+      "tipo_posto": "Convencional",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.15943540",
+      "longitude": "-34.83817500",
+      "marca": "Petrobras"
+    },
+    {
+      "id": 3,
+      "mapbox_id": "osm:node:2793877773",
+      "nome": "Posto BR",
+      "tipo_posto": "Convencional",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.15817140",
+      "longitude": "-34.83860780",
+      "marca": null
+    },
+    {
+      "id": 4,
+      "mapbox_id": "osm:node:2793879356",
+      "nome": "Posto Shell",
+      "tipo_posto": "Convencional",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.15527570",
+      "longitude": "-34.83841420",
+      "marca": null
+    },
+    {
+      "id": 5,
+      "mapbox_id": "osm:node:2793885200",
+      "nome": "Posto ello",
+      "tipo_posto": "Convencional",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.14797510",
+      "longitude": "-34.84485240",
+      "marca": null
+    },
+    {
+      "id": 6,
+      "mapbox_id": "osm:node:2797085773",
+      "nome": "Posto Expressão - Torre",
+      "tipo_posto": "Convencional",
+      "endereco": "Avenida Duarte da Silveira",
+      "bairro": "",
+      "cidade": "João Pessoa",
+      "uf": "",
+      "latitude": "-7.12377630",
+      "longitude": "-34.86959940",
+      "marca": null
+    },
+    {
+      "id": 7,
+      "mapbox_id": "osm:node:2885375678",
+      "nome": "BR",
+      "tipo_posto": "Convencional",
+      "endereco": "Avenida Ministro José Américo de Almeida",
+      "bairro": "",
+      "cidade": "João Pessoa",
+      "uf": "",
+      "latitude": "-7.12775780",
+      "longitude": "-34.86147960",
+      "marca": "Petrobras"
+    },
+    {
+      "id": 8,
+      "mapbox_id": "osm:node:2984979186",
+      "nome": "Shell",
+      "tipo_posto": "Convencional",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.16614900",
+      "longitude": "-34.88800210",
+      "marca": "Shell"
+    },
+    {
+      "id": 9,
+      "mapbox_id": "osm:node:3167015861",
+      "nome": "Texaco",
+      "tipo_posto": "Convencional",
+      "endereco": "Rua Coronel Augusto Fernandes Maia",
+      "bairro": "",
+      "cidade": "João Pessoa",
+      "uf": "",
+      "latitude": "-7.16695010",
+      "longitude": "-34.85982800",
+      "marca": "Texaco"
+    },
+    {
+      "id": 10,
+      "mapbox_id": "osm:node:3297525208",
+      "nome": "Litoral Sul",
+      "tipo_posto": "Convencional",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.21932480",
+      "longitude": "-34.83515080",
+      "marca": null
+    },
+    {
+      "id": 11,
+      "mapbox_id": "osm:node:4474393295",
+      "nome": "BR",
+      "tipo_posto": "Convencional",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.16822960",
+      "longitude": "-34.85346820",
+      "marca": "Petrobras"
+    },
+    {
+      "id": 12,
+      "mapbox_id": "osm:node:4738303559",
+      "nome": "Posto Cruzeiro do Sul",
+      "tipo_posto": "Convencional",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.21394270",
+      "longitude": "-34.84042060",
+      "marca": null
+    },
+    {
+      "id": 13,
+      "mapbox_id": "osm:node:4738303560",
+      "nome": "Posto Opção",
+      "tipo_posto": "Convencional",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.16912970",
+      "longitude": "-34.83845180",
+      "marca": null
+    },
+    {
+      "id": 14,
+      "mapbox_id": "osm:node:4738304370",
+      "nome": "Posto Extra Petróleo",
+      "tipo_posto": "Convencional",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.17431700",
+      "longitude": "-34.84416770",
+      "marca": null
+    },
+    {
+      "id": 15,
+      "mapbox_id": "osm:node:4738304371",
+      "nome": "Posto BSB Mangabeira",
+      "tipo_posto": "Convencional",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.17779720",
+      "longitude": "-34.84089800",
+      "marca": null
+    },
+    {
+      "id": 16,
+      "mapbox_id": "osm:node:4738306420",
+      "nome": "Auto Posto Mangabeira",
+      "tipo_posto": "Convencional",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.18154420",
+      "longitude": "-34.84322080",
+      "marca": "Petrobras"
+    },
+    {
+      "id": 17,
+      "mapbox_id": "osm:node:4738306421",
+      "nome": "Posto Cowboy",
+      "tipo_posto": "Convencional",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.20619920",
+      "longitude": "-34.84650650",
+      "marca": null
+    },
+    {
+      "id": 18,
+      "mapbox_id": "osm:node:5812661112",
+      "nome": "Maxi Posto",
+      "tipo_posto": "Convencional",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.16340760",
+      "longitude": "-34.90105120",
+      "marca": null
+    },
+    {
+      "id": 19,
+      "mapbox_id": "osm:node:5940709085",
+      "nome": "Posto Três Lagoas",
+      "tipo_posto": "Convencional",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.16779770",
+      "longitude": "-34.89651950",
+      "marca": null
+    },
+    {
+      "id": 20,
+      "mapbox_id": "osm:node:6213466885",
+      "nome": "Posto 99",
+      "tipo_posto": "Convencional",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.11931230",
+      "longitude": "-34.83724780",
+      "marca": null
+    },
+    {
+      "id": 21,
+      "mapbox_id": "osm:node:6257072263",
+      "nome": "Ale",
+      "tipo_posto": "Convencional",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.11961480",
+      "longitude": "-34.82646850",
+      "marca": "Ale"
+    },
+    {
+      "id": 22,
+      "mapbox_id": "osm:node:7275728776",
+      "nome": "Auto Posto Geisel",
+      "tipo_posto": "Convencional",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.17903200",
+      "longitude": "-34.87389380",
+      "marca": null
+    },
+    {
+      "id": 23,
+      "mapbox_id": "osm:node:7277909522",
+      "nome": "Posto Estrela - Dislub",
+      "tipo_posto": "Convencional",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.17373380",
+      "longitude": "-34.87421300",
+      "marca": null
+    },
+    {
+      "id": 24,
+      "mapbox_id": "osm:node:7332586513",
+      "nome": "Auto Posto Ipiranga",
+      "tipo_posto": "Convencional",
+      "endereco": "R. Bacharel Irenaldo de Albuquerque Chaves, 30",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.08445940",
+      "longitude": "-34.84586480",
+      "marca": null
+    },
+    {
+      "id": 25,
+      "mapbox_id": "osm:way:216815061",
+      "nome": "Posto Pichilau",
+      "tipo_posto": "Convencional",
+      "endereco": "Avenida Presidente Epitácio Pessoa",
+      "bairro": "",
+      "cidade": "João Pessoa",
+      "uf": "",
+      "latitude": "-7.11931600",
+      "longitude": "-34.84224510",
+      "marca": null
+    },
+    {
+      "id": 26,
+      "mapbox_id": "osm:way:239198923",
+      "nome": "Posto Opção Santinha",
+      "tipo_posto": "Convencional",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.13169980",
+      "longitude": "-34.86110990",
+      "marca": null
+    },
+    {
+      "id": 27,
+      "mapbox_id": "osm:way:257826399",
+      "nome": "Posto Opção",
+      "tipo_posto": "Convencional",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.15045450",
+      "longitude": "-34.85198820",
+      "marca": null
+    },
+    {
+      "id": 28,
+      "mapbox_id": "osm:way:257934594",
+      "nome": "Posto Expressão",
+      "tipo_posto": "Convencional",
+      "endereco": "Avenida Presidente Afonso Pena",
+      "bairro": "",
+      "cidade": "João Pessoa",
+      "uf": "",
+      "latitude": "-7.06994650",
+      "longitude": "-34.83624010",
+      "marca": null
+    },
+    {
+      "id": 29,
+      "mapbox_id": "osm:way:258128915",
+      "nome": "Posto Kennedy",
+      "tipo_posto": "Convencional",
+      "endereco": "Avenida Presidente Afonso Pena",
+      "bairro": "",
+      "cidade": "João Pessoa",
+      "uf": "",
+      "latitude": "-7.06773530",
+      "longitude": "-34.83875600",
+      "marca": "Esso"
+    },
+    {
+      "id": 30,
+      "mapbox_id": "osm:way:260524927",
+      "nome": "Posto Opção - Torre",
+      "tipo_posto": "Convencional",
+      "endereco": "Avenida Rui Barbosa",
+      "bairro": "",
+      "cidade": "João Pessoa",
+      "uf": "",
+      "latitude": "-7.12407750",
+      "longitude": "-34.85916380",
+      "marca": null
+    },
+    {
+      "id": 31,
+      "mapbox_id": "osm:way:262150714",
+      "nome": "BR",
+      "tipo_posto": "Convencional",
+      "endereco": "Rua Américo Falcão",
+      "bairro": "",
+      "cidade": "João Pessoa",
+      "uf": "",
+      "latitude": "-7.12643620",
+      "longitude": "-34.87888530",
+      "marca": "Petrobras"
+    },
+    {
+      "id": 32,
+      "mapbox_id": "osm:way:262296597",
+      "nome": "Shell",
+      "tipo_posto": "Convencional",
+      "endereco": "Avenida Messias Oliveira Guimarães",
+      "bairro": "",
+      "cidade": "João Pessoa",
+      "uf": "",
+      "latitude": "-7.16003790",
+      "longitude": "-34.81919090",
+      "marca": "Shell"
+    },
+    {
+      "id": 33,
+      "mapbox_id": "osm:way:262487713",
+      "nome": "Posto Quadramares",
+      "tipo_posto": "Convencional",
+      "endereco": "Avenida Governador Flávio Ribeiro Coutinho",
+      "bairro": "",
+      "cidade": "João Pessoa",
+      "uf": "",
+      "latitude": "-7.09764690",
+      "longitude": "-34.83864360",
+      "marca": null
+    },
+    {
+      "id": 34,
+      "mapbox_id": "osm:way:265700174",
+      "nome": "Posto Luiz XI",
+      "tipo_posto": "Convencional",
+      "endereco": "Avenida Senador Ruy Carneiro",
+      "bairro": "",
+      "cidade": "João Pessoa",
+      "uf": "",
+      "latitude": "-7.11376490",
+      "longitude": "-34.83180410",
+      "marca": null
+    },
+    {
+      "id": 35,
+      "mapbox_id": "osm:way:331465990",
+      "nome": "Posto Opção",
+      "tipo_posto": "Convencional",
+      "endereco": "Avenida Monteiro da Franca",
+      "bairro": "Manaira",
+      "cidade": "João Pessoa",
+      "uf": "",
+      "latitude": "-7.10249310",
+      "longitude": "-34.83731660",
+      "marca": "Ipiranga"
+    },
+    {
+      "id": 36,
+      "mapbox_id": "osm:way:341080883",
+      "nome": "Posto Expressão - Tambaú",
+      "tipo_posto": "Convencional",
+      "endereco": "Avenida Senador Ruy Carneiro",
+      "bairro": "Tambaú",
+      "cidade": "João Pessoa",
+      "uf": "",
+      "latitude": "-7.11268540",
+      "longitude": "-34.82880780",
+      "marca": null
+    },
+    {
+      "id": 37,
+      "mapbox_id": "osm:way:343276515",
+      "nome": "Posto Extra",
+      "tipo_posto": "Convencional",
+      "endereco": "Avenida Amazonas",
+      "bairro": "Bairro dos Estados",
+      "cidade": "João Pessoa",
+      "uf": "",
+      "latitude": "-7.11845620",
+      "longitude": "-34.85925220",
+      "marca": null
+    },
+    {
+      "id": 38,
+      "mapbox_id": "osm:way:488276864",
+      "nome": "Shell",
+      "tipo_posto": "Convencional",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.16452620",
+      "longitude": "-34.85122980",
+      "marca": "Shell"
+    },
+    {
+      "id": 39,
+      "mapbox_id": "osm:way:488276866",
+      "nome": "Shell",
+      "tipo_posto": "Convencional",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.16484870",
+      "longitude": "-34.84968230",
+      "marca": "Shell"
+    },
+    {
+      "id": 40,
+      "mapbox_id": "osm:way:719116280",
+      "nome": "Posto JR",
+      "tipo_posto": "Convencional",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.10725240",
+      "longitude": "-34.82866880",
+      "marca": null
+    },
+    {
+      "id": 41,
+      "mapbox_id": "osm:way:749962464",
+      "nome": "Posto Santa Ana",
+      "tipo_posto": "Convencional",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.15217530",
+      "longitude": "-34.87489210",
+      "marca": "Shell"
+    },
+    {
+      "id": 42,
+      "mapbox_id": "osm:way:749962467",
+      "nome": "Posto Tanque Cheio",
+      "tipo_posto": "Convencional",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.15545170",
+      "longitude": "-34.87270240",
+      "marca": "Petrobras"
+    },
+    {
+      "id": 43,
+      "mapbox_id": "osm:way:749962470",
+      "nome": "Posto Petrogás",
+      "tipo_posto": "Convencional",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.16077500",
+      "longitude": "-34.87059550",
+      "marca": null
+    },
+    {
+      "id": 44,
+      "mapbox_id": "osm:way:749962472",
+      "nome": "Posto Opção Cristo",
+      "tipo_posto": "Convencional",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.16512790",
+      "longitude": "-34.86728130",
+      "marca": "Ipiranga"
+    },
+    {
+      "id": 45,
+      "mapbox_id": "osm:way:749962484",
+      "nome": "Auto Posto Cristo de Combustíveis",
+      "tipo_posto": "Convencional",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.15305030",
+      "longitude": "-34.87602710",
+      "marca": "Ipiranga"
+    },
+    {
+      "id": 46,
+      "mapbox_id": "osm:way:749962485",
+      "nome": "Posto Cristo Redentor",
+      "tipo_posto": "Convencional",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.14820760",
+      "longitude": "-34.87395250",
+      "marca": "Petrobras"
+    },
+    {
+      "id": 47,
+      "mapbox_id": "osm:way:749962486",
+      "nome": "Posto São Luiz",
+      "tipo_posto": "Convencional",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.14629960",
+      "longitude": "-34.87388710",
+      "marca": "Ipiranga"
+    },
+    {
+      "id": 48,
+      "mapbox_id": "osm:way:922769357",
+      "nome": "Psoto Colinas do Sul",
+      "tipo_posto": "Convencional",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.19560250",
+      "longitude": "-34.88439350",
+      "marca": "Petrobras"
+    },
+    {
+      "id": 49,
+      "mapbox_id": "osm:way:1278659952",
+      "nome": "Posto Santa Catarina",
+      "tipo_posto": "Convencional",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.11473260",
+      "longitude": "-34.86125870",
+      "marca": null
+    },
+    {
+      "id": 50,
+      "mapbox_id": "osm:way:1278659959",
+      "nome": "Auto Posto Independência",
+      "tipo_posto": "Convencional",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.11861620",
+      "longitude": "-34.86977870",
+      "marca": null
+    },
+    {
+      "id": 51,
+      "mapbox_id": "osm:way:1278659960",
+      "nome": "Posto Shell",
+      "tipo_posto": "Convencional",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.11944920",
+      "longitude": "-34.86728640",
+      "marca": "Shell"
+    },
+    {
+      "id": 52,
+      "mapbox_id": "osm:way:1278967014",
+      "nome": "Posto Petrobras",
+      "tipo_posto": "Convencional",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.11696810",
+      "longitude": "-34.87459380",
+      "marca": "Petrobras"
+    },
+    {
+      "id": 53,
+      "mapbox_id": "osm:way:1315416698",
+      "nome": "BR",
+      "tipo_posto": "Convencional",
+      "endereco": "Perimetral Sul",
+      "bairro": "residencial vida nova 3",
+      "cidade": "João Pessoa",
+      "uf": "",
+      "latitude": "-7.20805620",
+      "longitude": "-34.84794950",
+      "marca": "Petrobras"
+    },
+    {
+      "id": 54,
+      "mapbox_id": "osm:way:1339078293",
+      "nome": "Posto Opção Altiplano",
+      "tipo_posto": "Convencional",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.14255250",
+      "longitude": "-34.82510780",
+      "marca": "Ipiranga"
+    },
+    {
+      "id": 55,
+      "mapbox_id": "osm:way:1421070338",
+      "nome": "Posto São Luiz VI",
+      "tipo_posto": "Convencional",
+      "endereco": "",
+      "bairro": "",
+      "cidade": "",
+      "uf": "",
+      "latitude": "-7.11041370",
+      "longitude": "-34.85597670",
+      "marca": null
+    }
+  ],
+  "precos": [
+    {
+      "id": 90001,
+      "posto_id": 1,
+      "usuario_id": 30001,
+      "tipo_combustivel": "Gasolina Comum",
+      "preco": "6.27",
+      "data_registro": "2026-11-24T01:16:47",
+      "confianca_score": 0,
+      "referencias_compativeis_por_valor": []
+    },
+    {
+      "id": 120001,
+      "posto_id": 47,
+      "usuario_id": 30001,
+      "tipo_combustivel": "Gasolina Comum",
+      "preco": "6.29",
+      "data_registro": "2026-11-27T09:58:34",
+      "confianca_score": 1,
+      "referencias_compativeis_por_valor": []
+    },
+    {
+      "id": 150001,
+      "posto_id": 55,
+      "usuario_id": 30001,
+      "tipo_combustivel": "Gasolina Comum",
+      "preco": "6.21",
+      "data_registro": "2026-11-27T17:18:25",
+      "confianca_score": 1,
+      "referencias_compativeis_por_valor": []
+    },
+    {
+      "id": 150002,
+      "posto_id": 55,
+      "usuario_id": 30001,
+      "tipo_combustivel": "Gasolina Aditivada",
+      "preco": "6.55",
+      "data_registro": "2026-11-27T17:18:25",
+      "confianca_score": 1,
+      "referencias_compativeis_por_valor": []
+    },
+    {
+      "id": 150003,
+      "posto_id": 55,
+      "usuario_id": 30001,
+      "tipo_combustivel": "Etanol",
+      "preco": "4.40",
+      "data_registro": "2026-11-27T17:18:25",
+      "confianca_score": 1,
+      "referencias_compativeis_por_valor": []
+    },
+    {
+      "id": 150004,
+      "posto_id": 55,
+      "usuario_id": 30001,
+      "tipo_combustivel": "Diesel",
+      "preco": "6.90",
+      "data_registro": "2026-11-27T17:18:26",
+      "confianca_score": 1,
+      "referencias_compativeis_por_valor": []
+    },
+    {
+      "id": 150005,
+      "posto_id": 31,
+      "usuario_id": 30001,
+      "tipo_combustivel": "Diesel",
+      "preco": "6.90",
+      "data_registro": "2026-11-27T17:20:39",
+      "confianca_score": 1,
+      "referencias_compativeis_por_valor": []
+    },
+    {
+      "id": 150006,
+      "posto_id": 10,
+      "usuario_id": 30001,
+      "tipo_combustivel": "Gasolina Comum",
+      "preco": "6.25",
+      "data_registro": "2026-11-27T17:22:26",
+      "confianca_score": 1,
+      "referencias_compativeis_por_valor": []
+    },
+    {
+      "id": 150007,
+      "posto_id": 1,
+      "usuario_id": 30001,
+      "tipo_combustivel": "Etanol",
+      "preco": "4.32",
+      "data_registro": "2026-11-27T17:57:09",
+      "confianca_score": 1,
+      "referencias_compativeis_por_valor": []
+    },
+    {
+      "id": 150008,
+      "posto_id": 46,
+      "usuario_id": 30001,
+      "tipo_combustivel": "Gasolina Comum",
+      "preco": "6.25",
+      "data_registro": "2026-11-27T18:00:49",
+      "confianca_score": 1,
+      "referencias_compativeis_por_valor": []
+    },
+    {
+      "id": 180001,
+      "posto_id": 49,
+      "usuario_id": 30001,
+      "tipo_combustivel": "Gasolina Comum",
+      "preco": "6.25",
+      "data_registro": "2026-11-27T20:03:56",
+      "confianca_score": 1,
+      "referencias_compativeis_por_valor": []
+    },
+    {
+      "id": 180002,
+      "posto_id": 49,
+      "usuario_id": 30001,
+      "tipo_combustivel": "Gasolina Aditivada",
+      "preco": "6.50",
+      "data_registro": "2026-11-27T20:03:57",
+      "confianca_score": 1,
+      "referencias_compativeis_por_valor": []
+    },
+    {
+      "id": 180003,
+      "posto_id": 49,
+      "usuario_id": 30001,
+      "tipo_combustivel": "Etanol",
+      "preco": "4.22",
+      "data_registro": "2026-11-27T20:03:57",
+      "confianca_score": 1,
+      "referencias_compativeis_por_valor": []
+    },
+    {
+      "id": 180004,
+      "posto_id": 49,
+      "usuario_id": 30001,
+      "tipo_combustivel": "Diesel",
+      "preco": "6.96",
+      "data_registro": "2026-11-27T20:03:57",
+      "confianca_score": 1,
+      "referencias_compativeis_por_valor": []
+    },
+    {
+      "id": 210001,
+      "posto_id": 31,
+      "usuario_id": 30001,
+      "tipo_combustivel": "Diesel",
+      "preco": "7.00",
+      "data_registro": "2026-12-01T01:16:50",
+      "confianca_score": 1,
+      "referencias_compativeis_por_valor": []
+    },
+    {
+      "id": 240001,
+      "posto_id": 1,
+      "usuario_id": 30001,
+      "tipo_combustivel": "Gasolina Comum",
+      "preco": "6.24",
+      "data_registro": "2026-12-01T02:09:00",
+      "confianca_score": 1,
+      "referencias_compativeis_por_valor": []
+    }
+  ],
+  "ofertas": [
+    {
+      "posto_id": 31,
+      "combustivel_codigo": "diesel",
+      "disponivel_osm": null,
+      "disponivel_manual": 1,
+      "manual_atualizado_por": null,
+      "manual_atualizado_em": "2026-11-22T14:08:27"
+    },
+    {
+      "posto_id": 31,
+      "combustivel_codigo": "etanol",
+      "disponivel_osm": null,
+      "disponivel_manual": 1,
+      "manual_atualizado_por": null,
+      "manual_atualizado_em": "2026-11-22T14:09:44"
+    },
+    {
+      "posto_id": 31,
+      "combustivel_codigo": "gasolina_comum",
+      "disponivel_osm": null,
+      "disponivel_manual": 1,
+      "manual_atualizado_por": null,
+      "manual_atualizado_em": "2026-11-22T14:08:15"
+    },
+    {
+      "posto_id": 35,
+      "combustivel_codigo": "etanol",
+      "disponivel_osm": 1,
+      "disponivel_manual": null,
+      "manual_atualizado_por": null,
+      "manual_atualizado_em": null
+    },
+    {
+      "posto_id": 37,
+      "combustivel_codigo": "gasolina_comum",
+      "disponivel_osm": null,
+      "disponivel_manual": 1,
+      "manual_atualizado_por": null,
+      "manual_atualizado_em": "2026-11-18T13:22:51"
+    },
+    {
+      "posto_id": 53,
+      "combustivel_codigo": "diesel",
+      "disponivel_osm": 1,
+      "disponivel_manual": null,
+      "manual_atualizado_por": null,
+      "manual_atualizado_em": null
+    },
+    {
+      "posto_id": 53,
+      "combustivel_codigo": "etanol",
+      "disponivel_osm": 1,
+      "disponivel_manual": null,
+      "manual_atualizado_por": null,
+      "manual_atualizado_em": null
+    },
+    {
+      "posto_id": 54,
+      "combustivel_codigo": "diesel",
+      "disponivel_osm": 1,
+      "disponivel_manual": null,
+      "manual_atualizado_por": null,
+      "manual_atualizado_em": null
+    },
+    {
+      "posto_id": 54,
+      "combustivel_codigo": "etanol",
+      "disponivel_osm": 1,
+      "disponivel_manual": null,
+      "manual_atualizado_por": null,
+      "manual_atualizado_em": null
+    }
+  ]
+}
