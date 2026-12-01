@@ -88,7 +88,7 @@ jobs:
           python -B -m unittest discover -s tests -p 'test_prever_osm_github.py'
 
       - name: Baixar a mesma fonte validada
-        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with:
           name: ${{ needs.fonte.outputs.artefato_fonte }}
           path: ${{ runner.temp }}/osm-fonte-validada
@@ -153,7 +153,7 @@ jobs:
       - name: Arquivar backup antes da escrita
         if: env.OSM_APLICAR == 'true'
         id: backup
-        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: osm-backup-${{ github.run_id }}-${{ github.run_attempt }}
           path: back_end/relatorios/osm-operacao/preparar/backup_catalogo.json
@@ -196,7 +196,7 @@ jobs:
 
       - name: Guardar relatorios e revisao
         if: always()
-        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: osm-operacao-${{ github.run_id }}-${{ github.run_attempt }}
           path: |

@@ -39,7 +39,7 @@ HTTP abaixo permanecem para execução fora deste ambiente.
   efetivamente usados pelos workflows atuais no TiDB.
 
 As quatro actions foram fixadas em commits oficiais verificados via GitHub:
-checkout v6, setup-python v6, upload-artifact v5 e download-artifact v5.
+checkout v6, setup-python v6, upload-artifact v6 e download-artifact v7.
 Workflows manuais de diagnóstico HTTP antigos foram preservados.
 
 Validação local: 164 testes em 12 suítes, todos aprovados; actionlint 1.7.12
