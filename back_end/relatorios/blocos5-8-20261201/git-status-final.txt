@@ -1,0 +1,7 @@
+ M back_end/AUTOMACAO_OSM.md
+ M docs/RELATORIO_RECEBIDO_2026-11-13.md
+ M front_end/README.md
+?? back_end/relatorios/blocos5-8-20261201/git-status-final.txt
+?? back_end/relatorios/blocos5-8-20261201/resultado-final.json
+?? docs/REQUISITOS_E_TESTES_2026-12-01.md
+?? docs/VALIDACAO_BLOCOS_5_A_8_2026-12-01.md

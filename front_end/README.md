@@ -1,56 +1,41 @@
-# Welcome to your Expo app 👋
+# Litro de Ouro — frontend web
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+O produto validado é o site acessado pelo navegador, inclusive no celular.
+O projeto usa Expo/React Native Web; esta entrega não é teste de aplicativo instalado.
 
-## Get started
+Em `C:\litro_de_ouro\front_end`, com as dependências do lock instaladas:
 
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```powershell
+node --test tests/*.test.cjs
+npx tsc --noEmit
+npm run lint
+npm run vercel-build
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Desenvolvimento local: `npm run web -- --localhost --port 18766`.
+EXPO_PUBLIC_API_URL deve apontar para a API pretendida. HTTP só é aceito em
+**desenvolvimento**; export de produção exige HTTPS, sem credenciais ou query.
+Sucesso do export não comprova configuração válida em runtime. Não colocar
+segredos em EXPO_PUBLIC_, que entra no JavaScript público.
 
-### Other setup steps
+Na validação de 01/12/2026, API HTTP local impediu inicialização do export no
+navegador. A proteção foi preservada. A inspeção usou desenvolvimento e API
+fictícia de loopback, sem editar `.env`:
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```powershell
+# Terminal separado: sem banco, escritas recusadas.
+C:\litro_de_ouro\back_end\venv\Scripts\python.exe C:\litro_de_ouro\back_end\tests\servidor_interface_local.py
 
-## Learn more
+# Apenas neste processo de desenvolvimento:
+$env:EXPO_PUBLIC_API_URL='http://127.0.0.1:18765'
+npm run web -- --localhost --port 18766
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+A API fictícia fornece somente o catálogo de demonstração. Não simula login,
+publicação, notificações ou foto/voz. Encerre os processos ao terminar.
+Fluxos autenticados têm testes automatizados e continuam pendentes de ensaio
+integrado em homologação. Microfone, GPS e Safari reais exigem aparelho físico.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Veja o [relatório atual](../docs/VALIDACAO_BLOCOS_5_A_8_2026-12-01.md), a
+[política temporal](../docs/datas_utc.md) e a
+[matriz de requisitos e testes](../docs/REQUISITOS_E_TESTES_2026-12-01.md).
