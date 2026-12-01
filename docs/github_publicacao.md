@@ -47,6 +47,15 @@ aprovou os quatro workflows; Pyright do teste migrado sem erros ou avisos.
 Transporte externo e banco foram simulados nessas suítes. Não houve aplicação
 OSM, migração, seed ou processamento de fila nesta validação.
 
+
+A captura municipal atualizada também foi executada no GitHub, na branch da
+PR, no commit 8e38f536210f99ae39338990122ffd3fda406572. Testes, captura/validação
+e upload do artefato concluíram com sucesso, sem secrets ou acesso ao banco:
+https://github.com/odethemets/litro_de_ouro_app/actions/runs/46741319996
+
+Essa execução valida a captura e seu upload; não comprova comparação com o TiDB,
+aplicação OSM ou agendamento automático.
+
 ## 1. Publicar os arquivos da revisão
 
 Revise a PR ou aplique os arquivos completos sobre a mesma base e publique na
