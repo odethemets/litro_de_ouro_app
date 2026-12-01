@@ -1,5 +1,6 @@
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { Text } from "react-native";
+
 import {
   AppButton,
   Notice,
@@ -8,38 +9,39 @@ import {
   useAppTheme,
 } from "../../components/design";
 import { useAcao } from "../../components/form-auth";
+import { useAuth } from "../../contexts/AuthContext";
 import { useConsultaConta } from "../../hooks/useConsultaConta";
 import type { ContaPilha } from "../../routes/app.routes";
-import * as alertas from "../../services/alertas";
+import { carregarAvisos, marcarAvisoLido } from "../../services/alertas";
 import { precoFormatado, produto } from "../../services/catalogoPostos";
 import { dataEvento } from "../../services/participacao";
 
 type Props = NativeStackScreenProps<ContaPilha, "Notificacoes">;
 
 export default function Notificacoes({ navigation }: Props) {
+  const { token, status, openAuth } = useAuth();
+
+  if (!token || status !== "AUTHENTICATED") {
+    return (
+      <Page title="Notificações">
+        <Surface>
+          <Notice>Entre na sua conta para consultar seus avisos.</Notice>
+          <AppButton label="Entrar" onPress={() => openAuth("Login")} />
+        </Surface>
+      </Page>
+    );
+  }
+
+  return <ConteudoNotificacoes key={token} navigation={navigation} />;
+}
+
+function ConteudoNotificacoes({ navigation }: Pick<Props, "navigation">) {
   const { colors } = useAppTheme();
-  const consulta = useConsultaConta(alertas.carregarAvisos);
+  const consulta = useConsultaConta(carregarAvisos);
 
   const { busy, erro, setErro, run } = useAcao(
     "Não foi possível confirmar a leitura. Atualize a central.",
   );
-
-  async function marcarAvisoComoLido(id: number, signal: AbortSignal) {
-    const fn =
-      (alertas as any).marcarAvisoLido ??
-      (alertas as any).marcarAvisoComoLido ??
-      (alertas as any).marcarAlertaLido ??
-      (alertas as any).marcarAlertaComoLido ??
-      (alertas as any).marcarComoLido;
-
-    if (typeof fn !== "function") {
-      throw new Error(
-        "Função para marcar aviso como lido não está disponível.",
-      );
-    }
-
-    return fn(id, signal);
-  }
 
   function atualizar() {
     setErro("");
@@ -48,9 +50,11 @@ export default function Notificacoes({ navigation }: Props) {
 
   function ler(id: number) {
     void run(async (signal) => {
-      await marcarAvisoComoLido(id, signal);
+      await marcarAvisoLido(id, signal);
 
-      if (!signal.aborted) consulta.atualizar();
+      if (!signal.aborted) {
+        consulta.atualizar();
+      }
     });
   }
 

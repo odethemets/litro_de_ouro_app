@@ -72,6 +72,14 @@ def votos(usuario_id, registo_id):
                     cursor.execute("SELECT COUNT(*) AS total FROM historico_karma WHERE usuario_id=%s AND registo_id=%s AND origem LIKE %s", (autor, registo_id, f"voto:{voto_id}:%"))
                     row_total = cursor.fetchone()
                     sequencia = (row_total["total"] if row_total else 0) + 1
+                    registrar_karma(
+                        cursor,
+                        autor,
+                        delta * 2,
+                        f"voto:{voto_id}:{sequencia}",
+                        "Avaliação de preço pela comunidade",
+                        registo_id,
+                    )
                 item = resumo(cursor, registo_id, usuario_id)
                 conn.commit()
             else:

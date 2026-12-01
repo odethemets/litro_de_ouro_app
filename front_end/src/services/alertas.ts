@@ -7,7 +7,10 @@ import {
   type CentralAvisos,
   type FavoritosConta,
 } from "./participacao";
+import { lerTokenAtivo } from "./sessao";
+
 export const INTERVALOS_ALERTAS = [0, 15, 30, 60, 120, 1440] as const;
+
 export interface PreferenciasAlertas {
   combustiveis: Combustivel[];
   ativo: boolean;
@@ -64,6 +67,46 @@ export async function carregarAvisos(signal: AbortSignal) {
   return validarCentralAvisos(
     (await api.get("/notificacoes", { signal })).data,
   );
+}
+
+export async function marcarAvisoLido(
+  id: number,
+  signal: AbortSignal,
+): Promise<void> {
+  if (!idValido(id)) {
+    throw new Error("O aviso informado é inválido.");
+  }
+
+  if (signal.aborted) {
+    throw new Error("A operação foi cancelada.");
+  }
+
+  const token = lerTokenAtivo();
+
+  if (!token?.trim()) {
+    throw new Error("Entre novamente para marcar o aviso como lido.");
+  }
+
+  const { data, status } = await api.put(
+    "/notificacoes/" + id + "/lida",
+    {},
+    {
+      signal,
+      headers: { Authorization: "Bearer " + token },
+    },
+  );
+
+  if (signal.aborted) {
+    throw new Error("A operação foi cancelada.");
+  }
+
+  if (lerTokenAtivo() !== token) {
+    throw new Error("Sua sessão mudou. Abra novamente a central de avisos.");
+  }
+
+  if (status !== 200 || !objeto(data) || data.lida !== true) {
+    throw new Error("A API não confirmou a leitura. Atualize a central.");
+  }
 }
 
 export async function carregarPreferencias(signal: AbortSignal) {
