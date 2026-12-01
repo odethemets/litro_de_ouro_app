@@ -316,7 +316,7 @@ def diagnose(config, *, write=False):
     except Exception as exc:
         original_error = exc
         try:
-            exc.etapa_diagnostico = phase
+            setattr(exc, "etapa_diagnostico", phase)
         except (AttributeError, TypeError):
             pass
 
@@ -328,12 +328,13 @@ def diagnose(config, *, write=False):
                 except Exception:
                     pass
 
-        for table in reversed(created):
-            try:
-                execute(a, "DROP TABLE " + q(table))
-                a.commit()
-            except Exception:
-                cleanup_errors.append(table)
+        if a is not None:
+            for table in reversed(created):
+                try:
+                    execute(a, "DROP TABLE " + q(table))
+                    a.commit()
+                except Exception:
+                    cleanup_errors.append(table)
 
         close(b)
         close(a)

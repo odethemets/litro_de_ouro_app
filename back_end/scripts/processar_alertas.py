@@ -20,8 +20,9 @@ def main():
     conn = get_db_connection()
     try:
         with conn.cursor() as cursor:
-            cursor.execute("SELECT DATABASE() AS banco")
-            if cursor.fetchone()["banco"] != args.banco:
+         cursor.execute("SELECT DATABASE() AS banco")
+        row_banco = cursor.fetchone()
+        if not row_banco or row_banco["banco"] != args.banco:
                 parser.error("O banco conectado difere do destino informado")
         conn.rollback()
         print(f"Eventos processados: {processar_pendentes(conn, args.limite)}")

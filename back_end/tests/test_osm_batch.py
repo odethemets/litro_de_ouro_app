@@ -27,7 +27,7 @@ def posto(
     ident,
     lat=-7.11,
     lon=-34.86,
-    nome="Posto Teste",
+    nome: str | None = "Posto Teste",
     **tags,
 ):
     atributos = {

@@ -92,12 +92,12 @@ class FotosTests(unittest.TestCase):
         self.assertNotIn("detalhe-interno", str(erro.exception))
 
     def test_pasta_existente_e_aceita_mas_conflito_com_arquivo_e_recusado(self):
-        from dropbox.files import (
+        from dropbox.files import (  # type: ignore[import-not-found]
             CreateFolderError,
             WriteError,
             WriteConflictError,
         )
-        from dropbox.exceptions import ApiError
+        from dropbox.exceptions import ApiError  # type: ignore[import-not-found]
 
         conflito = CreateFolderError.path(
             WriteError.conflict(WriteConflictError.folder)

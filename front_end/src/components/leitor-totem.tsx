@@ -68,6 +68,7 @@ function ConteudoLeitor({
   const busy = !bloqueado && !!operacao && !operacao.signal.aborted;
   const [erro, setErro] = useState("");
   const [aviso, setAviso] = useState("");
+  const [selecionados, setSelecionados] = useState<Combustivel[] | null>(null);
 
   const consulta = useRef<AbortController | null>(null);
   const ativo = useRef(false);
@@ -98,6 +99,7 @@ function ConteudoLeitor({
       setOperacao(null);
       setFoto(null);
       setLeitura(null);
+      setSelecionados(null);
       setGuardar(false);
       setErro("");
       setAviso("");
@@ -186,6 +188,7 @@ function ConteudoLeitor({
       limpar.current();
       setFoto(imagem);
       setLeitura(null);
+      setSelecionados(null);
       setAviso("");
     } catch (falha) {
       if (ativo.current && selecao.current === id) {
@@ -216,6 +219,7 @@ function ConteudoLeitor({
     setErro("");
     setAviso("");
     setLeitura(null);
+    setSelecionados(null);
 
     let enviou = false;
 
@@ -258,7 +262,7 @@ function ConteudoLeitor({
       setAviso(
         guardar && !resultado.fotoUrl
           ? "Preços lidos. O comprovante não foi confirmado e não será anexado."
-          : "Revise os valores e escolha qual levar para o formulário. A leitura não cadastra preços.",
+          : "Selecione os preços que observou e leve a seleção para o formulário. A leitura não cadastra preços.",
       );
     } catch (falha) {
       if (atual.signal.aborted || consulta.current !== atual || !ativo.current)
@@ -305,11 +309,28 @@ function ConteudoLeitor({
       (v) => !permitidos || permitidos.includes(v.codigo),
     ) ?? [];
 
+  const valoresSelecionados = valoresPermitidos.filter(
+    (v) => selecionados === null || selecionados.includes(v.codigo),
+  );
+
+  function selecionarValor(codigo: Combustivel) {
+    if (busy || bloqueio.current || !ativo.current || !leitura) return;
+    if (!valoresPermitidos.some((v) => v.codigo === codigo)) return;
+
+    setSelecionados((atuais) => {
+      const base = atuais ?? valoresPermitidos.map((v) => v.codigo);
+
+      return base.includes(codigo)
+        ? base.filter((c) => c !== codigo)
+        : [...base, codigo];
+    });
+  }
+
   function usarTodos() {
     if (
       !usarVarios ||
       !leitura ||
-      !valoresPermitidos.length ||
+      !valoresSelecionados.length ||
       bloqueio.current ||
       !ativo.current ||
       consulta.current
@@ -317,7 +338,7 @@ function ConteudoLeitor({
       return;
 
     usarVarios(
-      valoresPermitidos.map((v) => ({
+      valoresSelecionados.map((v) => ({
         codigo: v.codigo,
         textoPreco: v.preco.toFixed(2),
         fotoUrl: leitura.fotoUrl,
@@ -356,6 +377,7 @@ function ConteudoLeitor({
             style={{ width: "100%", height: 200 }}
             resizeMode="contain"
           />
+
           <AppButton
             label={
               guardar
@@ -368,14 +390,17 @@ function ConteudoLeitor({
             onPress={() => {
               setGuardar((valor) => !valor);
               setLeitura(null);
+              setSelecionados(null);
               setAviso("");
               limpar.current();
             }}
           />
+
           <Notice>
             Opcional: guardar uma cópia no Dropbox. Quem tiver o link poderá
             acessar a foto. Desativar não exclui cópias já enviadas.
           </Notice>
+
           <AppButton
             label="Ler preços da foto"
             busy={busy}
@@ -411,11 +436,11 @@ function ConteudoLeitor({
         <AppButton
           label={
             "Revisar " +
-            valoresPermitidos.length +
-            (valoresPermitidos.length === 1 ? " preço lido" : " preços lidos")
+            valoresSelecionados.length +
+            (valoresSelecionados.length === 1 ? " preço lido" : " preços lidos")
           }
           secondary
-          disabled={busy || bloqueado}
+          disabled={busy || bloqueado || !valoresSelecionados.length}
           onPress={usarTodos}
         />
       ) : null}
@@ -424,7 +449,11 @@ function ConteudoLeitor({
         <AppButton
           key={v.codigo}
           label={
-            "Usar " +
+            (usarVarios
+              ? valoresSelecionados.some((s) => s.codigo === v.codigo)
+                ? "Selecionado: "
+                : "Selecionar: "
+              : "Usar ") +
             COMBUSTIVEIS.find((c) => c.codigo === v.codigo)!.nome +
             ": " +
             precoFormatado(v.preco) +
@@ -436,7 +465,16 @@ function ConteudoLeitor({
             bloqueado ||
             (permitidos !== undefined && !permitidos.includes(v.codigo))
           }
-          onPress={() => usarValor(v.codigo, v.preco)}
+          selected={
+            usarVarios
+              ? valoresSelecionados.some((s) => s.codigo === v.codigo)
+              : undefined
+          }
+          onPress={() =>
+            usarVarios
+              ? selecionarValor(v.codigo)
+              : usarValor(v.codigo, v.preco)
+          }
         />
       ))}
     </Surface>

@@ -1,15 +1,13 @@
 import { useState } from "react";
 
 import {
-    AppButton,
-    AppField,
-    Notice,
-    Page,
-    Surface,
+  AppButton,
+  AppField,
+  Notice,
+  Page,
+  Surface,
 } from "../../components/design";
-
 import { CampoSenha, emailValido, useAcao } from "../../components/form-auth";
-
 import { useAuth } from "../../contexts/AuthContext";
 import { api } from "../../services/API";
 
@@ -22,12 +20,16 @@ export default function DadosPessoais() {
   const [codigo, setCodigo] = useState("");
   const [aguardandoCodigo, setAguardandoCodigo] = useState(false);
   const [mensagem, setMensagem] = useState("");
+  const [secao, setSecao] = useState<"nome" | "email">("email");
 
   const { busy, erro, setErro, run } = useAcao(
     "Não foi possível confirmar a alteração. Atualize os dados antes de repetir.",
   );
 
   function salvarNome() {
+    setSecao("nome");
+    setMensagem("");
+
     if (!nome.trim() || Array.from(nome.trim()).length > 100) {
       setErro("Informe um nome com até 100 caracteres.");
       return;
@@ -48,6 +50,8 @@ export default function DadosPessoais() {
   }
 
   function solicitarCodigo() {
+    setSecao("email");
+    setMensagem("");
     const novoEmail = email.trim().toLowerCase();
 
     if (!emailValido(novoEmail) || !senha) {
@@ -76,6 +80,9 @@ export default function DadosPessoais() {
   }
 
   function confirmarEmail() {
+    setSecao("email");
+    setMensagem("");
+
     if (!/^[0-9]{6}$/.test(codigo)) {
       setErro("Informe os seis dígitos do código.");
       return;
@@ -102,7 +109,6 @@ export default function DadosPessoais() {
       title="Dados pessoais"
       subtitle="Seu nome público e seu e-mail de acesso."
     >
-      {erro ? <Notice error>{erro}</Notice> : null}
       {mensagem ? <Notice>{mensagem}</Notice> : null}
 
       <Surface>
@@ -118,6 +124,8 @@ export default function DadosPessoais() {
         <Notice>
           Este nome aparece nas contribuições públicas de preços e no ranking.
         </Notice>
+
+        {erro && secao === "nome" ? <Notice error>{erro}</Notice> : null}
 
         <AppButton label="Salvar nome" busy={busy} onPress={salvarNome} />
       </Surface>
@@ -155,6 +163,8 @@ export default function DadosPessoais() {
               autoComplete="one-time-code"
             />
 
+            {erro && secao === "email" ? <Notice error>{erro}</Notice> : null}
+
             <AppButton
               label="Confirmar e-mail e encerrar sessões"
               busy={busy}
@@ -183,6 +193,8 @@ export default function DadosPessoais() {
               maxLength={1024}
               autoComplete="current-password"
             />
+
+            {erro && secao === "email" ? <Notice error>{erro}</Notice> : null}
 
             <AppButton
               label="Enviar código ao novo e-mail"

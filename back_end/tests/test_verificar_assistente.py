@@ -7,6 +7,8 @@ from unittest.mock import Mock
 
 CAMINHO = Path(__file__).resolve().parents[1] / "scripts" / "verificar_assistente.py"
 SPEC = importlib.util.spec_from_file_location("verificador_assistente", CAMINHO)
+if SPEC is None or SPEC.loader is None:
+    raise ImportError(f"Não foi possível carregar o módulo: {CAMINHO}")
 verificador = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(verificador)
 

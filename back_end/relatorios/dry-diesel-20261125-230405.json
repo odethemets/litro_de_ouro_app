@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "modo": "dry-run",
+  "total_registros": 55,
+  "tipo_combustivel": "Diesel",
+  "valor_referencia": 7.08,
+  "admin_id_configurado": 3001,
+  "admin_email_esperado": "litrodeourooficial@gmail.com",
+  "amostra": [
+    {
+      "posto_id": 1,
+      "nome": "Posto Santa Júlia",
+      "preco": 7.08,
+      "variante_referencia": "Diesel S10 (mais utilizado)"
+    },
+    {
+      "posto_id": 2,
+      "nome": "BR",
+      "preco": 7.08,
+      "variante_referencia": "Diesel S10 (mais utilizado)"
+    },
+    {
+      "posto_id": 3,
+      "nome": "Posto BR",
+      "preco": 7.08,
+      "variante_referencia": "Diesel S10 (mais utilizado)"
+    },
+    {
+      "posto_id": 4,
+      "nome": "Posto Shell",
+      "preco": 7.08,
+      "variante_referencia": "Diesel S10 (mais utilizado)"
+    },
+    {
+      "posto_id": 5,
+      "nome": "Posto ello",
+      "preco": 7.08,
+      "variante_referencia": "Diesel S10 (mais utilizado)"
+    }
+  ]
+}

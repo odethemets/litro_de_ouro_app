@@ -130,7 +130,11 @@ def main(argv=None):
             if not Path(args.env_file).is_file():
                 raise DatabaseConfigError("Arquivo de configuração separado não encontrado.")
             opcoes["config"] = config_from_mapping(
-                dotenv_values(args.env_file, interpolate=False)
+                {
+                    k: v
+                    for k, v in dotenv_values(args.env_file, interpolate=False).items()
+                    if v is not None
+                }
             )
         etapa = "abrir_conexao_e_sessao"
         conn = get_db_connection(**opcoes)

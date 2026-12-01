@@ -60,16 +60,31 @@ def main():
             password=None,
         )
 
-        ca.public_key().verify(
+        ca_pub = ca.public_key()
+        cert_pub = cert.public_key()
+        key_pub = key.public_key()
+        sig_algo = cert.signature_hash_algorithm
+
+        if (
+            not isinstance(ca_pub, rsa.RSAPublicKey)
+            or not isinstance(cert_pub, rsa.RSAPublicKey)
+            or not isinstance(key_pub, rsa.RSAPublicKey)
+            or sig_algo is None
+        ):
+            raise RuntimeError(
+                "Certificado ou chave local nao utiliza RSA esperado."
+            )
+
+        ca_pub.verify(
             cert.signature,
             cert.tbs_certificate_bytes,
             padding.PKCS1v15(),
-            cert.signature_hash_algorithm,
+            sig_algo,
         )
 
         if (
-            cert.public_key().public_numbers()
-            != key.public_key().public_numbers()
+            cert_pub.public_numbers()
+            != key_pub.public_numbers()
         ):
             raise RuntimeError(
                 "Certificado e chave local nao correspondem."
@@ -198,7 +213,10 @@ def main():
 
     # UID/GID da imagem oficial mysql:8.4.
     # Backend recebe apenas o volume da CA publica.
-    os.chown(key_path, 999, 999)
+   
+    chown = getattr(os, "chown", None)
+    if callable(chown):
+        chown(key_path, 999, 999)
     key_path.chmod(0o640)
 
     exported = EXPORT / "ca.pem"

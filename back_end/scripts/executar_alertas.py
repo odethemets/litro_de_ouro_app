@@ -133,11 +133,12 @@ def main(argv=None):
         conectar, processar = dependencias()
 
         if modo == "diagnostico":
+            diagnostico = diagnosticar(config, conectar) or {}
             emitir({
                 "status": "ok",
                 "modo": modo,
                 "assinatura_processador_compativel": True,
-                **diagnosticar(config, conectar),
+                **diagnostico,
             })
             return 0
 

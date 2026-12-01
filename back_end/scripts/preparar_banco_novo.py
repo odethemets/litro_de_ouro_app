@@ -138,7 +138,11 @@ def main(argv=None):
             if not Path(args.env_file).is_file():
                 raise ErroPreparo("Arquivo de configuração separado não encontrado.")
             opcoes["config"] = config_from_mapping(
-                dotenv_values(args.env_file, interpolate=False)
+                {
+                    k: v
+                    for k, v in dotenv_values(args.env_file, interpolate=False).items()
+                    if v is not None
+                }
             )
         etapa = "conectar"
         conn = get_db_connection(**opcoes)
@@ -166,6 +170,12 @@ def main(argv=None):
                         "status": "falha_encerramento", "resultado_banco": relatorio,
                         "erro_tipo": type(erro).__name__,
                     }
+    if relatorio is None:
+        relatorio = {
+            "status": "interrompido",
+            "modo": "aplicar" if args.aplicar else "dry-run",
+            "erro": "Preparação interrompida antes de gerar o relatório.",
+        }
     try:
         emit_report(relatorio, args.relatorio)
     except Exception as erro:

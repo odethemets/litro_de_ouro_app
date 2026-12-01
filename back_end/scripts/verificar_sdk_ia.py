@@ -11,8 +11,8 @@ sys.path.insert(0, str(ROOT))
 
 # Diagnostica instalação e tipos do SDK usados pelas rotas, sem chamar o provedor.
 def verificar():
-    from google import genai
-    from google.genai import types
+    from google import genai  # type: ignore[import-not-found, attr-defined]
+    from google.genai import types  # type: ignore[import-not-found]
     from app.rotas import ia
 
     declarada = next(
@@ -28,7 +28,7 @@ def verificar():
     http = types.HttpOptions(timeout=45000)
     config = types.GenerateContentConfig(
         response_mime_type="application/json",
-        thinking_config=types.ThinkingConfig(thinking_level="low"),
+        thinking_config=types.ThinkingConfig(thinking_level=types.ThinkingLevel.MEDIUM),
     )
     config.http_options = types.HttpOptions(timeout=12000)
     config.max_output_tokens = 2048

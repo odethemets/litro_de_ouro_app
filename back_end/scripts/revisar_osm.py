@@ -281,9 +281,10 @@ def executar(args, osm, importador, conectar):
         ) if k in relatorio
     }
 
-    if "previa" in relatorio:
+    previa = relatorio.get("previa")
+    if isinstance(previa, dict):
         resumo["classificacao"] = {
-            k: relatorio["previa"].get(k) for k in (
+            k: previa.get(k) for k in (
                 "novos", "existentes", "ambiguos",
                 "ignorados", "inseridos", "vinculados",
             )

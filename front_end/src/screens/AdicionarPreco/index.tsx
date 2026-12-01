@@ -4,7 +4,7 @@ import {
   type NavigationProp,
   type RouteProp,
 } from "@react-navigation/native";
-import { useState } from "react";
+import { useEffect, useRef, useState, type ComponentRef } from "react";
 import {
   KeyboardAvoidingView,
   Platform,
@@ -14,6 +14,7 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+
 import {
   CamposPrecos,
   RevisaoPrecos,
@@ -130,6 +131,16 @@ function FormularioPreco({
     });
 
   const selecionados = form.itens.filter((i) => i.selecionado).length;
+  const rolagem = useRef<ComponentRef<typeof ScrollView>>(null);
+  const etapa = form.confirmacao
+    ? "confirmacao"
+    : form.revisao
+      ? "revisao"
+      : "edicao";
+
+  useEffect(() => {
+    rolagem.current?.scrollTo({ y: 0, animated: false });
+  }, [etapa]);
 
   return (
     <SafeAreaView
@@ -141,6 +152,7 @@ function FormularioPreco({
         behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
         <ScrollView
+          ref={rolagem}
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={{ padding: 20, flexGrow: 1 }}
         >
@@ -224,11 +236,13 @@ function FormularioPreco({
                 ) : null}
 
                 <AppButton label="Ver minha atividade" onPress={atividade} />
+
                 <AppButton
                   label="Voltar ao Feed"
                   secondary
                   onPress={() => navigation.navigate("Feed")}
                 />
+
                 <AppButton
                   label="Informar outros preços"
                   secondary
@@ -238,168 +252,182 @@ function FormularioPreco({
               </Surface>
             ) : (
               <>
-                <Notice>
-                  {form.administrativo
-                    ? "Cadastro administrativo: sem GPS e sem concessão de Karma."
-                    : "Informe preços observados no posto."}
-                </Notice>
-                <Notice>
-                  Registre um ou vários preços do mesmo posto. Você revisará a
-                  seleção antes de confirmar.
-                </Notice>
+                {form.revisao ? <RevisaoPrecos form={form} /> : null}
 
                 <View
                   style={{
-                    flexDirection: desktop ? "row" : "column",
+                    display: form.revisao ? "none" : "flex",
                     gap: 20,
-                    alignItems: "flex-start",
                   }}
                 >
+                  <Notice>
+                    {form.administrativo
+                      ? "Cadastro administrativo: sem GPS e sem concessão de Karma."
+                      : "Informe preços observados no posto."}
+                  </Notice>
+
+                  <Notice>
+                    Registre um ou vários preços do mesmo posto. Você revisará a
+                    seleção antes de confirmar.
+                  </Notice>
+
                   <View
                     style={{
-                      flex: 1,
-                      minWidth: 0,
-                      width: "100%",
-                      gap: 16,
+                      flexDirection: desktop ? "row" : "column",
+                      gap: 20,
+                      alignItems: "flex-start",
                     }}
                   >
-                    <Surface>
-                      <Text
-                        accessibilityRole="header"
-                        style={{
-                          color: colors.textPrimary,
-                          fontSize: 20,
-                          fontWeight: "800",
-                        }}
-                      >
-                        1. Escolha o posto
-                      </Text>
+                    <View
+                      style={{
+                        flex: desktop ? 1 : undefined,
+                        minWidth: 0,
+                        width: "100%",
+                        gap: 16,
+                      }}
+                    >
+                      <Surface>
+                        <Text
+                          accessibilityRole="header"
+                          style={{
+                            color: colors.textPrimary,
+                            fontSize: 20,
+                            fontWeight: "800",
+                          }}
+                        >
+                          1. Escolha o posto
+                        </Text>
+
+                        {posto ? (
+                          <>
+                            <Text
+                              testID="posto-cadastro-selecionado"
+                              style={{
+                                color: colors.textPrimary,
+                                fontSize: 19,
+                                fontWeight: "700",
+                              }}
+                            >
+                              {posto.nome}
+                            </Text>
+
+                            <Notice>
+                              {posto.marca ?? "Marca não informada"}
+                              {" · "}
+                              {posto.endereco}
+                            </Notice>
+                          </>
+                        ) : (
+                          <Notice>
+                            {consulta.loading
+                              ? "Carregando catálogo..."
+                              : "Escolha o posto onde você observou os preços."}
+                          </Notice>
+                        )}
+
+                        {consulta.erro ? (
+                          <>
+                            <Notice error>
+                              Não foi possível atualizar o catálogo. Atualize
+                              antes de confirmar.
+                            </Notice>
+
+                            <AppButton
+                              label="Atualizar catálogo"
+                              secondary
+                              onPress={consulta.atualizar}
+                            />
+                          </>
+                        ) : null}
+
+                        <AppButton
+                          label={posto ? "Trocar posto" : "Escolher um posto"}
+                          secondary
+                          disabled={
+                            form.bloqueado ||
+                            consulta.loading ||
+                            !!consulta.erro ||
+                            form.checandoGps
+                          }
+                          onPress={() => abrirSeletor(true)}
+                        />
+                      </Surface>
 
                       {posto ? (
                         <>
-                          <Text
-                            testID="posto-cadastro-selecionado"
-                            style={{
-                              color: colors.textPrimary,
-                              fontSize: 19,
-                              fontWeight: "700",
-                            }}
-                          >
-                            {posto.nome}
-                          </Text>
-                          <Notice>
-                            {posto.marca ?? "Marca não informada"}
-                            {" · "}
-                            {posto.endereco}
-                          </Notice>
-                        </>
-                      ) : (
-                        <Notice>
-                          {consulta.loading
-                            ? "Carregando catálogo..."
-                            : "Escolha o posto onde você observou os preços."}
-                        </Notice>
-                      )}
+                          {posto.tipo_posto !== "Eletroposto" ? (
+                            <LeitorTotem
+                              key={posto.id}
+                              postoId={posto.id}
+                              administrativo={form.administrativo}
+                              bloqueado={form.bloqueado}
+                              permitidos={produtosCadastro(posto).map(
+                                (i) => i.codigo,
+                              )}
+                              limparComprovante={form.limparComprovante}
+                              usarVarios={form.receberFoto}
+                              usar={(codigo, textoPreco, fotoUrl) =>
+                                form.receberFoto([
+                                  {
+                                    codigo,
+                                    textoPreco,
+                                    fotoUrl,
+                                  },
+                                ])
+                              }
+                            />
+                          ) : null}
 
-                      {consulta.erro ? (
-                        <>
-                          <Notice error>
-                            Não foi possível atualizar o catálogo. Atualize
-                            antes de confirmar.
-                          </Notice>
-                          <AppButton
-                            label="Atualizar catálogo"
-                            secondary
-                            onPress={consulta.atualizar}
-                          />
+                          <TextoPrecos form={form} />
+                          <SugestoesPrecos form={form} />
                         </>
                       ) : null}
+                    </View>
 
-                      <AppButton
-                        label={posto ? "Trocar posto" : "Escolher um posto"}
-                        secondary
-                        disabled={
-                          form.bloqueado ||
-                          consulta.loading ||
-                          !!consulta.erro ||
-                          form.checandoGps
-                        }
-                        onPress={() => abrirSeletor(true)}
-                      />
-                    </Surface>
+                    <View
+                      style={{
+                        flex: desktop ? 1 : undefined,
+                        minWidth: 0,
+                        width: "100%",
+                        gap: 16,
+                      }}
+                    >
+                      {posto ? (
+                        <CamposPrecos posto={posto} form={form} />
+                      ) : null}
 
-                    {posto ? (
-                      <>
-                        {posto.tipo_posto !== "Eletroposto" ? (
-                          <LeitorTotem
-                            key={posto.id}
-                            postoId={posto.id}
-                            administrativo={form.administrativo}
-                            bloqueado={form.bloqueado}
-                            permitidos={produtosCadastro(posto).map(
-                              (i) => i.codigo,
-                            )}
-                            limparComprovante={form.limparComprovante}
-                            usarVarios={form.receberFoto}
-                            usar={(codigo, textoPreco, fotoUrl) =>
-                              form.receberFoto([
-                                {
-                                  codigo,
-                                  textoPreco,
-                                  fotoUrl,
-                                },
-                              ])
-                            }
-                          />
-                        ) : null}
-
-                        <TextoPrecos form={form} />
-                        <SugestoesPrecos form={form} />
-                      </>
-                    ) : null}
-                  </View>
-
-                  <View
-                    style={{
-                      flex: 1,
-                      minWidth: 0,
-                      width: "100%",
-                      gap: 16,
-                    }}
-                  >
-                    {posto ? <CamposPrecos posto={posto} form={form} /> : null}
-
-                    {!form.administrativo ? (
-                      <Surface>
-                        <Notice>
-                          Esteja no posto. Uma localização atual será consultada
-                          ao confirmar os preços.
-                        </Notice>
-                        {form.local ? (
+                      {!form.administrativo ? (
+                        <Surface>
                           <Notice>
-                            Última leitura: precisão aproximada de ±
-                            {Math.round(form.local.precisaoM)} m. A posição será
-                            consultada novamente no envio.
+                            Esteja no posto. Uma localização atual será
+                            consultada ao confirmar os preços.
                           </Notice>
-                        ) : null}
-                        <AppButton
-                          label="Verificar minha localização"
-                          secondary
-                          busy={form.checandoGps}
-                          disabled={form.bloqueado}
-                          onPress={() => void form.verificarGps()}
-                        />
-                      </Surface>
-                    ) : (
-                      <Surface>
-                        <Notice>
-                          Os preços serão registrados com sua autoria, sem
-                          consultar a localização do aparelho.
-                        </Notice>
-                      </Surface>
-                    )}
 
-                    <RevisaoPrecos form={form} />
+                          {form.local ? (
+                            <Notice>
+                              Última leitura: precisão aproximada de ±
+                              {Math.round(form.local.precisaoM)} m. A posição
+                              será consultada novamente no envio.
+                            </Notice>
+                          ) : null}
+
+                          <AppButton
+                            label="Verificar minha localização"
+                            secondary
+                            busy={form.checandoGps}
+                            disabled={form.bloqueado}
+                            onPress={() => void form.verificarGps()}
+                          />
+                        </Surface>
+                      ) : (
+                        <Surface>
+                          <Notice>
+                            Os preços serão registrados com sua autoria, sem
+                            consultar a localização do aparelho.
+                          </Notice>
+                        </Surface>
+                      )}
+                    </View>
                   </View>
                 </View>
               </>
@@ -424,6 +452,7 @@ function FormularioPreco({
                       label="Conferir meus preços"
                       onPress={atividade}
                     />
+
                     <AppButton
                       label="Já conferi, preparar novo registro"
                       secondary

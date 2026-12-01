@@ -16,6 +16,7 @@ SPEC = importlib.util.spec_from_file_location(
     ROOT / "scripts" / "executar_alertas.py",
 )
 
+assert SPEC is not None and SPEC.loader is not None
 cli = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(cli)
 

@@ -13,6 +13,7 @@ from services.catalogo_postos import consultar_catalogo, validar_filtros  # type
 
 class Banco:
     def __init__(self):
+        self.open = True
         self.sql = []
         self.postos = [dict(id=i, nome=f"Posto {i}", bairro=None, endereco="Rua de teste",
             latitude=-7.11, longitude=-34.86, horario_funcionamento=None,
@@ -35,8 +36,8 @@ class Banco:
         if not sql.startswith("SELECT "): raise AssertionError("Escrita inesperada")
         self.sql.append((sql,params))
         self.resultado = self.ofertas if "FROM postos_combustiveis" in sql else self.precos if "FROM registos_preco r " in sql else self.postos
-    def fetchall(self): return copy.deepcopy(self.resultado)
-
+def close(self):
+        self.open = False
 
 class CatalogoTests(unittest.TestCase):
     def consulta(self, args=None, banco=None, centro=None):
@@ -115,8 +116,7 @@ class RotasCatalogoTests(unittest.TestCase):
         from app.rotas import postos
         self.conexoes=[]
         def conectar():
-            db=Banco();db.open=True
-            db.close=lambda: setattr(db,"open",False)
+            db = Banco()
             self.conexoes.append(db)
             return db
         self.patch=patch.object(postos,"get_db_connection",conectar)

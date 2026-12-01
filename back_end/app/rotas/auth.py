@@ -213,12 +213,11 @@ def enviar_email_codigo(destinatario, codigo, tipo="verificacao"):
 def login():
     dados, erro = _validar_dados("email", "senha")
 
-    if erro:
-        return jsonify({"error": erro}), 400
+    if erro or dados is None:
+        return jsonify({"error": erro or "Dados inválidos."}), 400
 
     email = dados["email"]
     senha = dados["senha"]
-    conn = None
 
     try:
         conn = get_db_connection()
@@ -391,12 +390,11 @@ def login():
 def confirmar_email():
     dados, erro = _validar_dados("email", "codigo")
 
-    if erro:
-        return jsonify({"error": erro}), 400
+    if erro or dados is None:
+        return jsonify({"error": erro or "Dados inválidos."}), 400
 
     email = dados["email"]
     codigo = dados["codigo"]
-    conn = None
 
     try:
         conn = get_db_connection()
@@ -460,11 +458,10 @@ def confirmar_email():
 def recuperar_senha():
     dados, erro = _validar_dados("email")
 
-    if erro:
-        return jsonify({"error": erro}), 400
+    if erro or dados is None:
+        return jsonify({"error": erro or "Dados inválidos."}), 400
 
     email = dados["email"]
-    conn = None
 
     try:
         conn = get_db_connection()
@@ -527,13 +524,12 @@ def redefinir_senha():
         senha_nova="nova_senha",
     )
 
-    if erro:
-        return jsonify({"error": erro}), 400
+    if erro or dados is None:
+        return jsonify({"error": erro or "Dados inválidos."}), 400
 
     email = dados["email"]
     codigo = dados["codigo"]
     nova_senha = dados["nova_senha"]
-    conn = None
 
     try:
         senha_hash = generate_password_hash(nova_senha)
@@ -652,13 +648,12 @@ def cadastro():
         senha_nova="senha",
     )
 
-    if erro:
-        return jsonify({"error": erro}), 400
+    if erro or dados is None:
+        return jsonify({"error": erro or "Dados inválidos."}), 400
 
     nome = dados["nome"].strip()
     email = dados["email"]
     senha = dados["senha"]
-    conn = None
 
     try:
         conn = get_db_connection()
@@ -752,11 +747,10 @@ def cadastro():
 def reenviar_codigo():
     dados, erro = _validar_dados("email")
 
-    if erro:
-        return jsonify({"error": erro}), 400
+    if erro or dados is None:
+        return jsonify({"error": erro or "Dados inválidos."}), 400
 
     email = dados["email"]
-    conn = None
 
     try:
         conn = get_db_connection()

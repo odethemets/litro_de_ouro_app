@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 import jwt
 from flask import Flask
-
+from typing import Any
 from app.rotas import precos
 
 
@@ -25,13 +25,13 @@ class Conexao:
         self.recentes = set()
         self.ofertas = {}
         self.usuario = True
-        self.posto = {
+        self.posto: dict[str, Any] | None = {
             "latitude": -7.115,
             "longitude": -34.861,
             "nome": "Posto de teste",
             "tipo_posto": "Posto",
         }
-        self.falhar_no_insert = None
+        self.falhar_no_insert: int | None = None
         self.falhar_evento = False
         self.commit_incerto = False
 
@@ -64,7 +64,7 @@ class Cursor:
         self.lastrowid = None
 
     def __enter__(self):
-        return self
+     self.falha: str | None = None    
 
     def __exit__(self, *_):
         return False
@@ -251,7 +251,7 @@ class PrecosLoteTests(unittest.TestCase):
 
     def test_dois_precos_karma_e_eventos_compartilham_commit(self):
         r = self.enviar()
-
+        assert r.json is not None
         self.assertEqual(r.status_code, 201)
         self.assertEqual(r.json["total"], 2)
         self.assertEqual(r.json["karma_ganho"], 10)
@@ -290,6 +290,7 @@ class PrecosLoteTests(unittest.TestCase):
         r = self.enviar()
 
         self.assertEqual(r.status_code, 429)
+        assert r.json is not None
         self.assertEqual(r.json["codigo"], "REGISTRO_RECENTE")
         self.sem_gravacao()
 
@@ -327,6 +328,7 @@ class PrecosLoteTests(unittest.TestCase):
         r = self.enviar()
 
         self.assertEqual(r.status_code, 500)
+        assert r.json is not None
         self.assertIn("atividade", r.json["error"])
         self.assertEqual(len(self.conn.salvo["precos"]), 2)
         self.assertEqual(self.conn.salvo["karma"], 10)
@@ -415,7 +417,10 @@ class PrecosLoteTests(unittest.TestCase):
         self.sem_gravacao()
 
     def test_tipo_do_posto_continua_sendo_respeitado(self):
-        self.conn.posto["tipo_posto"] = "Eletroposto"
+        posto = self.conn.posto
+        self.assertIsNotNone(posto)
+        assert posto is not None
+        posto["tipo_posto"] = "Eletroposto"
 
         self.assertEqual(self.enviar().status_code, 400)
         self.sem_gravacao()

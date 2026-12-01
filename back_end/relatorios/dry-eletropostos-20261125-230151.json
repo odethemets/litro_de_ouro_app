@@ -1,0 +1,95 @@
+{
+  "status": "ok",
+  "modo": "dry-run",
+  "total_eletropostos": 12,
+  "com_tarifa_kwh": 10,
+  "sem_tarifa_fixa": 2,
+  "admin_id_configurado": 3001,
+  "admin_email_esperado": "litrodeourooficial@gmail.com",
+  "itens": [
+    {
+      "id": 56,
+      "nome": "Joy Energy Manaíra",
+      "bairro": "Manaíra",
+      "tipo_combustivel": "Recarga Elétrica (kWh)",
+      "preco_kwh": 2.15
+    },
+    {
+      "id": 57,
+      "nome": "LB CargaSolar - Eletroposto",
+      "bairro": "Cabo Branco",
+      "tipo_combustivel": "Recarga Elétrica (kWh)",
+      "preco_kwh": 1.95
+    },
+    {
+      "id": 58,
+      "nome": "Estação Zon Charge Costa e Silva",
+      "bairro": "Costa e Silva",
+      "tipo_combustivel": "Recarga Elétrica (kWh)",
+      "preco_kwh": 2.0
+    },
+    {
+      "id": 59,
+      "nome": "Eletroposto Posto Pichilau (Corredor Verde)",
+      "bairro": "Costa e Silva",
+      "tipo_combustivel": "Recarga Elétrica (kWh)",
+      "preco_kwh": 1.9
+    },
+    {
+      "id": 60,
+      "nome": "Eletroposto Rodovia Mário Covas (BR-101)",
+      "bairro": "Costa e Silva",
+      "tipo_combustivel": "Recarga Elétrica (kWh)",
+      "preco_kwh": 2.05
+    },
+    {
+      "id": 61,
+      "nome": "Estação de Carregamento VAPT",
+      "bairro": "Estados",
+      "tipo_combustivel": "Recarga Elétrica (kWh)",
+      "preco_kwh": 2.1
+    },
+    {
+      "id": 62,
+      "nome": "Eletroposto Av. Camilo de Holanda",
+      "bairro": "Centro",
+      "tipo_combustivel": "Recarga Elétrica (kWh)",
+      "preco_kwh": 2.0
+    },
+    {
+      "id": 63,
+      "nome": "Estação Sinapse Solar (Viella Móveis)",
+      "bairro": "Cuiá",
+      "tipo_combustivel": "Recarga Elétrica (kWh)",
+      "preco_kwh": 1.98
+    },
+    {
+      "id": 64,
+      "nome": "Eletroposto PG Prime João Pessoa",
+      "bairro": "Cabo Branco",
+      "tipo_combustivel": "Recarga Elétrica (kWh)",
+      "preco_kwh": 1.9
+    },
+    {
+      "id": 65,
+      "nome": "Estação Tupi BR-230 (Cristo Redentor)",
+      "bairro": "Cristo Redentor",
+      "tipo_combustivel": "Recarga Elétrica (kWh)",
+      "preco_kwh": 1.99
+    },
+    {
+      "id": 66,
+      "nome": "Eletroposto Mangabeira Shopping",
+      "bairro": "Mangabeira",
+      "tipo_combustivel": "Recarga Elétrica (kWh)",
+      "preco_kwh": null
+    },
+    {
+      "id": 67,
+      "nome": "Eletroposto Manaíra Shopping",
+      "bairro": "Manaíra",
+      "tipo_combustivel": "Recarga Elétrica (kWh)",
+      "preco_kwh": null
+    }
+  ]
+}

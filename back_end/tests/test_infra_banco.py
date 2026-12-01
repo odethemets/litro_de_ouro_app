@@ -12,7 +12,7 @@ import types
 import unittest
 from pathlib import Path
 from unittest.mock import MagicMock, Mock, patch
-
+from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
@@ -27,7 +27,7 @@ class FakeDB:
         self.tables = {t: "InnoDB" for t in migrations.TABLES[:4]}
         self.columns, self.indexes, self.fks = {}, [], []
         self.ledger, self.fuels, self.log = {}, {}, []
-        self.fail_on = None
+        self.fail_on: str | None = None
         self.commits = self.rollbacks = 0
         self.closed = False
         self.version = "8.0.36"
@@ -73,7 +73,7 @@ class FakeCursor:
     def fetchone(self):
         return copy.deepcopy(self.rows[0]) if self.rows else None
 
-    def execute(self, sql, params=None):
+    def execute(self, sql, params=()):
         n = " ".join(sql.replace("`", "").split())
         d = self.db
         d.log.append((n, params))
@@ -185,8 +185,8 @@ class ConfigurationTests(unittest.TestCase):
         cursor = conn.cursor.return_value.__enter__.return_value
         driver = types.ModuleType("pymysql")
         cursors = types.ModuleType("pymysql.cursors")
-        cursors.DictCursor = object
-        driver.cursors, driver.connect = cursors, Mock(return_value=conn)
+        driver: Any = types.ModuleType("pymysql")
+        cursors: Any = types.ModuleType("pymysql.cursors")
         with patch.dict(sys.modules, {"pymysql": driver, "pymysql.cursors": cursors}):
             self.assertIs(database.get_db_connection(read_only=True, time_zone="+00:00", config=config), conn)
         kwargs = driver.connect.call_args.kwargs
@@ -199,8 +199,8 @@ class ConfigurationTests(unittest.TestCase):
         config = database.DatabaseConfig("host", 4000, "u", "p", "teste")
         conn = MagicMock()
         conn.cursor.return_value.__enter__.return_value.execute.side_effect = RuntimeError
-        driver = types.ModuleType("pymysql")
-        cursors = types.ModuleType("pymysql.cursors")
+        driver: Any = types.ModuleType("pymysql")
+        cursors: Any = types.ModuleType("pymysql.cursors")
         cursors.DictCursor = object
         driver.cursors, driver.connect = cursors, Mock(return_value=conn)
         with patch.dict(sys.modules, {"pymysql": driver, "pymysql.cursors": cursors}), self.assertRaises(RuntimeError):

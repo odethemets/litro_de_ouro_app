@@ -57,6 +57,7 @@ def votos(usuario_id, registo_id):
                     return jsonify(error="Registro de preço não encontrado."), 404
                 cursor.execute("SELECT id,tipo_voto FROM votos_registos WHERE usuario_id=%s AND registo_id=%s FOR UPDATE", (usuario_id, registo_id))
                 anterior = cursor.fetchone()
+                assert isinstance(dados, dict)
                 novo = dados["voto"]
                 if not anterior or anterior["tipo_voto"] != novo:
                     delta = (1 if novo == "positivo" else -1) * (2 if anterior else 1)
@@ -69,8 +70,8 @@ def votos(usuario_id, registo_id):
                     cursor.execute("UPDATE registos_preco SET confianca_score=COALESCE(confianca_score,1)+%s WHERE id=%s", (delta, registo_id))
                     # Sequência persiste no histórico, inclusive em trocas de volta.
                     cursor.execute("SELECT COUNT(*) AS total FROM historico_karma WHERE usuario_id=%s AND registo_id=%s AND origem LIKE %s", (autor, registo_id, f"voto:{voto_id}:%"))
-                    sequencia = cursor.fetchone()["total"] + 1
-                    registrar_karma(cursor, autor, delta * 2, f"voto:{voto_id}:{sequencia}", "Avaliação de preço pela comunidade", registo_id)
+                    row_total = cursor.fetchone()
+                    sequencia = (row_total["total"] if row_total else 0) + 1
                 item = resumo(cursor, registo_id, usuario_id)
                 conn.commit()
             else:

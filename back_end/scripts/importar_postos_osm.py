@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import sys
 import tempfile
+from typing import Any
 
 BACKEND = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BACKEND))
@@ -449,7 +450,7 @@ def main(
         format="%(levelname)s: %(message)s",
     )
 
-    relatorio = {
+    relatorio: dict[str, Any] = {
         "status": "iniciado",
         "fonte": "OpenStreetMap",
         "atribuicao": osm.ATRIBUICAO,
@@ -530,6 +531,11 @@ def main(
                     bbox = osm.area_configurada()
 
             else:
+                if bbox is None:
+                    raise ValueError(
+                        "Informe --joao-pessoa, --arquivo ou --bbox."
+                    )
+
                 a, b, c, d = osm.area_configurada()
 
                 if not (
@@ -539,6 +545,12 @@ def main(
                     raise ValueError(
                         "Bbox fora da área de prévia configurada."
                     )
+
+                corpo, meta = osm.consultar_com_contingencia(
+                    osm.montar_consulta(bbox),
+                    args.tentativas,
+                    args.max_espera,
+                )
 
                 corpo, meta = osm.consultar_com_contingencia(
                     osm.montar_consulta(bbox),

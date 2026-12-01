@@ -163,7 +163,8 @@ def get_db_connection(
             if read_only:
                 stage = "identificar_servidor"
                 cursor.execute("SELECT VERSION() AS versao")
-                version = str(cursor.fetchone()["versao"])
+                row_versao = cursor.fetchone()
+                version = str(row_versao["versao"] if row_versao else "")
 
                 stage = "configurar_isolamento_leitura"
                 cursor.execute(
@@ -183,7 +184,7 @@ def get_db_connection(
 
     except Exception as exc:
         try:
-            exc.etapa_banco = stage
+            setattr(exc, "etapa_banco", stage)
         except (AttributeError, TypeError):
             pass
 

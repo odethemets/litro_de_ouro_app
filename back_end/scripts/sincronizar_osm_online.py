@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 import re
 import sys
-
+from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
@@ -70,7 +70,7 @@ def main(argv=None):
         parser.error("--aplicar exige --sha256 com o hash da fonte revisada.")
     pasta, conn, hashes = Path(args.saida), None, {}
     etapa = "reservar_pasta"
-    relatorio = {
+    relatorio: dict[str, Any] = {
         "iniciado_em_utc": datetime.now(timezone.utc).isoformat(),
         "modo": "aplicar" if args.aplicar else "dry-run",
         "atribuicao": "© OpenStreetMap contributors — ODbL",
@@ -92,7 +92,14 @@ def main(argv=None):
         etapa = "configurar_conexao"
         if not Path(args.env_file).is_file():
             raise ErroOSM("arquivo_env_nao_encontrado")
-        config = config_from_mapping(dotenv_values(args.env_file, interpolate=False))
+
+        config = config_from_mapping(
+            {
+                k: v
+                for k, v in dotenv_values(args.env_file, interpolate=False).items()
+                if v is not None
+            }
+        )
         if config.database != args.banco:
             raise ErroOSM("banco_do_arquivo_env_divergente")
         migracoes = load_migrations(ROOT / "migrations")

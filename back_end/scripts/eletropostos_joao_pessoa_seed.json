@@ -1,0 +1,318 @@
+[
+  {
+    "id": 56,
+    "mapbox_id": "manual:eletroposto:joy_energy_manaira",
+    "nome": "Joy Energy Manaíra",
+    "endereco": "Av. Monteiro da Franca, 45",
+    "bairro": "Manaíra",
+    "cidade": "João Pessoa",
+    "uf": "PB",
+    "latitude": -7.108642,
+    "longitude": -34.832954,
+    "horario_funcionamento": "Todos os dias, das 7h às 19h",
+    "tipo_posto": "Eletroposto",
+    "marca": "Joy Energy",
+    "marca_origem": "manual",
+    "oferta": {
+      "combustivel_codigo": "recarga_eletrica",
+      "disponivel_osm": null,
+      "disponivel_manual": 1
+    },
+    "referencia_kwh": 2.15,
+    "conectores": "2x CCS2 (120 kW), 1x CCS2 (50 kW), 1x Type 2 (7,5 kW)",
+    "preco_inicial_admin": {
+      "combustivel_codigo": "recarga_eletrica",
+      "valor": 2.15,
+      "observacao": "Carga inicial administrativa (tarifa média da rede em R$/kWh)"
+    }
+  },
+  {
+    "id": 57,
+    "mapbox_id": "manual:eletroposto:lb_cargasolar_cabo_branco",
+    "nome": "LB CargaSolar - Eletroposto",
+    "endereco": "Av. Antônio Lira, 830",
+    "bairro": "Cabo Branco",
+    "cidade": "João Pessoa",
+    "uf": "PB",
+    "latitude": -7.141521,
+    "longitude": -34.815342,
+    "horario_funcionamento": "24 horas",
+    "tipo_posto": "Eletroposto",
+    "marca": "Tupimob",
+    "marca_origem": "manual",
+    "oferta": {
+      "combustivel_codigo": "recarga_eletrica",
+      "disponivel_osm": null,
+      "disponivel_manual": 1
+    },
+    "referencia_kwh": 1.95,
+    "conectores": "2x CCS2 (60 kW)",
+    "preco_inicial_admin": {
+      "combustivel_codigo": "recarga_eletrica",
+      "valor": 1.95,
+      "observacao": "Carga inicial administrativa (tarifa média da rede em R$/kWh)"
+    }
+  },
+  {
+    "id": 58,
+    "mapbox_id": "manual:eletroposto:zon_charge_costa_e_silva",
+    "nome": "Estação Zon Charge Costa e Silva",
+    "endereco": "R. Industrial Luís Carlos Crispim Pímentel, 483-619",
+    "bairro": "Costa e Silva",
+    "cidade": "João Pessoa",
+    "uf": "PB",
+    "latitude": -7.16842,
+    "longitude": -34.87581,
+    "horario_funcionamento": "24 horas",
+    "tipo_posto": "Eletroposto",
+    "marca": "Tupimob",
+    "marca_origem": "manual",
+    "oferta": {
+      "combustivel_codigo": "recarga_eletrica",
+      "disponivel_osm": null,
+      "disponivel_manual": 1
+    },
+    "referencia_kwh": 2.0,
+    "conectores": "2x CCS2 (60 kW)",
+    "preco_inicial_admin": {
+      "combustivel_codigo": "recarga_eletrica",
+      "valor": 2.0,
+      "observacao": "Carga inicial administrativa (tarifa média da rede em R$/kWh)"
+    }
+  },
+  {
+    "id": 59,
+    "mapbox_id": "manual:eletroposto:posto_pichilau_corredor_verde",
+    "nome": "Eletroposto Posto Pichilau (Corredor Verde)",
+    "endereco": "R. Industrial Luís Carlos Crispim Pímentel, 483",
+    "bairro": "Costa e Silva",
+    "cidade": "João Pessoa",
+    "uf": "PB",
+    "latitude": -7.16865,
+    "longitude": -34.87605,
+    "horario_funcionamento": "24 horas",
+    "tipo_posto": "Eletroposto",
+    "marca": "Neoenergia",
+    "marca_origem": "manual",
+    "oferta": {
+      "combustivel_codigo": "recarga_eletrica",
+      "disponivel_osm": null,
+      "disponivel_manual": 1
+    },
+    "referencia_kwh": 1.9,
+    "conectores": "1x CCS2 (50 kW), 1x CHAdeMO (50 kW), 1x Type 2 (50 kW)",
+    "preco_inicial_admin": {
+      "combustivel_codigo": "recarga_eletrica",
+      "valor": 1.9,
+      "observacao": "Carga inicial administrativa (tarifa média da rede em R$/kWh)"
+    }
+  },
+  {
+    "id": 60,
+    "mapbox_id": "manual:eletroposto:br101_mario_covas_315",
+    "nome": "Eletroposto Rodovia Mário Covas (BR-101)",
+    "endereco": "Rod. Gov. Mário Covas, 315",
+    "bairro": "Costa e Silva",
+    "cidade": "João Pessoa",
+    "uf": "PB",
+    "latitude": -7.16589,
+    "longitude": -34.87692,
+    "horario_funcionamento": "24 horas",
+    "tipo_posto": "Eletroposto",
+    "marca": "Independente",
+    "marca_origem": "manual",
+    "oferta": {
+      "combustivel_codigo": "recarga_eletrica",
+      "disponivel_osm": null,
+      "disponivel_manual": 1
+    },
+    "referencia_kwh": 2.05,
+    "conectores": "1x CCS2 (50 kW), 1x CHAdeMO (50 kW), 1x Type 2 (11 kW)",
+    "preco_inicial_admin": {
+      "combustivel_codigo": "recarga_eletrica",
+      "valor": 2.05,
+      "observacao": "Carga inicial administrativa (tarifa média da rede em R$/kWh)"
+    }
+  },
+  {
+    "id": 61,
+    "mapbox_id": "manual:eletroposto:vapt_bairro_dos_estados",
+    "nome": "Estação de Carregamento VAPT",
+    "endereco": "Av. Piauí, 623",
+    "bairro": "Estados",
+    "cidade": "João Pessoa",
+    "uf": "PB",
+    "latitude": -7.11498,
+    "longitude": -34.85341,
+    "horario_funcionamento": "24 horas",
+    "tipo_posto": "Eletroposto",
+    "marca": "VAPT",
+    "marca_origem": "manual",
+    "oferta": {
+      "combustivel_codigo": "recarga_eletrica",
+      "disponivel_osm": null,
+      "disponivel_manual": 1
+    },
+    "referencia_kwh": 2.1,
+    "conectores": "1x CCS2 (50 kW)",
+    "preco_inicial_admin": {
+      "combustivel_codigo": "recarga_eletrica",
+      "valor": 2.1,
+      "observacao": "Carga inicial administrativa (tarifa média da rede em R$/kWh)"
+    }
+  },
+  {
+    "id": 62,
+    "mapbox_id": "manual:eletroposto:camilo_de_holanda_centro",
+    "nome": "Eletroposto Av. Camilo de Holanda",
+    "endereco": "Av. Camilo de Holanda, 670",
+    "bairro": "Centro",
+    "cidade": "João Pessoa",
+    "uf": "PB",
+    "latitude": -7.12284,
+    "longitude": -34.87812,
+    "horario_funcionamento": "24 horas",
+    "tipo_posto": "Eletroposto",
+    "marca": "Independente",
+    "marca_origem": "manual",
+    "oferta": {
+      "combustivel_codigo": "recarga_eletrica",
+      "disponivel_osm": null,
+      "disponivel_manual": 1
+    },
+    "referencia_kwh": 2.0,
+    "conectores": "1x CCS2 (40 kW)",
+    "preco_inicial_admin": {
+      "combustivel_codigo": "recarga_eletrica",
+      "valor": 2.0,
+      "observacao": "Carga inicial administrativa (tarifa média da rede em R$/kWh)"
+    }
+  },
+  {
+    "id": 63,
+    "mapbox_id": "manual:eletroposto:sinapse_solar_cuia",
+    "nome": "Estação Sinapse Solar (Viella Móveis)",
+    "endereco": "R. Abelardo Targino da Fonseca, 375",
+    "bairro": "Cuiá",
+    "cidade": "João Pessoa",
+    "uf": "PB",
+    "latitude": -7.18543,
+    "longitude": -34.85674,
+    "horario_funcionamento": "24 horas",
+    "tipo_posto": "Eletroposto",
+    "marca": "Tupimob",
+    "marca_origem": "manual",
+    "oferta": {
+      "combustivel_codigo": "recarga_eletrica",
+      "disponivel_osm": null,
+      "disponivel_manual": 1
+    },
+    "referencia_kwh": 1.98,
+    "conectores": "1x CCS2 (40 kW)",
+    "preco_inicial_admin": {
+      "combustivel_codigo": "recarga_eletrica",
+      "valor": 1.98,
+      "observacao": "Carga inicial administrativa (tarifa média da rede em R$/kWh)"
+    }
+  },
+  {
+    "id": 64,
+    "mapbox_id": "manual:eletroposto:pg_prime_epitacio_pessoa",
+    "nome": "Eletroposto PG Prime João Pessoa",
+    "endereco": "Av. Pres. Epitácio Pessoa, 2060",
+    "bairro": "Cabo Branco",
+    "cidade": "João Pessoa",
+    "uf": "PB",
+    "latitude": -7.11942,
+    "longitude": -34.84615,
+    "horario_funcionamento": "24 horas",
+    "tipo_posto": "Eletroposto",
+    "marca": "PG Prime",
+    "marca_origem": "manual",
+    "oferta": {
+      "combustivel_codigo": "recarga_eletrica",
+      "disponivel_osm": null,
+      "disponivel_manual": 1
+    },
+    "referencia_kwh": 1.9,
+    "conectores": "1x CCS2 (30 kW)",
+    "preco_inicial_admin": {
+      "combustivel_codigo": "recarga_eletrica",
+      "valor": 1.9,
+      "observacao": "Carga inicial administrativa (tarifa média da rede em R$/kWh)"
+    }
+  },
+  {
+    "id": 65,
+    "mapbox_id": "manual:eletroposto:tupi_br230_cristo",
+    "nome": "Estação Tupi BR-230 (Cristo Redentor)",
+    "endereco": "BR-230, KM 27,1, s/n, loja 101",
+    "bairro": "Cristo Redentor",
+    "cidade": "João Pessoa",
+    "uf": "PB",
+    "latitude": -7.15268,
+    "longitude": -34.87241,
+    "horario_funcionamento": "24 horas",
+    "tipo_posto": "Eletroposto",
+    "marca": "Tupimob",
+    "marca_origem": "manual",
+    "oferta": {
+      "combustivel_codigo": "recarga_eletrica",
+      "disponivel_osm": null,
+      "disponivel_manual": 1
+    },
+    "referencia_kwh": 1.99,
+    "conectores": "1x CCS2 (30 kW)",
+    "preco_inicial_admin": {
+      "combustivel_codigo": "recarga_eletrica",
+      "valor": 1.99,
+      "observacao": "Carga inicial administrativa (tarifa média da rede em R$/kWh)"
+    }
+  },
+  {
+    "id": 66,
+    "mapbox_id": "manual:eletroposto:mangabeira_shopping",
+    "nome": "Eletroposto Mangabeira Shopping",
+    "endereco": "Av. Hilton Souto Maior",
+    "bairro": "Mangabeira",
+    "cidade": "João Pessoa",
+    "uf": "PB",
+    "latitude": -7.16748,
+    "longitude": -34.83749,
+    "horario_funcionamento": "Segunda a sábado das 10h às 22h; domingo das 11h30 às 22h",
+    "tipo_posto": "Eletroposto",
+    "marca": "Mangabeira Shopping",
+    "marca_origem": "manual",
+    "oferta": {
+      "combustivel_codigo": "recarga_eletrica",
+      "disponivel_osm": null,
+      "disponivel_manual": 1
+    },
+    "referencia_kwh": null,
+    "conectores": "2x Type 2 (7,4 kW)",
+    "preco_inicial_admin": null
+  },
+  {
+    "id": 67,
+    "mapbox_id": "manual:eletroposto:manaira_shopping",
+    "nome": "Eletroposto Manaíra Shopping",
+    "endereco": "R. Manoel Arruda Cavalcante, 805",
+    "bairro": "Manaíra",
+    "cidade": "João Pessoa",
+    "uf": "PB",
+    "latitude": -7.09725,
+    "longitude": -34.84498,
+    "horario_funcionamento": "Segunda a sábado das 10h às 22h; domingo das 12h às 22h",
+    "tipo_posto": "Eletroposto",
+    "marca": "Manaíra Shopping",
+    "marca_origem": "manual",
+    "oferta": {
+      "combustivel_codigo": "recarga_eletrica",
+      "disponivel_osm": null,
+      "disponivel_manual": 1
+    },
+    "referencia_kwh": null,
+    "conectores": "1x Type 2 (6 kW)",
+    "preco_inicial_admin": null
+  }
+]

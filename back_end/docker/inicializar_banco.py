@@ -66,7 +66,8 @@ def run():
     try:
         with conn.cursor() as cursor:
             cursor.execute("SELECT VERSION() AS versao")
-            if "tidb" in cursor.fetchone()["versao"].lower():
+            row_versao = cursor.fetchone()
+            if not row_versao or "tidb" in str(row_versao["versao"]).lower():
                 raise RuntimeError(
                     "Inicializacao Docker nao deve executar no TiDB."
                 )

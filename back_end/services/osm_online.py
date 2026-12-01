@@ -158,12 +158,12 @@ def sincronizar(
         with conn.cursor() as cursor:
             cursor.execute("SELECT DATABASE() AS banco, VERSION() AS versao")
             servidor = cursor.fetchone()
-        if servidor["banco"] != banco:
+        if not servidor or servidor["banco"] != banco:
             raise ErroOSM("banco_divergente")
         etapa = "validar_migracoes"
         verificar(conn, migracoes, banco)
         if aplicar:
-            if backup is None:
+            if not callable(backup):
                 raise ErroOSM("backup_de_metadados_obrigatorio")
             etapa = "coordenar_escrita"
             iniciar_escrita(conn, servidor["versao"], migracoes)
@@ -171,6 +171,7 @@ def sincronizar(
         with conn.cursor() as cursor:
             antes_postos, antes_ofertas = ler_estado(cursor, fonte, False, aplicar)
             if aplicar:
+                assert callable(backup)
                 etapa = "salvar_backup"
                 backup({
                     "banco": banco, "fonte_sha256": fonte["sha256"],

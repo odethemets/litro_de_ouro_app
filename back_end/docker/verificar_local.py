@@ -52,7 +52,8 @@ def main():
     try:
         with conn.cursor() as cursor:
             cursor.execute("SELECT 1 AS ok")
-            assert cursor.fetchone()["ok"] == 1
+            row_ok = cursor.fetchone()
+            assert row_ok is not None and row_ok["ok"] == 1
 
             report = {
                 "status": "ok",
@@ -74,7 +75,13 @@ def main():
                         + table
                         + "`"
                     )
-                    counts[table] = cursor.fetchone()["n"]
+                    cursor.execute(
+                        "SELECT COUNT(*) AS n FROM `"
+                        + table
+                        + "`"
+                    )
+                    row_count = cursor.fetchone()
+                    counts[table] = row_count["n"] if row_count is not None else 0
 
                 report["contagens_atuais"] = counts
 

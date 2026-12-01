@@ -372,7 +372,7 @@ class InfraTests(unittest.TestCase):
         self.assertTrue(pronta.consultar())
 
         banco.linhas = []
-        agora[0] = 14.9
+        agora: list[float] = [10.0]
 
         self.assertTrue(pronta.consultar())
         conectar.assert_called_once()

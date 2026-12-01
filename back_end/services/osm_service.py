@@ -685,6 +685,8 @@ def consultar_com_contingencia(
 
             dormir(espera)
 
+    raise RuntimeError("Tentativas de consulta Overpass esgotadas.")
+
 
 def buscar_municipio(
     tentativas=2,

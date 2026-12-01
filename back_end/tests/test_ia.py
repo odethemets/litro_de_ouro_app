@@ -1,22 +1,21 @@
 """Testa app/rotas/ia.py com Flask real, Pillow real e SDK/banco/Dropbox simulados."""
 import io, os, sys, types, logging
 from functools import wraps
-
+from typing import Any 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, BASE)
 logging.disable(logging.CRITICAL)
 
 def _pkg(nome, caminho):
     m = types.ModuleType(nome); m.__path__ = [caminho]; sys.modules[nome] = m; return m
 _pkg("app", os.path.join(BASE, "app")); _pkg("app.rotas", os.path.join(BASE, "app", "rotas")); _pkg("app.utils", os.path.join(BASE, "app", "utils"))
-db = types.ModuleType("app.db"); db.get_db_connection = lambda: None; sys.modules["app.db"] = db
+db: Any = types.ModuleType("app.db")
 dec = types.ModuleType("app.utils.decorator")
 USUARIO = [7]
 def token_required(f):
     @wraps(f)
     def w(*a, **k): return f(USUARIO[0], *a, **k)
     return w
-dec.token_required = token_required; sys.modules["app.utils.decorator"] = dec
-
+dec: Any = types.ModuleType("app.utils.decorator")
 # ---- SDK google-genai simulado
 class _Obj:
     def __init__(self, **kw): self.__dict__.update(kw)
@@ -24,7 +23,7 @@ class Part(_Obj):
     @staticmethod
     def from_bytes(data, mime_type): return Part(data=data, mime_type=mime_type)
 gtypes = types.ModuleType("google.genai.types")
-gtypes.Part = Part
+gtypes: Any = types.ModuleType("google.genai.types")
 gtypes.GenerateContentConfig = lambda **kw: _Obj(**kw)
 gtypes.ThinkingConfig = lambda **kw: _Obj(**kw)
 gtypes.HttpOptions = lambda **kw: _Obj(**kw)
@@ -37,16 +36,15 @@ class _Modelos:
         return _Obj(text=RESP["texto"])
 class Client:
     def __init__(self, api_key, http_options): clientes.append(_Obj(api_key=api_key, http_options=http_options)); self.models = _Modelos()
-genai = types.ModuleType("google.genai"); genai.Client = Client; genai.types = gtypes
-google = types.ModuleType("google"); google.__path__ = []; google.genai = genai
+genai: Any = types.ModuleType("google.genai")
+google: Any = types.ModuleType("google")
 sys.modules.update({"google": google, "google.genai": genai, "google.genai.types": gtypes})
 
 uploads = []
 dbx = types.ModuleType("services.dropbox_services")
 def upload_foto_totem(stream, nome): 
     uploads.append((stream.read(), nome)); return "https://dropbox/prova.jpg"
-dbx.upload_foto_totem = upload_foto_totem; sys.modules["services.dropbox_services"] = dbx
-
+dbx: Any = types.ModuleType("services.dropbox_services")
 os.environ["GEMINI_API_KEY"] = "chave-teste"
 from flask import Flask
 from PIL import Image
@@ -77,7 +75,7 @@ def jpeg(w=3000, h=2000, orientacao=None):
     return buf.getvalue()
 
 def enviar(foto=None, **campos):
-    form = {"posto_id": "1", "latitude": "-7.1150", "longitude": "-34.8611", "precisao_m": "10"}
+    form: dict[str, Any] = {"posto_id": "1", "latitude": "-7.1150", "longitude": "-34.8611", "precisao_m": "10"}
     form.update(campos); form = {k: v for k, v in form.items() if v != "__remover__"}
     if foto is not False: form["foto"] = (io.BytesIO(foto if foto is not None else jpeg(400, 300)), "t.jpg")
     return cli.post("/ia/ler-totem", data=form, content_type="multipart/form-data")

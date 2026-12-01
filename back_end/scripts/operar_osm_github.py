@@ -243,7 +243,11 @@ def main(argv=None, env=None):
             )
 
             config = config_from_mapping(
-                dotenv_values(arquivo, interpolate=False)
+                {
+                    k: v
+                    for k, v in dotenv_values(arquivo, interpolate=False).items()
+                    if v is not None
+                }
             )
 
             conn = get_db_connection(
