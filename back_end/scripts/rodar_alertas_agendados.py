@@ -20,7 +20,7 @@ def main(env=None, executar=None):
         ausentes.append("ALERTAS_DATABASE_URL")
 
     if not banco:
-        ausentes.append("AL fetaERTAS_BANCO_ESPERADO")
+        ausentes.append("ALERTAS_BANCO_ESPERADO")
 
     if ausentes:
         print(json.dumps({
