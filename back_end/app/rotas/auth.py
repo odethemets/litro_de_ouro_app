@@ -219,6 +219,8 @@ def login():
     email = dados["email"]
     senha = dados["senha"]
 
+    conn = None
+
     try:
         conn = get_db_connection()
 
@@ -396,6 +398,8 @@ def confirmar_email():
     email = dados["email"]
     codigo = dados["codigo"]
 
+    conn = None
+
     try:
         conn = get_db_connection()
 
@@ -462,6 +466,8 @@ def recuperar_senha():
         return jsonify({"error": erro or "Dados inválidos."}), 400
 
     email = dados["email"]
+
+    conn = None
 
     try:
         conn = get_db_connection()
@@ -530,6 +536,8 @@ def redefinir_senha():
     email = dados["email"]
     codigo = dados["codigo"]
     nova_senha = dados["nova_senha"]
+
+    conn = None
 
     try:
         senha_hash = generate_password_hash(nova_senha)
@@ -655,6 +663,8 @@ def cadastro():
     email = dados["email"]
     senha = dados["senha"]
 
+    conn = None
+
     try:
         conn = get_db_connection()
 
@@ -751,6 +761,8 @@ def reenviar_codigo():
         return jsonify({"error": erro or "Dados inválidos."}), 400
 
     email = dados["email"]
+
+    conn = None
 
     try:
         conn = get_db_connection()
