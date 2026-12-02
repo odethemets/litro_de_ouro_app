@@ -5,20 +5,25 @@ import hashlib
 import ipaddress
 import json
 import math
+import os
 from pathlib import Path
 import subprocess
 from typing import Any, TypeGuard
 
-URL = "https://overpass.private.coffee/api/interpreter"
+# Endpoint global atual da VK Maps, documentado na wiki oficial do Overpass.
+URL_VK = "https://maps.vk.com/osm/tools/overpass/api/interpreter"
+URL = URL_VK
 MAX_BYTES = 16 * 1024 * 1024
 
 CONSULTA = (
+    # ID da área já conhecida; tags continuam obrigatórias para confirmar o município.
+    # O bbox limita o trabalho ao mesmo recorte aceito pelo validador, sem substituir a área.
     '[out:json][timeout:60];'
-    'area["boundary"="administrative"]["admin_level"="8"]'
+    'area(3600301405)["boundary"="administrative"]["admin_level"="8"]'
     '["IBGE:GEOCODIGO"="2507507"]->.municipio;'
     '.municipio out tags;('
-    'nwr["amenity"="fuel"](area.municipio);'
-    'nwr["amenity"="charging_station"](area.municipio);'
+    'nwr["amenity"="fuel"](-7.25,-35.0,-6.95,-34.7)(area.municipio);'
+    'nwr["amenity"="charging_station"](-7.25,-35.0,-6.95,-34.7)(area.municipio);'
     ');out center tags;'
 )
 
@@ -28,6 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from services.validacao_fonte_osm import ErroCaptura, rejeitar_constante, numero, validar_fonte
+from services.fontes_overpass import PERMITIDOS
 
 
 def main(argv=None, executar=None):
@@ -42,6 +48,12 @@ def main(argv=None, executar=None):
     parser.add_argument(
         "--ipv6",
         action="store_true",
+    )
+    parser.add_argument(
+        "--servidor",
+        choices=(*PERMITIDOS, URL_VK),
+        default=URL,
+        help="Endpoint HTTPS já permitido no projeto; mantém TLS e os limites da captura.",
     )
 
     args = parser.parse_args(argv)
@@ -69,9 +81,11 @@ def main(argv=None, executar=None):
     relatorio: dict[str, Any] = {
         "status": "falha",
         "etapa": "consultar_overpass",
-        "servidor": URL,
+        "servidor": args.servidor,
         "protocolo_solicitado": "HTTP/1.1",
         "ipv6_solicitado": args.ipv6,
+        "consulta_sha256": hashlib.sha256(CONSULTA.encode("utf-8")).hexdigest(),
+        "osm_area_id_consultada": 3600301405,
         "consulta_municipal_validada": False,
         "mysql_consultado": False,
         "gravacao_banco_habilitada": False,
@@ -116,7 +130,7 @@ def main(argv=None, executar=None):
             str(temporario),
             "--write-out",
             "%{json}",
-            URL,
+            args.servidor,
         ]
 
         if args.ipv6:
@@ -227,6 +241,11 @@ def main(argv=None, executar=None):
                 ensure_ascii=False,
                 indent=2,
             )
+
+        # O consumidor do workflow recebe o hash dos mesmos bytes arquivados.
+        if os.environ.get("GITHUB_OUTPUT"):
+            with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as arquivo:
+                arquivo.write("sha256_fonte=" + dados["sha256_fonte"] + "\n")
 
         relatorio.update(dados)
         relatorio.update(
