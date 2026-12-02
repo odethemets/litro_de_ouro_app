@@ -28,7 +28,7 @@ class WorkflowCapturaTests(unittest.TestCase):
         comando = bloco.split("run: >-", 1)[1].split("\n\n", 1)[0]
         args = shlex.split(comando)
         self.assertEqual(args[:3], ["python", "-B", "scripts/capturar_osm_local.py"])
-        self.assertEqual(args[3:], ["--saida", "relatorios/osm-fonte"])
+        self.assertEqual(args[3:], ["--saida", "relatorios/osm-fonte", "--contingencia"])
         # --help valida o parser sem criar pastas ou acessar rede.
         with patch("sys.stdout", new_callable=io.StringIO):
             with self.assertRaises(SystemExit) as erro:
