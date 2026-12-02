@@ -76,6 +76,30 @@ def ler(arquivo, limite):
     return raw
 
 
+def sem_chaves_repetidas(pares):
+    """Recusa metadados JSON ambíguos em vez de escolher a última chave."""
+    resultado = {}
+    for chave, valor in pares:
+        if chave in resultado:
+            raise FonteArquivadaInvalida("chave_repetida_nos_metadados")
+        resultado[chave] = valor
+    return resultado
+
+
+def conferir_manifesto(manifesto, sha):
+    """Aceita os dois produtores conhecidos, exigindo concordância se coexistirem."""
+    if not isinstance(manifesto, dict):
+        return False
+    campos = [campo for campo in ("sha256", "arquivos") if campo in manifesto]
+    if not campos or ("status" in manifesto and manifesto["status"] != "ok"):
+        return False
+    # O produtor legado exige status; o atual publica somente o mapa arquivos.
+    if "sha256" in campos and manifesto.get("status") != "ok":
+        return False
+    return all(isinstance(manifesto[campo], dict)
+               and manifesto[campo].get("fonte.json") == sha for campo in campos)
+
+
 def conferir_conteudo(arquivo, esperado, agora=None):
     if not isinstance(esperado, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", esperado):
         raise FonteArquivadaInvalida("sha256_invalido")
@@ -86,12 +110,12 @@ def conferir_conteudo(arquivo, esperado, agora=None):
         raise FonteArquivadaInvalida("bytes_divergem_da_fonte_revisada")
     resultado = validar_fonte(raw, agora=agora)
     manifesto = json.loads(ler(arquivo.parent / "manifesto.json", 128 * 1024),
-                           parse_constant=rejeitar_constante)
+                           parse_constant=rejeitar_constante,
+                           object_pairs_hook=sem_chaves_repetidas)
     relatorio = json.loads(ler(arquivo.parent / "relatorio.json", 128 * 1024),
-                           parse_constant=rejeitar_constante)
-    if (not isinstance(manifesto, dict) or manifesto.get("status") != "ok"
-            or not isinstance(manifesto.get("sha256"), dict)
-            or manifesto["sha256"].get("fonte.json") != sha
+                           parse_constant=rejeitar_constante,
+                           object_pairs_hook=sem_chaves_repetidas)
+    if (not conferir_manifesto(manifesto, sha)
             or not isinstance(relatorio, dict) or relatorio.get("status") != "ok"
             or relatorio.get("sha256_fonte") != sha
             or relatorio.get("mysql_consultado") is not False
