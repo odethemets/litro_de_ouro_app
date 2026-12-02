@@ -55,6 +55,7 @@ jobs:
         run: >-
           python -B scripts/capturar_osm_local.py
           --saida relatorios/osm-fonte
+          --contingencia
 
       - name: Guardar fonte e relatorio
         if: always()
