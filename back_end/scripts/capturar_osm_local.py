@@ -8,6 +8,7 @@ import math
 import os
 from pathlib import Path
 import subprocess
+import time
 from typing import Any, TypeGuard
 
 # Endpoint global atual da VK Maps, documentado na wiki oficial do Overpass.
@@ -33,10 +34,46 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from services.validacao_fonte_osm import ErroCaptura, rejeitar_constante, numero, validar_fonte
-from services.fontes_overpass import PERMITIDOS
+from services.fontes_overpass import ALTERNATIVO, PRINCIPAL, PERMITIDOS
 
 
-def main(argv=None, executar=None):
+def consultar(comando, executar, servidores, dormir):
+    """Alterna no máximo três servidores apenas em falhas transitórias de transporte."""
+    tentativas = []
+    for indice, servidor in enumerate(servidores):
+        # Nunca reaproveita o corpo de uma tentativa anterior.
+        Path(comando[comando.index("--output") + 1]).unlink(missing_ok=True)
+        headers = Path(comando[comando.index("--dump-header") + 1])
+        headers.unlink(missing_ok=True)
+        resposta = executar(
+            [*comando[:-1], servidor], capture_output=True, text=True,
+            timeout=150, check=False,
+        )
+        info = json.loads(resposta.stdout or "{}", parse_constant=rejeitar_constante)
+        if not isinstance(info, dict):
+            raise ErroCaptura("metricas_invalidas")
+        http = info.get("response_code", info.get("http_code"))
+        retry_after = headers.exists() and any(
+            linha.lower().startswith("retry-after:")
+            for linha in headers.read_text(encoding="utf-8", errors="replace").splitlines()
+        )
+        tentativas.append({
+            "servidor": servidor, "codigo_curl": resposta.returncode,
+            "status_http": http if type(http) is int else None,
+            "duracao_s": info.get("time_total") if numero(info.get("time_total")) else None,
+            "retry_after_presente": retry_after,
+        })
+        transitorio = resposta.returncode in (5, 6, 7, 18, 28, 52, 55, 56, 92) or (
+            resposta.returncode == 0 and http in (408, 500, 502, 503, 504)
+        )
+        # 429/Retry-After não são antecipados; TLS/403/406 e JSON inválido param.
+        if not transitorio or retry_after or indice == len(servidores) - 1:
+            return resposta, info, tentativas
+        dormir(10)
+    raise ErroCaptura("servidores_ausentes")
+
+
+def main(argv=None, executar=None, dormir=time.sleep):
     parser = argparse.ArgumentParser(
         description=__doc__
     )
@@ -54,6 +91,10 @@ def main(argv=None, executar=None):
         choices=(*PERMITIDOS, URL_VK),
         default=URL,
         help="Endpoint HTTPS já permitido no projeto; mantém TLS e os limites da captura.",
+    )
+    parser.add_argument(
+        "--contingencia", action="store_true",
+        help="Em falha transitória, tenta private.coffee e principal, sem repetir recusas.",
     )
 
     args = parser.parse_args(argv)
@@ -128,6 +169,8 @@ def main(argv=None, executar=None):
             "data=" + CONSULTA,
             "--output",
             str(temporario),
+            "--dump-header",
+            str(pasta / "http.headers.tmp"),
             "--write-out",
             "%{json}",
             args.servidor,
@@ -136,21 +179,13 @@ def main(argv=None, executar=None):
         if args.ipv6:
             comando.insert(1, "--ipv6")
 
-        resposta = executar(
-            comando,
-            capture_output=True,
-            text=True,
-            timeout=150,
-            check=False,
-        )
-
-        info = json.loads(
-            resposta.stdout or "{}",
-            parse_constant=rejeitar_constante,
-        )
-
-        if not isinstance(info, dict):
-            raise ErroCaptura("metricas_invalidas")
+        servidores = tuple(dict.fromkeys(
+            (args.servidor, ALTERNATIVO, PRINCIPAL)
+            if args.contingencia else (args.servidor,)
+        ))
+        resposta, info, tentativas = consultar(comando, executar, servidores, dormir)
+        relatorio["tentativas"] = tentativas
+        relatorio["servidor"] = tentativas[-1]["servidor"]
 
         http = info.get(
             "response_code",
@@ -262,6 +297,7 @@ def main(argv=None, executar=None):
 
     finally:
         temporario.unlink(missing_ok=True)
+        (pasta / "http.headers.tmp").unlink(missing_ok=True)
 
         with (pasta / "relatorio.json").open(
             "x",
