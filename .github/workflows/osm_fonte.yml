@@ -53,10 +53,8 @@ jobs:
       - name: Consultar e validar a fonte municipal
         id: captura
         run: >-
-          python -B scripts/capturar_fonte_osm.py
+          python -B scripts/capturar_osm_local.py
           --saida relatorios/osm-fonte
-          --tentativas 2
-          --max-espera 60
 
       - name: Guardar fonte e relatorio
         if: always()
