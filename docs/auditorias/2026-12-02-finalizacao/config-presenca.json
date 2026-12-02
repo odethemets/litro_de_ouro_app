@@ -1,0 +1,26 @@
+{
+  "front_end/.env.local": {
+    "arquivo_presente": true,
+    "url_api_presente": true,
+    "esquema": "http"
+  },
+  "back_end/.env": {
+    "arquivo_presente": true,
+    "presenca": {
+      "DATABASE_URL": false,
+      "DB_HOST": true,
+      "DB_NAME": true,
+      "DB_SSL_CA": false,
+      "SECRET_KEY": true,
+      "GOOGLE_SCRIPT_URL": false,
+      "GOOGLE_SCRIPT_SECRET": false,
+      "GEMINI_API_KEY": true,
+      "GEMINI_MODEL": false,
+      "DROPBOX_TOKEN": true,
+      "MAPBOX_TOKEN": true,
+      "ADMIN_USUARIO_IDS": true
+    },
+    "APP_ENV_producao": false,
+    "CORS_ORIGINS_presente": false
+  }
+}

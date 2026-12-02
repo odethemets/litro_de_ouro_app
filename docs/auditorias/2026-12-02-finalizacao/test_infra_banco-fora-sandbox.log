@@ -1,0 +1,28 @@
+test_connection_closed_if_session_setup_fails (test_infra_banco.ConfigurationTests.test_connection_closed_if_session_setup_fails) ... ok
+test_invalid_url_and_tls_downgrade (test_infra_banco.ConfigurationTests.test_invalid_url_and_tls_downgrade) ... ok
+test_legacy_requires_explicit_parameters (test_infra_banco.ConfigurationTests.test_legacy_requires_explicit_parameters) ... ok
+test_tls_verification_and_readonly_transaction (test_infra_banco.ConfigurationTests.test_tls_verification_and_readonly_transaction) ... ok
+test_url_precedence_and_encoded_password (test_infra_banco.ConfigurationTests.test_url_precedence_and_encoded_password) ... ok
+test_apply_and_repeat_without_rerunning_ddl (test_infra_banco.MigrationTests.test_apply_and_repeat_without_rerunning_ddl) ... ok
+test_check_disabled_or_old_mysql_blocked (test_infra_banco.MigrationTests.test_check_disabled_or_old_mysql_blocked) ... ok
+test_checksum_change_blocks_applied_migration (test_infra_banco.MigrationTests.test_checksum_change_blocks_applied_migration) ... ok
+test_competing_claim_does_not_change_another_execution (test_infra_banco.MigrationTests.test_competing_claim_does_not_change_another_execution) ... ok
+test_damaged_sql_is_rejected_before_database_access (test_infra_banco.MigrationTests.test_damaged_sql_is_rejected_before_database_access) ... ok
+test_dry_run_never_creates_control_or_changes_data (test_infra_banco.MigrationTests.test_dry_run_never_creates_control_or_changes_data) ... ok
+test_partial_ddl_failure_is_recorded_and_never_auto_resumed (test_infra_banco.MigrationTests.test_partial_ddl_failure_is_recorded_and_never_auto_resumed) ... ok
+test_running_migration_is_not_overwritten (test_infra_banco.MigrationTests.test_running_migration_is_not_overwritten) ... ok
+test_schema_drift_blocks_even_with_matching_checksum (test_infra_banco.MigrationTests.test_schema_drift_blocks_even_with_matching_checksum) ... ok
+test_split_sql_respects_quotes_comments_and_semicolons (test_infra_banco.MigrationTests.test_split_sql_respects_quotes_comments_and_semicolons) ... ok
+test_untracked_existing_structure_is_not_silently_adopted (test_infra_banco.MigrationTests.test_untracked_existing_structure_is_not_silently_adopted) ... ok
+test_wrong_target_blocks_before_any_ddl (test_infra_banco.MigrationTests.test_wrong_target_blocks_before_any_ddl) ... ok
+test_cli_requests_readonly_and_omits_connection_secrets (test_infra_banco.PreviewTests.test_cli_requests_readonly_and_omits_connection_secrets) ... ok
+test_migration_apply_requires_explicit_database (test_infra_banco.PreviewTests.test_migration_apply_requires_explicit_database) ... ok
+test_migration_default_cli_is_readonly (test_infra_banco.PreviewTests.test_migration_default_cli_is_readonly) ... ok
+test_preview_lists_votes_and_all_users_without_writes (test_infra_banco.PreviewTests.test_preview_lists_votes_and_all_users_without_writes) ... ok
+test_preview_rejects_apply_flag_before_opening_connection (test_infra_banco.PreviewTests.test_preview_rejects_apply_flag_before_opening_connection) ... ok
+test_report_preserves_existing_file (test_infra_banco.PreviewTests.test_report_preserves_existing_file) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.184s
+
+OK

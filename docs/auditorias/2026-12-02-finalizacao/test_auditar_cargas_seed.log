@@ -1,0 +1,27 @@
+test_alias_legado_de_recarga_e_referencia_por_estacao (test_auditar_cargas_seed.AuditoriaSeedsTests.test_alias_legado_de_recarga_e_referencia_por_estacao) ... ok
+test_barreira_recusa_comando_de_escrita (test_auditar_cargas_seed.AuditoriaSeedsTests.test_barreira_recusa_comando_de_escrita) ... ok
+test_chave_duplicada_nao_e_tratada_como_vinculo_confirmado (test_auditar_cargas_seed.AuditoriaSeedsTests.test_chave_duplicada_nao_e_tratada_como_vinculo_confirmado) ... ok
+test_chave_em_outro_id_e_posto_ausente (test_auditar_cargas_seed.AuditoriaSeedsTests.test_chave_em_outro_id_e_posto_ausente) ... ok
+test_cli_solicita_leitura_e_fecha_sem_commit (test_auditar_cargas_seed.AuditoriaSeedsTests.test_cli_solicita_leitura_e_fecha_sem_commit) ... ok
+test_colisao_de_id_preserva_ambas_as_identidades (test_auditar_cargas_seed.AuditoriaSeedsTests.test_colisao_de_id_preserva_ambas_as_identidades) ... ok
+test_destino_divergente_interrompe_antes_das_tabelas (test_auditar_cargas_seed.AuditoriaSeedsTests.test_destino_divergente_interrompe_antes_das_tabelas) ... ok
+test_falha_da_consulta_fecha_conexao_sem_publicar (test_auditar_cargas_seed.AuditoriaSeedsTests.test_falha_da_consulta_fecha_conexao_sem_publicar) ... ok
+test_falha_de_conexao_nao_expoe_detalhes (test_auditar_cargas_seed.AuditoriaSeedsTests.test_falha_de_conexao_nao_expoe_detalhes) ... ok
+test_falha_no_rollback_ainda_fecha_e_nao_publica (test_auditar_cargas_seed.AuditoriaSeedsTests.test_falha_no_rollback_ainda_fecha_e_nao_publica) ... ok
+test_hash_identifica_bytes_exatos (test_auditar_cargas_seed.AuditoriaSeedsTests.test_hash_identifica_bytes_exatos) ... ok
+test_identifica_compatibilidade_sem_autorizar_correcao (test_auditar_cargas_seed.AuditoriaSeedsTests.test_identifica_compatibilidade_sem_autorizar_correcao) ... ok
+test_identificador_produto_e_valor_invalidos_recusados (test_auditar_cargas_seed.AuditoriaSeedsTests.test_identificador_produto_e_valor_invalidos_recusados) ... ok
+test_json_duplicado_nan_e_id_booleano_recusados_antes_da_conexao (test_auditar_cargas_seed.AuditoriaSeedsTests.test_json_duplicado_nan_e_id_booleano_recusados_antes_da_conexao) ... ok
+test_limite_nao_publica_auditoria_incompleta (test_auditar_cargas_seed.AuditoriaSeedsTests.test_limite_nao_publica_auditoria_incompleta) ... ok
+test_nao_atribui_offset_a_datetime_legado (test_auditar_cargas_seed.AuditoriaSeedsTests.test_nao_atribui_offset_a_datetime_legado) ... ok
+test_nao_muda_os_dados_de_entrada_do_banco (test_auditar_cargas_seed.AuditoriaSeedsTests.test_nao_muda_os_dados_de_entrada_do_banco) ... ok
+test_outro_produto_com_mesmo_valor_nao_e_atribuido_ao_seed (test_auditar_cargas_seed.AuditoriaSeedsTests.test_outro_produto_com_mesmo_valor_nao_e_atribuido_ao_seed) ... ok
+test_outro_servidor_com_mesmo_nome_de_banco_e_recusado (test_auditar_cargas_seed.AuditoriaSeedsTests.test_outro_servidor_com_mesmo_nome_de_banco_e_recusado) ... ok
+test_preserva_precos_de_outros_autores_e_valores (test_auditar_cargas_seed.AuditoriaSeedsTests.test_preserva_precos_de_outros_autores_e_valores) ... ok
+test_saida_existente_nao_e_sobrescrita_nem_abre_conexao (test_auditar_cargas_seed.AuditoriaSeedsTests.test_saida_existente_nao_e_sobrescrita_nem_abre_conexao) ... ok
+test_tarifa_ausente_nao_vira_gratuita_ou_preco_observado (test_auditar_cargas_seed.AuditoriaSeedsTests.test_tarifa_ausente_nao_vira_gratuita_ou_preco_observado) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.260s
+
+OK

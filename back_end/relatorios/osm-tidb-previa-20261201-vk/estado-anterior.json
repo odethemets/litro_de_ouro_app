@@ -1,0 +1,47 @@
+[
+  {
+    "id": 35,
+    "mapbox_id": "osm:way:331465990",
+    "nome": "Posto Opção",
+    "combustivel_codigo": "etanol",
+    "disponivel_osm": 1,
+    "osm_verificado_em": "2026-11-19T01:46:15",
+    "disponivel_manual": null
+  },
+  {
+    "id": 53,
+    "mapbox_id": "osm:way:1315416698",
+    "nome": "BR",
+    "combustivel_codigo": "diesel",
+    "disponivel_osm": 1,
+    "osm_verificado_em": "2026-11-19T01:46:15",
+    "disponivel_manual": null
+  },
+  {
+    "id": 53,
+    "mapbox_id": "osm:way:1315416698",
+    "nome": "BR",
+    "combustivel_codigo": "etanol",
+    "disponivel_osm": 1,
+    "osm_verificado_em": "2026-11-19T01:46:15",
+    "disponivel_manual": null
+  },
+  {
+    "id": 54,
+    "mapbox_id": "osm:way:1339078293",
+    "nome": "Posto Opção Altiplano",
+    "combustivel_codigo": "diesel",
+    "disponivel_osm": 1,
+    "osm_verificado_em": "2026-11-19T01:46:15",
+    "disponivel_manual": null
+  },
+  {
+    "id": 54,
+    "mapbox_id": "osm:way:1339078293",
+    "nome": "Posto Opção Altiplano",
+    "combustivel_codigo": "etanol",
+    "disponivel_osm": 1,
+    "osm_verificado_em": "2026-11-19T01:46:15",
+    "disponivel_manual": null
+  }
+]

@@ -1,0 +1,31 @@
+C:\litro_de_ouro\back_end\venv\Lib\site-packages\dropbox\session.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+test_alias_por_posto_tambem_aplica_politica (test_precos_admin.PrecosAdminTests.test_alias_por_posto_tambem_aplica_politica) ... ok
+test_alias_recusa_posto_divergente (test_precos_admin.PrecosAdminTests.test_alias_recusa_posto_divergente) ... ok
+test_ausencia_da_conta_ou_posto_impede_envio (test_precos_admin.PrecosAdminTests.test_ausencia_da_conta_ou_posto_impede_envio) ... ok
+test_commit_incerto_nao_repete_nem_alega_ausencia_de_gravacao (test_precos_admin.PrecosAdminTests.test_commit_incerto_nao_repete_nem_alega_ausencia_de_gravacao) ... [2026-12-02 00:21:24,185] WARNING in precos_lote: Nao foi possivel confirmar o cadastro do lote.
+ok
+test_comum_mantem_gps_e_pontuacao (test_precos_admin.PrecosAdminTests.test_comum_mantem_gps_e_pontuacao) ... ok
+test_comum_nao_ganha_privilegio_por_campos_no_json (test_precos_admin.PrecosAdminTests.test_comum_nao_ganha_privilegio_por_campos_no_json) ... ok
+test_configuracao_invalida_falha_fechada (test_precos_admin.PrecosAdminTests.test_configuracao_invalida_falha_fechada) ... ok
+test_falha_no_evento_reverte_preco (test_precos_admin.PrecosAdminTests.test_falha_no_evento_reverte_preco) ... [2026-12-02 00:21:24,199] WARNING in precos_lote: Nao foi possivel confirmar o cadastro do lote.
+ok
+test_falha_no_segundo_preco_reverte_lote_e_eventos (test_precos_admin.PrecosAdminTests.test_falha_no_segundo_preco_reverte_lote_e_eventos) ... [2026-12-02 00:21:24,202] WARNING in precos_lote: Nao foi possivel confirmar o cadastro do lote.
+ok
+test_foto_admin_mantem_limite_de_uso_da_ia (test_precos_admin.PrecosAdminTests.test_foto_admin_mantem_limite_de_uso_da_ia) ... ok
+test_foto_admin_sem_gps_devolve_sugestoes_sem_cadastrar (test_precos_admin.PrecosAdminTests.test_foto_admin_sem_gps_devolve_sugestoes_sem_cadastrar) ... ok
+test_foto_comum_sem_gps_nao_chama_ia (test_precos_admin.PrecosAdminTests.test_foto_comum_sem_gps_nao_chama_ia) ... ok
+test_gps_distante_impreciso_ou_simulado_nao_e_requisito_do_admin (test_precos_admin.PrecosAdminTests.test_gps_distante_impreciso_ou_simulado_nao_e_requisito_do_admin) ... ok
+test_individual_sem_gps_e_sem_pontos_preserva_autoria_evento_e_saldo (test_precos_admin.PrecosAdminTests.test_individual_sem_gps_e_sem_pontos_preserva_autoria_evento_e_saldo) ... ok
+test_lote_sem_gps_tem_zero_por_item_e_no_total (test_precos_admin.PrecosAdminTests.test_lote_sem_gps_tem_zero_por_item_e_no_total) ... ok
+test_permissoes_admin_e_comum_sem_cache (test_precos_admin.PrecosAdminTests.test_permissoes_admin_e_comum_sem_cache) ... ok
+test_permissoes_exigem_token (test_precos_admin.PrecosAdminTests.test_permissoes_exigem_token) ... ok
+test_precos_invalidos_nao_abrem_transacao (test_precos_admin.PrecosAdminTests.test_precos_invalidos_nao_abrem_transacao) ... ok
+test_produto_indisponivel_ou_recarga_nao_confirmada_continua_bloqueado (test_precos_admin.PrecosAdminTests.test_produto_indisponivel_ou_recarga_nao_confirmada_continua_bloqueado) ... ok
+test_repeticao_mantem_cooldown_sem_novos_registros (test_precos_admin.PrecosAdminTests.test_repeticao_mantem_cooldown_sem_novos_registros) ... ok
+test_revogacao_depois_da_consulta_nao_dispensa_gps (test_precos_admin.PrecosAdminTests.test_revogacao_depois_da_consulta_nao_dispensa_gps) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.210s
+
+OK

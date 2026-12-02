@@ -1,0 +1,12 @@
+{
+  "aprovado": true,
+  "variaveis": {
+    "OSM_BANCO_ESPERADO": "litro_de_ouro",
+    "OSM_ESCRITA_AGENDADA": "true",
+    "OSM_FALHA_REVISADA_RUN_ID": "46760242104",
+    "OSM_MAX_METADADOS": "1000",
+    "OSM_MAX_NOVOS": "20",
+    "OSM_OPERACAO_AGENDADA": "true"
+  },
+  "ultima_falha": "46760242104"
+}

@@ -1,0 +1,13 @@
+{
+  "cron_normal": "17 9 * * 1",
+  "cron_temporario": "42 2 2 12 *",
+  "commit_temporario": "656a811171493747ba98a92609df64b1247bb940",
+  "blob_original": "dc2252cb206569c2460ea297c8b106d8a8d48079",
+  "blob_temporario": "a9aa891fe4d3b75fefeabff628d06901e7c580e0",
+  "horario_previsto_utc": "2026-12-02T02:42:00Z",
+  "horario_previsto_fortaleza": "2026-12-01T23:42:00-03:00",
+  "restaurar_apos": "primeiro run schedule criado; manter acompanhamento ate finalizar",
+  "limite_de_observacao_utc": "2026-12-02T03:12:00Z",
+  "se_nao_disparar": "restaurar cron normal e registrar que schedule nao foi comprovado",
+  "aplicacao": "flags existentes habilitadas, backup e limites preservados"
+}

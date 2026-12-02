@@ -1,0 +1,1182 @@
+[
+  {
+    "arquivo": ".github/workflows/alertas.yml",
+    "sha256": "b8881ebca3437f5fbc92c27c0da9cdb4b0d3f0c34e3171922a72a84850fd9bd9"
+  },
+  {
+    "arquivo": ".github/workflows/osm_diagnostico.yml",
+    "sha256": "d906728a76601d9b73d4c231c4857ead95c29d31e01c57e1df492e15e933d6e4"
+  },
+  {
+    "arquivo": ".github/workflows/osm_diagnostico_http.yml",
+    "sha256": "897085a121ac6cc3913abd5246e6d8f4907e5ae02bd3433619385786b1a4428d"
+  },
+  {
+    "arquivo": ".github/workflows/osm_fonte.yml",
+    "sha256": "140b0a2c3acc1813798adcb527510cc7daf15503e8ab529f2ad63907a6b66933"
+  },
+  {
+    "arquivo": ".github/workflows/osm_operacao.yml",
+    "sha256": "9b2acea7de355b739f39344f7a27b4e9f70156639346a47e3bb7ccf0bbc348c2"
+  },
+  {
+    "arquivo": ".github/workflows/osm_sync.yml",
+    "sha256": "dde5763bfca64ced4e380ea8c46f4e63952fed5cf2f3098b55085b6c710b3f56"
+  },
+  {
+    "arquivo": ".github/workflows/osm_validar_http11.yml",
+    "sha256": "5791cc75dc6382cea975fe84aa7ce7929d191088e835286691196dbc7647bdef"
+  },
+  {
+    "arquivo": "back_end/app/__init__.py",
+    "sha256": "c1114dbf2f5160b9805096fa5ba71693bb3e54aa9a17c932d4405b928f526053"
+  },
+  {
+    "arquivo": "back_end/app/db.py",
+    "sha256": "49ef1fb864a22ee07c13dd5b166f608d9ad75aeda777dccca7df84574119a8b4"
+  },
+  {
+    "arquivo": "back_end/app/rotas/assistente.py",
+    "sha256": "a4dadb98e975a5153f70e1958f091adfb1b1037f88554a37fd2c2e44f8b5f4c3"
+  },
+  {
+    "arquivo": "back_end/app/rotas/atividade.py",
+    "sha256": "b5b0c6425e6b9cbd570baa7478a4899b448442e9a73bf260a381c997ae73cabc"
+  },
+  {
+    "arquivo": "back_end/app/rotas/auth.py",
+    "sha256": "cc8154e12efc1fd53f48d0ccc8810618b1400ee9cb334015228f938f1c7c291e"
+  },
+  {
+    "arquivo": "back_end/app/rotas/conta.py",
+    "sha256": "fdf0a0b752e444d54344393ac6bac6af3068f26e367ae658ccd1d179e9552fb2"
+  },
+  {
+    "arquivo": "back_end/app/rotas/ia.py",
+    "sha256": "70892f16cc0c93bfa93ce3e1a8ab44bba116fdb688536a9471e26e1b31cda4e5"
+  },
+  {
+    "arquivo": "back_end/app/rotas/ofertas.py",
+    "sha256": "462d7be15e14a0540363430fe077d205bec61a3a93c0fbb43bd268b221600cdc"
+  },
+  {
+    "arquivo": "back_end/app/rotas/participacao.py",
+    "sha256": "b9447c14b4e24144897941abbc10cc317ebe48838c85770433493959b9f1e4af"
+  },
+  {
+    "arquivo": "back_end/app/rotas/postos.py",
+    "sha256": "e6126da844a0ecbdac66d363f07dca30674f1e91249c6cee4ad5ec45ffee8f37"
+  },
+  {
+    "arquivo": "back_end/app/rotas/precos.py",
+    "sha256": "5dab84d43312eb8bc92b8dd6763618f13a6f628406f6af5f97acee98ba31f4c0"
+  },
+  {
+    "arquivo": "back_end/app/rotas/servicos.py",
+    "sha256": "5275af66ba0911e38362e12b37a2347f1c00b12924f2e11a3a724394ffa86138"
+  },
+  {
+    "arquivo": "back_end/app/rotas/votos.py",
+    "sha256": "265c25e112cf8f68b24536eafe235f49b1ac2208d2f95a3fb2f88cbae7cad5b4"
+  },
+  {
+    "arquivo": "back_end/app/utils/decorator.py",
+    "sha256": "98885e60f62757055ff2ddf16a55993e3917a6fe8662b994265b1a29fd7769d0"
+  },
+  {
+    "arquivo": "back_end/app/utils/geofence.py",
+    "sha256": "7dc775fcc169c337a1db5ae12c99ad60b00e9717bd0a80628e4236edec7f0b0d"
+  },
+  {
+    "arquivo": "back_end/scripts/auditar_cargas_seed.py",
+    "sha256": "59d2aeb893dbbb043b985c14306edf3e0cfe9ad804f16883553a4467ac317f53"
+  },
+  {
+    "arquivo": "back_end/scripts/auditar_catalogo_eletropostos.py",
+    "sha256": "a03f4cd0ac520f48ce1a26c7709114e431bc428736af907c3b1970c69017ddc6"
+  },
+  {
+    "arquivo": "back_end/scripts/auditar_medias_iniciais.py",
+    "sha256": "90155f937720203f6335856c992bb2c19a8f2e1919ba4e85551844ab04186863"
+  },
+  {
+    "arquivo": "back_end/scripts/capturar_fonte_osm.py",
+    "sha256": "023b8e109ecb9a6df92c101781034c05e0a8b20b5a76dc08f950b87b8e5360a3"
+  },
+  {
+    "arquivo": "back_end/scripts/capturar_osm_local.py",
+    "sha256": "6f289f8baac5e006cc10d5a339b2a20374489a6b58c9a472bb8ca34f8e1b45d2"
+  },
+  {
+    "arquivo": "back_end/scripts/carregar_medias_iniciais.py",
+    "sha256": "1c0e718a80f3d96e422a2bc5e73d1d1ac5af9e1eae6f7b007dbc1edacfeab1c0"
+  },
+  {
+    "arquivo": "back_end/scripts/completar_catalogo_osm.py",
+    "sha256": "3066e066cbf89a14d988ea1068393c2d4c5461e4a6c0b6211a686bd93b010560"
+  },
+  {
+    "arquivo": "back_end/scripts/corrigir_simuladores_testes.py",
+    "sha256": "63de7daa38f1a421c51337d73f5307ff93c698e0117380c39977cb64c8b9bc2c"
+  },
+  {
+    "arquivo": "back_end/scripts/diagnosticar_rede_overpass.py",
+    "sha256": "2ebb368c21fb10fcba35f8d5a8a57fcda29e2235670948f474e8d6f0877cc634"
+  },
+  {
+    "arquivo": "back_end/scripts/executar_alertas.py",
+    "sha256": "368f90c83e255110bcca4574b9f5b73ea91b76dacee22fd2c48fbfa312c13787"
+  },
+  {
+    "arquivo": "back_end/scripts/executar_job_osm.py",
+    "sha256": "5f1156dbf83819076e7730620a604e5253b532cfcf201e2565706e8d21aac669"
+  },
+  {
+    "arquivo": "back_end/scripts/importar_catalogo_eletropostos.py",
+    "sha256": "2479ae9c3de76870a91ae875d7d6391ad126fdfd7b1ed08c3b83cf09ffab8569"
+  },
+  {
+    "arquivo": "back_end/scripts/importar_diesel_medio_seed.py",
+    "sha256": "a9c465348968b3d52c5893d5b52e5a9005250c9f892a86013822f24419b1506d"
+  },
+  {
+    "arquivo": "back_end/scripts/importar_eletropostos_seed.py",
+    "sha256": "c5fda621f7332306536fb84c27546be3d17ec39df861f74728b8496492dc2b5b"
+  },
+  {
+    "arquivo": "back_end/scripts/importar_postos_osm.py",
+    "sha256": "83a57ee0e940ca8ce3c1ac4d36353405f9c2720246823063572c540c2606da56"
+  },
+  {
+    "arquivo": "back_end/scripts/migrar_banco.py",
+    "sha256": "99b30ded6263e4e7335515979bce7d50dafd70e9ce1036d2bd9c19dd7e4da24d"
+  },
+  {
+    "arquivo": "back_end/scripts/operar_osm_github.py",
+    "sha256": "ceb001d3352b7b406846337d4a2c26895992ff3eb96c0d2641ede53040cc2d5e"
+  },
+  {
+    "arquivo": "back_end/scripts/preparar_anp.py",
+    "sha256": "e869c889c6e9d9eae69cf22ca6ac3551aedea6283c863e38e3166a21b86e07fe"
+  },
+  {
+    "arquivo": "back_end/scripts/preparar_banco_novo.py",
+    "sha256": "1e82b3d458dbecfc46e7c5dd8dbdf24c50b28c1459d708818671aca9ee0d04d2"
+  },
+  {
+    "arquivo": "back_end/scripts/preparar_revisao_osm.py",
+    "sha256": "e3bf21bf23d6805d699dd663aef2102056e03d4281cf08022efc790db92ea2a1"
+  },
+  {
+    "arquivo": "back_end/scripts/prever_importacao_anp.py",
+    "sha256": "627065df11b9779557b383ec1402d7a8238f64ea342abb3268c36e7e9ecf91aa"
+  },
+  {
+    "arquivo": "back_end/scripts/prever_osm_github.py",
+    "sha256": "459a73ef773103ac0560f4b2cef7adb578e846882a72954a404260787edce811"
+  },
+  {
+    "arquivo": "back_end/scripts/previa_limpeza_precos.py",
+    "sha256": "0e34ab7b5e3a95c7cc7789552ab243fd15e3057d510739e6815e69bde2c534c8"
+  },
+  {
+    "arquivo": "back_end/scripts/processar_alertas.py",
+    "sha256": "4544f044f77488e2b40440b7c7b74713813016aed957e135dc3ede1af08a2a35"
+  },
+  {
+    "arquivo": "back_end/scripts/reconciliar_migracao_servicos.py",
+    "sha256": "e097c4e6871a966aeaf1c44bef5c67088f8fa8167fd0c923ff60c8faa3697420"
+  },
+  {
+    "arquivo": "back_end/scripts/revisar_osm.py",
+    "sha256": "2faf0f2bbb7afcd380e704d72be8904dba07ae9049f0c0aab2719fd973cf2c31"
+  },
+  {
+    "arquivo": "back_end/scripts/rodar_alertas_agendados.py",
+    "sha256": "59cf16d11b1d294384993ebf4479ece5864be2946524dee844ad121af84ea423"
+  },
+  {
+    "arquivo": "back_end/scripts/sincronizar_osm_online.py",
+    "sha256": "a5b3f2808bb6d63d8109bce77b22e5096125cb7d53ee385527bcc6e5277a6d51"
+  },
+  {
+    "arquivo": "back_end/scripts/testar_offline.py",
+    "sha256": "2bfb62c10a98271ce53ad8670fcd62ba72e2351ac1e94c3240418232ca1f0335"
+  },
+  {
+    "arquivo": "back_end/scripts/transferir_para_tidb.py",
+    "sha256": "dc20f24711693d7bac942986db90577efe07009125c076b01471ac67ec8bdef8"
+  },
+  {
+    "arquivo": "back_end/scripts/usar_destino.py",
+    "sha256": "0776202ccb31514c5f4edcbf17dba4ecb8360e38a3b057d03203344841e3b6c0"
+  },
+  {
+    "arquivo": "back_end/scripts/validar_fonte_arquivada_osm.py",
+    "sha256": "8224281be71b068da553f25aca60cf3939164cfb7fc2f1bae4bc76a75e690b2a"
+  },
+  {
+    "arquivo": "back_end/scripts/verificar_assistente.py",
+    "sha256": "435c98035c00f25752f8841eb3b5c4ea3ed6e8cfaccf2cb73455aa0f24a9b4f6"
+  },
+  {
+    "arquivo": "back_end/scripts/verificar_sdk_ia.py",
+    "sha256": "7bfa325765f5ecedcd007e76dbaa591454a7dcbcd34a3d3461805796cf144b96"
+  },
+  {
+    "arquivo": "back_end/services/admin_reports.py",
+    "sha256": "2feb441506fbe1a79fc2fca4af3bfeff645795d17cd967b99a369102802ce26b"
+  },
+  {
+    "arquivo": "back_end/services/anp/__init__.py",
+    "sha256": "24ca73bcbecfcc1640f18289a10006893fb7b6c7594352b08c65cd518f077eae"
+  },
+  {
+    "arquivo": "back_end/services/anp/associacao.py",
+    "sha256": "ed5bb99efc602bfc8be5401ca0393e009e3d15258d30aa2c7f4da7a1e79dd579"
+  },
+  {
+    "arquivo": "back_end/services/anp/contrato.py",
+    "sha256": "e28443a911f3676ff2928a8a9994e956cf76b49465439c6d0c0b41f3702e9cb3"
+  },
+  {
+    "arquivo": "back_end/services/anp/fontes.py",
+    "sha256": "0762c3f57880c0d6a46d2297aa3a7a5e9043fd43d79788ba7afb124ca3d71d7b"
+  },
+  {
+    "arquivo": "back_end/services/anp/preparacao.py",
+    "sha256": "78269573f5c9569b8a5a7ec832c26bfa7de0d967229088fef6765f7636047f26"
+  },
+  {
+    "arquivo": "back_end/services/anp/previa_importacao.py",
+    "sha256": "913df14d221695d10d1f0e59c0fbb1ff108def16eb535a42b94d9cbb30743030"
+  },
+  {
+    "arquivo": "back_end/services/anp/relatorios.py",
+    "sha256": "048db655152dc99040a2ed2fb93f5d989453ce35cb3f321661d05a20a36f9896"
+  },
+  {
+    "arquivo": "back_end/services/atividade_alertas.py",
+    "sha256": "fcc7284775154febf1cca9d6cb2dbc0dad63f9211b3bea1061bfb95aa65eeb63"
+  },
+  {
+    "arquivo": "back_end/services/auditoria_medias.py",
+    "sha256": "7f2be3de9373a8a9032c7cf633849f7e61ec2c8c1dc3684cc2f3445b4be15020"
+  },
+  {
+    "arquivo": "back_end/services/catalogo_postos.py",
+    "sha256": "a7de4c0989af4eaf694b2f992d2097147afe2156049473b09c764bbf4768bdff"
+  },
+  {
+    "arquivo": "back_end/services/comandos_ia.py",
+    "sha256": "493d5367fed4453621535ed59d8447e0a9469e880aa585f6b2619feff9360911"
+  },
+  {
+    "arquivo": "back_end/services/consultas_precos.py",
+    "sha256": "08dc969aca7b180d4ab738ad965a7d7bc30d7effe17e9ccfd559663773959f45"
+  },
+  {
+    "arquivo": "back_end/services/contrato_migracoes.py",
+    "sha256": "94bc13c316a82e0d62a225b5cca67d507c2e20716a369e15daeda61e323fce6c"
+  },
+  {
+    "arquivo": "back_end/services/database.py",
+    "sha256": "f8c6488ee7b334fb597dc3d4ad9ffa46804fec6c927cfe27d8dc5f3508d0ed34"
+  },
+  {
+    "arquivo": "back_end/services/datas.py",
+    "sha256": "acb51b9fbf9b76e01428e5fc506eea6f5bbb3c616d7855315419c080cd5ac9aa"
+  },
+  {
+    "arquivo": "back_end/services/diagnosticar_tidb.py",
+    "sha256": "bcca4d25bd8d34885b6cae188e893be70d1f7b61348852f626a06bc814895c91"
+  },
+  {
+    "arquivo": "back_end/services/diagnostico_rede_overpass.py",
+    "sha256": "341f51202371f5d99c1296a0cbf8eca0825c6fae7f250f2604e5b0251f133eaa"
+  },
+  {
+    "arquivo": "back_end/services/diagnostico_tidb.py",
+    "sha256": "9e01fe27d2f35ab9048eef58be374dc26cbba08294faba6aea079bb3dafe0a00"
+  },
+  {
+    "arquivo": "back_end/services/dropbox_services.py",
+    "sha256": "a133d08c1c89b6cbb7b7d8b7d79ff19008ee9565ea7e54884d8250f538f99165"
+  },
+  {
+    "arquivo": "back_end/services/email_services.py",
+    "sha256": "86ed83b48aa3385b17e8470a6dcf857459869f979746d67a1c76f0a0521e4401"
+  },
+  {
+    "arquivo": "back_end/services/executor_alertas.py",
+    "sha256": "4fb94f4dc919568b8afe321e1689f466b4be2940ea199445775d2573068dc4c2"
+  },
+  {
+    "arquivo": "back_end/services/fontes_overpass.py",
+    "sha256": "1335b052ab2a8b74219a1a6444db6ceeb937fcd7c8b1f4c17b88af9ec0560923"
+  },
+  {
+    "arquivo": "back_end/services/fotos_servicos.py",
+    "sha256": "fbd42df2acd5ea2ea11239a897cc5ef01de1ed79f652f5bba4ce3c520c0f428c"
+  },
+  {
+    "arquivo": "back_end/services/grid_postos.py",
+    "sha256": "f42ab624131d58fa54e3ee228bdd3aec96fc725c558a786dc46a788e6e32207b"
+  },
+  {
+    "arquivo": "back_end/services/infra_web.py",
+    "sha256": "b6213a8f1b6bcf5bc3a09685f6ce0acf92781cd4dd950a6ebf83595f26769bdb"
+  },
+  {
+    "arquivo": "back_end/services/leitura_totem.py",
+    "sha256": "a9cb72ffa72e30f9759305093d46d3ac40b5c8a42cf837d95522180cdec791c1"
+  },
+  {
+    "arquivo": "back_end/services/mapbox_service.py",
+    "sha256": "a9d76e480d99f20334d4879de09233dcad9a18d4fef788952ce79cb894d2e35e"
+  },
+  {
+    "arquivo": "back_end/services/migrations.py",
+    "sha256": "514ea0c54463c43a9decf063a3524a507e9fd0df49bb2f3d4cb6fac4125483fe"
+  },
+  {
+    "arquivo": "back_end/services/operacao_osm.py",
+    "sha256": "0ba24bd4419262ac9cf1ce25fa08e65a62ed1a2434bf44295215e84a62337905"
+  },
+  {
+    "arquivo": "back_end/services/osm_online.py",
+    "sha256": "19b99b5d1d3ee05875cd75f1a7d9596f944127343955de1c0aadeb675d219d38"
+  },
+  {
+    "arquivo": "back_end/services/osm_service.py",
+    "sha256": "c80ffec35f76e4142cb614e8cccedf446b4ab2e274da1aeb45e69018c9317e64"
+  },
+  {
+    "arquivo": "back_end/services/plano_migracoes.py",
+    "sha256": "a3994f30917357957007ce0e990da723d1012b06460ed6e4dd43b07dfd22392c"
+  },
+  {
+    "arquivo": "back_end/services/politica_precos.py",
+    "sha256": "52291cd11d823db8a378519fb249bfda63ad654babb27a535fe50e0835e1ce55"
+  },
+  {
+    "arquivo": "back_end/services/precos_lote.py",
+    "sha256": "bd2b34a5803e751a11a8a41ab440410130c752b6b54271cbae7282c2152c7c67"
+  },
+  {
+    "arquivo": "back_end/services/referencias_medias.py",
+    "sha256": "cd506296c3620bf2c492ef7866ac15c0870233b92df51992a7b04df8f46b964b"
+  },
+  {
+    "arquivo": "back_end/services/selecao_catalogo.py",
+    "sha256": "e854b5b86f5e90cf8ed9249eca154ad90030f75d83277ad0bcc4ab5cedd5045c"
+  },
+  {
+    "arquivo": "back_end/services/servicos_postos.py",
+    "sha256": "cddfec3b8a1e8212480100def9760a8334815a64ed629a0497a3a8f823c141d0"
+  },
+  {
+    "arquivo": "back_end/services/transcricao_voz.py",
+    "sha256": "11840c1894679366560c0ce2f1559831f44547c0405a2534270d2941baa503b6"
+  },
+  {
+    "arquivo": "back_end/services/transferencia_banco.py",
+    "sha256": "640eb8410d20b4e46c6453d1de5e453567c97d0c5dd7933a3337669c762ae1e1"
+  },
+  {
+    "arquivo": "back_end/services/transferir_para_tidb.py",
+    "sha256": "d4cd6dd281c4b71317f8b773cb5c135d4d2a3430902face4d604d3b9316c95f9"
+  },
+  {
+    "arquivo": "back_end/services/transporte_overpass.py",
+    "sha256": "867606478d71f5d85ea903d1050733323cdb7fde5cef91e67bc4369ae54ee892"
+  },
+  {
+    "arquivo": "back_end/services/validacao_fonte_osm.py",
+    "sha256": "a1845bca4799bedab654eb686223c93bc0772807d8743014fbe6768310281a60"
+  },
+  {
+    "arquivo": "back_end/services/validacao_medias.py",
+    "sha256": "a8140dc06dff9c86712a7b81519de9bf59175f2e443f38ce8c0219fd42b9ca3f"
+  },
+  {
+    "arquivo": "back_end/services/validacao_migracoes.py",
+    "sha256": "8875e1b0f4803d1c74546fbe45dea842da71890382091c3e353a6284fe3f4a81"
+  },
+  {
+    "arquivo": "back_end/services/validacao_servicos.py",
+    "sha256": "6081f123d7d0c2f1bd06242be8e33f558c8a1c209303af3a03b1d5537dbed4ba"
+  },
+  {
+    "arquivo": "back_end/tests/integracao_consulta_catalogo.py",
+    "sha256": "0bac0765bf9f824f2f1b04536004c171c1e31abc3d00474be9001027ad775ef6"
+  },
+  {
+    "arquivo": "back_end/tests/integracao_participacao.py",
+    "sha256": "9caa4d86221141fc924c39ec6d2c8a4cf91c32bb34cebd973c23e338228516ed"
+  },
+  {
+    "arquivo": "back_end/tests/integracao_servicos.py",
+    "sha256": "95df7d42c146aa43e6a2c61012a494a83672241c97fdab71e2c55dcc079179d8"
+  },
+  {
+    "arquivo": "back_end/tests/servidor_interface_local.py",
+    "sha256": "230cf15a683a1a821af708e9420d74d996afefced14741e4aa306e5ba8c69cdf"
+  },
+  {
+    "arquivo": "back_end/tests/test_alertas_agendados.py",
+    "sha256": "9f77b6d656608dc468490f20afedfe469bade7210c73827a01768beaa658e284"
+  },
+  {
+    "arquivo": "back_end/tests/test_alertas_configuracao.py",
+    "sha256": "e669812687c626e93743c29e6ac1bdaaac909c1989980aa8bc2ad7133fd22ad3"
+  },
+  {
+    "arquivo": "back_end/tests/test_auditar_cargas_seed.py",
+    "sha256": "69cea545747388062565b265cb973b5cb09031c1eac90e79c6543111daf4d0d7"
+  },
+  {
+    "arquivo": "back_end/tests/test_auditar_catalogo_eletropostos.py",
+    "sha256": "4c243e107625ab41d18eb28749aee40faa740c217f435e3ff3ab0db27ff6cc7a"
+  },
+  {
+    "arquivo": "back_end/tests/test_auditoria_medias.py",
+    "sha256": "9f7865bc7ab363fa4a3f6bea789bb19efc2aaff311b3f46e698136ecad8fd054"
+  },
+  {
+    "arquivo": "back_end/tests/test_auth_regressoes.py",
+    "sha256": "537d946ff52622446c2b4ebe4e784a3d89b1c0a53163a08c947001c5741d0056"
+  },
+  {
+    "arquivo": "back_end/tests/test_captura_osm_local.py",
+    "sha256": "9a33657c29740988b57bbf84ebd9c4925c4acf18a26cc2b34b1f7eba93129285"
+  },
+  {
+    "arquivo": "back_end/tests/test_captura_osm_robusta.py",
+    "sha256": "cbd2b9c74d746c53834b87009e549ebe39c60524800da6cce5fe93610d6ec9e8"
+  },
+  {
+    "arquivo": "back_end/tests/test_captura_overpass.py",
+    "sha256": "d66250e8e21f4aff2a5a51ff1268ccbdc116ded88dd6e7f2822d233d185dca79"
+  },
+  {
+    "arquivo": "back_end/tests/test_catalogo_postos.py",
+    "sha256": "4cfa5e031991aaeda03aae7f94ef772d446118e04a146934dd20693ae2d656dc"
+  },
+  {
+    "arquivo": "back_end/tests/test_completar_catalogo_osm.py",
+    "sha256": "9a739324b7062d113cf4134db72d057a8bd42b1dce541fe2b75b993727d0443e"
+  },
+  {
+    "arquivo": "back_end/tests/test_consulta_catalogo_sql.py",
+    "sha256": "65105c5f8c841e5b746dbd1970351c0d2efc5144f53e0892b2f0857cc6997cc0"
+  },
+  {
+    "arquivo": "back_end/tests/test_correcao_transcricao_voz.py",
+    "sha256": "0c10c91ad011c77441ff544129587ef668e6e15c65779fe939e4e6ad65b7bf89"
+  },
+  {
+    "arquivo": "back_end/tests/test_datas.py",
+    "sha256": "539b3e9217c0866818b1aa7e35cb4cd2dddce1c374b72ad6d85adc005f51ac12"
+  },
+  {
+    "arquivo": "back_end/tests/test_diagnostico_overpass.py",
+    "sha256": "639f0bbcd722ce036284a5d8618a10849236cd5e0cdcbb6f0035bfe795d15b34"
+  },
+  {
+    "arquivo": "back_end/tests/test_disponibilidade_precos.py",
+    "sha256": "031abe2a5d9d61a31f25569ecd709fb6d568cc4037af6c5b16d93642c8853ad9"
+  },
+  {
+    "arquivo": "back_end/tests/test_dropbox_totem.py",
+    "sha256": "70fc42679217ac083c2df035fb4bf271a318d66b46a35d186e622ab835a7aad7"
+  },
+  {
+    "arquivo": "back_end/tests/test_entradas_operacionais.py",
+    "sha256": "12c20c2e530da25964e715cc3e3129d89afbd6ad30523d395692f0f90941b8dd"
+  },
+  {
+    "arquivo": "back_end/tests/test_executar_alertas_cli.py",
+    "sha256": "7fe141cd29826321324e99793e324ea6d58a1b0838592a9dfdffd1dfbca69518"
+  },
+  {
+    "arquivo": "back_end/tests/test_executar_job_osm.py",
+    "sha256": "735715a13a7eab6f85b7a57e8b08c45b22e40b174aa71e0c1ed2f91eb5e5e668"
+  },
+  {
+    "arquivo": "back_end/tests/test_executor_alertas.py",
+    "sha256": "f15bb1be99ed721e25fbcab3c03e8420884c4517afbbd26f739612f6d3d54065"
+  },
+  {
+    "arquivo": "back_end/tests/test_fonte_arquivada_osm.py",
+    "sha256": "2eeefe91cfe1961db5d7d6f0d0785129d5e52dd7b325ad1bf50585d652860749"
+  },
+  {
+    "arquivo": "back_end/tests/test_fotos_servicos.py",
+    "sha256": "aa21c48a1748373430bfa8b92c0671183d25aea85b0e17469a344c8cf4197c11"
+  },
+  {
+    "arquivo": "back_end/tests/test_geofence.py",
+    "sha256": "cf5cd301b901274788129bf43805030d1d2b0d710b9cfc19e6ba3788c8f1c435"
+  },
+  {
+    "arquivo": "back_end/tests/test_http11_overpass.py",
+    "sha256": "2f81f7b8a4e64923ba6bf717fa6c575a666c834d9bb7a383ff21548a9db3e160"
+  },
+  {
+    "arquivo": "back_end/tests/test_ia.py",
+    "sha256": "a63565596221e214b3af64dc374f5d96096e3fc031a259f72b63f2ece0973550"
+  },
+  {
+    "arquivo": "back_end/tests/test_importadores_seed.py",
+    "sha256": "5a6501cabf9c59a5ec99adf3c57f27db7c4903beba8dcccc73f5e91f52f02ebd"
+  },
+  {
+    "arquivo": "back_end/tests/test_infra_banco.py",
+    "sha256": "84a5bdee15bcc26d8219689b23f462a6912fcc5c470b545ab84469bb34cc04f8"
+  },
+  {
+    "arquivo": "back_end/tests/test_infra_web.py",
+    "sha256": "3a2c6cf4ba0462660eee799ca98747d6fa306bf0e2ce680538829c3a60fcf3c9"
+  },
+  {
+    "arquivo": "back_end/tests/test_leitura_totem.py",
+    "sha256": "fdd95d0320ad593090f19f1064e9adf0a5f13086d23a5f486ce770103e04f142"
+  },
+  {
+    "arquivo": "back_end/tests/test_medias_iniciais.py",
+    "sha256": "0978949c0d460c4b1935d8497331a7f0c1ab764828021d91c07852c2b4788725"
+  },
+  {
+    "arquivo": "back_end/tests/test_migracao_servicos.py",
+    "sha256": "bac025cfe6b741c7373e4f34ecd534f59bc0201ddc3309d15737bd2c70ad53cd"
+  },
+  {
+    "arquivo": "back_end/tests/test_operacao_osm.py",
+    "sha256": "41ddd0758d60980a6579433670bfcd8dd5614a875494dd6cda27c2654c6caad1"
+  },
+  {
+    "arquivo": "back_end/tests/test_osm_batch.py",
+    "sha256": "4216d89cc35afa397e50a7d31f5c8d680d888636aacaad91a4d1ead75f3d4c26"
+  },
+  {
+    "arquivo": "back_end/tests/test_osm_bbox_consulta_unica.py",
+    "sha256": "81c9fae1d038fe1c574875c731d0418ea8e574c07a45b3e90847dd57719ce958"
+  },
+  {
+    "arquivo": "back_end/tests/test_osm_online.py",
+    "sha256": "e9ec44ba96a303fa9a9e96fdd55f8f13318d50b3ed721dad5e832f3b408aa688"
+  },
+  {
+    "arquivo": "back_end/tests/test_precos_admin.py",
+    "sha256": "9fd16d9ca0c6b3580fc8a79bef5672be4116603cc9f3fe48c0191c91ba46b510"
+  },
+  {
+    "arquivo": "back_end/tests/test_precos_lote.py",
+    "sha256": "ee52c449f8c607b86c4f074c994ccd5eb4aaa1ba1c0245fdf0480e6d77408a97"
+  },
+  {
+    "arquivo": "back_end/tests/test_preparacao_anp.py",
+    "sha256": "0e8803ab25844bc6091467e5c2f528cf82ed50a67a78ba024be9a84056a7e7ce"
+  },
+  {
+    "arquivo": "back_end/tests/test_preparar_banco_novo.py",
+    "sha256": "d3a197486001dac687fa751f13592aff31d87b397736371955099a96d55a4a52"
+  },
+  {
+    "arquivo": "back_end/tests/test_preparar_revisao_osm.py",
+    "sha256": "2fac9b58a44607e0802498fa1e58742915a8df340d8ffaa9c52e6bf70d40675b"
+  },
+  {
+    "arquivo": "back_end/tests/test_prever_osm_github.py",
+    "sha256": "90f510906e78dfc1e0ddf49412114666a575556a00d575294465d2f156ac321f"
+  },
+  {
+    "arquivo": "back_end/tests/test_previa_importacao_anp.py",
+    "sha256": "60c98a7b300784fc62c035b9eef8ea1c07882a1712d2b9987290b067d4bd7b59"
+  },
+  {
+    "arquivo": "back_end/tests/test_reconciliacao_servicos.py",
+    "sha256": "9e6b5f0eede775ea6f4285970a1fa227225f6c287c8f63ae8db12c62aa8986d1"
+  },
+  {
+    "arquivo": "back_end/tests/test_revisar_osm.py",
+    "sha256": "257aa96a583dfbfeaf70b030ff430038e570c533f9a02545243cce32e641c094"
+  },
+  {
+    "arquivo": "back_end/tests/test_solicitacoes_servico.py",
+    "sha256": "1cb6626fb499ecb72bc50d8f2dff0803fbf808b26e0eec012397a11e53e8cf06"
+  },
+  {
+    "arquivo": "back_end/tests/test_solicitacoes_servicos.py",
+    "sha256": "b4ede83688d44d1af90268ef5132ad5ec27ffdf11dd3e0c61401018293928615"
+  },
+  {
+    "arquivo": "back_end/tests/test_transcricao_voz.py",
+    "sha256": "1b1b72d1c24108549c062ec499f197efeeb6555cceb3898061cae4a45a5b76cc"
+  },
+  {
+    "arquivo": "back_end/tests/test_transferencia_tidb.py",
+    "sha256": "c3d22134662c899770ead4b665d0716056270c36203835183864b17f9b7ae453"
+  },
+  {
+    "arquivo": "back_end/tests/test_verificar_assistente.py",
+    "sha256": "f1effe94c726a2c6379f48cef31ae176a1bb94e53069ab87b5aea1eba85008ec"
+  },
+  {
+    "arquivo": "back_end/tests/test_votos_karma.py",
+    "sha256": "41ecfa2a2424d59049edd2411354449128d411daab1294e9505f0a31c072a14d"
+  },
+  {
+    "arquivo": "back_end/tests/transferencia_tidb.py",
+    "sha256": "6c01d0ab67fc3d14158bcfe1ef78ba659b9552f6f3644a0c6bd25a17891b2216"
+  },
+  {
+    "arquivo": "front_end/src/components/acesso-restrito.tsx",
+    "sha256": "8c9e4a4580b35c77597a9be95e19175c2867ff15ab294297af005eed0bf13363"
+  },
+  {
+    "arquivo": "front_end/src/components/animated-icon.tsx",
+    "sha256": "53772b1cfee876e9e79be0456fc6a4500b76a88e12990c63b3cc96d9ba9842b5"
+  },
+  {
+    "arquivo": "front_end/src/components/animated-icon.web.tsx",
+    "sha256": "d99b902d487bb7a0c6357b201cc5c5fda1fd1a482e6edea3d896324e949712d2"
+  },
+  {
+    "arquivo": "front_end/src/components/avaliacao-app.tsx",
+    "sha256": "98d55bc96d5abdb2c45c378d9553ed1c52757a4da30ddd18efc8cdfa42c2b2e0"
+  },
+  {
+    "arquivo": "front_end/src/components/busca-assistida.tsx",
+    "sha256": "aad196977b9db5983129cb277323ed5567205d87aa5a4742e26b91bf2ffc50f4"
+  },
+  {
+    "arquivo": "front_end/src/components/busca-no-mapa.tsx",
+    "sha256": "ab066fb32ed146ce0f0b6525fc8ab6cbb4dd42accd27967e9ec71d9e741384be"
+  },
+  {
+    "arquivo": "front_end/src/components/cadastro/campos-precos.tsx",
+    "sha256": "f797056a0776cf12d966250ae46b97f6a16a287cafa9ba4646d910c3b197a72e"
+  },
+  {
+    "arquivo": "front_end/src/components/cadastro/seletor-posto.tsx",
+    "sha256": "322e7e8e120ed67276f328763bd2d1b2c0b704b081dbf56692624d5aef301abe"
+  },
+  {
+    "arquivo": "front_end/src/components/cartao-posto.tsx",
+    "sha256": "6d97932d1699ef67308971365321ab6fe09597e33a4513f29c20d5d471cccd37"
+  },
+  {
+    "arquivo": "front_end/src/components/confirmar-oferta.tsx",
+    "sha256": "d70e7e4e26dcee95c6b7b4279b74ae0f7c24d06ca51510dcaca66db7ac31af9c"
+  },
+  {
+    "arquivo": "front_end/src/components/design.tsx",
+    "sha256": "161dbf0a56efba8e83206cded933b64b7c977cdd9853554f146ee6824638e95f"
+  },
+  {
+    "arquivo": "front_end/src/components/escolher-navegacao.tsx",
+    "sha256": "5d17aabbbf98b2dafbd113e160e45e96a6e87ed758fc1dc17beb2bf79bc737ab"
+  },
+  {
+    "arquivo": "front_end/src/components/favoritos.tsx",
+    "sha256": "0ad28f734c3f7bbb40a2200abdde8f7ec544c08d501f44ffcc8a2e29a5b0ffb7"
+  },
+  {
+    "arquivo": "front_end/src/components/feedback-acao.tsx",
+    "sha256": "dd4040448689cc76ffe5e1e1d8d12f1df00cadab650def47e2845b6a5db3d9b7"
+  },
+  {
+    "arquivo": "front_end/src/components/filtros-postos.tsx",
+    "sha256": "17252d9105f916b13dcf8992e1eeb89442a02d9f54d946a4f50e8943d8c55ce4"
+  },
+  {
+    "arquivo": "front_end/src/components/form-auth.tsx",
+    "sha256": "64306929b9dec63693ab17dd39250f51ff2bca5f2c0d42427e4c314f3eee48c7"
+  },
+  {
+    "arquivo": "front_end/src/components/hint-row.tsx",
+    "sha256": "2b5b1bbd4da6d9946e9a267587d7d6279059b0fab01dfeca144cd8cc3653a099"
+  },
+  {
+    "arquivo": "front_end/src/components/leitor-totem.tsx",
+    "sha256": "c8d808172c58af9613a5fa30a16584d191c9e38303fa6c2a140a4ec133ba2dfa"
+  },
+  {
+    "arquivo": "front_end/src/components/lista-conta.tsx",
+    "sha256": "715eda850f9d39b9ca5483e77fa50416074603855f29f5ddba58e7d2085efa4b"
+  },
+  {
+    "arquivo": "front_end/src/components/lista-postos-consulta.tsx",
+    "sha256": "ffab12377adef86e122e570c3440b9a4085e526b47a9f70cb753aeed445035b7"
+  },
+  {
+    "arquivo": "front_end/src/components/mapa/mapaHtml.ts",
+    "sha256": "f32c4ca55da3606b81e9b11fdf47eb9bb67509f1639b7047d1a3a2a8380fe5fb"
+  },
+  {
+    "arquivo": "front_end/src/components/mapa/MapaLeaflet.tsx",
+    "sha256": "11a3b75ce99f5b58ed7df1bb03201aacc940e6dfeebafb64c35e6a38366986b8"
+  },
+  {
+    "arquivo": "front_end/src/components/mapa/MapaLeaflet.web.tsx",
+    "sha256": "903f6eb1ae36b234ef37f9b3bc633eb554ab9b54cb909858878c2e1b008dc39a"
+  },
+  {
+    "arquivo": "front_end/src/components/mapa/tipos.ts",
+    "sha256": "301d2b5be081559e16af4d3d657cf545ff9601128d14cc4ff42a01177c3b8f28"
+  },
+  {
+    "arquivo": "front_end/src/components/mapa/useMapaBridge.ts",
+    "sha256": "1b170114a45dbc281f137cf5820c1cf7cc0d6584c437b92bc16c7cfd5ed81099"
+  },
+  {
+    "arquivo": "front_end/src/components/navegacao.tsx",
+    "sha256": "01039030f8edbf18c4972c64f3a7503dfc3ad97c482bac4fa4bdb00bcf30cdd4"
+  },
+  {
+    "arquivo": "front_end/src/components/servicos/central-servicos.tsx",
+    "sha256": "de9fbb42c9c1745f81343f015e5cc5a04c0b12b22309ee92f1a83c8385545741"
+  },
+  {
+    "arquivo": "front_end/src/components/servicos/painel-servicos.tsx",
+    "sha256": "a5bb3438db6380cefd732f8024155c4d763a606304f9cb6ef56edf8fbf913bf5"
+  },
+  {
+    "arquivo": "front_end/src/components/servicos/solicitar-servico.tsx",
+    "sha256": "fc5a5bc17e74cdb112678baf162ba7d0cf1ac6935cb7b881579385099f49f2bf"
+  },
+  {
+    "arquivo": "front_end/src/components/themed-text.tsx",
+    "sha256": "a8ff3da42cfc9fc19b6d74927b34d8227637db658d32ed2c8c2a3ddd580b5237"
+  },
+  {
+    "arquivo": "front_end/src/components/themed-view.tsx",
+    "sha256": "e13930b2f4dfd4dab093d1a86c1586825a97d56e895ba8cb9c89233e654138c9"
+  },
+  {
+    "arquivo": "front_end/src/components/ui/collapsible.tsx",
+    "sha256": "73613fbb9c2d64215f7c365683ec790dbf6f04160bea48bc7273cc0a36d4a95b"
+  },
+  {
+    "arquivo": "front_end/src/components/votar-preco.tsx",
+    "sha256": "93e8d47348c533e8f992c384a04b23b1e0a818123b295af4a570bb60b6e7a3a3"
+  },
+  {
+    "arquivo": "front_end/src/components/web-badge.tsx",
+    "sha256": "0af7715337e070c7c476202c8dd77f2fd6a3514255ace1ead9f832ccc8351a7f"
+  },
+  {
+    "arquivo": "front_end/src/constants/theme.ts",
+    "sha256": "a6eb2eb18e825540d08e54e700718726a3f4b840a4a5da5c7b1e7cb7c4ee5a78"
+  },
+  {
+    "arquivo": "front_end/src/contexts/AuthContext.tsx",
+    "sha256": "f79f4bcf4dbbb6ca9fdcda1a38d4110eb3065ff8b22f8f1d06ddfca70cfab572"
+  },
+  {
+    "arquivo": "front_end/src/contexts/FavoritosContext.tsx",
+    "sha256": "a189ad0f057048f7f83efef23db336291904f9679a0ee7d770a1316b6305165c"
+  },
+  {
+    "arquivo": "front_end/src/contexts/FiltrosPostosContext.tsx",
+    "sha256": "cab11a572e89624277fafdda95591b1124901d07d507cf311a5f85e799df3dcd"
+  },
+  {
+    "arquivo": "front_end/src/contexts/ThemeContext.tsx",
+    "sha256": "d74dcf87486b8d2670ed2bc2655af836054050b59963f6b5ec1d44932f0c7398"
+  },
+  {
+    "arquivo": "front_end/src/hooks/use-color-scheme.ts",
+    "sha256": "f12cd8d9ed13e29d1f3f9db3ffc422fd99549802abb13665d53ad44bb4136c80"
+  },
+  {
+    "arquivo": "front_end/src/hooks/use-color-scheme.web.ts",
+    "sha256": "54c5e67a80784d00c8183f14b615e51206945b5ea503d6126ed85109511bc47e"
+  },
+  {
+    "arquivo": "front_end/src/hooks/use-theme.ts",
+    "sha256": "b7ea32dce74e8b74ab7012a0d727a52856517e42dbb6a2c8e886681034235b31"
+  },
+  {
+    "arquivo": "front_end/src/hooks/useBuscaVoz.ts",
+    "sha256": "57496fd0eb74cfe1cba652427f67a2c62e46ef0703f1e82f413accc92ca38650"
+  },
+  {
+    "arquivo": "front_end/src/hooks/useConsultaConta.ts",
+    "sha256": "160fe3fd32ce352a2b4a74dfe40f006cf8fcd60d762f52f97a57d048334dddc3"
+  },
+  {
+    "arquivo": "front_end/src/routes/app.routes.tsx",
+    "sha256": "6884220501b2c296eff5f206f59fd1008150d3d862696a45d285e56237da6007"
+  },
+  {
+    "arquivo": "front_end/src/routes/auth.routes.tsx",
+    "sha256": "9468cc8df130f22476cb92b199ec8a580fe99cbfe5cfe98da8c0e7a7cde94902"
+  },
+  {
+    "arquivo": "front_end/src/routes/index.tsx",
+    "sha256": "e1d529e3a0cdf53966881794c4c112dfab94a7e2691ea909d5f2012c0114f1de"
+  },
+  {
+    "arquivo": "front_end/src/screens/AdicionarPreco/index.tsx",
+    "sha256": "e98c6d67af14acf5a28106991d3f91f3eb8558374a7a61a1178db0596dd59ebc"
+  },
+  {
+    "arquivo": "front_end/src/screens/AdicionarPreco/useCadastroLote.ts",
+    "sha256": "60786d263b101174478514d3e8b6fe2a7728c6ade3fade58439dd0dd311658c5"
+  },
+  {
+    "arquivo": "front_end/src/screens/ApagarConta/index.tsx",
+    "sha256": "af0ab9bfb06e9284edb4076642282bc853ad4598dac674053f830b84bcd8f319"
+  },
+  {
+    "arquivo": "front_end/src/screens/Aparencia/index.tsx",
+    "sha256": "fa91447480c71f6bbc4ee5f65c2d01772750a8f3cbd6f830aba2bc8e3fb2be3c"
+  },
+  {
+    "arquivo": "front_end/src/screens/Assistente/index.tsx",
+    "sha256": "fb31637612b8352001ef1b506e4ac1f3445d164cf4fbe4cb1d2fbd6097bfbd36"
+  },
+  {
+    "arquivo": "front_end/src/screens/Atividade/index.tsx",
+    "sha256": "19e7689a3cc60d8290f9edf9c5a8d2d39e7c440d0a74cea82dfc9857a863a569"
+  },
+  {
+    "arquivo": "front_end/src/screens/Configuracoes/index.tsx",
+    "sha256": "11f219c7188ab2c0a3881cabbf923c831f2a55bbd0f59fb0c0a26c58f38ba814"
+  },
+  {
+    "arquivo": "front_end/src/screens/ConsultaPostos/detalhes.tsx",
+    "sha256": "ea0c38c61c901fd6ae8ae30816d08f37b2b35d27b1104ec65e66681354f82a8f"
+  },
+  {
+    "arquivo": "front_end/src/screens/ConsultaPostos/index.tsx",
+    "sha256": "d36646395086201f4c85a779218d61fcd2fdcbab827ee526fad911714f70bf60"
+  },
+  {
+    "arquivo": "front_end/src/screens/ConsultaPostos/layout.tsx",
+    "sha256": "3c29b6043c8b32ea12e5c248eff5ae6506e05884e1f2863a2225b5cb507c0b9c"
+  },
+  {
+    "arquivo": "front_end/src/screens/Conta/index.tsx",
+    "sha256": "33c3a94500d638b155b7d9e338c4fdab7ebebefafbc0f695e594ef85c895b163"
+  },
+  {
+    "arquivo": "front_end/src/screens/DadosPessoais/index.tsx",
+    "sha256": "433d32b6168fd4fe5987167427759d05e6a946e22bf65d327dea43141ababec2"
+  },
+  {
+    "arquivo": "front_end/src/screens/Entrada/index.tsx",
+    "sha256": "ddc1f141b7ec346f084cba04b74bb9aee5c46cb04dcf29bac5032c13fb02ae37"
+  },
+  {
+    "arquivo": "front_end/src/screens/Favoritos/index.tsx",
+    "sha256": "551d8b16736e7121a20ff72f232ab3b4b8be8bb0f695f29ed1b8ba09ef1d6bb1"
+  },
+  {
+    "arquivo": "front_end/src/screens/HistoricoKarma/index.tsx",
+    "sha256": "f63d1cce8c1ca91cd2926c891ea27e35cb546b019e07e0a7722265042f752ea4"
+  },
+  {
+    "arquivo": "front_end/src/screens/Inicio/index.tsx",
+    "sha256": "c6e293ad490a63c842e0c7c308d2644568da89b67851f1dc1c4f1495b84a827b"
+  },
+  {
+    "arquivo": "front_end/src/screens/Login/index.tsx",
+    "sha256": "23b15395b6913e4943192801061ba2ec0e8f91c1828b07f36194044052be9f29"
+  },
+  {
+    "arquivo": "front_end/src/screens/Login/ValidarCodigo.tsx",
+    "sha256": "ab5912f090b765a13d52fbddee0686a142fcd3ef8e827fc43ebc0c424a28252e"
+  },
+  {
+    "arquivo": "front_end/src/screens/Mapa/index.tsx",
+    "sha256": "0e2870d973a3520039e3b2b5b033f24a8feea65b4d96397b6506a4e1033cba50"
+  },
+  {
+    "arquivo": "front_end/src/screens/Notificacoes/index.tsx",
+    "sha256": "5557c4b297d240a02064b8bde1e5aa1ecd7a6288ff57c1efac28264bc9711d63"
+  },
+  {
+    "arquivo": "front_end/src/screens/PreferenciaAlertas/index.tsx",
+    "sha256": "769486f5f08fa44e001b23ce8b88e73fa7a23c877c384ba7269de265a7b390e4"
+  },
+  {
+    "arquivo": "front_end/src/screens/Raking/index.tsx",
+    "sha256": "2eb20d513a17f6027e54f95947d6f7b63e9cf28fe96c53329318999c6e6ca47d"
+  },
+  {
+    "arquivo": "front_end/src/screens/RecuperarSenha/index.tsx",
+    "sha256": "4cbd79f4e0add698f806794fddd64328c37de3082b52ecb409042582b665e170"
+  },
+  {
+    "arquivo": "front_end/src/screens/RedefinirSenha/index.tsx",
+    "sha256": "6f5d7eee8185d6f111f31d3d145ed8676d68b87594640b4e45cf52c53cb5a2da"
+  },
+  {
+    "arquivo": "front_end/src/screens/RedefinirSenhaConta/index.tsx",
+    "sha256": "4e1415a56e0b98ce068b47f36dd6f9f9a18330dc2e7888d1dc642bf16cb5e040"
+  },
+  {
+    "arquivo": "front_end/src/screens/Registro/index.tsx",
+    "sha256": "2a84accf9e46c6fbcf2dd14b7d6a657f473ea3ab6a3f3995da42d01ef603dc22"
+  },
+  {
+    "arquivo": "front_end/src/services/alertas.ts",
+    "sha256": "3c22831c126fa1fbac92d2093361734de5d9077047d462d4089b9d0b0338e327"
+  },
+  {
+    "arquivo": "front_end/src/services/API.ts",
+    "sha256": "318820bc3836eb1036e3070af5f6e07c9ffc2a5a1c36230df422b2cdbece0e21"
+  },
+  {
+    "arquivo": "front_end/src/services/assistente.ts",
+    "sha256": "5f62443e2fe7a30f299d701896671e98c29107c8b3d56a68021f8432524f5bfe"
+  },
+  {
+    "arquivo": "front_end/src/services/atividadeConta.ts",
+    "sha256": "e135c09c6cddb4b58e41ed41014a36dc951dfc946bcca7a27e296c14c7bcdb10"
+  },
+  {
+    "arquivo": "front_end/src/services/avaliacaoApp.ts",
+    "sha256": "ff9bcd9a36d240cb0e2894120ef11a594a6979eaa70b3b7ea6d9131bc48643bd"
+  },
+  {
+    "arquivo": "front_end/src/services/buscaPostosNome.ts",
+    "sha256": "192443cd71e1d6f229f72c4f65bc0f7505b0b19e4ec5b76530df1fd7d48bce3b"
+  },
+  {
+    "arquivo": "front_end/src/services/cadastroPreco.ts",
+    "sha256": "d537969e99b864e76be63061f3d2d589edc15329dd56239b2fa816e71c47ecd1"
+  },
+  {
+    "arquivo": "front_end/src/services/catalogoPostos.ts",
+    "sha256": "f0fe1d46fe9d405b0eb9b3b87ae583a168fa2725a7f4ecf960e4de7f6cc823fc"
+  },
+  {
+    "arquivo": "front_end/src/services/cicloBuscaVoz.ts",
+    "sha256": "8686bc6988ff24063cef0e622af123536933b1e20994906097322cabc1a2e653"
+  },
+  {
+    "arquivo": "front_end/src/services/configuracao.ts",
+    "sha256": "786ea9693de22b614eb57706a731af54a6cdd152e3787674c158be278600fec5"
+  },
+  {
+    "arquivo": "front_end/src/services/contratoAuth.ts",
+    "sha256": "fe6d7b13b2d4601ec1f27a590fd225a6d6ffec1ee53ce9b5f9bc90849b2bcefb"
+  },
+  {
+    "arquivo": "front_end/src/services/controleSessao.ts",
+    "sha256": "7298e8cf332da8ff70c3d9eb43f0bd14980fc307cba0fe50644d79b8db485bc9"
+  },
+  {
+    "arquivo": "front_end/src/services/datas.ts",
+    "sha256": "c96099c31305316033e82990cf1fd1421744fa64977bf3745db005b5731a2ba0"
+  },
+  {
+    "arquivo": "front_end/src/services/favoritos.ts",
+    "sha256": "9faf018d42a46c692099637602f0528945cde3bf57b1740f38670832063b87c3"
+  },
+  {
+    "arquivo": "front_end/src/services/historicoVistos.ts",
+    "sha256": "33cc3ee4364f40b40b467cf6e86941218d08f56aa4bfe983a2c658fd4929b1bc"
+  },
+  {
+    "arquivo": "front_end/src/services/karma.ts",
+    "sha256": "48618c57d5eee79f6f082abe5ac9e5faf8a91ecc96c2ae90035f374b31c80e7f"
+  },
+  {
+    "arquivo": "front_end/src/services/leituraTotem.ts",
+    "sha256": "dec9cac9d7e0efbe0bac4e803b2b891fb370e309c99446fa3682d13c0c0cd300"
+  },
+  {
+    "arquivo": "front_end/src/services/lista-postos-consulta.tsx",
+    "sha256": "cd39ee87f8d72f5b788252aa55f06151ac38bc592dee5499a1341957236eaada"
+  },
+  {
+    "arquivo": "front_end/src/services/ofertas.ts",
+    "sha256": "d0dea87aa9ede89f535eac5958b250e72ad22d6a1a1b7d8f21a0ab0ab6a5e2c9"
+  },
+  {
+    "arquivo": "front_end/src/services/participacao.ts",
+    "sha256": "4c829c5df9ace896792fec879ceb553626da467f4174cd19c1f01c57888bb2b2"
+  },
+  {
+    "arquivo": "front_end/src/services/politicaPrecos.ts",
+    "sha256": "3f527a21c1b99d6d23046e5ac5683b7dfaf779926c66e6a122595f14b7d5ba68"
+  },
+  {
+    "arquivo": "front_end/src/services/precosLote.ts",
+    "sha256": "d33c0307edb12d68a6efd3bc73dc288938484fe91e17a17295d4035470978d5f"
+  },
+  {
+    "arquivo": "front_end/src/services/rascunhoPrecos.ts",
+    "sha256": "eed2629ed6905129df75ac53946d6761dee2b529d234348e24fdeeaa5782f261"
+  },
+  {
+    "arquivo": "front_end/src/services/sessao.ts",
+    "sha256": "853c589aa0b5d9cd4cb67fb4e95f76aeb4e63fbb714038a3c271eb8de3038c4a"
+  },
+  {
+    "arquivo": "front_end/src/services/solicitacoesServicos.ts",
+    "sha256": "67716ac7ade22fd28bb520429be418265b2d7df34c1cd89359cc996273dbe882"
+  },
+  {
+    "arquivo": "front_end/src/services/transcricaoVoz.ts",
+    "sha256": "1a3ab20696f35eadc02d55d0a8a52c322d0aff674873f8794ee65b1067d6e10b"
+  },
+  {
+    "arquivo": "front_end/src/services/votos.ts",
+    "sha256": "b3141769450f01fd5f7b438a17a9fb0ea14abba47d09454be6a00ab4a4e52428"
+  },
+  {
+    "arquivo": "front_end/src/services/voz.ts",
+    "sha256": "8ffd7d81bfdce4b9cb8a0f4710cf0eb4bb7fc951542ea148c661d2d78d96980d"
+  },
+  {
+    "arquivo": "front_end/src/services/voz.web.ts",
+    "sha256": "9493e6ed616b1eac52c763d83466eef00fe92e1703135f217e4af6596cd63836"
+  },
+  {
+    "arquivo": "front_end/src/theme/colors.tsx",
+    "sha256": "5c1c265007c51e739ec318bb1cc28bb0ce76b82dbef7e669f8f0c5f5b21b936f"
+  },
+  {
+    "arquivo": "front_end/src/theme/design.ts",
+    "sha256": "653dfbf17280491c4855675638113488805ca892c5925eaaed0de2fbf3bd5af2"
+  },
+  {
+    "arquivo": "front_end/src/types/styles.d.ts",
+    "sha256": "04b8a037bd5001b01fd59623756b40c8248be2e2ae849aec195ea3457ba004b3"
+  },
+  {
+    "arquivo": "front_end/src/utils/cores.ts",
+    "sha256": "c67c1b78a3ef480b130e0e2d88236bad3581f8d0cc100ab91483fa3d8060bc09"
+  },
+  {
+    "arquivo": "front_end/src/utils/feedbackPostos.ts",
+    "sha256": "9e5e83a91cdca722c5fd85f1bec452d16b0a5cf5c4b961c7e2e6174a83657083"
+  },
+  {
+    "arquivo": "front_end/src/utils/linksNavegacao.ts",
+    "sha256": "7c2d54382e5d29ec0dd2bedd72be48efde9a3ae5e1e2c690544030db55de695d"
+  },
+  {
+    "arquivo": "front_end/src/utils/localizacao.ts",
+    "sha256": "46fcd10f455e45498bf717036d058f05327fcbb92ad53f7dc70d3430524b43a6"
+  },
+  {
+    "arquivo": "front_end/src/utils/precisaoGps.ts",
+    "sha256": "94870bf9b1510b833cbf4695d852d5cbf5b28326df665a87c7ad4eba349171bd"
+  },
+  {
+    "arquivo": "front_end/src/utils/token.ts",
+    "sha256": "bbf01111ef8db2b9e344af62779756e06c9ba9515762e7780424a661ef9b1559"
+  },
+  {
+    "arquivo": "front_end/tests/apoio-assistente.cjs",
+    "sha256": "6778eedcb862151e7f06a419b4e90b3c4b663129697cfeab13a21343c86242c7"
+  },
+  {
+    "arquivo": "front_end/tests/apoio-leitor-totem.cjs",
+    "sha256": "1d2544963ab83542151bfdcfae3e20056a1faaca0876f1684422dc4288575f6c"
+  },
+  {
+    "arquivo": "front_end/tests/apoio-servicos.cjs",
+    "sha256": "8a557bef1105ae27aee6719c2cd47d27b9effabf293caafb57269c0f2a8b423c"
+  },
+  {
+    "arquivo": "front_end/tests/assistente-sessao.test.cjs",
+    "sha256": "ac0ce1668a0c4ea683567c496fd7f71fec9437c3330bf1d8c24a1b6034c5a734"
+  },
+  {
+    "arquivo": "front_end/tests/busca-no-mapa.test.cjs",
+    "sha256": "1d438e480f0de9a67338fa62f39fc8787f49c4ef06d90297a30a5eaef1c8299c"
+  },
+  {
+    "arquivo": "front_end/tests/cadastro-preco-http.test.cjs",
+    "sha256": "ed122cd67d168b3b176e96e10cf951ff41c50269c018fbc0e9c0a23cbea55e99"
+  },
+  {
+    "arquivo": "front_end/tests/cadastro-preco.test.cjs",
+    "sha256": "fc20ec7aaa7aef90616b6c9097f1823950b0c92e4c6d2615a718830c3e40fc42"
+  },
+  {
+    "arquivo": "front_end/tests/catalogo.test.cjs",
+    "sha256": "71e24c85677e0f15dfe83423c05db9e5d73f7487d59f6114b6055b1320d03555"
+  },
+  {
+    "arquivo": "front_end/tests/conta.test.cjs",
+    "sha256": "eb379512b8764856c56a17129fac1ffcf05ec8885c56dd73e22fb93d5173a6fb"
+  },
+  {
+    "arquivo": "front_end/tests/datas.test.cjs",
+    "sha256": "4e78e1f0c38655e2a49161d796081e8a070e2661a8ca15adcae5baab9f992c74"
+  },
+  {
+    "arquivo": "front_end/tests/diagnosticar-notificacoes.test.cjs",
+    "sha256": "3ccd50ac8cf379d32ed33744346b51d92d9f3dc07e5c8e166af02286259f59bd"
+  },
+  {
+    "arquivo": "front_end/tests/fundacao.test.cjs",
+    "sha256": "a622fdb4512deca78fb90dcb38d4f57f010717a1a992c558a90eacc9c45bb98e"
+  },
+  {
+    "arquivo": "front_end/tests/leitor-totem-sessao.test.cjs",
+    "sha256": "60d50ca1a1b85b4d2e9e65da9dee4e579ad5d2803b7c0407cd16c4a8dff06411"
+  },
+  {
+    "arquivo": "front_end/tests/leitura-totem.test.cjs",
+    "sha256": "ce01f0ad625e63f79e78d3267555d32d7e8b6aef1aa4ec68f2392e11f66f570e"
+  },
+  {
+    "arquivo": "front_end/tests/mapa-links.test.cjs",
+    "sha256": "9778ca2db16274fe876a12db248b15b57e3f06983d989a6c20751d9ab6f712ee"
+  },
+  {
+    "arquivo": "front_end/tests/medias-iniciais.test.cjs",
+    "sha256": "4bcc7561569cf8385a05570c3663e32d0c784a52d2afdfe676c6694c21292ed9"
+  },
+  {
+    "arquivo": "front_end/tests/navegacao-externa.test.cjs",
+    "sha256": "cbc7d458367769435911bd83b61c634baf08bb4341aa0f74d0f896f4e33566dc"
+  },
+  {
+    "arquivo": "front_end/tests/notificacoes.test.cjs",
+    "sha256": "c6acdf193b03d6110d1a6ef2bc7340ae507f8299a0985c9527f9416d627d4e21"
+  },
+  {
+    "arquivo": "front_end/tests/participacao.test.cjs",
+    "sha256": "425ad8c7d17073a4039e3ad0acb7cdf407187391ac9668162899a4ba39bef78d"
+  },
+  {
+    "arquivo": "front_end/tests/precos-admin.test.cjs",
+    "sha256": "2b5658d2c554664d9278ba329b2f41066e52de88cf472631d89b94b51953d6b5"
+  },
+  {
+    "arquivo": "front_end/tests/precos-lote.test.cjs",
+    "sha256": "208a60b06912caf5f7c170e2b8134c685474c29303ae56da810e8cdb7b2bc6c2"
+  },
+  {
+    "arquivo": "front_end/tests/rodada-oficial.test.cjs",
+    "sha256": "470f0cb72845fbc278afec685b2ad893ae908974cf5d09a2c5acd6dc5ccd8bbb"
+  },
+  {
+    "arquivo": "front_end/tests/servicos-sessao.test.cjs",
+    "sha256": "011d0037b4d159a5cdf180e25fe8b06c10ae836a4f19506413fe01a76a92e543"
+  },
+  {
+    "arquivo": "front_end/tests/servicos.test.cjs",
+    "sha256": "0b5f9c2e92e2c819025634e9f82a248dcc426d13c65d8eea0fa22ab54b4f3c04"
+  },
+  {
+    "arquivo": "front_end/tests/voz-busca.test.cjs",
+    "sha256": "c1e1551c83f7de642d665751ddcb83b7f75127a68fd84b96e293e524dc08e571"
+  },
+  {
+    "arquivo": "front_end/tests/voz-revisao.test.cjs",
+    "sha256": "62b40af7bca8d28d34907fc82eec57f8439861dfe73b7576473bf581c7df5b1c"
+  }
+]

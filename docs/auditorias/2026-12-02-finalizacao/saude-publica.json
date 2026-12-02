@@ -1,0 +1,10 @@
+[
+  {
+    "endpoint": "/health/live",
+    "status_http": 200
+  },
+  {
+    "endpoint": "/health/ready",
+    "status_http": 200
+  }
+]

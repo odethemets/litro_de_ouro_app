@@ -1,0 +1,10 @@
+{
+  "ref": "codex/osm-manifestos-20261201",
+  "inputs": {
+    "aplicar": false,
+    "fonte_run_id": "46792714160",
+    "fonte_artefato_id": "15562925891",
+    "fonte_sha256": "96e9542da330ac59c1374a09b7ee59b5d97dd6c17755f619ee55a794e0bf75e5"
+  },
+  "http": 204
+}

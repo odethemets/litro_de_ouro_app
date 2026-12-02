@@ -1,0 +1,143 @@
+{
+  "status": "ok",
+  "gravacao_habilitada": false,
+  "sha256_fonte": "96e9542da330ac59c1374a09b7ee59b5d97dd6c17755f619ee55a794e0bf75e5",
+  "sha256_relatorio": "ec7d2a55a5d01733add9b1308606df3093d0d9d0a4c37eb64f41f3c39a7dc6ad",
+  "ambiguos": 9,
+  "ignorados": 24,
+  "decisoes_preenchidas": 0,
+  "decisoes": [
+    {
+      "id_externo": "osm:node:631799017",
+      "decisao": "pendente"
+    },
+    {
+      "id_externo": "osm:node:973662367",
+      "decisao": "pendente"
+    },
+    {
+      "id_externo": "osm:node:973662370",
+      "decisao": "pendente"
+    },
+    {
+      "id_externo": "osm:node:2666350684",
+      "decisao": "pendente"
+    },
+    {
+      "id_externo": "osm:node:2885800138",
+      "decisao": "pendente"
+    },
+    {
+      "id_externo": "osm:node:2885800139",
+      "decisao": "pendente"
+    },
+    {
+      "id_externo": "osm:node:4525208690",
+      "decisao": "pendente"
+    },
+    {
+      "id_externo": "osm:node:7332586512",
+      "decisao": "pendente"
+    },
+    {
+      "id_externo": "osm:node:7332586514",
+      "decisao": "pendente"
+    },
+    {
+      "id_externo": "osm:node:7332586515",
+      "decisao": "pendente"
+    },
+    {
+      "id_externo": "osm:node:7332710174",
+      "decisao": "pendente"
+    },
+    {
+      "id_externo": "osm:node:9964842855",
+      "decisao": "pendente"
+    },
+    {
+      "id_externo": "osm:node:9964842856",
+      "decisao": "pendente"
+    },
+    {
+      "id_externo": "osm:node:9964842857",
+      "decisao": "pendente"
+    },
+    {
+      "id_externo": "osm:node:9964842858",
+      "decisao": "pendente"
+    },
+    {
+      "id_externo": "osm:node:9964842859",
+      "decisao": "pendente"
+    },
+    {
+      "id_externo": "osm:node:9964842861",
+      "decisao": "pendente"
+    },
+    {
+      "id_externo": "osm:way:262122418",
+      "decisao": "pendente"
+    },
+    {
+      "id_externo": "osm:way:262259928",
+      "decisao": "pendente"
+    },
+    {
+      "id_externo": "osm:way:262608966",
+      "decisao": "pendente"
+    },
+    {
+      "id_externo": "osm:way:297540499",
+      "decisao": "pendente"
+    },
+    {
+      "id_externo": "osm:way:475868772",
+      "decisao": "pendente"
+    },
+    {
+      "id_externo": "osm:way:484624869",
+      "decisao": "pendente"
+    },
+    {
+      "id_externo": "osm:way:484624870",
+      "decisao": "pendente"
+    },
+    {
+      "id_externo": "osm:way:505487452",
+      "decisao": "pendente"
+    },
+    {
+      "id_externo": "osm:way:505771561",
+      "decisao": "pendente"
+    },
+    {
+      "id_externo": "osm:way:539259093",
+      "decisao": "pendente"
+    },
+    {
+      "id_externo": "osm:way:572692816",
+      "decisao": "pendente"
+    },
+    {
+      "id_externo": "osm:way:784868091",
+      "decisao": "pendente"
+    },
+    {
+      "id_externo": "osm:way:784868092",
+      "decisao": "pendente"
+    },
+    {
+      "id_externo": "osm:way:784868093",
+      "decisao": "pendente"
+    },
+    {
+      "id_externo": "osm:way:1104034457",
+      "decisao": "pendente"
+    },
+    {
+      "id_externo": "osm:relation:8122820",
+      "decisao": "pendente"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+## main...origin/main [behind 6]
+ M .github/workflows/osm_fonte.yml
+ M back_end/scripts/capturar_osm_local.py
+ M back_end/tests/test_captura_osm_local.py
+ M back_end/tests/test_captura_overpass.py
+?? back_end/relatorios/osm-aplicacao-github-20261201/
+?? back_end/relatorios/osm-automacao-20261201/
+?? back_end/relatorios/osm-cron-antecipado-20261201/
+?? back_end/relatorios/osm-fonte-nova-20261201/
+?? back_end/relatorios/osm-fonte-vk-20261201/
+?? back_end/relatorios/osm-fonte-vk-recorte-20261201/
+?? back_end/relatorios/osm-manifestos-20261201/
+?? back_end/relatorios/osm-revisao-humana-20261201-vk/
+?? back_end/relatorios/osm-tidb-aplicacao-20261201-vk/
+?? back_end/relatorios/osm-tidb-conferencia-20261201-vk/
+?? back_end/relatorios/osm-tidb-previa-20261201-vk/
+?? back_end/scripts/validar_fonte_arquivada_osm.py
+?? back_end/tests/test_fonte_arquivada_osm.py
+?? docs/GUIA_OSM_USO_E_MANUTENCAO.md

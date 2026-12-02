@@ -1,0 +1,19 @@
+{
+  "status": "falha",
+  "etapa": "consultar_overpass",
+  "servidor": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+  "protocolo_solicitado": "HTTP/1.1",
+  "ipv6_solicitado": false,
+  "consulta_municipal_validada": false,
+  "mysql_consultado": false,
+  "gravacao_banco_habilitada": false,
+  "atribuicao": "© OpenStreetMap contributors — ODbL",
+  "licenca_url": "https://www.openstreetmap.org/copyright",
+  "codigo_curl": 0,
+  "status_http": 504,
+  "verificacao_tls": 0,
+  "duracao_s": 37.060196,
+  "http_version_negociada": "1.1",
+  "familia_ip_remota": "IPv4",
+  "erro": "consulta_http_nao_concluida"
+}

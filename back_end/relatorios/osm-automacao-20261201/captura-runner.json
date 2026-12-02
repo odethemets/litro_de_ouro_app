@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "etapa": "concluido",
+  "servidor": "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+  "protocolo_solicitado": "HTTP/1.1",
+  "ipv6_solicitado": false,
+  "consulta_sha256": "681e2e606ce1a64be30ec47baa0047899671e3c619d8ae24722a5bc4ebb151d4",
+  "osm_area_id_consultada": 3600301405,
+  "consulta_municipal_validada": true,
+  "mysql_consultado": false,
+  "gravacao_banco_habilitada": false,
+  "atribuicao": "© OpenStreetMap contributors — ODbL",
+  "licenca_url": "https://www.openstreetmap.org/copyright",
+  "tentativas": [
+    {
+      "servidor": "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+      "codigo_curl": 0,
+      "status_http": 200,
+      "duracao_s": 17.839505,
+      "retry_after_presente": false
+    }
+  ],
+  "codigo_curl": 0,
+  "status_http": 200,
+  "verificacao_tls": 0,
+  "duracao_s": 17.839505,
+  "http_version_negociada": "1.1",
+  "familia_ip_remota": "IPv4",
+  "municipio_ibge": "2507507",
+  "elementos_locais": 88,
+  "data_base_fonte_utc": "2026-12-02T01:54:26+00:00",
+  "sha256_fonte": "af936dce32360f690ceb826fb43350074711074caa40ea7478e58b11bd8c64f6"
+}

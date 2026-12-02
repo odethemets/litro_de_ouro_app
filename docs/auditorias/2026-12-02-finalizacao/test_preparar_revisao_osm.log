@@ -1,0 +1,13 @@
+{"status": "ok", "gravacao_habilitada": false, "sha256_fonte": "53eca19c765208ae392759dc973e7f97d4b3aae8a5fca43986b84343a7b17cb3", "sha256_relatorio": "79e922d7f50d142b121abf3c7f8e7c24cfe3c71769bd3b5b5c166a0c4c2bdc94", "ambiguos": 0, "ignorados": 1, "decisoes_preenchidas": 0}
+{"status": "interrompido", "erro_tipo": "ValueError", "erro_codigo": "fonte_nao_corresponde_ao_relatorio"}
+{"status": "ok", "gravacao_habilitada": false, "sha256_fonte": "53eca19c765208ae392759dc973e7f97d4b3aae8a5fca43986b84343a7b17cb3", "sha256_relatorio": "f85ba084b02894afb0e3a3dadd276066903fd48a6e8609cee09408a8a1372c2d", "ambiguos": 0, "ignorados": 1, "decisoes_preenchidas": 0}
+test_exporta_sem_fabricar_nome_ou_decisao (test_preparar_revisao_osm.RevisaoTests.test_exporta_sem_fabricar_nome_ou_decisao) ... ok
+test_nao_reexporta_postos_existentes (test_preparar_revisao_osm.RevisaoTests.test_nao_reexporta_postos_existentes) ... ok
+test_nome_externo_nao_vira_formula (test_preparar_revisao_osm.RevisaoTests.test_nome_externo_nao_vira_formula) ... ok
+test_recusa_fonte_diferente (test_preparar_revisao_osm.RevisaoTests.test_recusa_fonte_diferente) ... ok
+test_suporta_formato_da_previa_antiga (test_preparar_revisao_osm.RevisaoTests.test_suporta_formato_da_previa_antiga) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.086s
+
+OK

@@ -1,0 +1,13 @@
+test_falha_do_provedor_omite_detalhes_sensiveis (test_verificar_assistente.DiagnosticoTests.test_falha_do_provedor_omite_detalhes_sensiveis) ... ok
+test_filtros_inventados_nao_passam_na_homologacao (test_verificar_assistente.DiagnosticoTests.test_filtros_inventados_nao_passam_na_homologacao) ... ok
+test_modelo_deve_ser_explicito_e_corresponder_ao_runtime (test_verificar_assistente.DiagnosticoTests.test_modelo_deve_ser_explicito_e_corresponder_ao_runtime) ... ok
+test_padrao_so_verifica_e_nao_chama_provedor (test_verificar_assistente.DiagnosticoTests.test_padrao_so_verifica_e_nao_chama_provedor) ... ok
+test_rotas_com_sdk_antigo_exigem_reinicio (test_verificar_assistente.DiagnosticoTests.test_rotas_com_sdk_antigo_exigem_reinicio) ... ok
+test_sdk_ausente_e_reportado_sem_stack_ou_segredo (test_verificar_assistente.DiagnosticoTests.test_sdk_ausente_e_reportado_sem_stack_ou_segredo) ... ok
+test_sem_chave_nao_testa_provedor (test_verificar_assistente.DiagnosticoTests.test_sem_chave_nao_testa_provedor) ... ok
+test_teste_explicito_faz_uma_chamada_sintetica (test_verificar_assistente.DiagnosticoTests.test_teste_explicito_faz_uma_chamada_sintetica) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK

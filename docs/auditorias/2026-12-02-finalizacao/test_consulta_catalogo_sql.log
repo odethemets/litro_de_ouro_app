@@ -1,0 +1,23 @@
+C:\litro_de_ouro\back_end\venv\Lib\site-packages\dropbox\session.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+test_alias_de_recarga_e_unidade_sem_emprestar_gasolina (test_consulta_catalogo_sql.ConsultaSQLTests.test_alias_de_recarga_e_unidade_sem_emprestar_gasolina) ... ok
+test_antimeridiano_nao_perde_posto_no_raio (test_consulta_catalogo_sql.ConsultaSQLTests.test_antimeridiano_nao_perde_posto_no_raio) ... ok
+test_distancia_exata_antes_do_limite (test_consulta_catalogo_sql.ConsultaSQLTests.test_distancia_exata_antes_do_limite) ... ok
+test_filtro_de_marca_e_parametrizado (test_consulta_catalogo_sql.ConsultaSQLTests.test_filtro_de_marca_e_parametrizado) ... ok
+test_historico_da_conta_desempata_por_id (test_consulta_catalogo_sql.ConsultaSQLTests.test_historico_da_conta_desempata_por_id) ... ok
+test_historico_recarga_inclui_os_dois_nomes_legados (test_consulta_catalogo_sql.ConsultaSQLTests.test_historico_recarga_inclui_os_dois_nomes_legados) ... ok
+test_maior_id_com_data_antiga_nao_vence (test_consulta_catalogo_sql.ConsultaSQLTests.test_maior_id_com_data_antiga_nao_vence) ... ok
+test_marca_e_oferta_antes_do_limite_com_mais_de_500_ids (test_consulta_catalogo_sql.ConsultaSQLTests.test_marca_e_oferta_antes_do_limite_com_mais_de_500_ids) ... ok
+test_marca_preserva_normalizacao_de_alias_com_acento (test_consulta_catalogo_sql.ConsultaSQLTests.test_marca_preserva_normalizacao_de_alias_com_acento) ... ok
+test_mesma_data_desempata_por_id (test_consulta_catalogo_sql.ConsultaSQLTests.test_mesma_data_desempata_por_id) ... ok
+test_opt_in_de_media_preserva_proveniencia_e_prioridade_do_observado (test_consulta_catalogo_sql.ConsultaSQLTests.test_opt_in_de_media_preserva_proveniencia_e_prioridade_do_observado) ... ok
+test_ordenacao_distancia_nao_e_perdida_por_arredondamento (test_consulta_catalogo_sql.ConsultaSQLTests.test_ordenacao_distancia_nao_e_perdida_por_arredondamento) ... ok
+test_ordenacao_por_preco_antes_do_limite (test_consulta_catalogo_sql.ConsultaSQLTests.test_ordenacao_por_preco_antes_do_limite) ... ok
+test_rota_atual_e_catalogo_concordam_e_historico_e_estavel (test_consulta_catalogo_sql.ConsultaSQLTests.test_rota_atual_e_catalogo_concordam_e_historico_e_estavel) ... ok
+test_sem_localizacao_preserva_nulos_e_ordem_por_id (test_consulta_catalogo_sql.ConsultaSQLTests.test_sem_localizacao_preserva_nulos_e_ordem_por_id) ... ok
+test_sem_preco_vai_apos_precos_observados (test_consulta_catalogo_sql.ConsultaSQLTests.test_sem_preco_vai_apos_precos_observados) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.169s
+
+OK

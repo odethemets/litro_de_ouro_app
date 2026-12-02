@@ -1,0 +1,31 @@
+test_artefato_do_capturador_real_e_aceito_sem_adaptar_manifesto (test_fonte_arquivada_osm.FonteArquivadaTests.test_artefato_do_capturador_real_e_aceito_sem_adaptar_manifesto)
+Exercita produtor e consumidor reais com apenas o HTTP simulado. ... ok
+test_artefato_expirado_ou_com_identidade_divergente (test_fonte_arquivada_osm.FonteArquivadaTests.test_artefato_expirado_ou_com_identidade_divergente) ... ok
+test_backup_e_artefato_de_outro_run_nao_sao_fontes (test_fonte_arquivada_osm.FonteArquivadaTests.test_backup_e_artefato_de_outro_run_nao_sao_fontes) ... ok
+test_bytes_alterados_sao_recusados (test_fonte_arquivada_osm.FonteArquivadaTests.test_bytes_alterados_sao_recusados) ... ok
+test_bytes_validos_preservam_hash_e_origem_temporal (test_fonte_arquivada_osm.FonteArquivadaTests.test_bytes_validos_preservam_hash_e_origem_temporal) ... ok
+test_chaves_repetidas_no_manifesto_ou_relatorio_sao_recusadas (test_fonte_arquivada_osm.FonteArquivadaTests.test_chaves_repetidas_no_manifesto_ou_relatorio_sao_recusadas) ... ok
+test_cli_conteudo_nao_consulta_api (test_fonte_arquivada_osm.FonteArquivadaTests.test_cli_conteudo_nao_consulta_api) ... ok
+test_cli_erro_api_nao_expoe_mensagem_privada (test_fonte_arquivada_osm.FonteArquivadaTests.test_cli_erro_api_nao_expoe_mensagem_privada) ... ok
+test_cli_nao_sobrescreve_origem_existente (test_fonte_arquivada_osm.FonteArquivadaTests.test_cli_nao_sobrescreve_origem_existente) ... ok
+test_cli_registra_origem_sem_expor_token (test_fonte_arquivada_osm.FonteArquivadaTests.test_cli_registra_origem_sem_expor_token) ... ok
+test_commit_divergente_entre_artefato_e_execucao (test_fonte_arquivada_osm.FonteArquivadaTests.test_commit_divergente_entre_artefato_e_execucao) ... ok
+test_execucao_sem_sucesso_ou_fora_da_main_e_recusada (test_fonte_arquivada_osm.FonteArquivadaTests.test_execucao_sem_sucesso_ou_fora_da_main_e_recusada) ... ok
+test_fonte_arquivada_antiga_continua_sendo_recusada (test_fonte_arquivada_osm.FonteArquivadaTests.test_fonte_arquivada_antiga_continua_sendo_recusada) ... ok
+test_fonte_futura_continua_sendo_recusada (test_fonte_arquivada_osm.FonteArquivadaTests.test_fonte_futura_continua_sendo_recusada) ... ok
+test_fork_e_repositorio_divergente_sao_recusados (test_fonte_arquivada_osm.FonteArquivadaTests.test_fork_e_repositorio_divergente_sao_recusados) ... ok
+test_hash_invalido_nao_chama_api (test_fonte_arquivada_osm.FonteArquivadaTests.test_hash_invalido_nao_chama_api) ... ok
+test_ids_incompletos_ou_arbitrarios_nao_chamam_api (test_fonte_arquivada_osm.FonteArquivadaTests.test_ids_incompletos_ou_arbitrarios_nao_chamam_api) ... ok
+test_manifesto_atual_e_legado_preservam_o_mesmo_hash (test_fonte_arquivada_osm.FonteArquivadaTests.test_manifesto_atual_e_legado_preservam_o_mesmo_hash) ... ok
+test_manifesto_divergente_e_recusado (test_fonte_arquivada_osm.FonteArquivadaTests.test_manifesto_divergente_e_recusado) ... ok
+test_manifestos_conflitantes_incompletos_ou_com_falha_sao_recusados (test_fonte_arquivada_osm.FonteArquivadaTests.test_manifestos_conflitantes_incompletos_ou_com_falha_sao_recusados) ... ok
+test_municipio_divergente_continua_sendo_recusado (test_fonte_arquivada_osm.FonteArquivadaTests.test_municipio_divergente_continua_sendo_recusado) ... ok
+test_nome_canonico_do_repositorio_tambem_e_aceito (test_fonte_arquivada_osm.FonteArquivadaTests.test_nome_canonico_do_repositorio_tambem_e_aceito) ... ok
+test_origem_valida_e_tentativa_exata (test_fonte_arquivada_osm.FonteArquivadaTests.test_origem_valida_e_tentativa_exata) ... ok
+test_relatorio_de_aplicacao_ou_captura_falha_e_recusado (test_fonte_arquivada_osm.FonteArquivadaTests.test_relatorio_de_aplicacao_ou_captura_falha_e_recusado) ... ok
+test_repositorio_invalido_nao_chama_api (test_fonte_arquivada_osm.FonteArquivadaTests.test_repositorio_invalido_nao_chama_api) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.472s
+
+OK

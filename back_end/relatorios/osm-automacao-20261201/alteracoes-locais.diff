@@ -1,0 +1,1232 @@
+diff --git a/.github/workflows/osm_fonte.yml b/.github/workflows/osm_fonte.yml
+index d290fce..1b27758 100644
+--- a/.github/workflows/osm_fonte.yml
++++ b/.github/workflows/osm_fonte.yml
+@@ -11,7 +11,8 @@ on:
+         description: Nome do artefato com a fonte municipal
+         value: ${{ jobs.fonte.outputs.artefato_fonte }}
+ 
+-permissions: {}
++permissions:
++  contents: read
+ 
+ concurrency:
+   group: osm-fonte-joao-pessoa
+@@ -22,468 +23,48 @@ jobs:
+     runs-on: ubuntu-24.04
+     timeout-minutes: 12
+ 
++    defaults:
++      run:
++        working-directory: back_end
++
+     outputs:
+       sha256_fonte: ${{ steps.captura.outputs.sha256_fonte }}
+       artefato_fonte: ${{ format('osm-fonte-{0}-{1}', github.run_id, github.run_attempt) }}
+ 
+     steps:
+-      - name: Consultar e validar a fonte municipal
+-        id: captura
+-        shell: python
+-        run: |
+-          import hashlib
+-          import json
+-          import os
+-          import subprocess
+-          import sys
+-          from datetime import datetime, timezone
+-          from pathlib import Path
+-
+-          URL = "https://overpass-api.de/api/interpreter"
+-          LIMITE = 16 * 1024 * 1024
+-
+-          CONSULTA = (
+-              '[out:json][timeout:60];'
+-              'area["boundary"="administrative"]["admin_level"="8"]'
+-              '["IBGE:GEOCODIGO"="2507507"]->.municipio;'
+-              '.municipio out tags;('
+-              'nwr["amenity"="fuel"](area.municipio);'
+-              'nwr["amenity"="charging_station"](area.municipio);'
+-              ');out center tags;'
+-          )
+-
+-          pasta = Path(os.environ["GITHUB_WORKSPACE"]) / "relatorios/osm-fonte"
+-          pasta.mkdir(parents=True, exist_ok=False)
+-          temporario = pasta / "resposta.tmp"
+-
+-          relatorio = {
+-              "status": "iniciado",
+-              "etapa": "consultar_overpass",
+-              "servidor": URL,
+-              "mysql_consultado": False,
+-              "gravacao_banco_habilitada": False,
+-              "atribuicao": "© OpenStreetMap contributors — ODbL",
+-              "licenca_url": "https://www.openstreetmap.org/copyright",
+-          }
+-          codigo = 1
+-
+-          def rejeitar_constante(valor):
+-              raise ValueError("Constante JSON invalida: " + valor)
+-
+-          def validar_data_fonte(corpo, agora=None, servidor=None):
+-              from datetime import datetime, timezone
+-              momento = datetime.now(timezone.utc) if agora is None else agora
+-              meta = corpo.get("osm3s") if isinstance(corpo, dict) else None
+-              valor = meta.get("timestamp_osm_base") if isinstance(meta, dict) else None
+-
+-              registro = {
+-                  "etapa": "diagnosticar_data_fonte",
+-                  "servidor": servidor,
+-                  "data_recebida": valor[:100] if isinstance(valor, str) else None,
+-                  "agora_utc": momento.astimezone(timezone.utc).isoformat(),
+-                  "idade_min_s": -300,
+-                  "idade_max_s": 30 * 86400,
+-              }
+-
+-              motivo = "data_ausente"
+-
+-              try:
+-                  if not isinstance(valor, str):
+-                      raise ValueError("Data da fonte ausente.")
+-
+-                  motivo = "formato_invalido"
+-                  data = datetime.fromisoformat(valor.replace("Z", "+00:00"))
+-
+-                  motivo = "data_sem_fuso"
+-                  if data.tzinfo is None:
+-                      raise ValueError("Data da fonte sem fuso horario.")
+-
+-                  idade_s = (momento - data).total_seconds()
+-                  registro["data_fonte_utc"] = data.astimezone(
+-                      timezone.utc
+-                  ).isoformat()
+-                  registro["idade_s"] = idade_s
+-                  registro["idade_dias"] = round(idade_s / 86400, 4)
+-
+-                  if idade_s < -300:
+-                      motivo = "data_no_futuro"
+-                      raise ValueError("Data da fonte fora do intervalo aceito.")
+-
+-                  if idade_s > 30 * 86400:
+-                      motivo = "fonte_antiga"
+-                      raise ValueError("Data da fonte fora do intervalo aceito.")
+-
+-              except (ValueError, TypeError, OverflowError) as erro:
+-                  registro.update({
+-                      "status": "rejeitada",
+-                      "motivo": motivo,
+-                      "erro": str(erro)[:180],
+-                  })
+-                  print(json.dumps(registro, ensure_ascii=False), flush=True)
+-                  raise
+-
+-              registro["status"] = "aceita"
+-              print(json.dumps(registro, ensure_ascii=False), flush=True)
+-              return data, idade_s
+-
+-          def consultar_overpass(comando, *argumentos, **opcoes):
+-              from datetime import datetime, timezone
+-              import time
+-              from email.utils import parsedate_to_datetime
+-
+-              if not isinstance(comando, (list, tuple)) or comando.count(URL) != 1:
+-                  raise ValueError("Comando Overpass inesperado.")
+-
+-              outro = "https://overpass.private.coffee/api/interpreter"
+-              if URL == outro:
+-                  outro = "https://overpass-api.de/api/interpreter"
+-
+-              servidores = (URL, outro, URL)
+-              inicio = time.monotonic()
+-              opcoes = dict(opcoes)
+-              opcoes["timeout"] = 150
+-              opcoes["check"] = False
+-
+-              def ajustar(argv, chave, valor):
+-                  if chave in argv:
+-                      argv[argv.index(chave) + 1] = valor
+-                  else:
+-                      argv[1:1] = [chave, valor]
+-
+-              def encerrar(atual, erro_fonte):
+-                  if erro_fonte is not None:
+-                      relatorio["etapa"] = "validar_fonte"
+-                      raise ValueError(
+-                          "Resposta recebida, mas fonte rejeitada: " + erro_fonte
+-                      )
+-                  if atual is None:
+-                      raise TimeoutError("Tempo limite ao consultar Overpass.")
+-                  return atual
+-
+-              for numero, servidor in enumerate(servidores, 1):
+-                  argv = [
+-                      servidor if item == URL else item
+-                      for item in comando
+-                  ]
+-
+-                  cabecalho = pasta / f"http-tentativa-{numero}.headers"
+-                  temporario.unlink(missing_ok=True)
+-
+-                  ajustar(argv, "--max-time", "120")
+-                  ajustar(argv, "--retry", "0")
+-                  ajustar(argv, "--dump-header", str(cabecalho))
+-
+-                  atual = None
+-                  medidas = {}
+-                  codigo_curl = None
+-                  status_http = None
+-                  erro_fonte = None
+-                  fonte_valida = False
+-
+-                  try:
+-                      atual = subprocess.run(argv, *argumentos, **opcoes)
+-                  except subprocess.TimeoutExpired:
+-                      pass
+-                  else:
+-                      codigo_curl = atual.returncode
+-                      try:
+-                          medidas = json.loads(atual.stdout or "{}")
+-                      except (ValueError, TypeError):
+-                          medidas = {}
+-
+-                      if not isinstance(medidas, dict):
+-                          medidas = {}
+-
+-                      valor = medidas.get(
+-                          "response_code",
+-                          medidas.get("http_code"),
+-                      )
+-                      try:
+-                          status_http = int(valor)
+-                      except (ValueError, TypeError):
+-                          status_http = None
+-
+-                  retry_after = None
+-                  if cabecalho.is_file():
+-                      for linha in cabecalho.read_text(
+-                          encoding="utf-8",
+-                          errors="replace",
+-                      ).splitlines():
+-                          if linha.startswith("HTTP/"):
+-                              retry_after = None
+-                          elif linha.lower().startswith("retry-after:"):
+-                              retry_after = linha.split(":", 1)[1].strip()
+-
+-                      cabecalho.unlink(missing_ok=True)
+-
+-                  if codigo_curl == 0 and status_http == 200:
+-                      try:
+-                          if temporario.stat().st_size > LIMITE:
+-                              raise ValueError("Fonte excede o limite de tamanho.")
+-
+-                          with temporario.open("rb") as arquivo:
+-                              candidato = json.load(
+-                                  arquivo,
+-                                  parse_constant=rejeitar_constante,
+-                              )
+-
+-                          if not isinstance(candidato, dict) or candidato.get("remark"):
+-                              raise ValueError("Resposta Overpass incompleta.")
+-
+-                          validar_data_fonte(candidato, servidor=servidor)
+-                      except (OSError, ValueError, TypeError, OverflowError) as erro:
+-                          erro_fonte = str(erro)[:180]
+-                      else:
+-                          fonte_valida = True
+-
+-                  registro = {
+-                      "etapa": "consultar_overpass",
+-                      "tentativa": numero,
+-                      "servidor": servidor,
+-                      "codigo_curl": codigo_curl,
+-                      "status_http": status_http,
+-                      "duracao_s": medidas.get("time_total"),
+-                      "retry_after": retry_after,
+-                      "data_validada": fonte_valida,
+-                  }
+-
+-                  if erro_fonte is not None:
+-                      registro["erro_validacao"] = erro_fonte
+-
+-                  if not fonte_valida:
+-                      try:
+-                          with temporario.open("rb") as arquivo:
+-                              registro["corpo_inicio"] = arquivo.read(500).decode(
+-                                  "utf-8",
+-                                  errors="replace",
+-                              )
+-                      except OSError:
+-                          pass
+-
+-                  relatorio.update({
+-                      "servidor": servidor,
+-                      "tentativas_realizadas": numero,
+-                      "codigo_curl": codigo_curl,
+-                      "status_http": status_http,
+-                      "verificacao_tls": medidas.get("ssl_verify_result"),
+-                      "duracao_s": medidas.get("time_total"),
+-                  })
+-
+-                  print(json.dumps(registro, ensure_ascii=False), flush=True)
+-
+-                  if fonte_valida:
+-                      return atual
+-
+-                  recuperavel = (
+-                      atual is None
+-                      or codigo_curl in {5, 6, 7, 18, 28, 52, 55, 56, 92}
+-                      or status_http in {408, 429, 500, 502, 503, 504}
+-                      or erro_fonte is not None
+-                  )
+-
+-                  if not recuperavel or numero == len(servidores):
+-                      return encerrar(atual, erro_fonte)
+-
+-                  espera = 30 * (2 ** (numero - 1))
+-
+-                  if retry_after:
+-                      try:
+-                          segundos = int(retry_after)
+-                      except ValueError:
+-                          try:
+-                              momento = parsedate_to_datetime(retry_after)
+-                              if momento.tzinfo is None:
+-                                  momento = momento.replace(tzinfo=timezone.utc)
+-                              segundos = (
+-                                  momento - datetime.now(timezone.utc)
+-                              ).total_seconds()
+-                          except (ValueError, TypeError, OverflowError):
+-                              segundos = 0
+-
+-                      espera = max(espera, segundos)
+-
+-                  excedeu_orcamento = (
+-                      time.monotonic() - inicio + espera + 150 > 600
+-                  )
+-
+-                  if espera > 60 or excedeu_orcamento:
+-                      print(json.dumps({
+-                          "status": "interrompido",
+-                          "motivo": "espera_ou_tempo_total_excedido",
+-                          "espera_exigida_s": espera,
+-                      }), flush=True)
+-                      return encerrar(atual, erro_fonte)
+-
+-                  print(json.dumps({
+-                      "status": "aguardando",
+-                      "proxima_tentativa": numero + 1,
+-                      "espera_s": espera,
+-                  }), flush=True)
+-
+-                  time.sleep(espera)
+-
+-          try:
+-              execucao = consultar_overpass(
+-                  [
+-                      "curl", "--silent", "--show-error",
+-                      "--proto", "=https",
+-                      "--connect-timeout", "15",
+-                      "--max-time", "180",
+-                      "--max-filesize", str(LIMITE),
+-                      "--retry", "0",
+-                      "--header", "Accept: application/json",
+-                      "--user-agent",
+-                      "LitroDeOuro/1.1 (contact: litrodeourooficial@gmail.com)",
+-                      "--data-urlencode", "data=" + CONSULTA,
+-                      "--output", str(temporario),
+-                      "--write-out", "%{json}",
+-                      URL,
+-                  ],
+-                  capture_output=True,
+-                  text=True,
+-                  timeout=190,
+-                  check=False,
+-              )
+-
+-              info = json.loads(
+-                  execucao.stdout or "{}",
+-                  parse_constant=rejeitar_constante,
+-              )
+-              if not isinstance(info, dict):
+-                  raise ValueError("Metricas HTTP invalidas.")
+-
+-              valor_http = info.get("response_code", info.get("http_code"))
+-              try:
+-                  status_http = int(valor_http)
+-              except (ValueError, TypeError):
+-                  status_http = None
+-
+-              relatorio.update(
+-                  codigo_curl=execucao.returncode,
+-                  status_http=status_http,
+-                  verificacao_tls=info.get("ssl_verify_result"),
+-                  duracao_s=info.get("time_total"),
+-              )
+-
+-              if execucao.returncode != 0 or status_http != 200:
+-                  raise ValueError("Consulta HTTP nao concluida com sucesso.")
+-
+-              relatorio["etapa"] = "validar_fonte"
+-              bruto = temporario.read_bytes()
+-
+-              if not bruto or len(bruto) > LIMITE:
+-                  raise ValueError("Fonte vazia ou acima do limite.")
+-
+-              corpo = json.loads(bruto, parse_constant=rejeitar_constante)
+-
+-              if not isinstance(corpo, dict) or corpo.get("remark"):
+-                  raise ValueError("Resposta Overpass incompleta.")
+-
+-              elementos = corpo.get("elements")
+-              if not isinstance(elementos, list) or not 2 <= len(elementos) <= 5000:
+-                  raise ValueError("Quantidade de elementos incompativel.")
+-
+-              if not all(isinstance(item, dict) for item in elementos):
+-                  raise ValueError("Elemento OSM invalido.")
+-
+-              areas = [
+-                  item for item in elementos
+-                  if item.get("type") == "area"
+-              ]
+-              if len(areas) != 1:
+-                  raise ValueError("Area administrativa ausente ou ambigua.")
+-
+-              tags = areas[0].get("tags")
+-              if (
+-                  not isinstance(tags, dict)
+-                  or tags.get("boundary") != "administrative"
+-                  or tags.get("admin_level") != "8"
+-                  or tags.get("IBGE:GEOCODIGO") != "2507507"
+-              ):
+-                  raise ValueError("Consulta fora do municipio esperado.")
+-
+-              locais = [
+-                  item for item in elementos
+-                  if item.get("type") != "area"
+-              ]
+-
+-              for item in locais:
+-                  centro = (
+-                      item if item.get("type") == "node"
+-                      else item.get("center")
+-                  )
+-                  tags = item.get("tags")
+-
+-                  if (
+-                      item.get("type") not in {"node", "way", "relation"}
+-                      or not isinstance(item.get("id"), int)
+-                      or item["id"] <= 0
+-                      or not isinstance(tags, dict)
+-                      or tags.get("amenity") not in {"fuel", "charging_station"}
+-                      or not isinstance(centro, dict)
+-                      or not isinstance(centro.get("lat"), (int, float))
+-                      or not isinstance(centro.get("lon"), (int, float))
+-                      or not -7.25 <= centro["lat"] <= -6.95
+-                      or not -35.0 <= centro["lon"] <= -34.7
+-                  ):
+-                      raise ValueError("Local fora da consulta esperada.")
+-
+-              data, idade_s = validar_data_fonte(
+-                  corpo,
+-                  servidor=relatorio["servidor"],
+-              )
+-
+-              relatorio["etapa"] = "arquivar_fonte"
+-
+-              with (pasta / "fonte.json").open("xb") as arquivo:
+-                  arquivo.write(bruto)
+-
+-              sha256_fonte = hashlib.sha256(bruto).hexdigest()
+-              manifesto = {"arquivos": {"fonte.json": sha256_fonte}}
+-
+-              with (pasta / "manifesto.json").open("x", encoding="utf-8") as arquivo:
+-                  json.dump(manifesto, arquivo, ensure_ascii=False, indent=2)
+-
+-              relatorio.update(
+-                  status="ok",
+-                  etapa="concluido",
+-                  consulta_municipal_validada=True,
+-                  elementos_locais=len(locais),
+-                  data_base_fonte_utc=data.astimezone(timezone.utc).isoformat(),
+-                  sha256_fonte=sha256_fonte,
+-              )
+-
+-              saida_github = os.environ.get("GITHUB_OUTPUT")
+-              if saida_github:
+-                  with Path(saida_github).open("a", encoding="utf-8") as arquivo:
+-                      arquivo.write("sha256_fonte=" + sha256_fonte + "\n")
++      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
++        with:
++          persist-credentials: false
+ 
+-              codigo = 0
++      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
++        with:
++          python-version: '3.12'
+ 
+-          except Exception as erro:
+-              relatorio.update(
+-                  status="falha",
+-                  tipo_erro=type(erro).__name__,
+-              )
+-              if isinstance(erro, ValueError):
+-                  relatorio["erro"] = str(erro)[:200]
++      - name: Instalar dependencias OSM
++        run: python -m pip install -r requirements-osm.txt
+ 
+-          finally:
+-              temporario.unlink(missing_ok=True)
+-              with (pasta / "relatorio.json").open("x", encoding="utf-8") as arquivo:
+-                  json.dump(relatorio, arquivo, ensure_ascii=False, indent=2)
+-              print(json.dumps(relatorio, ensure_ascii=False, indent=2), flush=True)
++      - name: Testar captura sem rede ou banco
++        run: |
++          python -B -m unittest discover -s tests -p 'test_captura_overpass.py'
++          python -B -m unittest discover -s tests -p 'test_captura_osm_robusta.py'
++          python -B -m unittest discover -s tests -p 'test_captura_osm_local.py'
++          python -B -m unittest discover -s tests -p 'test_osm_batch.py'
+ 
+-          sys.exit(codigo)
++      - name: Consultar e validar a fonte municipal
++        id: captura
++        run: >-
++          python -B scripts/capturar_osm_local.py
++          --saida relatorios/osm-fonte
++          --contingencia
+ 
+       - name: Guardar fonte e relatorio
+         if: always()
+-        uses: actions/upload-artifact@v4
++        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+         with:
+           name: osm-fonte-${{ github.run_id }}-${{ github.run_attempt }}
+           path: |
+-            relatorios/osm-fonte/fonte.json
+-            relatorios/osm-fonte/manifesto.json
+-            relatorios/osm-fonte/relatorio.json
++            back_end/relatorios/osm-fonte/fonte.json
++            back_end/relatorios/osm-fonte/manifesto.json
++            back_end/relatorios/osm-fonte/relatorio.json
+           if-no-files-found: warn
+-          retention-days: 30
+\ No newline at end of file
++          retention-days: 30
+diff --git a/back_end/scripts/capturar_osm_local.py b/back_end/scripts/capturar_osm_local.py
+index ea53c7f..62806b8 100644
+--- a/back_end/scripts/capturar_osm_local.py
++++ b/back_end/scripts/capturar_osm_local.py
+@@ -5,20 +5,26 @@ import hashlib
+ import ipaddress
+ import json
+ import math
++import os
+ from pathlib import Path
+ import subprocess
++import time
+ from typing import Any, TypeGuard
+ 
+-URL = "https://overpass.private.coffee/api/interpreter"
++# Endpoint global atual da VK Maps, documentado na wiki oficial do Overpass.
++URL_VK = "https://maps.vk.com/osm/tools/overpass/api/interpreter"
++URL = URL_VK
+ MAX_BYTES = 16 * 1024 * 1024
+ 
+ CONSULTA = (
++    # ID da área já conhecida; tags continuam obrigatórias para confirmar o município.
++    # O bbox limita o trabalho ao mesmo recorte aceito pelo validador, sem substituir a área.
+     '[out:json][timeout:60];'
+-    'area["boundary"="administrative"]["admin_level"="8"]'
++    'area(3600301405)["boundary"="administrative"]["admin_level"="8"]'
+     '["IBGE:GEOCODIGO"="2507507"]->.municipio;'
+     '.municipio out tags;('
+-    'nwr["amenity"="fuel"](area.municipio);'
+-    'nwr["amenity"="charging_station"](area.municipio);'
++    'nwr["amenity"="fuel"](-7.25,-35.0,-6.95,-34.7)(area.municipio);'
++    'nwr["amenity"="charging_station"](-7.25,-35.0,-6.95,-34.7)(area.municipio);'
+     ');out center tags;'
+ )
+ 
+@@ -28,9 +34,46 @@ ROOT = Path(__file__).resolve().parents[1]
+ if str(ROOT) not in sys.path:
+     sys.path.insert(0, str(ROOT))
+ from services.validacao_fonte_osm import ErroCaptura, rejeitar_constante, numero, validar_fonte
++from services.fontes_overpass import ALTERNATIVO, PRINCIPAL, PERMITIDOS
+ 
+ 
+-def main(argv=None, executar=None):
++def consultar(comando, executar, servidores, dormir):
++    """Alterna no máximo três servidores apenas em falhas transitórias de transporte."""
++    tentativas = []
++    for indice, servidor in enumerate(servidores):
++        # Nunca reaproveita o corpo de uma tentativa anterior.
++        Path(comando[comando.index("--output") + 1]).unlink(missing_ok=True)
++        headers = Path(comando[comando.index("--dump-header") + 1])
++        headers.unlink(missing_ok=True)
++        resposta = executar(
++            [*comando[:-1], servidor], capture_output=True, text=True,
++            timeout=150, check=False,
++        )
++        info = json.loads(resposta.stdout or "{}", parse_constant=rejeitar_constante)
++        if not isinstance(info, dict):
++            raise ErroCaptura("metricas_invalidas")
++        http = info.get("response_code", info.get("http_code"))
++        retry_after = headers.exists() and any(
++            linha.lower().startswith("retry-after:")
++            for linha in headers.read_text(encoding="utf-8", errors="replace").splitlines()
++        )
++        tentativas.append({
++            "servidor": servidor, "codigo_curl": resposta.returncode,
++            "status_http": http if type(http) is int else None,
++            "duracao_s": info.get("time_total") if numero(info.get("time_total")) else None,
++            "retry_after_presente": retry_after,
++        })
++        transitorio = resposta.returncode in (5, 6, 7, 18, 28, 52, 55, 56, 92) or (
++            resposta.returncode == 0 and http in (408, 500, 502, 503, 504)
++        )
++        # 429/Retry-After não são antecipados; TLS/403/406 e JSON inválido param.
++        if not transitorio or retry_after or indice == len(servidores) - 1:
++            return resposta, info, tentativas
++        dormir(10)
++    raise ErroCaptura("servidores_ausentes")
++
++
++def main(argv=None, executar=None, dormir=time.sleep):
+     parser = argparse.ArgumentParser(
+         description=__doc__
+     )
+@@ -43,6 +86,16 @@ def main(argv=None, executar=None):
+         "--ipv6",
+         action="store_true",
+     )
++    parser.add_argument(
++        "--servidor",
++        choices=(*PERMITIDOS, URL_VK),
++        default=URL,
++        help="Endpoint HTTPS já permitido no projeto; mantém TLS e os limites da captura.",
++    )
++    parser.add_argument(
++        "--contingencia", action="store_true",
++        help="Em falha transitória, tenta private.coffee e principal, sem repetir recusas.",
++    )
+ 
+     args = parser.parse_args(argv)
+     executar = (
+@@ -69,9 +122,11 @@ def main(argv=None, executar=None):
+     relatorio: dict[str, Any] = {
+         "status": "falha",
+         "etapa": "consultar_overpass",
+-        "servidor": URL,
++        "servidor": args.servidor,
+         "protocolo_solicitado": "HTTP/1.1",
+         "ipv6_solicitado": args.ipv6,
++        "consulta_sha256": hashlib.sha256(CONSULTA.encode("utf-8")).hexdigest(),
++        "osm_area_id_consultada": 3600301405,
+         "consulta_municipal_validada": False,
+         "mysql_consultado": False,
+         "gravacao_banco_habilitada": False,
+@@ -114,29 +169,23 @@ def main(argv=None, executar=None):
+             "data=" + CONSULTA,
+             "--output",
+             str(temporario),
++            "--dump-header",
++            str(pasta / "http.headers.tmp"),
+             "--write-out",
+             "%{json}",
+-            URL,
++            args.servidor,
+         ]
+ 
+         if args.ipv6:
+             comando.insert(1, "--ipv6")
+ 
+-        resposta = executar(
+-            comando,
+-            capture_output=True,
+-            text=True,
+-            timeout=150,
+-            check=False,
+-        )
+-
+-        info = json.loads(
+-            resposta.stdout or "{}",
+-            parse_constant=rejeitar_constante,
+-        )
+-
+-        if not isinstance(info, dict):
+-            raise ErroCaptura("metricas_invalidas")
++        servidores = tuple(dict.fromkeys(
++            (args.servidor, ALTERNATIVO, PRINCIPAL)
++            if args.contingencia else (args.servidor,)
++        ))
++        resposta, info, tentativas = consultar(comando, executar, servidores, dormir)
++        relatorio["tentativas"] = tentativas
++        relatorio["servidor"] = tentativas[-1]["servidor"]
+ 
+         http = info.get(
+             "response_code",
+@@ -228,6 +277,11 @@ def main(argv=None, executar=None):
+                 indent=2,
+             )
+ 
++        # O consumidor do workflow recebe o hash dos mesmos bytes arquivados.
++        if os.environ.get("GITHUB_OUTPUT"):
++            with Path(os.environ["GITHUB_OUTPUT"]).open("a", encoding="utf-8") as arquivo:
++                arquivo.write("sha256_fonte=" + dados["sha256_fonte"] + "\n")
++
+         relatorio.update(dados)
+         relatorio.update(
+             status="ok",
+@@ -243,6 +297,7 @@ def main(argv=None, executar=None):
+ 
+     finally:
+         temporario.unlink(missing_ok=True)
++        (pasta / "http.headers.tmp").unlink(missing_ok=True)
+ 
+         with (pasta / "relatorio.json").open(
+             "x",
+@@ -267,4 +322,4 @@ def main(argv=None, executar=None):
+ 
+ 
+ if __name__ == "__main__":
+-    raise SystemExit(main())
+\ No newline at end of file
++    raise SystemExit(main())
+diff --git a/back_end/tests/test_captura_osm_local.py b/back_end/tests/test_captura_osm_local.py
+index 5504c75..727f522 100644
+--- a/back_end/tests/test_captura_osm_local.py
++++ b/back_end/tests/test_captura_osm_local.py
+@@ -5,6 +5,7 @@ import hashlib
+ import importlib.util
+ import io
+ import json
++import os
+ from pathlib import Path
+ import subprocess
+ import tempfile
+@@ -102,6 +103,7 @@ class CapturaLocalTests(unittest.TestCase):
+         curl=0,
+         versao="1.1",
+         ip="2001:db8::1",
++        extra=(),
+     ) -> tuple[
+         int,
+         dict[str, Any],
+@@ -137,7 +139,7 @@ class CapturaLocalTests(unittest.TestCase):
+             new_callable=io.StringIO,
+         ) as stdout:
+             codigo = self.mod.main(
+-                ["--saida", str(saida), "--ipv6"],
++                ["--saida", str(saida), "--ipv6", *extra],
+                 executar=executar,
+             )
+ 
+@@ -420,6 +422,107 @@ class CapturaLocalTests(unittest.TestCase):
+             (saida / "fonte.json").exists()
+         )
+ 
++    def test_servidor_permitido_preserva_consulta_limites_e_proveniencia(self):
++        servidor = "https://maps.vk.com/osm/tools/overpass/api/interpreter"
++        codigo, relatorio, _, chamadas = self.executar(
++            bruto(fonte()), extra=("--servidor", servidor),
++        )
++        self.assertEqual(codigo, 0)
++        self.assertEqual(relatorio["servidor"], servidor)
++        comando = chamadas[0]
++        self.assertEqual(comando[-1], servidor)
++        self.assertIn("data=" + self.mod.CONSULTA, comando)
++        self.assertIn("--http1.1", comando)
++        self.assertNotIn("--insecure", comando)
++        self.assertEqual(comando[comando.index("--proto") + 1], "=https")
++        self.assertEqual(comando[comando.index("--max-time") + 1], "120")
++        self.assertIn('area(3600301405)["boundary"="administrative"]', self.mod.CONSULTA)
++        self.assertIn('["IBGE:GEOCODIGO"="2507507"]', self.mod.CONSULTA)
++        self.assertEqual(self.mod.CONSULTA.count('(-7.25,-35.0,-6.95,-34.7)(area.municipio)'), 2)
++        self.assertEqual(relatorio["consulta_sha256"], hashlib.sha256(self.mod.CONSULTA.encode()).hexdigest())
++
++    def test_servidor_arbitrario_recusado_antes_da_rede(self):
++        with patch("sys.stderr", new_callable=io.StringIO):
++            with self.assertRaises(SystemExit) as erro:
++                self.mod.main(
++                    ["--saida", str(self.pasta / "saida"),
++                     "--servidor", "https://exemplo.invalid/api/interpreter"],
++                    executar=lambda *args, **kwargs: self.fail("Não deve acessar rede"),
++                )
++        self.assertEqual(erro.exception.code, 2)
++        self.assertFalse((self.pasta / "saida").exists())
++
++    def test_output_github_corresponde_aos_bytes_arquivados(self):
++        output = self.pasta / "github-output"
++        original = bruto(fonte())
++        with patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}):
++            codigo, _, _, _ = self.executar(original)
++        self.assertEqual(codigo, 0)
++        self.assertEqual(output.read_text(encoding="utf-8"),
++                         "sha256_fonte=" + hashlib.sha256(original).hexdigest() + "\n")
++
++    def test_falha_nao_publica_output_github(self):
++        output = self.pasta / "github-output"
++        with patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}):
++            codigo, _, _, _ = self.executar(b"", http=504)
++        self.assertEqual(codigo, 1)
++        self.assertFalse(output.exists())
++
++    def contingencia(self, respostas, pasta=None):
++        saida = pasta or self.pasta / "contingencia"
++        chamadas, esperas = [], []
++
++        def executar(argv, **opcoes):
++            body = Path(argv[argv.index("--output") + 1])
++            self.assertFalse(body.exists(), "Não reaproveitar corpo de outra tentativa")
++            status, curl, corpo, header = respostas[len(chamadas)]
++            chamadas.append(argv[-1])
++            body.write_bytes(corpo)
++            Path(argv[argv.index("--dump-header") + 1]).write_text(header)
++            return subprocess.CompletedProcess(argv, curl, stdout=json.dumps({
++                "response_code": status, "http_version": "1.1", "ssl_verify_result": 0,
++                "remote_ip": "192.0.2.1", "time_total": 1,
++            }))
++
++        with patch("sys.stdout", new_callable=io.StringIO):
++            codigo = self.mod.main(["--saida", str(saida), "--contingencia"],
++                                   executar=executar, dormir=esperas.append)
++        relatorio = json.loads((saida / "relatorio.json").read_text(encoding="utf-8"))
++        self.assertFalse((saida / "http.headers.tmp").exists())
++        return codigo, relatorio, chamadas, esperas, saida
++
++    def test_504_troca_servidor_e_publica_apenas_bytes_validados(self):
++        original = bruto(fonte())
++        codigo, relatorio, chamadas, esperas, saida = self.contingencia([
++            (504, 0, b"erro temporario", ""), (200, 0, original, ""),
++        ])
++        self.assertEqual(codigo, 0)
++        self.assertEqual(len(chamadas), 2)
++        self.assertNotEqual(chamadas[0], chamadas[1])
++        self.assertEqual(relatorio["servidor"], chamadas[1])
++        self.assertEqual(len(relatorio["tentativas"]), 2)
++        self.assertEqual(esperas, [10])
++        self.assertEqual((saida / "fonte.json").read_bytes(), original)
++
++    def test_contingencia_nao_repete_recusa_tls_retry_after_ou_corpo_invalido(self):
++        casos = [(403, 0, b"", ""), (406, 0, b"", ""), (429, 0, b"", ""),
++                 (0, 60, b"", ""), (503, 0, b"", "Retry-After: 300\n"),
++                 (200, 0, b"<html>invalido</html>", "")]
++        for i, caso in enumerate(casos):
++            with self.subTest(caso=caso[:2]):
++                codigo, _, chamadas, esperas, saida = self.contingencia([caso], self.pasta / str(i))
++                self.assertEqual(codigo, 1)
++                self.assertEqual(len(chamadas), 1)
++                self.assertEqual(esperas, [])
++                self.assertFalse((saida / "fonte.json").exists())
++
++    def test_contingencia_limitada_a_tres_servidores(self):
++        codigo, _, chamadas, esperas, saida = self.contingencia([(504, 0, b"", "")] * 3)
++        self.assertEqual(codigo, 1)
++        self.assertEqual(len(set(chamadas)), 3)
++        self.assertEqual(esperas, [10, 10])
++        self.assertFalse((saida / "fonte.json").exists())
++
+     def test_saida_existente_preserva_conteudo(self):
+         marcador = self.pasta / "manter.txt"
+         marcador.write_text(
+@@ -446,4 +549,4 @@ class CapturaLocalTests(unittest.TestCase):
+ 
+ 
+ if __name__ == "__main__":
+-    unittest.main(verbosity=2) 
+\ No newline at end of file
++    unittest.main(verbosity=2)
+diff --git a/back_end/tests/test_captura_overpass.py b/back_end/tests/test_captura_overpass.py
+index 965738c..8f9ca25 100644
+--- a/back_end/tests/test_captura_overpass.py
++++ b/back_end/tests/test_captura_overpass.py
+@@ -1,341 +1,58 @@
+-"""Testa recuperação HTTP e validade temporal sem acessar a rede."""
++"""Contrato do workflow consumidor; transporte e fonte são testados no CLI real.
+ 
+-import ast
+-import io
+-import json
+-import subprocess
+-import tempfile
+-import textwrap
+-import unittest
+-from datetime import datetime, timedelta, timezone
+-from email.utils import format_datetime
++Substitui a extração AST de funções inline que deixaram de existir no workflow.
++Não executa rede, banco ou GitHub.
++"""
+ from pathlib import Path
+-from types import SimpleNamespace
+-from unittest.mock import Mock, patch
+-
+-
+-URL = "https://overpass-api.de/api/interpreter"
+-ALTERNATIVO = "https://overpass.private.coffee/api/interpreter"
+-
+-
+-def carregar_funcoes(ambiente):
+-    raiz = Path(__file__).resolve().parents[2]
+-    arquivo = raiz / ".github/workflows/osm_fonte.yml"
+-    linhas = arquivo.read_text(encoding="utf-8-sig").splitlines()
+-
+-    referencia = next(
+-        linha for linha in linhas
+-        if linha.lstrip().startswith("def rejeitar_constante(")
+-    )
+-    recuo_esperado = len(referencia) - len(referencia.lstrip())
+-
+-    for nome in (
+-        "rejeitar_constante",
+-        "validar_data_fonte",
+-        "consultar_overpass",
+-    ):
+-        inicio = next(
+-            i for i, linha in enumerate(linhas)
+-            if linha.lstrip().startswith(f"def {nome}(")
+-        )
+-        recuo = len(linhas[inicio]) - len(linhas[inicio].lstrip())
+-        if recuo != recuo_esperado:
+-            raise ValueError(f"Alinhamento incorreto de {nome}.")
+-
+-        fim = inicio + 1
+-        while fim < len(linhas):
+-            linha = linhas[fim]
+-            if linha.strip():
+-                atual = len(linha) - len(linha.lstrip())
+-                if atual <= recuo:
+-                    break
+-            fim += 1
+-
+-        codigo = textwrap.dedent("\n".join(linhas[inicio:fim]))
+-        exec(compile(ast.parse(codigo), str(arquivo), "exec"), ambiente)
+-
+-    return ambiente
+-
+-
+-def fonte_json(data=None, marcador="nova"):
+-    if data is None:
+-        data = datetime.now(timezone.utc) - timedelta(minutes=1)
+-    return json.dumps({
+-        "osm3s": {"timestamp_osm_base": data.isoformat()},
+-        "marcador": marcador,
+-    })
+-
+-
+-class DataFonteTests(unittest.TestCase):
+-    def setUp(self):
+-        ambiente = carregar_funcoes({"json": json})
+-        self.validar = ambiente["validar_data_fonte"]
+-        self.agora = datetime(2026, 11, 18, 12, tzinfo=timezone.utc)
+-        saida = patch("sys.stdout", new=io.StringIO())
+-        saida.start()
+-        self.addCleanup(saida.stop)
+-
+-    def test_recente_com_z_e_offset(self):
+-        data = self.agora - timedelta(minutes=1)
+-        valores = (
+-            data.isoformat().replace("+00:00", "Z"),
+-            data.astimezone(timezone(timedelta(hours=-3))).isoformat(),
+-        )
+-        for valor in valores:
+-            with self.subTest(valor=valor):
+-                _, idade = self.validar(
+-                    {"osm3s": {"timestamp_osm_base": valor}},
+-                    agora=self.agora,
+-                )
+-                self.assertEqual(idade, 60)
+-
+-    def test_limites_exatos(self):
+-        for idade in (-300, 30 * 86400):
+-            with self.subTest(idade=idade):
+-                corpo = json.loads(fonte_json(
+-                    self.agora - timedelta(seconds=idade)
+-                ))
+-                _, calculada = self.validar(corpo, agora=self.agora)
+-                self.assertEqual(calculada, idade)
+-
+-    def test_rejeita_fora_da_janela(self):
+-        for idade in (-301, 30 * 86400 + 1):
+-            with self.subTest(idade=idade):
+-                corpo = json.loads(fonte_json(
+-                    self.agora - timedelta(seconds=idade)
+-                ))
+-                with self.assertRaisesRegex(ValueError, "fora do intervalo"):
+-                    self.validar(corpo, agora=self.agora)
++import shlex
++import unittest
+ 
+-    def test_rejeita_data_ausente_ou_sem_fuso(self):
+-        corpos = (
+-            {},
+-            {"osm3s": {}},
+-            {"osm3s": {"timestamp_osm_base": "2026-11-18T12:00:00"}},
+-        )
+-        for corpo in corpos:
+-            with self.subTest(corpo=corpo):
+-                with self.assertRaises(ValueError):
+-                    self.validar(corpo, agora=self.agora)
+ 
+-    def test_rejeita_formato_invalido(self):
+-        with self.assertRaises(ValueError):
+-            self.validar(
+-                {"osm3s": {"timestamp_osm_base": "data-invalida"}},
+-                agora=self.agora,
+-            )
++ROOT = Path(__file__).resolve().parents[2]
+ 
+ 
+-class CapturaOverpassTests(unittest.TestCase):
++class WorkflowCapturaTests(unittest.TestCase):
+     def setUp(self):
+-        temporario = tempfile.TemporaryDirectory()
+-        self.addCleanup(temporario.cleanup)
+-        self.pasta = Path(temporario.name)
+-        self.corpo = self.pasta / "resposta.tmp"
+-        self.relatorio = {}
+-        self.respostas = []
+-        self.sobras = []
+-
+-        processo = SimpleNamespace(
+-            run=Mock(side_effect=self.responder),
+-            TimeoutExpired=subprocess.TimeoutExpired,
+-        )
+-        self.processo = processo
+-
+-        ambiente = carregar_funcoes({
+-            "json": json,
+-            "subprocess": processo,
+-            "URL": URL,
+-            "LIMITE": 1024 * 1024,
+-            "pasta": self.pasta,
+-            "temporario": self.corpo,
+-            "relatorio": self.relatorio,
+-        })
+-        self.consultar = ambiente["consultar_overpass"]
+-
+-        pausa = patch("time.sleep")
+-        self.pausa = pausa.start()
+-        self.addCleanup(pausa.stop)
+-
+-        relogio = patch("time.monotonic", return_value=0)
+-        relogio.start()
+-        self.addCleanup(relogio.stop)
+-
+-        saida = patch("sys.stdout", new=io.StringIO())
+-        saida.start()
+-        self.addCleanup(saida.stop)
+-
+-    def responder(self, comando, *args, **kwargs):
+-        self.sobras.append(self.corpo.exists())
+-        resposta = self.respostas.pop(0)
+-
+-        if isinstance(resposta, BaseException):
+-            raise resposta
+-
+-        http = resposta.get("http", 200)
+-        cabecalho = Path(comando[comando.index("--dump-header") + 1])
+-        linhas = [f"HTTP/2 {http}"]
+-        if "retry_after" in resposta:
+-            linhas.append("Retry-After: " + resposta["retry_after"])
+-
+-        cabecalho.write_text("\n".join(linhas), encoding="utf-8")
+-        self.corpo.write_text(
+-            resposta.get("corpo", fonte_json()),
+-            encoding="utf-8",
+-        )
+-
+-        return subprocess.CompletedProcess(
+-            comando,
+-            resposta.get("codigo", 0),
+-            stdout=json.dumps({
+-                "response_code": http,
+-                "ssl_verify_result": 0,
+-                "time_total": 0.1,
+-            }),
+-            stderr="",
+-        )
+-
+-    def executar(self):
+-        return self.consultar(
+-            [
+-                "curl",
+-                "--proto", "=https",
+-                "--max-time", "180",
+-                "--max-filesize", "1024",
+-                "--retry", "0",
+-                "--data-urlencode", "data=CONSULTA_ORIGINAL",
+-                "--output", str(self.corpo),
+-                "--write-out", "%{json}",
+-                URL,
+-            ],
+-            capture_output=True,
+-            text=True,
+-            timeout=200,
+-            check=False,
+-        )
+-
+-    def test_sucesso_sem_repetir(self):
+-        self.respostas = [{"http": 200}]
+-        self.assertEqual(self.executar().returncode, 0)
+-        self.assertEqual(self.processo.run.call_count, 1)
+-        self.pausa.assert_not_called()
+-
+-    def test_502_usa_alternativo_preservando_requisicao(self):
+-        self.respostas = [{"http": 502}, {"http": 200}]
+-        self.executar()
+-        chamada = self.processo.run.call_args
+-        comando = chamada.args[0]
+-        self.assertIn(ALTERNATIVO, comando)
+-        self.assertIn("data=CONSULTA_ORIGINAL", comando)
+-        self.assertEqual(comando[comando.index("--proto") + 1], "=https")
+-        self.assertEqual(comando[comando.index("--max-time") + 1], "120")
+-        self.assertEqual(chamada.kwargs["timeout"], 150)
+-        self.pausa.assert_called_once_with(30)
+-
+-    def test_tres_falhas_tem_limite(self):
+-        self.respostas = [{"http": 502}] * 3
+-        resultado = self.executar()
+-        self.assertEqual(json.loads(resultado.stdout)["response_code"], 502)
+-        self.assertEqual(self.processo.run.call_count, 3)
+-        self.assertEqual(
+-            [chamada.args[0] for chamada in self.pausa.call_args_list],
+-            [30, 60],
+-        )
+-
+-    def test_400_nao_repete(self):
+-        self.respostas = [{"http": 400}]
+-        self.executar()
+-        self.assertEqual(self.processo.run.call_count, 1)
+-        self.pausa.assert_not_called()
+-
+-    def test_timeout_curl_usa_alternativo(self):
+-        self.respostas = [{"http": 0, "codigo": 28}, {"http": 200}]
+-        self.executar()
+-        self.assertEqual(self.processo.run.call_count, 2)
+-        self.assertEqual(self.relatorio["servidor"], ALTERNATIVO)
+-
+-    def test_timeout_processo_usa_alternativo(self):
+-        self.respostas = [
+-            subprocess.TimeoutExpired("curl", 150),
+-            {"http": 200},
+-        ]
+-        self.executar()
+-        self.assertEqual(self.processo.run.call_count, 2)
+-        self.pausa.assert_called_once_with(30)
+-
+-    def test_retry_after_e_limpeza(self):
+-        self.respostas = [
+-            {"http": 503, "retry_after": "45", "corpo": "incompleta"},
+-            {"http": 200, "corpo": fonte_json(marcador="nova")},
+-        ]
+-        self.executar()
+-        self.pausa.assert_called_once_with(45)
+-        self.assertEqual(self.sobras, [False, False])
+-        self.assertEqual(
+-            json.loads(self.corpo.read_text(encoding="utf-8"))["marcador"],
+-            "nova",
+-        )
+-
+-    def test_retry_after_longo_interrompe(self):
+-        self.respostas = [{"http": 503, "retry_after": "120"}]
+-        self.executar()
+-        self.assertEqual(self.processo.run.call_count, 1)
+-        self.pausa.assert_not_called()
+-
+-    def test_retry_after_em_data_interrompe(self):
+-        futuro = datetime.now(timezone.utc) + timedelta(seconds=120)
+-        self.respostas = [{
+-            "http": 503,
+-            "retry_after": format_datetime(futuro, usegmt=True),
+-        }]
+-        self.executar()
+-        self.assertEqual(self.processo.run.call_count, 1)
+-        self.pausa.assert_not_called()
+-
+-    def test_orcamento_excedido_interrompe(self):
+-        self.respostas = [{"http": 502}]
+-        with patch("time.monotonic", side_effect=[0, 590]):
+-            self.executar()
+-        self.assertEqual(self.processo.run.call_count, 1)
+-        self.pausa.assert_not_called()
+-
+-    def test_200_antigo_tenta_outro_servidor(self):
+-        antiga = datetime.now(timezone.utc) - timedelta(days=31)
+-        self.respostas = [
+-            {"http": 200, "corpo": fonte_json(antiga)},
+-            {"http": 200},
+-        ]
+-        self.executar()
+-        self.assertEqual(self.processo.run.call_count, 2)
+-        self.assertEqual(self.relatorio["servidor"], ALTERNATIVO)
+-
+-    def test_200_futuro_tenta_outro_servidor(self):
+-        futura = datetime.now(timezone.utc) + timedelta(minutes=10)
+-        self.respostas = [
+-            {"http": 200, "corpo": fonte_json(futura)},
+-            {"http": 200},
+-        ]
+-        self.executar()
+-        self.assertEqual(self.processo.run.call_count, 2)
+-
+-    def test_todas_as_fontes_antigas_sao_rejeitadas(self):
+-        antiga = datetime.now(timezone.utc) - timedelta(days=31)
+-        self.respostas = [{"http": 200, "corpo": fonte_json(antiga)}] * 3
+-        with self.assertRaisesRegex(ValueError, "fonte rejeitada"):
+-            self.executar()
+-        self.assertEqual(self.processo.run.call_count, 3)
+-        self.assertEqual(self.relatorio["etapa"], "validar_fonte")
+-
+-    def test_json_nao_finito_tenta_outro_servidor(self):
+-        invalida = json.loads(fonte_json())
+-        invalida["extra"] = float("nan")
+-        self.respostas = [
+-            {"http": 200, "corpo": json.dumps(invalida)},
+-            {"http": 200},
+-        ]
+-        self.executar()
+-        self.assertEqual(self.processo.run.call_count, 2)
++        self.workflow = (ROOT / ".github/workflows/osm_fonte.yml").read_text(encoding="utf-8-sig")
++
++    def test_workflow_invoca_capturador_compartilhado_sem_banco(self):
++        """O comando publicado deve ser aceito pelo parser do mesmo CLI testado."""
++        import sys
++        sys.path.insert(0, str(ROOT / "back_end"))
++        from scripts import capturar_osm_local as cli
++        from unittest.mock import patch
++        import io
++
++        inicio = self.workflow.index("      - name: Consultar e validar a fonte municipal")
++        bloco = self.workflow[inicio:].split("\n      - name:", 1)[0]
++        comando = bloco.split("run: >-", 1)[1].split("\n\n", 1)[0]
++        args = shlex.split(comando)
++        self.assertEqual(args[:3], ["python", "-B", "scripts/capturar_osm_local.py"])
++        self.assertEqual(args[3:], ["--saida", "relatorios/osm-fonte", "--contingencia"])
++        # --help valida o parser sem criar pastas ou acessar rede.
++        with patch("sys.stdout", new_callable=io.StringIO):
++            with self.assertRaises(SystemExit) as erro:
++                cli.main([*args[3:], "--help"])
++        self.assertEqual(erro.exception.code, 0)
++
++    def test_hash_e_artefato_preservam_contrato_dos_consumidores(self):
++        self.assertIn("id: captura", self.workflow)
++        self.assertIn("sha256_fonte: ${{ steps.captura.outputs.sha256_fonte }}", self.workflow)
++        self.assertIn("value: ${{ jobs.fonte.outputs.sha256_fonte }}", self.workflow)
++        self.assertIn("value: ${{ jobs.fonte.outputs.artefato_fonte }}", self.workflow)
++        self.assertIn("name: osm-fonte-${{ github.run_id }}-${{ github.run_attempt }}", self.workflow)
++        self.assertIn("back_end/relatorios/osm-fonte/fonte.json", self.workflow)
++        self.assertIn("back_end/relatorios/osm-fonte/manifesto.json", self.workflow)
++        self.assertIn("back_end/relatorios/osm-fonte/relatorio.json", self.workflow)
++
++    def test_captura_sem_segredos_banco_ou_cron_proprio(self):
++        self.assertNotIn("secrets.", self.workflow)
++        self.assertNotIn("schedule:", self.workflow)
++        self.assertIn("contents: read", self.workflow)
++        self.assertIn("persist-credentials: false", self.workflow)
++        self.assertIn("cancel-in-progress: false", self.workflow)
++        self.assertIn("working-directory: back_end", self.workflow)
+ 
+ 
+ if __name__ == "__main__":
+-    unittest.main()
+\ No newline at end of file
++    unittest.main(verbosity=2)

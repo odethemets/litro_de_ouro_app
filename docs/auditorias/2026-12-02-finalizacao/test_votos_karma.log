@@ -1,0 +1,18 @@
+C:\litro_de_ouro\back_end\venv\Lib\site-packages\dropbox\session.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+test_commit_com_resposta_perdida_nao_duplica_na_repeticao (test_votos_karma.VotosKarmaTests.test_commit_com_resposta_perdida_nao_duplica_na_repeticao) ... ok
+test_consulta_nao_atualiza_karma (test_votos_karma.VotosKarmaTests.test_consulta_nao_atualiza_karma) ... ok
+test_falha_do_historico_reverte_voto_confianca_e_karma (test_votos_karma.VotosKarmaTests.test_falha_do_historico_reverte_voto_confianca_e_karma) ... ok
+test_negativo_aplica_menos_dois_no_autor (test_votos_karma.VotosKarmaTests.test_negativo_aplica_menos_dois_no_autor) ... ok
+test_positivo_grava_voto_confianca_karma_e_historico (test_votos_karma.VotosKarmaTests.test_positivo_grava_voto_confianca_karma_e_historico) ... ok
+test_registro_ausente_nao_grava (test_votos_karma.VotosKarmaTests.test_registro_ausente_nao_grava) ... ok
+test_repetir_mesmo_voto_nao_duplica_karma_ou_historico (test_votos_karma.VotosKarmaTests.test_repetir_mesmo_voto_nao_duplica_karma_ou_historico) ... ok
+test_sem_token_recusa_antes_de_gravar (test_votos_karma.VotosKarmaTests.test_sem_token_recusa_antes_de_gravar) ... ok
+test_tipo_invalido_nao_grava (test_votos_karma.VotosKarmaTests.test_tipo_invalido_nao_grava) ... ok
+test_trocas_conservam_saldo_e_origens_distintas (test_votos_karma.VotosKarmaTests.test_trocas_conservam_saldo_e_origens_distintas) ... ok
+test_voto_proprio_recusado_sem_gravacao (test_votos_karma.VotosKarmaTests.test_voto_proprio_recusado_sem_gravacao) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.174s
+
+OK

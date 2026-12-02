@@ -1,0 +1,24 @@
+C:\litro_de_ouro\back_end\venv\Lib\site-packages\dropbox\session.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+test_cadastro_duplicado_nao_envia_email (test_auth_regressoes.AuthRegressoesTests.test_cadastro_duplicado_nao_envia_email) ... ok
+test_cadastro_falha_conexao_retorna_json (test_auth_regressoes.AuthRegressoesTests.test_cadastro_falha_conexao_retorna_json) ... ok
+test_codigo_invalido_preserva_recusa (test_auth_regressoes.AuthRegressoesTests.test_codigo_invalido_preserva_recusa) ... ok
+test_confirmar_email_falha_conexao_retorna_json (test_auth_regressoes.AuthRegressoesTests.test_confirmar_email_falha_conexao_retorna_json) ... ok
+test_falha_do_hash_antes_da_conexao_tambem_retorna_json (test_auth_regressoes.AuthRegressoesTests.test_falha_do_hash_antes_da_conexao_tambem_retorna_json) ... ok
+test_json_invalido_recusado_antes_da_conexao (test_auth_regressoes.AuthRegressoesTests.test_json_invalido_recusado_antes_da_conexao) ... ok
+test_login_falha_conexao_retorna_json (test_auth_regressoes.AuthRegressoesTests.test_login_falha_conexao_retorna_json) ... ok
+test_login_inexistente_preserva_recusa_e_fecha_conexao (test_auth_regressoes.AuthRegressoesTests.test_login_inexistente_preserva_recusa_e_fecha_conexao) ... ok
+test_login_valido_preserva_token_versao_e_fechamento (test_auth_regressoes.AuthRegressoesTests.test_login_valido_preserva_token_versao_e_fechamento) ... C:\litro_de_ouro\back_end\app\rotas\auth.py:359: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "iat": datetime.utcnow(),
+C:\litro_de_ouro\back_end\app\rotas\auth.py:360: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "exp": datetime.utcnow() + timedelta(days=7),
+ok
+test_recuperar_e_reenviar_sem_conta_preservam_resposta_neutra (test_auth_regressoes.AuthRegressoesTests.test_recuperar_e_reenviar_sem_conta_preservam_resposta_neutra) ... ok
+test_recuperar_senha_falha_conexao_retorna_json (test_auth_regressoes.AuthRegressoesTests.test_recuperar_senha_falha_conexao_retorna_json) ... ok
+test_redefinir_senha_falha_conexao_retorna_json (test_auth_regressoes.AuthRegressoesTests.test_redefinir_senha_falha_conexao_retorna_json) ... ok
+test_reenviar_codigo_falha_conexao_retorna_json (test_auth_regressoes.AuthRegressoesTests.test_reenviar_codigo_falha_conexao_retorna_json) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.058s
+
+OK

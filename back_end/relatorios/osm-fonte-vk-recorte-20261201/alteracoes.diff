@@ -1,0 +1,144 @@
+diff --git a/back_end/scripts/capturar_osm_local.py b/back_end/scripts/capturar_osm_local.py
+index ea53c7f..3175330 100644
+--- a/back_end/scripts/capturar_osm_local.py
++++ b/back_end/scripts/capturar_osm_local.py
+@@ -9,16 +9,20 @@ from pathlib import Path
+ import subprocess
+ from typing import Any, TypeGuard
+ 
+-URL = "https://overpass.private.coffee/api/interpreter"
++# Endpoint global atual da VK Maps, documentado na wiki oficial do Overpass.
++URL_VK = "https://maps.vk.com/osm/tools/overpass/api/interpreter"
++URL = URL_VK
+ MAX_BYTES = 16 * 1024 * 1024
+ 
+ CONSULTA = (
++    # ID da área já conhecida; tags continuam obrigatórias para confirmar o município.
++    # O bbox limita o trabalho ao mesmo recorte aceito pelo validador, sem substituir a área.
+     '[out:json][timeout:60];'
+-    'area["boundary"="administrative"]["admin_level"="8"]'
++    'area(3600301405)["boundary"="administrative"]["admin_level"="8"]'
+     '["IBGE:GEOCODIGO"="2507507"]->.municipio;'
+     '.municipio out tags;('
+-    'nwr["amenity"="fuel"](area.municipio);'
+-    'nwr["amenity"="charging_station"](area.municipio);'
++    'nwr["amenity"="fuel"](-7.25,-35.0,-6.95,-34.7)(area.municipio);'
++    'nwr["amenity"="charging_station"](-7.25,-35.0,-6.95,-34.7)(area.municipio);'
+     ');out center tags;'
+ )
+ 
+@@ -28,6 +32,7 @@ ROOT = Path(__file__).resolve().parents[1]
+ if str(ROOT) not in sys.path:
+     sys.path.insert(0, str(ROOT))
+ from services.validacao_fonte_osm import ErroCaptura, rejeitar_constante, numero, validar_fonte
++from services.fontes_overpass import PERMITIDOS
+ 
+ 
+ def main(argv=None, executar=None):
+@@ -43,6 +48,12 @@ def main(argv=None, executar=None):
+         "--ipv6",
+         action="store_true",
+     )
++    parser.add_argument(
++        "--servidor",
++        choices=(*PERMITIDOS, URL_VK),
++        default=URL,
++        help="Endpoint HTTPS já permitido no projeto; mantém TLS e os limites da captura.",
++    )
+ 
+     args = parser.parse_args(argv)
+     executar = (
+@@ -69,9 +80,11 @@ def main(argv=None, executar=None):
+     relatorio: dict[str, Any] = {
+         "status": "falha",
+         "etapa": "consultar_overpass",
+-        "servidor": URL,
++        "servidor": args.servidor,
+         "protocolo_solicitado": "HTTP/1.1",
+         "ipv6_solicitado": args.ipv6,
++        "consulta_sha256": hashlib.sha256(CONSULTA.encode("utf-8")).hexdigest(),
++        "osm_area_id_consultada": 3600301405,
+         "consulta_municipal_validada": False,
+         "mysql_consultado": False,
+         "gravacao_banco_habilitada": False,
+@@ -116,7 +129,7 @@ def main(argv=None, executar=None):
+             str(temporario),
+             "--write-out",
+             "%{json}",
+-            URL,
++            args.servidor,
+         ]
+ 
+         if args.ipv6:
+@@ -267,4 +280,4 @@ def main(argv=None, executar=None):
+ 
+ 
+ if __name__ == "__main__":
+-    raise SystemExit(main())
+\ No newline at end of file
++    raise SystemExit(main())
+diff --git a/back_end/tests/test_captura_osm_local.py b/back_end/tests/test_captura_osm_local.py
+index 5504c75..47f127a 100644
+--- a/back_end/tests/test_captura_osm_local.py
++++ b/back_end/tests/test_captura_osm_local.py
+@@ -102,6 +102,7 @@ class CapturaLocalTests(unittest.TestCase):
+         curl=0,
+         versao="1.1",
+         ip="2001:db8::1",
++        extra=(),
+     ) -> tuple[
+         int,
+         dict[str, Any],
+@@ -137,7 +138,7 @@ class CapturaLocalTests(unittest.TestCase):
+             new_callable=io.StringIO,
+         ) as stdout:
+             codigo = self.mod.main(
+-                ["--saida", str(saida), "--ipv6"],
++                ["--saida", str(saida), "--ipv6", *extra],
+                 executar=executar,
+             )
+ 
+@@ -420,6 +421,36 @@ class CapturaLocalTests(unittest.TestCase):
+             (saida / "fonte.json").exists()
+         )
+ 
++    def test_servidor_permitido_preserva_consulta_limites_e_proveniencia(self):
++        servidor = "https://maps.vk.com/osm/tools/overpass/api/interpreter"
++        codigo, relatorio, _, chamadas = self.executar(
++            bruto(fonte()), extra=("--servidor", servidor),
++        )
++        self.assertEqual(codigo, 0)
++        self.assertEqual(relatorio["servidor"], servidor)
++        comando = chamadas[0]
++        self.assertEqual(comando[-1], servidor)
++        self.assertIn("data=" + self.mod.CONSULTA, comando)
++        self.assertIn("--http1.1", comando)
++        self.assertNotIn("--insecure", comando)
++        self.assertEqual(comando[comando.index("--proto") + 1], "=https")
++        self.assertEqual(comando[comando.index("--max-time") + 1], "120")
++        self.assertIn('area(3600301405)["boundary"="administrative"]', self.mod.CONSULTA)
++        self.assertIn('["IBGE:GEOCODIGO"="2507507"]', self.mod.CONSULTA)
++        self.assertEqual(self.mod.CONSULTA.count('(-7.25,-35.0,-6.95,-34.7)(area.municipio)'), 2)
++        self.assertEqual(relatorio["consulta_sha256"], hashlib.sha256(self.mod.CONSULTA.encode()).hexdigest())
++
++    def test_servidor_arbitrario_recusado_antes_da_rede(self):
++        with patch("sys.stderr", new_callable=io.StringIO):
++            with self.assertRaises(SystemExit) as erro:
++                self.mod.main(
++                    ["--saida", str(self.pasta / "saida"),
++                     "--servidor", "https://exemplo.invalid/api/interpreter"],
++                    executar=lambda *args, **kwargs: self.fail("Não deve acessar rede"),
++                )
++        self.assertEqual(erro.exception.code, 2)
++        self.assertFalse((self.pasta / "saida").exists())
++
+     def test_saida_existente_preserva_conteudo(self):
+         marcador = self.pasta / "manter.txt"
+         marcador.write_text(
+@@ -446,4 +477,4 @@ class CapturaLocalTests(unittest.TestCase):
+ 
+ 
+ if __name__ == "__main__":
+-    unittest.main(verbosity=2) 
+\ No newline at end of file
++    unittest.main(verbosity=2)

@@ -1,0 +1,21 @@
+{
+  "variables": {
+    "OSM_BANCO_ESPERADO": "litro_de_ouro",
+    "OSM_ESCRITA_AGENDADA": "true",
+    "OSM_OPERACAO_AGENDADA": "true",
+    "OSM_PREVIA_AGENDADA": "false",
+    "OSM_PREVIA_COM_BANCO": "false"
+  },
+  "secrets": [
+    "OSM_DB_HOST",
+    "OSM_DB_NAME",
+    "OSM_DB_PASSWORD",
+    "OSM_DB_PORT",
+    "OSM_DB_USER",
+    "OSM_WRITE_DB_HOST",
+    "OSM_WRITE_DB_NAME",
+    "OSM_WRITE_DB_PASSWORD",
+    "OSM_WRITE_DB_PORT",
+    "OSM_WRITE_DB_USER"
+  ]
+}

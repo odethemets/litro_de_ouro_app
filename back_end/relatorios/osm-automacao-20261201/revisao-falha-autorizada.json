@@ -1,0 +1,15 @@
+{
+  "status": "confirmado",
+  "variavel": "OSM_FALHA_REVISADA_RUN_ID",
+  "anterior": "44412625396",
+  "atual": "46760242104",
+  "http": 204,
+  "configuracao_observada": {
+    "OSM_ESCRITA_AGENDADA": "true",
+    "OSM_MAX_METADADOS": "1000",
+    "OSM_MAX_NOVOS": "20",
+    "OSM_OPERACAO_AGENDADA": "true"
+  },
+  "autorizacao": "Responsavel autorizou explicitamente reconhecer a falha 46760242104 e liberar futuras atualizacoes agendadas, preservando backup, limites e novas falhas.",
+  "escrita_tidb_executada_nesta_etapa": false
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "posto_id": 35,
+    "nome": "Posto Opção",
+    "produto": "etanol",
+    "disponivel_osm_antes": 1,
+    "disponivel_osm_depois": 1,
+    "data_antes_utc": "2026-12-02T01:33:01",
+    "data_depois_utc": "2026-12-02T02:07:35",
+    "disponivel_manual_antes": null
+  },
+  {
+    "posto_id": 53,
+    "nome": "BR",
+    "produto": "etanol",
+    "disponivel_osm_antes": 1,
+    "disponivel_osm_depois": 1,
+    "data_antes_utc": "2026-12-02T01:33:01",
+    "data_depois_utc": "2026-12-02T02:07:35",
+    "disponivel_manual_antes": null
+  },
+  {
+    "posto_id": 53,
+    "nome": "BR",
+    "produto": "diesel",
+    "disponivel_osm_antes": 1,
+    "disponivel_osm_depois": 1,
+    "data_antes_utc": "2026-12-02T01:33:01",
+    "data_depois_utc": "2026-12-02T02:07:35",
+    "disponivel_manual_antes": null
+  },
+  {
+    "posto_id": 54,
+    "nome": "Posto Opção Altiplano",
+    "produto": "etanol",
+    "disponivel_osm_antes": 1,
+    "disponivel_osm_depois": 1,
+    "data_antes_utc": "2026-12-02T01:33:01",
+    "data_depois_utc": "2026-12-02T02:07:35",
+    "disponivel_manual_antes": null
+  },
+  {
+    "posto_id": 54,
+    "nome": "Posto Opção Altiplano",
+    "produto": "diesel",
+    "disponivel_osm_antes": 1,
+    "disponivel_osm_depois": 1,
+    "data_antes_utc": "2026-12-02T01:33:01",
+    "data_depois_utc": "2026-12-02T02:07:35",
+    "disponivel_manual_antes": null
+  }
+]

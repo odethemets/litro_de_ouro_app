@@ -1,0 +1,32 @@
+C:\litro_de_ouro\back_end\venv\Lib\site-packages\dropbox\session.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+test_audio_invalido_e_transcricao_longa_recusados (test_correcao_transcricao_voz.CorrecaoVozTests.test_audio_invalido_e_transcricao_longa_recusados) ... ok
+test_audio_invalido_recusado_antes_de_consumir_limite (test_correcao_transcricao_voz.CorrecaoVozTests.test_audio_invalido_recusado_antes_de_consumir_limite) ... ok
+test_audio_nao_consulta_catalogo_gps_ou_dropbox (test_correcao_transcricao_voz.CorrecaoVozTests.test_audio_nao_consulta_catalogo_gps_ou_dropbox) ... ok
+test_chave_ou_sdk_ausentes_retorna_503 (test_correcao_transcricao_voz.CorrecaoVozTests.test_chave_ou_sdk_ausentes_retorna_503) ... [2026-12-02 00:20:48,819] WARNING in assistente: Transcrição indisponível: etapa=configuracao tipo=ConfiguracaoIndisponivel
+[2026-12-02 00:20:48,822] WARNING in assistente: Transcrição indisponível: etapa=configuracao tipo=ConfiguracaoIndisponivel
+ok
+test_configuracao_compartilhada_retorna_objeto (test_correcao_transcricao_voz.CorrecaoVozTests.test_configuracao_compartilhada_retorna_objeto) ... ok
+test_configuracao_none_retorna_503 (test_correcao_transcricao_voz.CorrecaoVozTests.test_configuracao_none_retorna_503) ... [2026-12-02 00:20:48,835] WARNING in assistente: Transcrição indisponível: etapa=provedor tipo=TranscricaoIndisponivel
+ok
+test_consulta_texto_preserva_comando_sem_chamar_ia (test_correcao_transcricao_voz.CorrecaoVozTests.test_consulta_texto_preserva_comando_sem_chamar_ia) ... ok
+test_corpo_grande_e_campo_ausente_recusados (test_correcao_transcricao_voz.CorrecaoVozTests.test_corpo_grande_e_campo_ausente_recusados) ... ok
+test_extracao_json_compartilhada_continua_disponivel (test_correcao_transcricao_voz.CorrecaoVozTests.test_extracao_json_compartilhada_continua_disponivel) ... ok
+test_extrator_ausente_bloqueia_antes_do_provedor (test_correcao_transcricao_voz.CorrecaoVozTests.test_extrator_ausente_bloqueia_antes_do_provedor) ... [2026-12-02 00:20:48,865] WARNING in assistente: Transcrição indisponível: etapa=configuracao tipo=ConfiguracaoIndisponivel
+ok
+test_falha_do_limitador_nao_expoe_excecao (test_correcao_transcricao_voz.CorrecaoVozTests.test_falha_do_limitador_nao_expoe_excecao) ... ok
+test_falha_provedor_retorna_503_sem_detalhes_privados (test_correcao_transcricao_voz.CorrecaoVozTests.test_falha_provedor_retorna_503_sem_detalhes_privados) ... [2026-12-02 00:20:48,884] WARNING in assistente: Transcrição indisponível: etapa=provedor tipo=TranscricaoIndisponivel
+ok
+test_interpretacao_texto_usa_configuracao_valida (test_correcao_transcricao_voz.CorrecaoVozTests.test_interpretacao_texto_usa_configuracao_valida) ... ok
+test_limitador_ausente_nao_produz_500_html (test_correcao_transcricao_voz.CorrecaoVozTests.test_limitador_ausente_nao_produz_500_html) ... [2026-12-02 00:20:48,898] WARNING in assistente: Transcrição indisponível: etapa=configuracao tipo=ConfiguracaoIndisponivel
+ok
+test_limite_compartilhado_bloqueia_segunda_chamada (test_correcao_transcricao_voz.CorrecaoVozTests.test_limite_compartilhado_bloqueia_segunda_chamada) ... ok
+test_quatro_formatos_preservam_bytes (test_correcao_transcricao_voz.CorrecaoVozTests.test_quatro_formatos_preservam_bytes) ... ok
+test_resposta_invalida_retorna_422 (test_correcao_transcricao_voz.CorrecaoVozTests.test_resposta_invalida_retorna_422) ... ok
+test_sucesso_preserva_bytes_mime_modelo_e_configuracao (test_correcao_transcricao_voz.CorrecaoVozTests.test_sucesso_preserva_bytes_mime_modelo_e_configuracao) ... ok
+test_token_ausente_retorna_401_antes_do_banco_e_provedor (test_correcao_transcricao_voz.CorrecaoVozTests.test_token_ausente_retorna_401_antes_do_banco_e_provedor) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.234s
+
+OK

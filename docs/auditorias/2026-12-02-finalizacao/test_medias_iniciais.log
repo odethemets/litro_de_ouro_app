@@ -1,0 +1,29 @@
+test_006_exige_colunas_indices_collations_e_relacoes (test_medias_iniciais.MediasTests.test_006_exige_colunas_indices_collations_e_relacoes) ... ok
+test_006_parcial_sem_ledger_nao_e_adotada (test_medias_iniciais.MediasTests.test_006_parcial_sem_ledger_nao_e_adotada) ... ok
+test_api_ignora_media_se_oferta_virar_negativa_ou_posto_eletrico (test_medias_iniciais.MediasTests.test_api_ignora_media_se_oferta_virar_negativa_ou_posto_eletrico) ... ok
+test_api_nao_confirma_disponibilidade_por_ter_media (test_medias_iniciais.MediasTests.test_api_nao_confirma_disponibilidade_por_ter_media) ... ok
+test_api_opt_in_preserva_caminho_legado (test_medias_iniciais.MediasTests.test_api_opt_in_preserva_caminho_legado) ... ok
+test_api_registro_real_prevalece_sobre_media_e_na_ordenacao (test_medias_iniciais.MediasTests.test_api_registro_real_prevalece_sobre_media_e_na_ordenacao) ... ok
+test_carga_so_grava_referencias_e_repete_sem_duplicar (test_medias_iniciais.MediasTests.test_carga_so_grava_referencias_e_repete_sem_duplicar) ... ok
+test_commit_perdido_recupera_por_previa_sem_repeticao (test_medias_iniciais.MediasTests.test_commit_perdido_recupera_por_previa_sem_repeticao) ... ok
+test_erro_no_segundo_insert_reverte_o_primeiro (test_medias_iniciais.MediasTests.test_erro_no_segundo_insert_reverte_o_primeiro) ... ok
+test_hash_trocado_csv_incompleto_e_produto_desconhecido_recusados (test_medias_iniciais.MediasTests.test_hash_trocado_csv_incompleto_e_produto_desconhecido_recusados) ... ok
+test_migracao_006_e_um_create_sem_reescrever_sql_anterior (test_medias_iniciais.MediasTests.test_migracao_006_e_um_create_sem_reescrever_sql_anterior) ... ok
+test_mudanca_de_oferta_para_indisponivel_bloqueia (test_medias_iniciais.MediasTests.test_mudanca_de_oferta_para_indisponivel_bloqueia) ... ok
+test_parametro_publico_so_aceita_opt_in_explicito (test_medias_iniciais.MediasTests.test_parametro_publico_so_aceita_opt_in_explicito) ... C:\litro_de_ouro\back_end\venv\Lib\site-packages\dropbox\session.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+C:\litro_de_ouro\back_end\venv\Lib\site-packages\pkg_resources\__init__.py:3148: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('google')`.
+Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+  declare_namespace(pkg)
+ok
+test_posto_removido_renomeado_ou_de_outra_cidade_bloqueia (test_medias_iniciais.MediasTests.test_posto_removido_renomeado_ou_de_outra_cidade_bloqueia) ... ok
+test_preco_existente_preservado_e_novo_registro_prevalece (test_medias_iniciais.MediasTests.test_preco_existente_preservado_e_novo_registro_prevalece) ... ok
+test_previa_nao_grava_e_mostra_oito_referencias (test_medias_iniciais.MediasTests.test_previa_nao_grava_e_mostra_oito_referencias) ... ok
+test_referencia_divergente_nao_e_sobrescrita (test_medias_iniciais.MediasTests.test_referencia_divergente_nao_e_sobrescrita) ... ok
+test_schema_pendente_e_banco_errado_bloqueiam (test_medias_iniciais.MediasTests.test_schema_pendente_e_banco_errado_bloqueiam) ... ok
+test_snapshot_com_registro_removido_nao_e_substituido (test_medias_iniciais.MediasTests.test_snapshot_com_registro_removido_nao_e_substituido) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 2.608s
+
+OK

@@ -1,0 +1,9 @@
+{
+  "status": "ok",
+  "tipo_fonte": "artefato_arquivado",
+  "consulta_municipal_validada": true,
+  "municipio_ibge": "2507507",
+  "elementos_locais": 88,
+  "data_base_fonte_utc": "2026-12-02T02:07:35+00:00",
+  "sha256_fonte": "96e9542da330ac59c1374a09b7ee59b5d97dd6c17755f619ee55a794e0bf75e5"
+}

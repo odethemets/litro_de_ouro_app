@@ -1,0 +1,36 @@
+{
+  "variaveis_nao_secretas": {
+    "ALERTAS_AGENDADOS": "true",
+    "ALERTAS_BANCO_ESPERADO": "litro_de_ouro",
+    "OSM_ESCRITA_AGENDADA": "true",
+    "OSM_OPERACAO_AGENDADA": "true"
+  },
+  "secrets_apenas_nomes": [
+    "ALERTAS_DATABASE_URL"
+  ],
+  "ultimos_alertas": [
+    {
+      "id": 46740088959,
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/odethemets/litro_de_ouro_app/actions/runs/46740088959"
+    },
+    {
+      "id": 46709146232,
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "skipped",
+      "html_url": "https://github.com/odethemets/litro_de_ouro_app/actions/runs/46709146232"
+    },
+    {
+      "id": 46572195730,
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/odethemets/litro_de_ouro_app/actions/runs/46572195730"
+    }
+  ],
+  "api_local_loopback": false,
+  "esquema_api_local": "http"
+}

@@ -1,0 +1,11 @@
+test_diagnostico_identifica_variaveis_sem_mostrar_valores (test_entradas_operacionais.EntradasTests.test_diagnostico_identifica_variaveis_sem_mostrar_valores) ... ok
+test_help_raiz_funciona_fora_do_diretorio_do_projeto (test_entradas_operacionais.EntradasTests.test_help_raiz_funciona_fora_do_diretorio_do_projeto) ... ok
+test_importar_migrador_raiz_nao_executa_migracao (test_entradas_operacionais.EntradasTests.test_importar_migrador_raiz_nao_executa_migracao) ... ok
+test_legado_alertas_importa_sem_processar_e_delega_rodada (test_entradas_operacionais.EntradasTests.test_legado_alertas_importa_sem_processar_e_delega_rodada) ... ok
+test_migrador_raiz_encaminha_argumentos_e_codigo_exato (test_entradas_operacionais.EntradasTests.test_migrador_raiz_encaminha_argumentos_e_codigo_exato) ... ok
+test_url_invalida_informa_so_nome_da_variavel (test_entradas_operacionais.EntradasTests.test_url_invalida_informa_so_nome_da_variavel) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.373s
+
+OK

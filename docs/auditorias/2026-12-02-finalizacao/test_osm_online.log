@@ -1,0 +1,27 @@
+test_alteracao_concorrente_na_oferta_e_recusada (test_osm_online.OSMTests.test_alteracao_concorrente_na_oferta_e_recusada) ... ok
+test_aplicacao_e_repeticao_idempotente (test_osm_online.OSMTests.test_aplicacao_e_repeticao_idempotente) ... ok
+test_ausencia_de_tag_nao_remove_oferta (test_osm_online.OSMTests.test_ausencia_de_tag_nao_remove_oferta) ... ok
+test_backup_falha_antes_de_inserir (test_osm_online.OSMTests.test_backup_falha_antes_de_inserir) ... ok
+test_banco_errado_para_antes_de_locks_ou_dml (test_osm_online.OSMTests.test_banco_errado_para_antes_de_locks_ou_dml) ... ok
+test_cli_integra_transacao_backup_e_manifesto (test_osm_online.OSMTests.test_cli_integra_transacao_backup_e_manifesto) ... ok
+test_commit_incerto_e_reconsulta_por_repeticao (test_osm_online.OSMTests.test_commit_incerto_e_reconsulta_por_repeticao) ... ok
+test_coordenacao_usa_pessimista_e_nao_get_lock (test_osm_online.OSMTests.test_coordenacao_usa_pessimista_e_nao_get_lock) ... ok
+test_dados_manuais_preservados (test_osm_online.OSMTests.test_dados_manuais_preservados) ... ok
+test_data_futura_ou_antiga_recusada (test_osm_online.OSMTests.test_data_futura_ou_antiga_recusada) ... ok
+test_env_divergente_para_antes_de_conectar (test_osm_online.OSMTests.test_env_divergente_para_antes_de_conectar) ... ok
+test_fonte_antiga_nao_regride_oferta (test_osm_online.OSMTests.test_fonte_antiga_nao_regride_oferta) ... ok
+test_hash_errado_nao_abre_banco (test_osm_online.OSMTests.test_hash_errado_nao_abre_banco) ... ok
+test_linha_de_coordenacao_ausente_impede_carga (test_osm_online.OSMTests.test_linha_de_coordenacao_ausente_impede_carga) ... ok
+test_mesma_data_conflitante_aborta (test_osm_online.OSMTests.test_mesma_data_conflitante_aborta) ... ok
+test_migracao_pendente_aborta_antes_da_escrita (test_osm_online.OSMTests.test_migracao_pendente_aborta_antes_da_escrita) ... ok
+test_migrador_env_ausente_para_antes_de_conectar (test_osm_online.OSMTests.test_migrador_env_ausente_para_antes_de_conectar) ... ok
+test_migrador_recebe_env_separado (test_osm_online.OSMTests.test_migrador_recebe_env_separado) ... ok
+test_oferta_explicita_mais_recente_atualiza_osm (test_osm_online.OSMTests.test_oferta_explicita_mais_recente_atualiza_osm) ... ok
+test_pasta_existente_recusa_antes_de_conectar (test_osm_online.OSMTests.test_pasta_existente_recusa_antes_de_conectar) ... ok
+test_previa_inclui_metadados_dos_novos_sem_escrever (test_osm_online.OSMTests.test_previa_inclui_metadados_dos_novos_sem_escrever) ... ok
+test_rollback_de_postos_se_metadado_falha (test_osm_online.OSMTests.test_rollback_de_postos_se_metadado_falha) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.526s
+
+OK

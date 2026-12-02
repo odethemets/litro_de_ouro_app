@@ -1,0 +1,18 @@
+test_banco_divergente_bloqueia_antes_do_tls (test_executar_job_osm.JobTests.test_banco_divergente_bloqueia_antes_do_tls) ... ok
+test_banco_preserva_senha_e_usa_tls_do_sistema (test_executar_job_osm.JobTests.test_banco_preserva_senha_e_usa_tls_do_sistema) ... ok
+test_ca_customizada_exclusiva (test_executar_job_osm.JobTests.test_ca_customizada_exclusiva) ... ok
+test_ca_invalida_e_recusada (test_executar_job_osm.JobTests.test_ca_invalida_e_recusada) ... ok
+test_ca_privada_ou_grande_e_recusada (test_executar_job_osm.JobTests.test_ca_privada_ou_grande_e_recusada) ... ok
+test_certificado_e_removido_apos_erro (test_executar_job_osm.JobTests.test_certificado_e_removido_apos_erro) ... ok
+test_comando_preserva_caminhos_e_limites (test_executar_job_osm.JobTests.test_comando_preserva_caminhos_e_limites) ... ok
+test_configuracao_incompleta_e_url_sao_recusadas (test_executar_job_osm.JobTests.test_configuracao_incompleta_e_url_sao_recusadas) ... ok
+test_configuracao_invalida_nao_inicia_subprocesso (test_executar_job_osm.JobTests.test_configuracao_invalida_nao_inicia_subprocesso) ... ok
+test_falha_da_previa_nao_vira_sucesso (test_executar_job_osm.JobTests.test_falha_da_previa_nao_vira_sucesso) ... ok
+test_somente_fonte_isola_credenciais (test_executar_job_osm.JobTests.test_somente_fonte_isola_credenciais) ... ok
+test_sucesso_sem_shell_e_com_tempo_limite (test_executar_job_osm.JobTests.test_sucesso_sem_shell_e_com_tempo_limite) ... ok
+test_timeout_nao_expoe_comando (test_executar_job_osm.JobTests.test_timeout_nao_expoe_comando) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.053s
+
+OK

@@ -1,0 +1,14 @@
+test_assinatura_aceita_conexao_e_limite (test_executar_alertas_cli.CLITests.test_assinatura_aceita_conexao_e_limite) ... ok
+test_banco_obrigatorio_e_modos_exclusivos (test_executar_alertas_cli.CLITests.test_banco_obrigatorio_e_modos_exclusivos) ... ok
+test_continuo_exige_opcao_explicita (test_executar_alertas_cli.CLITests.test_continuo_exige_opcao_explicita) ... ok
+test_handlers_sinalizam_e_sao_restaurados (test_executar_alertas_cli.CLITests.test_handlers_sinalizam_e_sao_restaurados) ... ok
+test_logs_omitem_mensagem_privada (test_executar_alertas_cli.CLITests.test_logs_omitem_mensagem_privada) ... ok
+test_padrao_diagnostica_sem_processar (test_executar_alertas_cli.CLITests.test_padrao_diagnostica_sem_processar) ... ok
+test_parametros_invalidos_nao_importam_conector (test_executar_alertas_cli.CLITests.test_parametros_invalidos_nao_importam_conector) ... ok
+test_processador_antigo_nao_e_fallback (test_executar_alertas_cli.CLITests.test_processador_antigo_nao_e_fallback) ... ok
+test_uma_rodada_nao_habilita_ciclo (test_executar_alertas_cli.CLITests.test_uma_rodada_nao_habilita_ciclo) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.012s
+
+OK

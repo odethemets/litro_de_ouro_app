@@ -1,0 +1,21 @@
+{
+  "workflow_state": "active",
+  "execucoes_schedule": [
+    {
+      "id": 46527580942,
+      "status": "completed",
+      "conclusion": "failure",
+      "sha": "16a27e44f0df46aa293e1c3fdd6eb93f76fe8e70",
+      "created_at": "2026-11-30T22:29:19Z",
+      "url": "https://github.com/odethemets/litro_de_ouro_app/actions/runs/46527580942"
+    },
+    {
+      "id": 45268220357,
+      "status": "completed",
+      "conclusion": "failure",
+      "sha": "447c1b32f2ffbf7fbad2465bb2c77e744bbfefcc",
+      "created_at": "2026-11-23T21:17:56Z",
+      "url": "https://github.com/odethemets/litro_de_ouro_app/actions/runs/45268220357"
+    }
+  ]
+}

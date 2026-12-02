@@ -1,0 +1,57 @@
+{
+  "fonte_sha256": "96e9542da330ac59c1374a09b7ee59b5d97dd6c17755f619ee55a794e0bf75e5",
+  "fontes_identicas": true,
+  "backup_identico_ao_arquivado": true,
+  "backup_sha256": "1a190b6885062b7aba1fa141289e4e1ad4d1ee79e8c31297bd8209ae274a448c",
+  "fases": {
+    "preparar": {
+      "status": "ok",
+      "metadados_planejados": 5,
+      "metadados_aplicados": 0,
+      "precos_modificados": 0,
+      "usuarios_criados": 0,
+      "sha256_fonte": "96e9542da330ac59c1374a09b7ee59b5d97dd6c17755f619ee55a794e0bf75e5",
+      "catalogo": {
+        "novos": 0,
+        "existentes": 55,
+        "ambiguos": 9,
+        "ignorados": 24,
+        "inseridos": 0,
+        "vinculados": 0
+      }
+    },
+    "aplicar": {
+      "status": "ok",
+      "metadados_planejados": 5,
+      "metadados_aplicados": 5,
+      "precos_modificados": 0,
+      "usuarios_criados": 0,
+      "sha256_fonte": "96e9542da330ac59c1374a09b7ee59b5d97dd6c17755f619ee55a794e0bf75e5",
+      "catalogo": {
+        "novos": 0,
+        "existentes": 55,
+        "ambiguos": 9,
+        "ignorados": 24,
+        "inseridos": 0,
+        "vinculados": 0
+      }
+    },
+    "conferir": {
+      "status": "ok",
+      "metadados_planejados": 0,
+      "metadados_aplicados": 0,
+      "precos_modificados": 0,
+      "usuarios_criados": 0,
+      "sha256_fonte": "96e9542da330ac59c1374a09b7ee59b5d97dd6c17755f619ee55a794e0bf75e5",
+      "catalogo": {
+        "novos": 0,
+        "existentes": 55,
+        "ambiguos": 9,
+        "ignorados": 24,
+        "inseridos": 0,
+        "vinculados": 0
+      }
+    }
+  },
+  "backup_hash_igual_ao_output_preparacao": true
+}

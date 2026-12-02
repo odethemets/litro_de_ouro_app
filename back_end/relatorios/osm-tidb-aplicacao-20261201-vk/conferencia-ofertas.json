@@ -1,0 +1,45 @@
+{
+  "conferido": true,
+  "itens": [
+    {
+      "id": 35,
+      "nome": "Posto Opção",
+      "combustivel_codigo": "etanol",
+      "disponivel_osm": 1,
+      "osm_verificado_em": "2026-12-02T01:33:01",
+      "disponivel_manual": null
+    },
+    {
+      "id": 53,
+      "nome": "BR",
+      "combustivel_codigo": "diesel",
+      "disponivel_osm": 1,
+      "osm_verificado_em": "2026-12-02T01:33:01",
+      "disponivel_manual": null
+    },
+    {
+      "id": 53,
+      "nome": "BR",
+      "combustivel_codigo": "etanol",
+      "disponivel_osm": 1,
+      "osm_verificado_em": "2026-12-02T01:33:01",
+      "disponivel_manual": null
+    },
+    {
+      "id": 54,
+      "nome": "Posto Opção Altiplano",
+      "combustivel_codigo": "diesel",
+      "disponivel_osm": 1,
+      "osm_verificado_em": "2026-12-02T01:33:01",
+      "disponivel_manual": null
+    },
+    {
+      "id": 54,
+      "nome": "Posto Opção Altiplano",
+      "combustivel_codigo": "etanol",
+      "disponivel_osm": 1,
+      "osm_verificado_em": "2026-12-02T01:33:01",
+      "disponivel_manual": null
+    }
+  ]
+}

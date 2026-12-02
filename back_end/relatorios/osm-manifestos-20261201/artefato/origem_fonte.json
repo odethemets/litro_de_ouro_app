@@ -1,0 +1,10 @@
+{
+  "status": "ok",
+  "tipo_fonte": "artefato_arquivado",
+  "run_id": 46792714160,
+  "tentativa": 1,
+  "artefato_id": 15562925891,
+  "artefato_nome": "osm-fonte-46792714160-1",
+  "commit_origem": "83b9b50ec3d78e5d6c219eaea6e8dbd40d493ee1",
+  "sha256_fonte": "96e9542da330ac59c1374a09b7ee59b5d97dd6c17755f619ee55a794e0bf75e5"
+}

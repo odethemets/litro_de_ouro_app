@@ -1,0 +1,1422 @@
+{
+    "version": "1.1.414",
+    "time": "1796181565552",
+    "generalDiagnostics": [
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\integracao_participacao.py",
+            "severity": "error",
+            "message": "Object of type \"None\" is not subscriptable",
+            "range": {
+                "start": {
+                    "line": 34,
+                    "character": 15
+                },
+                "end": {
+                    "line": 34,
+                    "character": 27
+                }
+            },
+            "rule": "reportOptionalSubscript"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_auditar_cargas_seed.py",
+            "severity": "error",
+            "message": "Argument of type \"Literal['precos_compativeis_por_valor']\" cannot be assigned to parameter \"key\" of type \"SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\" in function \"__getitem__\"\n  Type \"Literal['precos_compativeis_por_valor']\" is not assignable to type \"SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\"\n    \"Literal['precos_compativeis_por_valor']\" is incompatible with protocol \"SupportsIndex\"\n      \"__index__\" is not present\n    \"Literal['precos_compativeis_por_valor']\" is not assignable to \"slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\"",
+            "range": {
+                "start": {
+                    "line": 106,
+                    "character": 25
+                },
+                "end": {
+                    "line": 106,
+                    "character": 68
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_auditar_cargas_seed.py",
+            "severity": "error",
+            "message": "No overloads for \"__getitem__\" match the provided arguments",
+            "range": {
+                "start": {
+                    "line": 106,
+                    "character": 25
+                },
+                "end": {
+                    "line": 106,
+                    "character": 68
+                }
+            },
+            "rule": "reportCallIssue"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_auditar_cargas_seed.py",
+            "severity": "error",
+            "message": "Argument of type \"Literal['precos_compativeis_por_valor']\" cannot be assigned to parameter \"s\" of type \"slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\" in function \"__getitem__\"\n  \"Literal['precos_compativeis_por_valor']\" is not assignable to \"slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\"",
+            "range": {
+                "start": {
+                    "line": 106,
+                    "character": 25
+                },
+                "end": {
+                    "line": 106,
+                    "character": 68
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_auditar_cargas_seed.py",
+            "severity": "error",
+            "message": "Argument of type \"Literal[0]\" cannot be assigned to parameter \"key\" of type \"str\" in function \"__getitem__\"\n  \"Literal[0]\" is not assignable to \"str\"",
+            "range": {
+                "start": {
+                    "line": 107,
+                    "character": 25
+                },
+                "end": {
+                    "line": 107,
+                    "character": 41
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_auditar_cargas_seed.py",
+            "severity": "error",
+            "message": "Argument of type \"Literal['estado']\" cannot be assigned to parameter \"key\" of type \"SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\" in function \"__getitem__\"\n  Type \"Literal['estado']\" is not assignable to type \"SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\"\n    \"Literal['estado']\" is incompatible with protocol \"SupportsIndex\"\n      \"__index__\" is not present\n    \"Literal['estado']\" is not assignable to \"slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\"",
+            "range": {
+                "start": {
+                    "line": 107,
+                    "character": 25
+                },
+                "end": {
+                    "line": 107,
+                    "character": 51
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_auditar_cargas_seed.py",
+            "severity": "error",
+            "message": "\"__getitem__\" method not defined on type \"int\"",
+            "range": {
+                "start": {
+                    "line": 107,
+                    "character": 25
+                },
+                "end": {
+                    "line": 107,
+                    "character": 41
+                }
+            },
+            "rule": "reportIndexIssue"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_auditar_cargas_seed.py",
+            "severity": "error",
+            "message": "Argument of type \"Literal[0]\" cannot be assigned to parameter \"key\" of type \"str\" in function \"__getitem__\"\n  \"Literal[0]\" is not assignable to \"str\"",
+            "range": {
+                "start": {
+                    "line": 108,
+                    "character": 45
+                },
+                "end": {
+                    "line": 108,
+                    "character": 60
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_auditar_cargas_seed.py",
+            "severity": "error",
+            "message": "Argument of type \"str | int | dict[Unknown, int]\" cannot be assigned to parameter \"container\" of type \"Iterable[Any] | Container[Any]\" in function \"assertIn\"\n  Type \"str | int | dict[Unknown, int]\" is not assignable to type \"Iterable[Any] | Container[Any]\"\n    Type \"int\" is not assignable to type \"Iterable[Any] | Container[Any]\"\n      \"int\" is incompatible with protocol \"Iterable[Any]\"\n        \"__iter__\" is not present\n      \"int\" is incompatible with protocol \"Container[Any]\"\n        \"__contains__\" is not present",
+            "range": {
+                "start": {
+                    "line": 108,
+                    "character": 45
+                },
+                "end": {
+                    "line": 108,
+                    "character": 60
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_auditar_cargas_seed.py",
+            "severity": "error",
+            "message": "Argument of type \"Literal[0]\" cannot be assigned to parameter \"key\" of type \"str\" in function \"__getitem__\"\n  \"Literal[0]\" is not assignable to \"str\"",
+            "range": {
+                "start": {
+                    "line": 115,
+                    "character": 12
+                },
+                "end": {
+                    "line": 115,
+                    "character": 43
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_auditar_cargas_seed.py",
+            "severity": "error",
+            "message": "Argument of type \"Literal['estado']\" cannot be assigned to parameter \"key\" of type \"SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\" in function \"__getitem__\"\n  Type \"Literal['estado']\" is not assignable to type \"SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\"\n    \"Literal['estado']\" is incompatible with protocol \"SupportsIndex\"\n      \"__index__\" is not present\n    \"Literal['estado']\" is not assignable to \"slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\"",
+            "range": {
+                "start": {
+                    "line": 116,
+                    "character": 25
+                },
+                "end": {
+                    "line": 116,
+                    "character": 36
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_auditar_cargas_seed.py",
+            "severity": "error",
+            "message": "\"__getitem__\" method not defined on type \"int\"",
+            "range": {
+                "start": {
+                    "line": 116,
+                    "character": 25
+                },
+                "end": {
+                    "line": 116,
+                    "character": 26
+                }
+            },
+            "rule": "reportIndexIssue"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_auditar_cargas_seed.py",
+            "severity": "error",
+            "message": "Argument of type \"Literal['ids_encontrados_pela_chave']\" cannot be assigned to parameter \"key\" of type \"SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\" in function \"__getitem__\"\n  Type \"Literal['ids_encontrados_pela_chave']\" is not assignable to type \"SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\"\n    \"Literal['ids_encontrados_pela_chave']\" is incompatible with protocol \"SupportsIndex\"\n      \"__index__\" is not present\n    \"Literal['ids_encontrados_pela_chave']\" is not assignable to \"slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\"",
+            "range": {
+                "start": {
+                    "line": 117,
+                    "character": 25
+                },
+                "end": {
+                    "line": 117,
+                    "character": 56
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_auditar_cargas_seed.py",
+            "severity": "error",
+            "message": "\"__getitem__\" method not defined on type \"int\"",
+            "range": {
+                "start": {
+                    "line": 117,
+                    "character": 25
+                },
+                "end": {
+                    "line": 117,
+                    "character": 26
+                }
+            },
+            "rule": "reportIndexIssue"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_auditar_cargas_seed.py",
+            "severity": "error",
+            "message": "Argument of type \"Literal[0]\" cannot be assigned to parameter \"key\" of type \"str\" in function \"__getitem__\"\n  \"Literal[0]\" is not assignable to \"str\"",
+            "range": {
+                "start": {
+                    "line": 124,
+                    "character": 25
+                },
+                "end": {
+                    "line": 124,
+                    "character": 29
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_auditar_cargas_seed.py",
+            "severity": "error",
+            "message": "Argument of type \"Literal['estado']\" cannot be assigned to parameter \"key\" of type \"SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\" in function \"__getitem__\"\n  Type \"Literal['estado']\" is not assignable to type \"SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\"\n    \"Literal['estado']\" is incompatible with protocol \"SupportsIndex\"\n      \"__index__\" is not present\n    \"Literal['estado']\" is not assignable to \"slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\"",
+            "range": {
+                "start": {
+                    "line": 124,
+                    "character": 25
+                },
+                "end": {
+                    "line": 124,
+                    "character": 39
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_auditar_cargas_seed.py",
+            "severity": "error",
+            "message": "\"__getitem__\" method not defined on type \"int\"",
+            "range": {
+                "start": {
+                    "line": 124,
+                    "character": 25
+                },
+                "end": {
+                    "line": 124,
+                    "character": 29
+                }
+            },
+            "rule": "reportIndexIssue"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_auditar_cargas_seed.py",
+            "severity": "error",
+            "message": "Argument of type \"Literal[1]\" cannot be assigned to parameter \"key\" of type \"str\" in function \"__getitem__\"\n  \"Literal[1]\" is not assignable to \"str\"",
+            "range": {
+                "start": {
+                    "line": 125,
+                    "character": 25
+                },
+                "end": {
+                    "line": 125,
+                    "character": 29
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_auditar_cargas_seed.py",
+            "severity": "error",
+            "message": "Argument of type \"Literal['estado']\" cannot be assigned to parameter \"key\" of type \"SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\" in function \"__getitem__\"\n  Type \"Literal['estado']\" is not assignable to type \"SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\"\n    \"Literal['estado']\" is incompatible with protocol \"SupportsIndex\"\n      \"__index__\" is not present\n    \"Literal['estado']\" is not assignable to \"slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\"",
+            "range": {
+                "start": {
+                    "line": 125,
+                    "character": 25
+                },
+                "end": {
+                    "line": 125,
+                    "character": 39
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_auditar_cargas_seed.py",
+            "severity": "error",
+            "message": "\"__getitem__\" method not defined on type \"int\"",
+            "range": {
+                "start": {
+                    "line": 125,
+                    "character": 25
+                },
+                "end": {
+                    "line": 125,
+                    "character": 29
+                }
+            },
+            "rule": "reportIndexIssue"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_auditar_cargas_seed.py",
+            "severity": "error",
+            "message": "Argument of type \"Literal[0]\" cannot be assigned to parameter \"key\" of type \"str\" in function \"__getitem__\"\n  \"Literal[0]\" is not assignable to \"str\"",
+            "range": {
+                "start": {
+                    "line": 129,
+                    "character": 25
+                },
+                "end": {
+                    "line": 129,
+                    "character": 56
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_auditar_cargas_seed.py",
+            "severity": "error",
+            "message": "Argument of type \"Literal['estado']\" cannot be assigned to parameter \"key\" of type \"SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\" in function \"__getitem__\"\n  Type \"Literal['estado']\" is not assignable to type \"SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\"\n    \"Literal['estado']\" is incompatible with protocol \"SupportsIndex\"\n      \"__index__\" is not present\n    \"Literal['estado']\" is not assignable to \"slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\"",
+            "range": {
+                "start": {
+                    "line": 129,
+                    "character": 25
+                },
+                "end": {
+                    "line": 129,
+                    "character": 66
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_auditar_cargas_seed.py",
+            "severity": "error",
+            "message": "\"__getitem__\" method not defined on type \"int\"",
+            "range": {
+                "start": {
+                    "line": 129,
+                    "character": 25
+                },
+                "end": {
+                    "line": 129,
+                    "character": 56
+                }
+            },
+            "rule": "reportIndexIssue"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_auditar_cargas_seed.py",
+            "severity": "error",
+            "message": "Argument of type \"Literal[1]\" cannot be assigned to parameter \"key\" of type \"str\" in function \"__getitem__\"\n  \"Literal[1]\" is not assignable to \"str\"",
+            "range": {
+                "start": {
+                    "line": 136,
+                    "character": 25
+                },
+                "end": {
+                    "line": 136,
+                    "character": 39
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_auditar_cargas_seed.py",
+            "severity": "error",
+            "message": "Argument of type \"Literal['usuario_id']\" cannot be assigned to parameter \"key\" of type \"SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\" in function \"__getitem__\"\n  Type \"Literal['usuario_id']\" is not assignable to type \"SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\"\n    \"Literal['usuario_id']\" is incompatible with protocol \"SupportsIndex\"\n      \"__index__\" is not present\n    \"Literal['usuario_id']\" is not assignable to \"slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\"",
+            "range": {
+                "start": {
+                    "line": 136,
+                    "character": 25
+                },
+                "end": {
+                    "line": 136,
+                    "character": 53
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_auditar_cargas_seed.py",
+            "severity": "error",
+            "message": "\"__getitem__\" method not defined on type \"int\"",
+            "range": {
+                "start": {
+                    "line": 136,
+                    "character": 25
+                },
+                "end": {
+                    "line": 136,
+                    "character": 39
+                }
+            },
+            "rule": "reportIndexIssue"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_auditar_cargas_seed.py",
+            "severity": "error",
+            "message": "Argument of type \"Literal[1]\" cannot be assigned to parameter \"key\" of type \"str\" in function \"__getitem__\"\n  \"Literal[1]\" is not assignable to \"str\"",
+            "range": {
+                "start": {
+                    "line": 137,
+                    "character": 25
+                },
+                "end": {
+                    "line": 137,
+                    "character": 39
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_auditar_cargas_seed.py",
+            "severity": "error",
+            "message": "Argument of type \"Literal['referencias_compativeis_por_valor']\" cannot be assigned to parameter \"key\" of type \"SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\" in function \"__getitem__\"\n  Type \"Literal['referencias_compativeis_por_valor']\" is not assignable to type \"SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\"\n    \"Literal['referencias_compativeis_por_valor']\" is incompatible with protocol \"SupportsIndex\"\n      \"__index__\" is not present\n    \"Literal['referencias_compativeis_por_valor']\" is not assignable to \"slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\"",
+            "range": {
+                "start": {
+                    "line": 137,
+                    "character": 25
+                },
+                "end": {
+                    "line": 137,
+                    "character": 76
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_auditar_cargas_seed.py",
+            "severity": "error",
+            "message": "\"__getitem__\" method not defined on type \"int\"",
+            "range": {
+                "start": {
+                    "line": 137,
+                    "character": 25
+                },
+                "end": {
+                    "line": 137,
+                    "character": 39
+                }
+            },
+            "rule": "reportIndexIssue"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_auditar_cargas_seed.py",
+            "severity": "error",
+            "message": "Argument of type \"Literal[1]\" cannot be assigned to parameter \"key\" of type \"str\" in function \"__getitem__\"\n  \"Literal[1]\" is not assignable to \"str\"",
+            "range": {
+                "start": {
+                    "line": 144,
+                    "character": 25
+                },
+                "end": {
+                    "line": 144,
+                    "character": 39
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_auditar_cargas_seed.py",
+            "severity": "error",
+            "message": "Argument of type \"Literal['referencias_compativeis_por_valor']\" cannot be assigned to parameter \"key\" of type \"SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\" in function \"__getitem__\"\n  Type \"Literal['referencias_compativeis_por_valor']\" is not assignable to type \"SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\"\n    \"Literal['referencias_compativeis_por_valor']\" is incompatible with protocol \"SupportsIndex\"\n      \"__index__\" is not present\n    \"Literal['referencias_compativeis_por_valor']\" is not assignable to \"slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\"",
+            "range": {
+                "start": {
+                    "line": 144,
+                    "character": 25
+                },
+                "end": {
+                    "line": 144,
+                    "character": 76
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_auditar_cargas_seed.py",
+            "severity": "error",
+            "message": "\"__getitem__\" method not defined on type \"int\"",
+            "range": {
+                "start": {
+                    "line": 144,
+                    "character": 25
+                },
+                "end": {
+                    "line": 144,
+                    "character": 39
+                }
+            },
+            "rule": "reportIndexIssue"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_auditar_cargas_seed.py",
+            "severity": "error",
+            "message": "Argument of type \"Literal['itens_seed']\" cannot be assigned to parameter \"key\" of type \"SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\" in function \"__getitem__\"\n  Type \"Literal['itens_seed']\" is not assignable to type \"SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\"\n    \"Literal['itens_seed']\" is incompatible with protocol \"SupportsIndex\"\n      \"__index__\" is not present\n    \"Literal['itens_seed']\" is not assignable to \"slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\"",
+            "range": {
+                "start": {
+                    "line": 151,
+                    "character": 25
+                },
+                "end": {
+                    "line": 151,
+                    "character": 50
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_auditar_cargas_seed.py",
+            "severity": "error",
+            "message": "No overloads for \"__getitem__\" match the provided arguments",
+            "range": {
+                "start": {
+                    "line": 151,
+                    "character": 25
+                },
+                "end": {
+                    "line": 151,
+                    "character": 50
+                }
+            },
+            "rule": "reportCallIssue"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_auditar_cargas_seed.py",
+            "severity": "error",
+            "message": "Argument of type \"Literal['itens_seed']\" cannot be assigned to parameter \"s\" of type \"slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\" in function \"__getitem__\"\n  \"Literal['itens_seed']\" is not assignable to \"slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\"",
+            "range": {
+                "start": {
+                    "line": 151,
+                    "character": 25
+                },
+                "end": {
+                    "line": 151,
+                    "character": 50
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_auditar_cargas_seed.py",
+            "severity": "error",
+            "message": "Cannot assign to attribute \"precos\" for class \"Banco\"\n  Expression of type \"list[dict[str, int | str | Decimal]]\" cannot be assigned to attribute \"precos\" of class \"Banco\"\n    \"list[dict[str, int | str | Decimal]]\" is not assignable to \"list[dict[str, int | str | Decimal | datetime]]\"\n      Type parameter \"_T@list\" is invariant, but \"dict[str, int | str | Decimal]\" is not the same as \"dict[str, int | str | Decimal | datetime]\"\n      Consider switching from \"list\" to \"Sequence\" which is covariant",
+            "range": {
+                "start": {
+                    "line": 157,
+                    "character": 19
+                },
+                "end": {
+                    "line": 157,
+                    "character": 25
+                }
+            },
+            "rule": "reportAttributeAccessIssue"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_auditar_cargas_seed.py",
+            "severity": "error",
+            "message": "Argument of type \"Literal['precos_compativeis_por_valor']\" cannot be assigned to parameter \"key\" of type \"SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\" in function \"__getitem__\"\n  Type \"Literal['precos_compativeis_por_valor']\" is not assignable to type \"SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\"\n    \"Literal['precos_compativeis_por_valor']\" is incompatible with protocol \"SupportsIndex\"\n      \"__index__\" is not present\n    \"Literal['precos_compativeis_por_valor']\" is not assignable to \"slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\"",
+            "range": {
+                "start": {
+                    "line": 159,
+                    "character": 25
+                },
+                "end": {
+                    "line": 159,
+                    "character": 83
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_auditar_cargas_seed.py",
+            "severity": "error",
+            "message": "No overloads for \"__getitem__\" match the provided arguments",
+            "range": {
+                "start": {
+                    "line": 159,
+                    "character": 25
+                },
+                "end": {
+                    "line": 159,
+                    "character": 83
+                }
+            },
+            "rule": "reportCallIssue"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_auditar_cargas_seed.py",
+            "severity": "error",
+            "message": "Argument of type \"Literal['precos_compativeis_por_valor']\" cannot be assigned to parameter \"s\" of type \"slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\" in function \"__getitem__\"\n  \"Literal['precos_compativeis_por_valor']\" is not assignable to \"slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]\"",
+            "range": {
+                "start": {
+                    "line": 159,
+                    "character": 25
+                },
+                "end": {
+                    "line": 159,
+                    "character": 83
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_executor_alertas.py",
+            "severity": "error",
+            "message": "Object of type \"None\" is not subscriptable",
+            "range": {
+                "start": {
+                    "line": 49,
+                    "character": 25
+                },
+                "end": {
+                    "line": 49,
+                    "character": 34
+                }
+            },
+            "rule": "reportOptionalSubscript"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_executor_alertas.py",
+            "severity": "error",
+            "message": "Object of type \"None\" is not subscriptable",
+            "range": {
+                "start": {
+                    "line": 51,
+                    "character": 12
+                },
+                "end": {
+                    "line": 51,
+                    "character": 21
+                }
+            },
+            "rule": "reportOptionalSubscript"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_prever_osm_github.py",
+            "severity": "error",
+            "message": "Argument of type \"str | None\" cannot be assigned to parameter \"args\" of type \"StrPath\" in function \"__new__\"\n  Type \"str | None\" is not assignable to type \"StrPath\"\n    Type \"None\" is not assignable to type \"StrPath\"\n      \"None\" is not assignable to \"str\"\n      \"None\" is incompatible with protocol \"PathLike[str]\"\n        \"__fspath__\" is not present",
+            "range": {
+                "start": {
+                    "line": 81,
+                    "character": 22
+                },
+                "end": {
+                    "line": 81,
+                    "character": 40
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_prever_osm_github.py",
+            "severity": "error",
+            "message": "Argument of type \"str | None\" cannot be assigned to parameter \"args\" of type \"StrPath\" in function \"__init__\"\n  Type \"str | None\" is not assignable to type \"StrPath\"\n    Type \"None\" is not assignable to type \"StrPath\"\n      \"None\" is not assignable to \"str\"\n      \"None\" is incompatible with protocol \"PathLike[str]\"\n        \"__fspath__\" is not present",
+            "range": {
+                "start": {
+                    "line": 81,
+                    "character": 22
+                },
+                "end": {
+                    "line": 81,
+                    "character": 40
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_revisar_osm.py",
+            "severity": "error",
+            "message": "Argument of type \"None\" cannot be assigned to parameter \"nome\" of type \"str\" in function \"posto\"\n  \"None\" is not assignable to \"str\"",
+            "range": {
+                "start": {
+                    "line": 200,
+                    "character": 32
+                },
+                "end": {
+                    "line": 200,
+                    "character": 36
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_solicitacoes_servico.py",
+            "severity": "error",
+            "message": "Object of type \"None\" is not subscriptable",
+            "range": {
+                "start": {
+                    "line": 156,
+                    "character": 25
+                },
+                "end": {
+                    "line": 156,
+                    "character": 31
+                }
+            },
+            "rule": "reportOptionalSubscript"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_solicitacoes_servico.py",
+            "severity": "error",
+            "message": "Object of type \"None\" is not subscriptable",
+            "range": {
+                "start": {
+                    "line": 157,
+                    "character": 26
+                },
+                "end": {
+                    "line": 157,
+                    "character": 32
+                }
+            },
+            "rule": "reportOptionalSubscript"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_solicitacoes_servico.py",
+            "severity": "error",
+            "message": "Object of type \"None\" is not subscriptable",
+            "range": {
+                "start": {
+                    "line": 158,
+                    "character": 24
+                },
+                "end": {
+                    "line": 158,
+                    "character": 30
+                }
+            },
+            "rule": "reportOptionalSubscript"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_solicitacoes_servico.py",
+            "severity": "error",
+            "message": "Object of type \"None\" is not subscriptable",
+            "range": {
+                "start": {
+                    "line": 166,
+                    "character": 25
+                },
+                "end": {
+                    "line": 166,
+                    "character": 31
+                }
+            },
+            "rule": "reportOptionalSubscript"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_solicitacoes_servico.py",
+            "severity": "error",
+            "message": "Object of type \"None\" is not subscriptable",
+            "range": {
+                "start": {
+                    "line": 176,
+                    "character": 25
+                },
+                "end": {
+                    "line": 176,
+                    "character": 31
+                }
+            },
+            "rule": "reportOptionalSubscript"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_solicitacoes_servico.py",
+            "severity": "error",
+            "message": "Object of type \"None\" is not subscriptable",
+            "range": {
+                "start": {
+                    "line": 182,
+                    "character": 41
+                },
+                "end": {
+                    "line": 182,
+                    "character": 47
+                }
+            },
+            "rule": "reportOptionalSubscript"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_solicitacoes_servico.py",
+            "severity": "error",
+            "message": "Object of type \"None\" is not subscriptable",
+            "range": {
+                "start": {
+                    "line": 194,
+                    "character": 25
+                },
+                "end": {
+                    "line": 194,
+                    "character": 95
+                }
+            },
+            "rule": "reportOptionalSubscript"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_solicitacoes_servico.py",
+            "severity": "error",
+            "message": "Object of type \"None\" is not subscriptable",
+            "range": {
+                "start": {
+                    "line": 195,
+                    "character": 24
+                },
+                "end": {
+                    "line": 195,
+                    "character": 95
+                }
+            },
+            "rule": "reportOptionalSubscript"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_solicitacoes_servico.py",
+            "severity": "error",
+            "message": "Object of type \"None\" is not subscriptable",
+            "range": {
+                "start": {
+                    "line": 201,
+                    "character": 56
+                },
+                "end": {
+                    "line": 201,
+                    "character": 62
+                }
+            },
+            "rule": "reportOptionalSubscript"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_solicitacoes_servico.py",
+            "severity": "error",
+            "message": "Object of type \"None\" is not subscriptable",
+            "range": {
+                "start": {
+                    "line": 201,
+                    "character": 70
+                },
+                "end": {
+                    "line": 201,
+                    "character": 76
+                }
+            },
+            "rule": "reportOptionalSubscript"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_solicitacoes_servico.py",
+            "severity": "error",
+            "message": "Object of type \"None\" is not subscriptable",
+            "range": {
+                "start": {
+                    "line": 207,
+                    "character": 25
+                },
+                "end": {
+                    "line": 207,
+                    "character": 65
+                }
+            },
+            "rule": "reportOptionalSubscript"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_solicitacoes_servico.py",
+            "severity": "error",
+            "message": "Object of type \"None\" is not subscriptable",
+            "range": {
+                "start": {
+                    "line": 213,
+                    "character": 25
+                },
+                "end": {
+                    "line": 213,
+                    "character": 31
+                }
+            },
+            "rule": "reportOptionalSubscript"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_solicitacoes_servico.py",
+            "severity": "error",
+            "message": "Object of type \"None\" is not subscriptable",
+            "range": {
+                "start": {
+                    "line": 213,
+                    "character": 48
+                },
+                "end": {
+                    "line": 213,
+                    "character": 54
+                }
+            },
+            "rule": "reportOptionalSubscript"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_solicitacoes_servico.py",
+            "severity": "error",
+            "message": "Cannot assign to attribute \"falha\" for class \"Conexao\"\n  Expression of type \"Literal['UPDATE solicitacoes_servicos SET estado=']\" cannot be assigned to attribute \"falha\" of class \"Conexao\"\n    \"Literal['UPDATE solicitacoes_servicos SET estado=']\" is not assignable to \"None\"",
+            "range": {
+                "start": {
+                    "line": 219,
+                    "character": 18
+                },
+                "end": {
+                    "line": 219,
+                    "character": 23
+                }
+            },
+            "rule": "reportAttributeAccessIssue"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_solicitacoes_servico.py",
+            "severity": "error",
+            "message": "Object of type \"None\" is not subscriptable",
+            "range": {
+                "start": {
+                    "line": 227,
+                    "character": 41
+                },
+                "end": {
+                    "line": 227,
+                    "character": 47
+                }
+            },
+            "rule": "reportOptionalSubscript"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_solicitacoes_servico.py",
+            "severity": "error",
+            "message": "Object of type \"None\" is not subscriptable",
+            "range": {
+                "start": {
+                    "line": 235,
+                    "character": 25
+                },
+                "end": {
+                    "line": 235,
+                    "character": 44
+                }
+            },
+            "rule": "reportOptionalSubscript"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_solicitacoes_servico.py",
+            "severity": "error",
+            "message": "Object of type \"None\" is not subscriptable",
+            "range": {
+                "start": {
+                    "line": 237,
+                    "character": 25
+                },
+                "end": {
+                    "line": 237,
+                    "character": 44
+                }
+            },
+            "rule": "reportOptionalSubscript"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_solicitacoes_servico.py",
+            "severity": "error",
+            "message": "Cannot assign to attribute \"falha\" for class \"Conexao\"\n  Expression of type \"Literal['INSERT INTO solicitacoes_servicos']\" cannot be assigned to attribute \"falha\" of class \"Conexao\"\n    \"Literal['INSERT INTO solicitacoes_servicos']\" is not assignable to \"None\"",
+            "range": {
+                "start": {
+                    "line": 240,
+                    "character": 18
+                },
+                "end": {
+                    "line": 240,
+                    "character": 23
+                }
+            },
+            "rule": "reportAttributeAccessIssue"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_solicitacoes_servico.py",
+            "severity": "error",
+            "message": "Object of type \"None\" is not subscriptable",
+            "range": {
+                "start": {
+                    "line": 249,
+                    "character": 25
+                },
+                "end": {
+                    "line": 249,
+                    "character": 31
+                }
+            },
+            "rule": "reportOptionalSubscript"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_solicitacoes_servico.py",
+            "severity": "error",
+            "message": "Argument of type \"Any | None\" cannot be assigned to parameter \"container\" of type \"Iterable[Any] | Container[Any]\" in function \"assertNotIn\"\n  Type \"Any | None\" is not assignable to type \"Iterable[Any] | Container[Any]\"\n    Type \"None\" is not assignable to type \"Iterable[Any] | Container[Any]\"\n      \"None\" is incompatible with protocol \"Iterable[Any]\"\n        \"__iter__\" is not present\n      \"None\" is incompatible with protocol \"Container[Any]\"\n        \"__contains__\" is not present",
+            "range": {
+                "start": {
+                    "line": 259,
+                    "character": 35
+                },
+                "end": {
+                    "line": 259,
+                    "character": 41
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_solicitacoes_servico.py",
+            "severity": "error",
+            "message": "Object of type \"None\" is not subscriptable",
+            "range": {
+                "start": {
+                    "line": 263,
+                    "character": 29
+                },
+                "end": {
+                    "line": 263,
+                    "character": 106
+                }
+            },
+            "rule": "reportOptionalSubscript"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_solicitacoes_servico.py",
+            "severity": "error",
+            "message": "Object of type \"None\" is not subscriptable",
+            "range": {
+                "start": {
+                    "line": 264,
+                    "character": 25
+                },
+                "end": {
+                    "line": 264,
+                    "character": 103
+                }
+            },
+            "rule": "reportOptionalSubscript"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_solicitacoes_servico.py",
+            "severity": "error",
+            "message": "Object of type \"None\" is not subscriptable",
+            "range": {
+                "start": {
+                    "line": 266,
+                    "character": 24
+                },
+                "end": {
+                    "line": 266,
+                    "character": 30
+                }
+            },
+            "rule": "reportOptionalSubscript"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_solicitacoes_servico.py",
+            "severity": "error",
+            "message": "Object of type \"None\" is not subscriptable",
+            "range": {
+                "start": {
+                    "line": 294,
+                    "character": 25
+                },
+                "end": {
+                    "line": 294,
+                    "character": 44
+                }
+            },
+            "rule": "reportOptionalSubscript"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_solicitacoes_servico.py",
+            "severity": "error",
+            "message": "Object of type \"None\" is not subscriptable",
+            "range": {
+                "start": {
+                    "line": 306,
+                    "character": 25
+                },
+                "end": {
+                    "line": 306,
+                    "character": 43
+                }
+            },
+            "rule": "reportOptionalSubscript"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_solicitacoes_servico.py",
+            "severity": "error",
+            "message": "Object of type \"None\" is not subscriptable",
+            "range": {
+                "start": {
+                    "line": 316,
+                    "character": 76
+                },
+                "end": {
+                    "line": 316,
+                    "character": 77
+                }
+            },
+            "rule": "reportOptionalSubscript"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_solicitacoes_servico.py",
+            "severity": "error",
+            "message": "Object of type \"None\" is not subscriptable",
+            "range": {
+                "start": {
+                    "line": 317,
+                    "character": 30
+                },
+                "end": {
+                    "line": 317,
+                    "character": 31
+                }
+            },
+            "rule": "reportOptionalSubscript"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_solicitacoes_servico.py",
+            "severity": "error",
+            "message": "Object of type \"None\" is not subscriptable",
+            "range": {
+                "start": {
+                    "line": 317,
+                    "character": 47
+                },
+                "end": {
+                    "line": 317,
+                    "character": 48
+                }
+            },
+            "rule": "reportOptionalSubscript"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_solicitacoes_servico.py",
+            "severity": "error",
+            "message": "Object of type \"None\" is not subscriptable",
+            "range": {
+                "start": {
+                    "line": 318,
+                    "character": 43
+                },
+                "end": {
+                    "line": 318,
+                    "character": 44
+                }
+            },
+            "rule": "reportOptionalSubscript"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_solicitacoes_servico.py",
+            "severity": "error",
+            "message": "Object of type \"None\" is not subscriptable",
+            "range": {
+                "start": {
+                    "line": 318,
+                    "character": 75
+                },
+                "end": {
+                    "line": 318,
+                    "character": 76
+                }
+            },
+            "rule": "reportOptionalSubscript"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_transferencia_tidb.py",
+            "severity": "error",
+            "message": "Cannot assign to attribute \"server_status\" for class \"Connection\"\n  Attribute \"server_status\" is unknown",
+            "range": {
+                "start": {
+                    "line": 128,
+                    "character": 21
+                },
+                "end": {
+                    "line": 128,
+                    "character": 34
+                }
+            },
+            "rule": "reportAttributeAccessIssue"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_transferencia_tidb.py",
+            "severity": "error",
+            "message": "No overloads for \"__init__\" match the provided arguments",
+            "range": {
+                "start": {
+                    "line": 203,
+                    "character": 16
+                },
+                "end": {
+                    "line": 203,
+                    "character": 41
+                }
+            },
+            "rule": "reportCallIssue"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_transferencia_tidb.py",
+            "severity": "error",
+            "message": "Argument of type \"zip[Unknown]\" cannot be assigned to parameter \"iterable\" of type \"Iterable[list[bytes]]\" in function \"__init__\"\n  \"zip[Unknown]\" is incompatible with protocol \"Iterable[list[bytes]]\"\n    \"__iter__\" is an incompatible type\n      Type \"() -> zip[Unknown]\" is not assignable to type \"() -> Iterator[_T_co@Iterable]\"\n        Function return type \"zip[Unknown]\" is incompatible with type \"Iterator[_T_co@Iterable]\"\n          \"zip[Unknown]\" is incompatible with protocol \"Iterator[_T_co@Iterable]\"",
+            "range": {
+                "start": {
+                    "line": 203,
+                    "character": 21
+                },
+                "end": {
+                    "line": 203,
+                    "character": 40
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_transferencia_tidb.py",
+            "severity": "error",
+            "message": "Argument of type \"Unknown | None\" cannot be assigned to parameter \"iter2\" of type \"Iterable[_T2@__new__]\" in function \"__new__\"\n  Type \"Unknown | None\" is not assignable to type \"Iterable[_T2@__new__]\"\n    \"None\" is incompatible with protocol \"Iterable[_T2@__new__]\"\n      \"__iter__\" is not present",
+            "range": {
+                "start": {
+                    "line": 203,
+                    "character": 33
+                },
+                "end": {
+                    "line": 203,
+                    "character": 39
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_transferencia_tidb.py",
+            "severity": "error",
+            "message": "Argument of type \"str\" cannot be assigned to parameter \"backup_folder\" of type \"Path\" in function \"transfer\"\n  \"str\" is not assignable to \"Path\"",
+            "range": {
+                "start": {
+                    "line": 330,
+                    "character": 26
+                },
+                "end": {
+                    "line": 330,
+                    "character": 39
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_transferencia_tidb.py",
+            "severity": "error",
+            "message": "Cannot assign to attribute \"fail_insert\" for class \"MemoryConnection\"\n  Expression of type \"Literal['registos_preco']\" cannot be assigned to attribute \"fail_insert\" of class \"MemoryConnection\"\n    \"Literal['registos_preco']\" is not assignable to \"None\"",
+            "range": {
+                "start": {
+                    "line": 401,
+                    "character": 20
+                },
+                "end": {
+                    "line": 401,
+                    "character": 31
+                }
+            },
+            "rule": "reportAttributeAccessIssue"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_transferencia_tidb.py",
+            "severity": "error",
+            "message": "Cannot assign to attribute \"fail_ddl\" for class \"MemoryConnection\"\n  Expression of type \"Literal['usuarios']\" cannot be assigned to attribute \"fail_ddl\" of class \"MemoryConnection\"\n    \"Literal['usuarios']\" is not assignable to \"None\"",
+            "range": {
+                "start": {
+                    "line": 429,
+                    "character": 20
+                },
+                "end": {
+                    "line": 429,
+                    "character": 28
+                }
+            },
+            "rule": "reportAttributeAccessIssue"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\transferencia_tidb.py",
+            "severity": "error",
+            "message": "Cannot assign to attribute \"server_status\" for class \"Connection\"\n  Attribute \"server_status\" is unknown",
+            "range": {
+                "start": {
+                    "line": 64,
+                    "character": 21
+                },
+                "end": {
+                    "line": 64,
+                    "character": 34
+                }
+            },
+            "rule": "reportAttributeAccessIssue"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\transferencia_tidb.py",
+            "severity": "error",
+            "message": "No overloads for \"__init__\" match the provided arguments",
+            "range": {
+                "start": {
+                    "line": 119,
+                    "character": 44
+                },
+                "end": {
+                    "line": 119,
+                    "character": 69
+                }
+            },
+            "rule": "reportCallIssue"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\transferencia_tidb.py",
+            "severity": "error",
+            "message": "Argument of type \"zip[Unknown]\" cannot be assigned to parameter \"iterable\" of type \"Iterable[list[bytes]]\" in function \"__init__\"\n  \"zip[Unknown]\" is incompatible with protocol \"Iterable[list[bytes]]\"\n    \"__iter__\" is an incompatible type\n      Type \"() -> zip[Unknown]\" is not assignable to type \"() -> Iterator[_T_co@Iterable]\"\n        Function return type \"zip[Unknown]\" is incompatible with type \"Iterator[_T_co@Iterable]\"\n          \"zip[Unknown]\" is incompatible with protocol \"Iterator[_T_co@Iterable]\"",
+            "range": {
+                "start": {
+                    "line": 119,
+                    "character": 49
+                },
+                "end": {
+                    "line": 119,
+                    "character": 68
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\transferencia_tidb.py",
+            "severity": "error",
+            "message": "Argument of type \"Unknown | None\" cannot be assigned to parameter \"iter2\" of type \"Iterable[_T2@__new__]\" in function \"__new__\"\n  Type \"Unknown | None\" is not assignable to type \"Iterable[_T2@__new__]\"\n    \"None\" is incompatible with protocol \"Iterable[_T2@__new__]\"\n      \"__iter__\" is not present",
+            "range": {
+                "start": {
+                    "line": 119,
+                    "character": 61
+                },
+                "end": {
+                    "line": 119,
+                    "character": 67
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\transferencia_tidb.py",
+            "severity": "error",
+            "message": "Argument of type \"str\" cannot be assigned to parameter \"backup_folder\" of type \"Path\" in function \"transfer\"\n  \"str\" is not assignable to \"Path\"",
+            "range": {
+                "start": {
+                    "line": 156,
+                    "character": 73
+                },
+                "end": {
+                    "line": 156,
+                    "character": 86
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\transferencia_tidb.py",
+            "severity": "error",
+            "message": "Cannot assign to attribute \"fail_insert\" for class \"MemoryConnection\"\n  Expression of type \"Literal['registos_preco']\" cannot be assigned to attribute \"fail_insert\" of class \"MemoryConnection\"\n    \"Literal['registos_preco']\" is not assignable to \"None\"",
+            "range": {
+                "start": {
+                    "line": 190,
+                    "character": 20
+                },
+                "end": {
+                    "line": 190,
+                    "character": 31
+                }
+            },
+            "rule": "reportAttributeAccessIssue"
+        },
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\transferencia_tidb.py",
+            "severity": "error",
+            "message": "Cannot assign to attribute \"fail_ddl\" for class \"MemoryConnection\"\n  Expression of type \"Literal['usuarios']\" cannot be assigned to attribute \"fail_ddl\" of class \"MemoryConnection\"\n    \"Literal['usuarios']\" is not assignable to \"None\"",
+            "range": {
+                "start": {
+                    "line": 199,
+                    "character": 20
+                },
+                "end": {
+                    "line": 199,
+                    "character": 28
+                }
+            },
+            "rule": "reportAttributeAccessIssue"
+        }
+    ],
+    "summary": {
+        "filesAnalyzed": 151,
+        "errorCount": 88,
+        "warningCount": 0,
+        "informationCount": 0,
+        "timeInSec": 21.57
+    }
+}
+
