@@ -5,6 +5,7 @@ import hashlib
 import importlib.util
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -102,6 +103,7 @@ class CapturaLocalTests(unittest.TestCase):
         curl=0,
         versao="1.1",
         ip="2001:db8::1",
+        extra=(),
     ) -> tuple[
         int,
         dict[str, Any],
@@ -137,7 +139,7 @@ class CapturaLocalTests(unittest.TestCase):
             new_callable=io.StringIO,
         ) as stdout:
             codigo = self.mod.main(
-                ["--saida", str(saida), "--ipv6"],
+                ["--saida", str(saida), "--ipv6", *extra],
                 executar=executar,
             )
 
@@ -420,6 +422,52 @@ class CapturaLocalTests(unittest.TestCase):
             (saida / "fonte.json").exists()
         )
 
+    def test_servidor_permitido_preserva_consulta_limites_e_proveniencia(self):
+        servidor = "https://maps.vk.com/osm/tools/overpass/api/interpreter"
+        codigo, relatorio, _, chamadas = self.executar(
+            bruto(fonte()), extra=("--servidor", servidor),
+        )
+        self.assertEqual(codigo, 0)
+        self.assertEqual(relatorio["servidor"], servidor)
+        comando = chamadas[0]
+        self.assertEqual(comando[-1], servidor)
+        self.assertIn("data=" + self.mod.CONSULTA, comando)
+        self.assertIn("--http1.1", comando)
+        self.assertNotIn("--insecure", comando)
+        self.assertEqual(comando[comando.index("--proto") + 1], "=https")
+        self.assertEqual(comando[comando.index("--max-time") + 1], "120")
+        self.assertIn('area(3600301405)["boundary"="administrative"]', self.mod.CONSULTA)
+        self.assertIn('["IBGE:GEOCODIGO"="2507507"]', self.mod.CONSULTA)
+        self.assertEqual(self.mod.CONSULTA.count('(-7.25,-35.0,-6.95,-34.7)(area.municipio)'), 2)
+        self.assertEqual(relatorio["consulta_sha256"], hashlib.sha256(self.mod.CONSULTA.encode()).hexdigest())
+
+    def test_servidor_arbitrario_recusado_antes_da_rede(self):
+        with patch("sys.stderr", new_callable=io.StringIO):
+            with self.assertRaises(SystemExit) as erro:
+                self.mod.main(
+                    ["--saida", str(self.pasta / "saida"),
+                     "--servidor", "https://exemplo.invalid/api/interpreter"],
+                    executar=lambda *args, **kwargs: self.fail("Não deve acessar rede"),
+                )
+        self.assertEqual(erro.exception.code, 2)
+        self.assertFalse((self.pasta / "saida").exists())
+
+    def test_output_github_corresponde_aos_bytes_arquivados(self):
+        output = self.pasta / "github-output"
+        original = bruto(fonte())
+        with patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}):
+            codigo, _, _, _ = self.executar(original)
+        self.assertEqual(codigo, 0)
+        self.assertEqual(output.read_text(encoding="utf-8"),
+                         "sha256_fonte=" + hashlib.sha256(original).hexdigest() + "\n")
+
+    def test_falha_nao_publica_output_github(self):
+        output = self.pasta / "github-output"
+        with patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}):
+            codigo, _, _, _ = self.executar(b"", http=504)
+        self.assertEqual(codigo, 1)
+        self.assertFalse(output.exists())
+
     def test_saida_existente_preserva_conteudo(self):
         marcador = self.pasta / "manter.txt"
         marcador.write_text(
@@ -446,4 +494,4 @@ class CapturaLocalTests(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    unittest.main(verbosity=2) 
+    unittest.main(verbosity=2)
