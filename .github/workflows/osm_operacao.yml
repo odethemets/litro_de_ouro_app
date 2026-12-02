@@ -23,9 +23,9 @@ on:
         default: ''
 
   schedule:
-    # Segunda-feira, 06:17 em Fortaleza.
-    # Só executa com OSM_OPERACAO_AGENDADA=true.
-    - cron: '17 9 * * 1'
+    # Teste pontual: 02/12/2026 02:42 UTC (01/12 23:42 Fortaleza).
+    # Restaurar 17 9 * * 1 assim que o run schedule for criado.
+    - cron: '42 2 2 12 *'
 
 permissions:
   contents: read
