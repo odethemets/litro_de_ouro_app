@@ -468,6 +468,61 @@ class CapturaLocalTests(unittest.TestCase):
         self.assertEqual(codigo, 1)
         self.assertFalse(output.exists())
 
+    def contingencia(self, respostas, pasta=None):
+        saida = pasta or self.pasta / "contingencia"
+        chamadas, esperas = [], []
+
+        def executar(argv, **opcoes):
+            body = Path(argv[argv.index("--output") + 1])
+            self.assertFalse(body.exists(), "Não reaproveitar corpo de outra tentativa")
+            status, curl, corpo, header = respostas[len(chamadas)]
+            chamadas.append(argv[-1])
+            body.write_bytes(corpo)
+            Path(argv[argv.index("--dump-header") + 1]).write_text(header)
+            return subprocess.CompletedProcess(argv, curl, stdout=json.dumps({
+                "response_code": status, "http_version": "1.1", "ssl_verify_result": 0,
+                "remote_ip": "192.0.2.1", "time_total": 1,
+            }))
+
+        with patch("sys.stdout", new_callable=io.StringIO):
+            codigo = self.mod.main(["--saida", str(saida), "--contingencia"],
+                                   executar=executar, dormir=esperas.append)
+        relatorio = json.loads((saida / "relatorio.json").read_text(encoding="utf-8"))
+        self.assertFalse((saida / "http.headers.tmp").exists())
+        return codigo, relatorio, chamadas, esperas, saida
+
+    def test_504_troca_servidor_e_publica_apenas_bytes_validados(self):
+        original = bruto(fonte())
+        codigo, relatorio, chamadas, esperas, saida = self.contingencia([
+            (504, 0, b"erro temporario", ""), (200, 0, original, ""),
+        ])
+        self.assertEqual(codigo, 0)
+        self.assertEqual(len(chamadas), 2)
+        self.assertNotEqual(chamadas[0], chamadas[1])
+        self.assertEqual(relatorio["servidor"], chamadas[1])
+        self.assertEqual(len(relatorio["tentativas"]), 2)
+        self.assertEqual(esperas, [10])
+        self.assertEqual((saida / "fonte.json").read_bytes(), original)
+
+    def test_contingencia_nao_repete_recusa_tls_retry_after_ou_corpo_invalido(self):
+        casos = [(403, 0, b"", ""), (406, 0, b"", ""), (429, 0, b"", ""),
+                 (0, 60, b"", ""), (503, 0, b"", "Retry-After: 300\n"),
+                 (200, 0, b"<html>invalido</html>", "")]
+        for i, caso in enumerate(casos):
+            with self.subTest(caso=caso[:2]):
+                codigo, _, chamadas, esperas, saida = self.contingencia([caso], self.pasta / str(i))
+                self.assertEqual(codigo, 1)
+                self.assertEqual(len(chamadas), 1)
+                self.assertEqual(esperas, [])
+                self.assertFalse((saida / "fonte.json").exists())
+
+    def test_contingencia_limitada_a_tres_servidores(self):
+        codigo, _, chamadas, esperas, saida = self.contingencia([(504, 0, b"", "")] * 3)
+        self.assertEqual(codigo, 1)
+        self.assertEqual(len(set(chamadas)), 3)
+        self.assertEqual(esperas, [10, 10])
+        self.assertFalse((saida / "fonte.json").exists())
+
     def test_saida_existente_preserva_conteudo(self):
         marcador = self.pasta / "manter.txt"
         marcador.write_text(
