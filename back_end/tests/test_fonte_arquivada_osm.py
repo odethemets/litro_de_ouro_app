@@ -9,7 +9,8 @@ from pathlib import Path
 import tempfile
 from typing import Any
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
+import subprocess
 
 from scripts import validar_fonte_arquivada_osm as cli
 from services.validacao_fonte_osm import ErroCaptura
@@ -181,6 +182,64 @@ class FonteArquivadaTests(unittest.TestCase):
         with redirect_stdout(io.StringIO()):
             code = cli.main(['--fase','conteudo'], self.env, self.api)
         self.assertEqual(code, 0)
+        self.api.assert_not_called()
+
+    def test_manifesto_atual_e_legado_preservam_o_mesmo_hash(self):
+        arquivo = self.arquivos()
+        for manifesto in ({'arquivos': {'fonte.json': self.sha}},
+                          {'status': 'ok', 'arquivos': {'fonte.json': self.sha}},
+                          {'status': 'ok', 'sha256': {'fonte.json': self.sha},
+                           'arquivos': {'fonte.json': self.sha}}):
+            with self.subTest(manifesto=manifesto):
+                (self.pasta/'manifesto.json').write_text(json.dumps(manifesto))
+                self.assertEqual(cli.conferir_conteudo(arquivo, self.sha, self.agora)['sha256_fonte'], self.sha)
+
+    def test_manifestos_conflitantes_incompletos_ou_com_falha_sao_recusados(self):
+        arquivo = self.arquivos()
+        casos = [None, [], {}, {'sha256': {'fonte.json': self.sha}},
+                 {'arquivos': {}}, {'arquivos': None},
+                 {'arquivos': {'fonte.json': 'c'*64}},
+                 {'status': 'falha', 'arquivos': {'fonte.json': self.sha}},
+                 {'status': None, 'arquivos': {'fonte.json': self.sha}},
+                 {'status': 'ok', 'arquivos': {'fonte.json': self.sha}, 'sha256': {'fonte.json': 'c'*64}},
+                 {'status': 'ok', 'arquivos': {'fonte.json': 'c'*64}, 'sha256': {'fonte.json': self.sha}}]
+        for manifesto in casos:
+            with self.subTest(manifesto=manifesto):
+                (self.pasta/'manifesto.json').write_text(json.dumps(manifesto))
+                with self.assertRaises(cli.FonteArquivadaInvalida):
+                    cli.conferir_conteudo(arquivo, self.sha, self.agora)
+
+    def test_chaves_repetidas_no_manifesto_ou_relatorio_sao_recusadas(self):
+        arquivo = self.arquivos()
+        for nome in ('manifesto.json', 'relatorio.json'):
+            with self.subTest(arquivo=nome):
+                self.arquivos()
+                destino = self.pasta/nome
+                original = destino.read_text()
+                destino.write_text('{"status":"falha",' + original[1:])
+                with self.assertRaisesRegex(cli.FonteArquivadaInvalida, 'chave_repetida'):
+                    cli.conferir_conteudo(arquivo, self.sha, self.agora)
+
+    def test_artefato_do_capturador_real_e_aceito_sem_adaptar_manifesto(self):
+        """Exercita produtor e consumidor reais com apenas o HTTP simulado."""
+        from scripts import capturar_osm_local as produtor
+        destino = self.pasta/'captura'
+        raw = (json.dumps(fonte())+'\n').encode()
+
+        def transportar(argv, **opcoes):
+            Path(argv[argv.index('--output')+1]).write_bytes(raw)
+            return subprocess.CompletedProcess(argv, 0, stdout=json.dumps({
+                'response_code':200, 'http_version':'1.1', 'ssl_verify_result':0,
+                'remote_ip':'192.0.2.1', 'time_total':1,
+            }))
+
+        with patch.dict('os.environ', {'GITHUB_OUTPUT': ''}), redirect_stdout(io.StringIO()):
+            self.assertEqual(produtor.main(['--saida', str(destino)], executar=transportar), 0)
+        manifesto_antes = (destino/'manifesto.json').read_bytes()
+        resultado = cli.conferir_conteudo(destino/'fonte.json', hashlib.sha256(raw).hexdigest())
+        self.assertEqual(resultado['sha256_fonte'], hashlib.sha256(raw).hexdigest())
+        self.assertEqual((destino/'fonte.json').read_bytes(), raw)
+        self.assertEqual((destino/'manifesto.json').read_bytes(), manifesto_antes)
         self.api.assert_not_called()
 
 
