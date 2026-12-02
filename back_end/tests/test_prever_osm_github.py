@@ -79,7 +79,9 @@ class PreviaGithubTests(unittest.TestCase):
         certificados = []
         def rodar(comando, **_kwargs):
             dados = dotenv_values(comando[comando.index("--env-file") + 1], interpolate=False)
-            ca = Path(dados["DB_SSL_CA"])
+            caminho_ca = dados["DB_SSL_CA"]
+            assert isinstance(caminho_ca, str), "CA deve ter caminho definido"
+            ca = Path(caminho_ca)
             self.assertEqual(ca.read_text(), self.env["OSM_DB_CA_PEM"])
             certificados.append(ca)
             return Mock(returncode=0)

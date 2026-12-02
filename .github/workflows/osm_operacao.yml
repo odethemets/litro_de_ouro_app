@@ -9,6 +9,19 @@ on:
         default: false
         required: true
 
+      fonte_run_id:
+        description: Run da fonte arquivada (opcional; preencher os tres campos)
+        type: string
+        default: ''
+      fonte_artefato_id:
+        description: ID do artefato osm-fonte previamente conferido
+        type: string
+        default: ''
+      fonte_sha256:
+        description: SHA256 dos bytes de fonte.json revisados
+        type: string
+        default: ''
+
   schedule:
     # Segunda-feira, 06:17 em Fortaleza.
     # Só executa com OSM_OPERACAO_AGENDADA=true.
@@ -25,7 +38,9 @@ concurrency:
 jobs:
   fonte:
     if: >-
-      github.ref == 'refs/heads/main' &&
+      (github.ref == 'refs/heads/main' ||
+      (github.event_name == 'workflow_dispatch' && !inputs.aplicar)) &&
+      !(inputs.fonte_run_id || inputs.fonte_artefato_id || inputs.fonte_sha256) &&
       (github.event_name == 'workflow_dispatch' ||
       (github.event_name == 'schedule' &&
       vars.OSM_OPERACAO_AGENDADA == 'true'))
@@ -33,6 +48,15 @@ jobs:
 
   operar:
     needs: fonte
+    if: >-
+      always() && !cancelled() &&
+      (github.ref == 'refs/heads/main' ||
+      (github.event_name == 'workflow_dispatch' && !inputs.aplicar)) &&
+      ((github.event_name == 'workflow_dispatch' &&
+      (needs.fonte.result == 'success' ||
+      inputs.fonte_run_id || inputs.fonte_artefato_id || inputs.fonte_sha256)) ||
+      (github.event_name == 'schedule' && needs.fonte.result == 'success' &&
+      vars.OSM_OPERACAO_AGENDADA == 'true'))
     runs-on: ubuntu-24.04
     timeout-minutes: 20
 
@@ -43,7 +67,9 @@ jobs:
     env:
       OSM_APLICAR: ${{ (github.event_name == 'workflow_dispatch' && inputs.aplicar) || (github.event_name == 'schedule' && vars.OSM_ESCRITA_AGENDADA == 'true') }}
       OSM_BANCO_ESPERADO: ${{ vars.OSM_BANCO_ESPERADO }}
-      OSM_FONTE_SHA256: ${{ needs.fonte.outputs.sha256_fonte }}
+      OSM_FONTE_SHA256: ${{ needs.fonte.outputs.sha256_fonte || inputs.fonte_sha256 }}
+      OSM_FONTE_RUN_ID: ${{ inputs.fonte_run_id }}
+      OSM_FONTE_ARTEFATO_ID: ${{ inputs.fonte_artefato_id }}
       OSM_SAIDA: ${{ github.workspace }}/back_end/relatorios/osm-operacao
 
       OSM_MAX_NOVOS: ${{ vars.OSM_MAX_NOVOS || '20' }}
@@ -67,11 +93,11 @@ jobs:
       OSM_WRITE_DB_CA_PEM: ${{ secrets.OSM_WRITE_DB_CA_PEM }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
           cache: pip
@@ -82,15 +108,33 @@ jobs:
 
       - name: Testar antes de acessar o banco
         run: |
+          python -B -m unittest discover -s tests -p 'test_fonte_arquivada_osm.py'
           python -B -m unittest discover -s tests -p 'test_osm_online.py'
           python -B -m unittest discover -s tests -p 'test_operacao_osm.py'
           python -B -m unittest discover -s tests -p 'test_preparar_revisao_osm.py'
           python -B -m unittest discover -s tests -p 'test_prever_osm_github.py'
 
+      - name: Validar origem da fonte arquivada
+        if: inputs.fonte_run_id || inputs.fonte_artefato_id || inputs.fonte_sha256
+        run: >-
+          python -B scripts/validar_fonte_arquivada_osm.py --fase origem
+          --saida relatorios/osm-operacao/origem_fonte.json
+
       - name: Baixar a mesma fonte validada
-        uses: actions/download-artifact@v4
+        if: needs.fonte.result == 'success'
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with:
           name: ${{ needs.fonte.outputs.artefato_fonte }}
+          path: ${{ runner.temp }}/osm-fonte-validada
+
+      - name: Baixar fonte arquivada conferida
+        if: inputs.fonte_run_id || inputs.fonte_artefato_id || inputs.fonte_sha256
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          artifact-ids: ${{ inputs.fonte_artefato_id }}
+          run-id: ${{ inputs.fonte_run_id }}
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
           path: ${{ runner.temp }}/osm-fonte-validada
 
       - name: Definir caminho da fonte OSM
@@ -139,6 +183,10 @@ jobs:
               "arquivo": str(fonte),
           }, ensure_ascii=False))
 
+      - name: Conferir bytes e validade da fonte arquivada
+        if: inputs.fonte_run_id || inputs.fonte_artefato_id || inputs.fonte_sha256
+        run: python -B scripts/validar_fonte_arquivada_osm.py --fase conteudo
+
       - name: Preparar previa e backup sem alterar dados
         id: preparar
         run: python -B scripts/operar_osm_github.py --fase preparar
@@ -153,7 +201,7 @@ jobs:
       - name: Arquivar backup antes da escrita
         if: env.OSM_APLICAR == 'true'
         id: backup
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: osm-backup-${{ github.run_id }}-${{ github.run_attempt }}
           path: back_end/relatorios/osm-operacao/preparar/backup_catalogo.json
@@ -196,10 +244,12 @@ jobs:
 
       - name: Guardar relatorios e revisao
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: osm-operacao-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
+            back_end/relatorios/osm-operacao/origem_fonte.json
+            back_end/relatorios/osm-operacao/preparar/backup_catalogo.json
             back_end/relatorios/osm-operacao/preparar/fonte.json
             back_end/relatorios/osm-operacao/preparar/relatorio.json
             back_end/relatorios/osm-operacao/preparar/manifesto.json

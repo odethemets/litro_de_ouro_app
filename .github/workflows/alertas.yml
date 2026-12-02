@@ -23,7 +23,6 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'workflow_dispatch' || vars.ALERTAS_AGENDADOS == 'true')
-
     runs-on: ubuntu-24.04
     timeout-minutes: 5
 
@@ -31,23 +30,29 @@ jobs:
       run:
         working-directory: back_end
 
-    env:
-      DATABASE_URL: ${{ secrets.ALERTAS_DATABASE_URL }}
-      ALERTAS_DB_CA_PEM: ${{ secrets.ALERTAS_DB_CA_PEM }}
-      ALERTAS_BANCO_ESPERADO: ${{ vars.ALERTAS_BANCO_ESPERADO }}
-      ALERTAS_PROCESSAR: ${{ github.event_name == 'schedule' || inputs.processar }}
-
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
 
       - name: Instalar dependências do executor
         run: python -m pip install -r requirements-alertas.txt
 
+      - name: Testar antes de acessar o banco
+        run: |
+          python -B -m unittest discover -s tests -p 'test_alertas_agendados.py'
+          python -B -m unittest discover -s tests -p 'test_alertas_configuracao.py'
+          python -B -m unittest discover -s tests -p 'test_executor_alertas.py'
+          python -B -m unittest discover -s tests -p 'test_executar_alertas_cli.py'
+
       - name: Diagnosticar ou processar uma rodada limitada
+        env:
+          DATABASE_URL: ${{ secrets.ALERTAS_DATABASE_URL }}
+          ALERTAS_DB_CA_PEM: ${{ secrets.ALERTAS_DB_CA_PEM }}
+          ALERTAS_BANCO_ESPERADO: ${{ vars.ALERTAS_BANCO_ESPERADO }}
+          ALERTAS_PROCESSAR: ${{ github.event_name == 'schedule' || inputs.processar }}
         run: python -B scripts/rodar_alertas_agendados.py
