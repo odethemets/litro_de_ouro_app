@@ -1,0 +1,56 @@
+{
+  "backend": {
+    "arquivos": 64,
+    "casos_unittest": 869,
+    "scripts_assertivas": 2,
+    "falhas": 0
+  },
+  "pyright": {
+    "filesAnalyzed": 183,
+    "errorCount": 0,
+    "warningCount": 0,
+    "informationCount": 0,
+    "timeInSec": 21.514
+  },
+  "auditoria_tidb": {
+    "status": "ok",
+    "resumo": {
+      "aparecem_no_catalogo": 5,
+      "conferidas": 5,
+      "estacoes": 5,
+      "precos_existentes": 0
+    },
+    "totais": {
+      "eletropostos": "37",
+      "postos": 92
+    },
+    "identificadores_duplicados": []
+  },
+  "api_producao": {
+    "http": 200,
+    "eletropostos_visiveis": 37,
+    "novos_presentes": 5,
+    "ids_reais": [
+      120001,
+      120002,
+      120003,
+      120004,
+      120005
+    ],
+    "precos_observados_novos": 0,
+    "pino_corrigido_visivel": true,
+    "primeira_consulta": "ReadTimeout de 20s; repetição de leitura com os mesmos limites."
+  },
+  "repeticao_carga": {
+    "inserir": 0
+  },
+  "repeticao_pino": {
+    "alteracoes": 0
+  },
+  "repeticao_osm": {
+    "novos": 0,
+    "metadados_planejados": 0
+  },
+  "backup_carga_sha256": "f3c18ac0bd0f7129d336c806b907699620763147a1a82897df03ea0a8f181589",
+  "backups_privados_incluidos_no_git": false
+}

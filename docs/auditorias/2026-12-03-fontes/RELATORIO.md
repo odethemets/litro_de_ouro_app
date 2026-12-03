@@ -1,5 +1,9 @@
 # Eletropostos e fontes OSM — 3 de dezembro de 2026
 
+Continuação posterior: [guia e revisão das pendências](../2026-12-03-continuacao/RELATORIO.md)
+registra cinco cadastros adicionais, uma correção de pino e as pendências atuais.
+Os números abaixo descrevem a rodada anterior.
+
 Foram cadastrados **sete eletropostos e sete ofertas de recarga** no TiDB
 `litro_de_ouro`, com backup anterior, transação e hash da prévia revisada.
 O catálogo passou a 87 estabelecimentos, dos quais 32 eletropostos.

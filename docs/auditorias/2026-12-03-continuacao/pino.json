@@ -1,0 +1,88 @@
+{
+  "aplicacao": {
+    "karma_adicionado": 0,
+    "pinos_corrigidos": 1,
+    "plano_sha256": "057aeafd8c46ee81dfc7f3bee751be5e3d256ef29ccf593637b75dd8a103a62d",
+    "posto_id": 30007,
+    "precos_modificados": 0,
+    "status": "aplicado"
+  },
+  "estado_anterior": {
+    "bairro": "Centro",
+    "cidade": "João Pessoa",
+    "endereco": "Av. Camilo de Holanda, 670",
+    "horario_funcionamento": "24 horas",
+    "id": 30007,
+    "latitude": "-7.12284000",
+    "longitude": "-34.87812000",
+    "mapbox_id": "manual:eletroposto:camilo_de_holanda_centro",
+    "marca": "Independente",
+    "marca_origem": "manual",
+    "nome": "Eletroposto Av. Camilo de Holanda",
+    "tipo_posto": "Eletroposto",
+    "uf": "PB"
+  },
+  "coordenadas_publicadas_aplicadas": {
+    "latitude": "-7.124434",
+    "longitude": "-34.873296"
+  },
+  "deslocamento_m": "561.0",
+  "fonte_principal": {
+    "consultado_em_utc": "2026-12-03T19:41:18.802065+00:00",
+    "html_sha256": "7b41d4c19e20b58d023d5e843503c1dc9e5f6b7b078e45e48b5533e899dc5e77",
+    "url": "https://carregados.com.br/estacoes/estacao-vapt---recarga-r%C3%A1pida-6501"
+  },
+  "fonte_operador": {
+    "campos_aplicados": {
+      "address": "Avenida Camilo de Holanda, 670 - Centro, João Pessoa - PB",
+      "hours": "24h"
+    },
+    "consultado_em_utc": "2026-12-03T20:17:29.166168+00:00",
+    "distancia_m": "2.29",
+    "estacao_publicada": {
+      "address": "Avenida Camilo de Holanda, 670 — Centro, João Pessoa - PB",
+      "chargers": 1,
+      "city": "João Pessoa",
+      "connectors": [
+        {
+          "count": 2,
+          "label": "60 kW",
+          "power_kw": 60,
+          "type": "CCS 2"
+        }
+      ],
+      "hours": "Aberto 24h",
+      "id": "pb-joao-pessoa-grupo-centry",
+      "is_fast": true,
+      "lat": "-7.124434",
+      "lng": "-34.873296",
+      "max_kw": 60,
+      "open_24h": true,
+      "place": "Grupo Centry",
+      "power": [
+        "60 kW"
+      ],
+      "uf": "PB"
+    },
+    "gerado_em": "2026-11-19",
+    "html_sha256": "3bb3fb1de737a0319c9d8e9fddbebc57cd51b6e71c62099952e85704972753fc",
+    "id_operador": "pb-joao-pessoa-grupo-centry",
+    "regra": "Endereço e horário publicados pelo operador; identidade por nome distintivo e posição até 60 m. Sem atualização automática de cadastro existente.",
+    "url": "https://vaptrecarga.com.br/wp-content/themes/vapt/assets/data/stations.json?v=1795096971",
+    "valores_principais_preservados": {
+      "address": "Av. Camilo De Holanda, 670 - Centro, João Pessoa - PB, 58013-360, Brazil",
+      "hours": null
+    }
+  },
+  "estado_auditado": {
+    "endereco": "Av. Camilo de Holanda, 670",
+    "id": 30007,
+    "latitude": "-7.12443400",
+    "longitude": "-34.87329600",
+    "nome": "Eletroposto Av. Camilo de Holanda"
+  },
+  "repeticao": {
+    "pinos_planejados": 0
+  },
+  "backup_sha256": "aa27714c5eaa4dbe8b7800ea0afacd2ba32ac0c99628233c0bda042738aee8b5"
+}

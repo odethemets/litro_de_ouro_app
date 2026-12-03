@@ -24,6 +24,8 @@ def capturas(pasta):
     verificacoes=json.loads(validacoes.read_text(encoding='utf-8')) if validacoes.exists() else {}
     complemento=pasta/'complementos.json'
     complementos=json.loads(complemento.read_text(encoding='utf-8')).get('fontes_por_id',{}) if complemento.exists() else {}
+    operadores=pasta/'operadores.json'
+    fontes_operadores=json.loads(operadores.read_text(encoding='utf-8')).get('fontes_por_id',{}) if operadores.exists() else {}
     linhas=[]
     for linha in dados['estacoes']:
         if linha.get('status')=='ok': linha=extras.get(str(linha['dados']['id']),linha)
@@ -31,6 +33,8 @@ def capturas(pasta):
             linha={**linha,'validacao_externa':verificacoes[str(linha['dados']['id'])]}
         if linha.get('status')=='ok' and str(linha['dados']['id']) in complementos:
             linha={**linha,'fonte_complementar':complementos[str(linha['dados']['id'])]}
+        if linha.get('status')=='ok' and str(linha['dados']['id']) in fontes_operadores:
+            linha={**linha,'fonte_operador':fontes_operadores[str(linha['dados']['id'])]}
         data=datetime.fromisoformat(linha['consultado_em_utc'])
         if data.tzinfo is None or not datetime.now(timezone.utc)-timedelta(hours=48)<=data<=datetime.now(timezone.utc)+timedelta(minutes=5):
             raise ValueError('Captura expirada: reconsultar a fonte.')
@@ -44,6 +48,10 @@ def classificar(linhas,catalogo):
         base={'linha':linha['linha'],'url':linha['url'],'nome':linha.get('nome_planilha'),
             'html_sha256':linha.get('html_sha256'),'consultado_em_utc':linha['consultado_em_utc']}
         try:
+            if linha.get('fonte_operador'):
+                from services.fontes_operadores import projetar
+                linha=projetar(linha,linha['fonte_operador'])
+                base['operador_aplicado']=linha['proveniencia_operador']
             identidade=preparar_identidade(linha)
             matches=confrontar(identidade,existentes)
             if matches:
@@ -61,7 +69,9 @@ def classificar(linhas,catalogo):
         complemento=posto.get('proveniencia_complementar')
         decisoes.append({**base,'estado':'inserir','mapbox_id':posto['mapbox_id'],
             'tarifa_fonte_nao_cadastrada':linha['dados'].get('priceKwh') if linha['dados'].get('priceKwh') is not None else (complemento or {}).get('campos',{}).get('tarifa'),
-            'dados_fonte':linha['dados'],**({'complemento_aplicado':complemento} if complemento else {})})
+            'dados_fonte':linha.get('dados_originais',linha['dados']),
+            **({'dados_cadastro_revisados':linha['dados']} if linha.get('proveniencia_operador') else {}),
+            **({'complemento_aplicado':complemento} if complemento else {})})
     return novos,decisoes
 
 

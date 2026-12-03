@@ -33,6 +33,11 @@ class ComplementosTests(unittest.TestCase):
     def test_nome_igual_com_endereco_divergente_e_recusado(self):
         self.fonte['ld'][0]['address']['streetAddress']='Rua Outra, 25'
         with self.assertRaisesRegex(ValueError,'Endereços'):combinar(self.principal,self.fonte,self.agora)
+    def test_endereco_sem_tipo_e_com_cep_nao_cria_falsa_divergencia(self):
+        self.fonte['ld'][0]['address']['streetAddress']='Exemplo 14, João Pessoa PB 58043-018'
+        self.assertEqual(combinar(self.principal,self.fonte,self.agora)['campos']['tarifa'],1.7)
+        self.fonte['ld'][0]['address']['streetAddress']='Exemplo 15, João Pessoa/PB 58043-018'
+        with self.assertRaisesRegex(ValueError,'Endereços'):combinar(self.principal,self.fonte,self.agora)
     def test_coordenadas_distantes_nao_confirmam_identidade(self):
         self.fonte['ld'][0]['geo']['latitude']=-7.13
         with self.assertRaisesRegex(ValueError,'Identidade'):combinar(self.principal,self.fonte,self.agora)

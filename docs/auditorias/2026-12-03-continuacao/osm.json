@@ -1,0 +1,190 @@
+{
+  "atribuicao": "© OpenStreetMap contributors — ODbL",
+  "licenca_url": "https://www.openstreetmap.org/copyright",
+  "captura_municipal": {
+    "status": "ok",
+    "etapa": "concluido",
+    "servidor": "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+    "protocolo_solicitado": "HTTP/1.1",
+    "ipv6_solicitado": false,
+    "consulta_sha256": "681e2e606ce1a64be30ec47baa0047899671e3c619d8ae24722a5bc4ebb151d4",
+    "osm_area_id_consultada": 3600301405,
+    "consulta_municipal_validada": true,
+    "mysql_consultado": false,
+    "gravacao_banco_habilitada": false,
+    "atribuicao": "© OpenStreetMap contributors — ODbL",
+    "licenca_url": "https://www.openstreetmap.org/copyright",
+    "tentativas": [
+      {
+        "servidor": "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+        "codigo_curl": 0,
+        "status_http": 200,
+        "duracao_s": 17.043504,
+        "retry_after_presente": false
+      }
+    ],
+    "codigo_curl": 0,
+    "status_http": 200,
+    "verificacao_tls": 0,
+    "duracao_s": 17.043504,
+    "http_version_negociada": "1.1",
+    "familia_ip_remota": "IPv4",
+    "municipio_ibge": "2507507",
+    "elementos_locais": 88,
+    "data_base_fonte_utc": "2026-12-03T20:35:49+00:00",
+    "sha256_fonte": "b5158e2315a21374367c433ca369c72a2839bee8cc8922504bcae795ba844f9c"
+  },
+  "ambiguidades_anteriores": 9,
+  "ambiguidades_atuais": [
+    {
+      "id_externo": "osm:node:973662367",
+      "nome": "Master Gás",
+      "categoria": "ambiguos",
+      "acao": "ignorar",
+      "motivo": "Candidatos próximos, conflitantes ou já vinculados a outro identificador.",
+      "posto_id": null,
+      "candidatos": [
+        {
+          "id": "entrada:osm:way:262608966",
+          "distancia_m": 48.4
+        }
+      ]
+    },
+    {
+      "id_externo": "osm:node:4525208690",
+      "nome": "Posto A Gauchinha",
+      "categoria": "ambiguos",
+      "acao": "ignorar",
+      "motivo": "Candidatos próximos, conflitantes ou já vinculados a outro identificador.",
+      "posto_id": null,
+      "candidatos": [
+        {
+          "id": "entrada:osm:way:505487452",
+          "distancia_m": 77.5
+        }
+      ]
+    },
+    {
+      "id_externo": "osm:way:262608966",
+      "nome": "BR",
+      "categoria": "ambiguos",
+      "acao": "ignorar",
+      "motivo": "Candidatos próximos, conflitantes ou já vinculados a outro identificador.",
+      "posto_id": null,
+      "candidatos": [
+        {
+          "id": "entrada:osm:node:973662367",
+          "distancia_m": 48.4
+        }
+      ]
+    },
+    {
+      "id_externo": "osm:way:505487452",
+      "nome": "Posto Fanmah",
+      "categoria": "ambiguos",
+      "acao": "ignorar",
+      "motivo": "Candidatos próximos, conflitantes ou já vinculados a outro identificador.",
+      "posto_id": null,
+      "candidatos": [
+        {
+          "id": "entrada:osm:node:4525208690",
+          "distancia_m": 77.5
+        }
+      ]
+    }
+  ],
+  "objetos_sem_nome_excluidos_da_carga": [
+    "osm:node:631799017",
+    "osm:node:973662370",
+    "osm:node:2885800138",
+    "osm:node:2885800139",
+    "osm:way:539259093"
+  ],
+  "regra": "Sem name válido e sem identificador já cadastrado: ignorar sem inventar identificação. Não houve fusão automática de objetos próximos.",
+  "geometrias_consultadas": {
+    "url": "https://ovp.dresel.systems/api-sa/interpreter",
+    "http": 200,
+    "consultado_em_utc": "2026-12-03T20:21:58.835475+00:00",
+    "sha256": "fef2d63d44a7d04796fddf42577d97356b37fde926f3dfe939246f05634c6c62",
+    "consulta": "[out:json][timeout:20];(node(id:631799017,973662367,973662370,2885800138,2885800139,4525208690);way(id:262608966,505487452,539259093,1278659960,216815061););out meta geom;",
+    "consulta_sha256": "f0b8533c4402a8a8594a96cb58204f28c76e25bf62cbc0ed9f8dd0066b12f8e6",
+    "data_base": "2026-12-01T20:58:13Z"
+  },
+  "consulta_municipal_adicional": {
+    "fonte": "https://combustivelseguro.joaopessoa.pb.gov.br/postos",
+    "metodo": "Consulta da interface pública do Procon-JP; somente leitura.",
+    "mastergas": {
+      "url": "https://combustivelseguro.joaopessoa.pb.gov.br/postos/01420327000266",
+      "nome": "POSTO MASTERGÁS",
+      "cnpj": "01.420.327/0002-66",
+      "bairro": "Tambauzinho",
+      "atualizado_em_publicado": "03/12/2026",
+      "identidade_geografica_osm": "Não concluída: a ficha não publica endereço completo/coordenadas suficientes para conciliar o objeto BR próximo."
+    },
+    "gauchinha": {
+      "url": "https://combustivelseguro.joaopessoa.pb.gov.br/postos/11601184000242",
+      "nome": "POSTOS DE COMBUSTÍVEIS PICHILAU - GAUCHINHA",
+      "cnpj": "11.601.184/0002-42",
+      "bairro": "Distrito Industrial"
+    },
+    "fanmah": {
+      "busca": "Fanmah",
+      "resultado_observado": 0,
+      "interpretacao": "Ausência de resultado não comprova fechamento, renomeação nem identidade com outro posto."
+    },
+    "gravacoes": 0,
+    "precos_publicados_importados": 0
+  },
+  "aplicacao": {
+    "status": "ok",
+    "sha256_fonte": "b5158e2315a21374367c433ca369c72a2839bee8cc8922504bcae795ba844f9c",
+    "data_base_utc": "2026-12-03T20:35:49",
+    "plano_metadados": [
+      {
+        "tipo": "oferta",
+        "posto_id": 35,
+        "codigo": "etanol",
+        "valor": 1,
+        "existe": true
+      },
+      {
+        "tipo": "oferta",
+        "posto_id": 53,
+        "codigo": "etanol",
+        "valor": 1,
+        "existe": true
+      },
+      {
+        "tipo": "oferta",
+        "posto_id": 53,
+        "codigo": "diesel",
+        "valor": 1,
+        "existe": true
+      },
+      {
+        "tipo": "oferta",
+        "posto_id": 54,
+        "codigo": "etanol",
+        "valor": 1,
+        "existe": true
+      },
+      {
+        "tipo": "oferta",
+        "posto_id": 54,
+        "codigo": "diesel",
+        "valor": 1,
+        "existe": true
+      }
+    ],
+    "metadados_aplicados": 5,
+    "precos_modificados": 0,
+    "usuarios_criados": 0
+  },
+  "observacao_metadados": "Cinco ofertas já disponíveis foram verificadas na data-base nova; os valores positivos foram preservados.",
+  "repeticao": {
+    "novos": 0,
+    "metadados_planejados": 0
+  },
+  "cron_alterado": false,
+  "timeouts_alterados": false
+}

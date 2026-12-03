@@ -2,6 +2,8 @@
 
 Referência: 01/12/2026, fuso America/Fortaleza. Repositório: odethemets/litro_de_ouro_app. Banco esperado: litro_de_ouro. Este guia descreve o fluxo GitHub atual; a cópia Windows pode estar atrás do main remoto. O relatório da execução fica em back_end/relatorios/osm-aplicacao-github-20261201/.
 
+Guia geral do aplicativo: [uso e manutenção](GUIA_MANUTENCAO.md).
+
 ## 1. Onde operar
 
 Abra [Actions → OSM - operacao controlada](https://github.com/odethemets/litro_de_ouro_app/actions/workflows/osm_operacao.yml). Use esse fluxo para a operação completa. Não ative simultaneamente automações antigas de importação ou outro cron para a mesma finalidade.
@@ -48,7 +50,7 @@ Não use **Re-run jobs** para reaplicar: a escrita exige run_attempt=1. Um run v
 
 Agenda existente: segunda-feira, 09:17 UTC / **06:17 de Fortaleza**. O GitHub pode atrasar o despacho; não é uma garantia de início no segundo exato. A execução ocorre no main remoto, independentemente de o computador Windows estar ligado.
 
-Para testar o cron antes da segunda-feira, registre o cron original e a revisão do workflow, programe um horário próximo no main e acompanhe um run cujo evento seja **schedule**. Não substitua essa evidência por workflow_dispatch. Prefira restringir o teste a dia/mês/horário em vez de repeti-lo a cada poucos minutos; o cron não tem campo de ano, então é obrigatório removê-lo depois do teste. Assim que o run agendado for criado, restaure `17 9 * * 1`, preservando outras mudanças concorrentes, e acompanhe o run até o fim. Se o GitHub não disparar dentro da janela de observação definida, restaure mesmo assim e registre o teste como não comprovado. Não deixe uma agenda temporária aberta indefinidamente.
+Para conferir o cron, acompanhe uma execução cujo evento seja **schedule**, no horário já definido. Não antecipe nem substitua o cron durante diagnósticos. Use **workflow_dispatch** para validar o fluxo sem esperar a agenda, registrando que a execução manual não comprova o agendamento. Preserve as variáveis existentes; uma falha deve ser investigada pelos relatórios e pelas barreiras do executor.
 
 Teste realizado na noite de01/12 para02/12/2026: alvo23:42Fortaleza, observado por aproximadamente30min após o alvo, sem novo evento schedule. Cron normal restaurado e conteúdo original conferido byte a byte, commit56d2cda. Esse teste não homologou o agendador; as execuções manuais aprovadas comprovam o fluxo OSM, não a pontualidade do cron. Evidências em back_end/relatorios/osm-cron-antecipado-20261201/RELATORIO_CODEX.md.
 

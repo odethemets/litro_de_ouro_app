@@ -1,0 +1,70 @@
+{
+  "consultas": [
+    {
+      "url": "https://vaptrecarga.com.br/",
+      "http": 200,
+      "status": "ok",
+      "consultado_em_utc": "2026-12-03T20:16:54.624322+00:00",
+      "html_sha256": "4549d71af22c6e5c6e9da7ea74d24842b7235127a95edb6e37c84939588268f8",
+      "limite_do_uso": "Apresentação e vínculo público com o mapa."
+    },
+    {
+      "url": "https://vaptrecarga.com.br/wp-content/themes/vapt/assets/data/stations.json?v=1795096971",
+      "http": 200,
+      "status": "ok",
+      "consultado_em_utc": "2026-12-03T20:17:29.166168+00:00",
+      "html_sha256": "3bb3fb1de737a0319c9d8e9fddbebc57cd51b6e71c62099952e85704972753fc",
+      "limite_do_uso": "Mapa oficial de 173 locais, 21 em João Pessoa; geração em 19/11/2026 preservada."
+    },
+    {
+      "url": "https://ecocargamobi.com.br/estacoes-ecocarga/",
+      "http": 200,
+      "status": "ok",
+      "consultado_em_utc": "2026-12-03T20:31:55.990005+00:00",
+      "html_sha256": "b7e11abc95a648ffd5d107d2f744b232ebf0599e5fc747b02bbaa4454313cf29",
+      "limite_do_uso": "Confirma endereços; não publica horários e tarifas suficientes para os candidatos incompletos."
+    },
+    {
+      "url": "https://upzz.com.br/",
+      "http": 200,
+      "status": "ok",
+      "consultado_em_utc": "2026-12-03T20:34:06.929507+00:00",
+      "html_sha256": "58a717c2117a755128145a07b9f48157dabb201fc8a69c13e68a4366b24b6a68",
+      "limite_do_uso": "Confirma estabelecimentos anfitriões; não completa horários/tarifas das fichas em análise."
+    },
+    {
+      "url": "https://joyenergy.com.br/unidades/",
+      "http": 200,
+      "status": "ok",
+      "consultado_em_utc": "2026-12-03T20:31:55.085279+00:00",
+      "html_sha256": "97ffcef0a5a74440777897322ca7403c85b03cfbc3425d21d95344b97cc57cb9",
+      "limite_do_uso": "Confirma unidades Estados e Manaíra; a página não fornece dados físicos suficientes para mover cadastros."
+    },
+    {
+      "url": "https://ativecharge.com.br/",
+      "http": 200,
+      "status": "ok",
+      "consultado_em_utc": "2026-12-03T20:19:54.701637+00:00",
+      "html_sha256": "b4d9400f6081cfe56f76ee51dded0402207e51afcb5e5fbefe56b16933e54b1d",
+      "limite_do_uso": "Página pública do operador não entregou os campos ausentes das estações."
+    },
+    {
+      "url": "https://sites.joaopessoa.pb.gov.br/procon/",
+      "http": 200,
+      "status": "ok",
+      "consultado_em_utc": "2026-12-03T20:37:29.476696+00:00",
+      "html_sha256": "dc208861c6aeb6c4531f6b1f92859b7c9fcb91d8b0e878b3e3617fa72de5ef9f",
+      "limite_do_uso": "Direciona para a plataforma municipal Combustível Seguro."
+    },
+    {
+      "url": "https://combustivelseguro.joaopessoa.pb.gov.br/",
+      "http": 200,
+      "status": "ok",
+      "consultado_em_utc": "2026-12-03T20:39:01.759455+00:00",
+      "html_sha256": "3d20a0f82878169779ff8bff7053a382ca1667ee6f23b6cbdec9c1a78ee5844d",
+      "limite_do_uso": "Plataforma pública consultada, sem importar preços."
+    }
+  ],
+  "capturas_principais_reutilizadas_com_datas_originais": true,
+  "regra": "Consulta recente não muda a data de geração dos dados. Fonte parcial não autoriza completar outro campo por suposição."
+}

@@ -203,7 +203,7 @@ def processar_catalogo(
         )
 
         if (
-            item["categoria"] == "novos"
+            item["categoria"] in ("novos", "ambiguos")
             and lugar.get("_nome_osm_confirmado") is not True
         ):
             item.update(

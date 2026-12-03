@@ -25,7 +25,8 @@ def distancia(a,b):
 
 def rua_numero(endereco):
     texto=normalizar(endereco)
-    for longo,curto in (('avenida','av'),('rua','r'),('presidente','pres'),('doutor','dr'),('professor','prof')):
+    for longo,curto in (('avenida','av'),('rua','r'),('presidente','pres'),('doutor','dr'),('professor','prof'),
+        ('deputado','dep'),('engenheiro','eng'),('coronel','cel'),('general','gen'),('governador','gov')):
         texto=re.sub(r'\b'+longo+r'\b',curto,texto)
     # O endereço do catálogo é logradouro/número, sem cidade/CEP.
     numeros=list(re.finditer(r'\b\d{1,5}\b',texto))

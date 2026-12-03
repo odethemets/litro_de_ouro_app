@@ -490,6 +490,20 @@ class AutomacaoTests(unittest.TestCase):
             (0, 1),
         )
 
+    def test_sem_nome_perto_de_existente_e_excluido_sem_inventar_identidade(self):
+        lugares,_=cli.normalizar_entrada(resposta(posto(1,nome=None)))
+        existente={**lugares[0],'id':9,'nome':'Posto conhecido','mapbox_id':'osm:way:99'}
+        banco=Banco([existente]);r=cli.executar(lugares,lambda:banco,True)
+        self.assertEqual((r['ignorados'],r['ambiguos'],r['inseridos']),(1,0,0))
+        self.assertEqual(r['itens'][0]['acao'],'ignorar_sem_nome')
+        self.assertFalse(any(sql.startswith(('INSERT','UPDATE','DELETE')) for sql in banco.sql))
+
+    def test_existente_sem_nome_e_preservado_pelo_identificador_exato(self):
+        lugares,_=cli.normalizar_entrada(resposta(posto(1,nome=None)))
+        existente={**lugares[0],'id':9,'nome':'Nome manual preservado','mapbox_id':'osm:node:1'}
+        banco=Banco([existente]);r=cli.executar(lugares,lambda:banco,False)
+        self.assertEqual((r['existentes'],r['ignorados'],r['inseridos']),(1,0,0))
+
     def test_previa_so_select(self):
         lugares, _ = cli.normalizar_entrada(
             resposta(posto(1))

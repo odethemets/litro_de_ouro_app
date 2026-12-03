@@ -91,10 +91,15 @@ def combinar(principal,complementar,agora=None):
     secundario=str(v['endereco'] or '')
     if re.match(r'^(?:coordenadas|gps|-?\d+[.,]\d+)',secundario,re.I):secundario=''
     else:
-        secundario=re.split(r',?\s*Jo[aã]o\s+Pessoa\s*-',secundario,maxsplit=1,flags=re.I)[0]
+        secundario=re.split(r',?\s*Jo[aã]o\s+Pessoa(?:\s*[-/]\s*|\s+)(?:PB|Para[ií]ba)\b',secundario,maxsplit=1,flags=re.I)[0]
         secundario=secundario.split(' - ',1)[0]
+        secundario=re.sub(r'\b\d{5}-\d{3}\b','',secundario)
     ea,eb=rua_numero(identidade['endereco']),rua_numero(secundario)
-    if ea and eb and ea!=eb:raise ValueError('Endereços das fontes divergentes.')
+    if ea and eb and ea!=eb:
+        # A omissão do tipo do logradouro não muda nome e número publicados.
+        def sem_tipo(e):return re.sub(r'^(?:r|av)\s+','',e[0]),e[1]
+        tipos=[e[0].split()[0] in ('r','av') for e in (ea,eb)]
+        if tipos[0]==tipos[1] or sem_tipo(ea)!=sem_tipo(eb):raise ValueError('Endereços das fontes divergentes.')
     d=principal['dados']
     if type(d.get('priceKwh')) in (int,float) and v['tarifa'] is not None and abs(d['priceKwh']-v['tarifa'])>.0001:
         raise ValueError('Tarifas publicadas divergentes.')

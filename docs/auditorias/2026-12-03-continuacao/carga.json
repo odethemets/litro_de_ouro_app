@@ -1,0 +1,387 @@
+{
+  "aplicacao": {
+    "contagem": {
+      "duplicado": 24,
+      "incompleto": 70,
+      "inserir": 5,
+      "pendente_identidade": 6
+    },
+    "eventos_preco": 0,
+    "karma_adicionado": 0,
+    "mapeamento": [
+      {
+        "id": 120001,
+        "mapbox_id": "manual:eletroposto:carregados_563362"
+      },
+      {
+        "id": 120002,
+        "mapbox_id": "manual:eletroposto:carregados_2071971"
+      },
+      {
+        "id": 120003,
+        "mapbox_id": "manual:eletroposto:carregados_663940"
+      },
+      {
+        "id": 120004,
+        "mapbox_id": "manual:eletroposto:carregados_2072079"
+      },
+      {
+        "id": 120005,
+        "mapbox_id": "manual:eletroposto:carregados_2076720"
+      }
+    ],
+    "plano_sha256": "d0d5a253bb249f7dcbe944d90b7e976688c5d557d373c270148e7f8937ce08b2",
+    "precos_inseridos": 0,
+    "status": "aplicado"
+  },
+  "previa_sha256": "d0d5a253bb249f7dcbe944d90b7e976688c5d557d373c270148e7f8937ce08b2",
+  "planilha_sha256": "b7828eed8864b99f477de878e87e9575cea5b9470ffcf938185d7401f3a61617",
+  "estacoes": [
+    {
+      "id_tidb": 120001,
+      "mapbox_id": "manual:eletroposto:carregados_563362",
+      "fonte_principal": {
+        "url": "https://carregados.com.br/estacoes/estacao-vapt-reuel-pet-shop-563362",
+        "html_sha256": "102ed172df605059d892007a7b948a0b270e1f0d3641cb4bdd1f7dff0ad1a68b",
+        "consultado_em_utc": "2026-12-03T19:41:22.195360+00:00"
+      },
+      "dados_originais_publicados": {
+        "name": "VAPT - Reuel Pet Shop - 60 kW - João Pessoa/PB",
+        "address": "R. Gen. Francisco de Assis A. Bezerra, 116 - Portal do Sol, João Pessoa - PB, 58046-512, Brazil",
+        "latitude": "-7.145187128989497",
+        "longitude": "-34.817083579097044",
+        "hours": null,
+        "priceKwh": "1.7",
+        "acesso_publicado": "Público",
+        "maxReportedPower": 60
+      },
+      "operador_aplicado": {
+        "campos_aplicados": {
+          "address": "Rua General Francisco de Assis Araújo Bezerra, 116 - Portal do Sol, João Pessoa - PB",
+          "hours": "24h"
+        },
+        "consultado_em_utc": "2026-12-03T20:17:29.166168+00:00",
+        "distancia_m": "8.34",
+        "estacao_publicada": {
+          "address": "Rua General Francisco de Assis Araújo Bezerra, 116 — Portal do Sol, João Pessoa - PB",
+          "chargers": 1,
+          "city": "João Pessoa",
+          "connectors": [
+            {
+              "count": 2,
+              "label": "60 kW",
+              "power_kw": 60,
+              "type": "CCS 2"
+            }
+          ],
+          "hours": "Aberto 24h",
+          "id": "pb-joao-pessoa-reuel-portal-do-sol-24h",
+          "is_fast": true,
+          "lat": "-7.145241",
+          "lng": "-34.817031",
+          "max_kw": 60,
+          "open_24h": true,
+          "place": "Reuel Portal do Sol 24H",
+          "power": [
+            "60 kW"
+          ],
+          "uf": "PB"
+        },
+        "gerado_em": "2026-11-19",
+        "html_sha256": "3bb3fb1de737a0319c9d8e9fddbebc57cd51b6e71c62099952e85704972753fc",
+        "id_operador": "pb-joao-pessoa-reuel-portal-do-sol-24h",
+        "regra": "Endereço e horário publicados pelo operador; identidade por nome distintivo e posição até 60 m. Sem atualização automática de cadastro existente.",
+        "url": "https://vaptrecarga.com.br/wp-content/themes/vapt/assets/data/stations.json?v=1795096971",
+        "valores_principais_preservados": {
+          "address": "R. Gen. Francisco de Assis A. Bezerra, 116 - Portal do Sol, João Pessoa - PB, 58046-512, Brazil",
+          "hours": null
+        }
+      },
+      "complemento_aplicado": null,
+      "tarifa_publicada_nao_inserida_como_preco": "1.7"
+    },
+    {
+      "id_tidb": 120002,
+      "mapbox_id": "manual:eletroposto:carregados_2071971",
+      "fonte_principal": {
+        "url": "https://carregados.com.br/estacoes/estacao-bancarios-grill-joao-pessoa-2071971",
+        "html_sha256": "2902536f269cf2d03b4b22a61d67fddbd725164fb0760e399e94b73ed2200363",
+        "consultado_em_utc": "2026-12-03T19:41:24.769161+00:00"
+      },
+      "dados_originais_publicados": {
+        "name": "VAPT - Bancários Grill - 40 KW - João Pessoa/PB",
+        "address": "R. dos Ipês, 37 - Anatólia, João Pessoa - PB, 58052-030, Brazil",
+        "latitude": "-7.150033828227562",
+        "longitude": "-34.84442476183176",
+        "hours": null,
+        "priceKwh": "1.9",
+        "acesso_publicado": "Público",
+        "maxReportedPower": 40
+      },
+      "operador_aplicado": {
+        "campos_aplicados": {
+          "address": "Avenida Flamboyant, 250 - Anatólia, João Pessoa - PB",
+          "hours": "24h"
+        },
+        "consultado_em_utc": "2026-12-03T20:17:29.166168+00:00",
+        "distancia_m": "36.34",
+        "estacao_publicada": {
+          "address": "Avenida Flamboyant, 250 — Anatólia, João Pessoa - PB",
+          "chargers": 1,
+          "city": "João Pessoa",
+          "connectors": [
+            {
+              "count": 1,
+              "label": "40 kW",
+              "power_kw": 40,
+              "type": "CCS 2"
+            }
+          ],
+          "hours": "Aberto 24h",
+          "id": "pb-joao-pessoa-bancarios-grill",
+          "is_fast": true,
+          "lat": "-7.149711",
+          "lng": "-34.844476",
+          "max_kw": 40,
+          "open_24h": true,
+          "place": "Bancários Grill",
+          "power": [
+            "40 kW"
+          ],
+          "uf": "PB"
+        },
+        "gerado_em": "2026-11-19",
+        "html_sha256": "3bb3fb1de737a0319c9d8e9fddbebc57cd51b6e71c62099952e85704972753fc",
+        "id_operador": "pb-joao-pessoa-bancarios-grill",
+        "regra": "Endereço e horário publicados pelo operador; identidade por nome distintivo e posição até 60 m. Sem atualização automática de cadastro existente.",
+        "url": "https://vaptrecarga.com.br/wp-content/themes/vapt/assets/data/stations.json?v=1795096971",
+        "valores_principais_preservados": {
+          "address": "R. dos Ipês, 37 - Anatólia, João Pessoa - PB, 58052-030, Brazil",
+          "hours": null
+        }
+      },
+      "complemento_aplicado": null,
+      "tarifa_publicada_nao_inserida_como_preco": "1.9"
+    },
+    {
+      "id_tidb": 120003,
+      "mapbox_id": "manual:eletroposto:carregados_663940",
+      "fonte_principal": {
+        "url": "https://carregados.com.br/estacoes/estacao-vapt-tiao-auto-center-663940",
+        "html_sha256": "c42e1a0249f258db69fa8f608b5ecc3d953c3a06c9e44ed2aa684518fbc473e3",
+        "consultado_em_utc": "2026-12-03T19:41:27.388855+00:00"
+      },
+      "dados_originais_publicados": {
+        "name": "VAPT - Tião Auto Center - 40 kW - João Pessoa/PB",
+        "address": "R. Eng. Leonardo Arcoverde, 540 - Jaguaribe, João Pessoa - PB, 58015-660, Brazil",
+        "latitude": "-7.131840469745052",
+        "longitude": "-34.87147081643343",
+        "hours": null,
+        "priceKwh": "1.7",
+        "acesso_publicado": "Público",
+        "maxReportedPower": 38
+      },
+      "operador_aplicado": {
+        "campos_aplicados": {
+          "address": "Rua Engenheiro Carlos Leonardo Arcoverde, 538 - Jaguaribe, João Pessoa - PB",
+          "hours": "24h"
+        },
+        "consultado_em_utc": "2026-12-03T20:17:29.166168+00:00",
+        "distancia_m": "9.83",
+        "estacao_publicada": {
+          "address": "Rua Engenheiro Carlos Leonardo Arcoverde, 538 — Jaguaribe, João Pessoa - PB",
+          "chargers": 1,
+          "city": "João Pessoa",
+          "connectors": [
+            {
+              "count": 1,
+              "label": "40 kW",
+              "power_kw": 40,
+              "type": "CCS 2"
+            }
+          ],
+          "hours": "Aberto 24h",
+          "id": "pb-joao-pessoa-tiao-auto-center",
+          "is_fast": true,
+          "lat": "-7.131753",
+          "lng": "-34.871484",
+          "max_kw": 40,
+          "open_24h": true,
+          "place": "Tião Auto Center",
+          "power": [
+            "40 kW"
+          ],
+          "uf": "PB"
+        },
+        "gerado_em": "2026-11-19",
+        "html_sha256": "3bb3fb1de737a0319c9d8e9fddbebc57cd51b6e71c62099952e85704972753fc",
+        "id_operador": "pb-joao-pessoa-tiao-auto-center",
+        "regra": "Endereço e horário publicados pelo operador; identidade por nome distintivo e posição até 60 m. Sem atualização automática de cadastro existente.",
+        "url": "https://vaptrecarga.com.br/wp-content/themes/vapt/assets/data/stations.json?v=1795096971",
+        "valores_principais_preservados": {
+          "address": "R. Eng. Leonardo Arcoverde, 540 - Jaguaribe, João Pessoa - PB, 58015-660, Brazil",
+          "hours": null
+        }
+      },
+      "complemento_aplicado": null,
+      "tarifa_publicada_nao_inserida_como_preco": "1.7"
+    },
+    {
+      "id_tidb": 120004,
+      "mapbox_id": "manual:eletroposto:carregados_2072079",
+      "fonte_principal": {
+        "url": "https://carregados.com.br/estacoes/estacao-bem-conecta-joao-pessoapb-2072079",
+        "html_sha256": "e23e0ca2652e0d8438d78a321a0fea7fc9f15cd7d3197525d3af596eb7ea29c5",
+        "consultado_em_utc": "2026-12-03T19:41:30.226582+00:00"
+      },
+      "dados_originais_publicados": {
+        "name": "VAPT - BemConecta | 40 kW | João Pessoa/PB",
+        "address": "Av. Pres. Epitácio Pessoa, 724 - Torre, João Pessoa - PB, 58040-000, Brazil",
+        "latitude": "-7.120093645908967",
+        "longitude": "-34.863968677818775",
+        "hours": null,
+        "priceKwh": null,
+        "acesso_publicado": "Público",
+        "maxReportedPower": 40
+      },
+      "operador_aplicado": {
+        "campos_aplicados": {
+          "address": "Avenida Presidente Epitácio Pessoa, 724 - Torre, João Pessoa - PB",
+          "hours": "24h"
+        },
+        "consultado_em_utc": "2026-12-03T20:17:29.166168+00:00",
+        "distancia_m": "29.8",
+        "estacao_publicada": {
+          "address": "Avenida Presidente Epitácio Pessoa, 724 — Torre, João Pessoa - PB",
+          "chargers": 1,
+          "city": "João Pessoa",
+          "connectors": [
+            {
+              "count": 1,
+              "label": "40 kW",
+              "power_kw": 40,
+              "type": "CCS 2"
+            }
+          ],
+          "hours": "Aberto 24h",
+          "id": "pb-joao-pessoa-bemconecta",
+          "is_fast": true,
+          "lat": "-7.119826",
+          "lng": "-34.863983",
+          "max_kw": 40,
+          "open_24h": true,
+          "place": "BemConecta",
+          "power": [
+            "40 kW"
+          ],
+          "uf": "PB"
+        },
+        "gerado_em": "2026-11-19",
+        "html_sha256": "3bb3fb1de737a0319c9d8e9fddbebc57cd51b6e71c62099952e85704972753fc",
+        "id_operador": "pb-joao-pessoa-bemconecta",
+        "regra": "Endereço e horário publicados pelo operador; identidade por nome distintivo e posição até 60 m. Sem atualização automática de cadastro existente.",
+        "url": "https://vaptrecarga.com.br/wp-content/themes/vapt/assets/data/stations.json?v=1795096971",
+        "valores_principais_preservados": {
+          "address": "Av. Pres. Epitácio Pessoa, 724 - Torre, João Pessoa - PB, 58040-000, Brazil",
+          "hours": null
+        }
+      },
+      "complemento_aplicado": {
+        "campos": {
+          "tarifa": "1.7"
+        },
+        "distancia_m": "0.0",
+        "fonte": {
+          "consultado_em_utc": "2026-12-03T19:20:59.289145+00:00",
+          "endereco": "Av. Pres. Epitácio Pessoa, 724 - Torre, João Pessoa - PB, 58040-000",
+          "html_sha256": "cc2fe53a0650cc073e97a6551bc8c62227a2d7da875ffeeb72f728b84370044a",
+          "latitude": "-7.120093645908967",
+          "longitude": "-34.863968677818775",
+          "nome": "VAPT - BemConecta",
+          "url": "https://vatts.com.br/eletropostos/pb/joao-pessoa/vapt-bemconecta/"
+        },
+        "fonte_principal_sha256": "e23e0ca2652e0d8438d78a321a0fea7fc9f15cd7d3197525d3af596eb7ea29c5"
+      },
+      "tarifa_publicada_nao_inserida_como_preco": "1.7"
+    },
+    {
+      "id_tidb": 120005,
+      "mapbox_id": "manual:eletroposto:carregados_2076720",
+      "fonte_principal": {
+        "url": "https://carregados.com.br/estacoes/estacao-vapt-clinic-allure-joao-pessoa-pb-2076720",
+        "html_sha256": "a4490fd59cb1abb12cb806e91318edd44346dbd439bd98ce126c31d0f3b1eab9",
+        "consultado_em_utc": "2026-12-03T19:41:43.694862+00:00"
+      },
+      "dados_originais_publicados": {
+        "name": "VAPT Clinic Allure | João Pessoa - PB",
+        "address": "Av. Manoel Candido Leite, 83 - Tambauzinho, João Pessoa - PB, 58042-320, Brazil",
+        "latitude": "-7.12472374850029",
+        "longitude": "-34.8444464847029",
+        "hours": null,
+        "priceKwh": null,
+        "acesso_publicado": "Público",
+        "maxReportedPower": 60
+      },
+      "operador_aplicado": {
+        "campos_aplicados": {
+          "address": "Rua Manoel Cândido Leite, 41 - Miramar, João Pessoa - PB",
+          "hours": "24h"
+        },
+        "consultado_em_utc": "2026-12-03T20:17:29.166168+00:00",
+        "distancia_m": "25.08",
+        "estacao_publicada": {
+          "address": "Rua Manoel Cândido Leite, 41 — Miramar, João Pessoa - PB",
+          "chargers": 1,
+          "city": "João Pessoa",
+          "connectors": [
+            {
+              "count": 2,
+              "label": "70 kW",
+              "power_kw": 70,
+              "type": "CCS 2"
+            }
+          ],
+          "hours": "Aberto 24h",
+          "id": "pb-joao-pessoa-clinic-allure",
+          "is_fast": true,
+          "lat": "-7.124752",
+          "lng": "-34.844672",
+          "max_kw": 70,
+          "open_24h": true,
+          "place": "Clinic Allure",
+          "power": [
+            "70 kW"
+          ],
+          "uf": "PB"
+        },
+        "gerado_em": "2026-11-19",
+        "html_sha256": "3bb3fb1de737a0319c9d8e9fddbebc57cd51b6e71c62099952e85704972753fc",
+        "id_operador": "pb-joao-pessoa-clinic-allure",
+        "regra": "Endereço e horário publicados pelo operador; identidade por nome distintivo e posição até 60 m. Sem atualização automática de cadastro existente.",
+        "url": "https://vaptrecarga.com.br/wp-content/themes/vapt/assets/data/stations.json?v=1795096971",
+        "valores_principais_preservados": {
+          "address": "Av. Manoel Candido Leite, 83 - Tambauzinho, João Pessoa - PB, 58042-320, Brazil",
+          "hours": null
+        }
+      },
+      "complemento_aplicado": {
+        "campos": {
+          "tarifa": "1.3"
+        },
+        "distancia_m": "0.0",
+        "fonte": {
+          "consultado_em_utc": "2026-12-03T19:20:59.519885+00:00",
+          "endereco": "Manoel Cândido Leite 41, João Pessoa PB 58043-018",
+          "html_sha256": "101a3c7afe281d54a883ecd2d9ec327e16c207d307d36e0b7221d0360b6335c0",
+          "latitude": "-7.12472374850029",
+          "longitude": "-34.8444464847029",
+          "nome": "VAPT Clinic Allure | João Pessoa - PB",
+          "url": "https://vatts.com.br/eletropostos/pb/joao-pessoa/vapt-clinic-allure-joao-pessoa-pb/"
+        },
+        "fonte_principal_sha256": "a4490fd59cb1abb12cb806e91318edd44346dbd439bd98ce126c31d0f3b1eab9"
+      },
+      "tarifa_publicada_nao_inserida_como_preco": "1.3"
+    }
+  ],
+  "ressalva": "Dados cadastrais publicados; sem telemetria ou preço observado criado pela carga."
+}
