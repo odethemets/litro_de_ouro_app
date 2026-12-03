@@ -22,6 +22,27 @@ class DeduplicacaoTests(unittest.TestCase):
     def test_pg_prime_reconhecida_por_nome_e_localizacao(self):
         novo=self.posto(nome='Volvo - Concessionária PG Prime - João Pessoa',endereco='Av. Pres. Epitácio Pessoa, 2080')
         self.assertEqual(confrontar(novo,[self.posto()])[0]['estado'],'duplicado')
+    def test_cidade_ausente_nao_esconde_cadastro_no_mesmo_local(self):
+        self.assertEqual(confrontar(self.posto(),[self.posto(cidade='',uf='')])[0]['estado'],'duplicado')
+    def test_endereco_igual_com_posicao_divergente_requer_revisao(self):
+        self.assertEqual(confrontar(self.posto(latitude=-7.126),[self.posto()])[0]['estado'],'pendente')
+    def test_apenas_nome_da_rede_nao_prova_mesmo_imovel(self):
+        self.assertEqual(confrontar(self.posto(nome='VAPT',endereco='Rua B, 12'),[self.posto(nome='VAPT')])[0]['estado'],'pendente')
+    def test_municipio_conflitante_com_ponto_proximo_nao_e_fundido(self):
+        self.assertEqual(confrontar(self.posto(),[self.posto(cidade='Cabedelo')])[0]['motivo'],'municipio_divergente')
+    def test_identificador_definitivo_tem_precedencia_sobre_vizinho(self):
+        novo=self.posto(mapbox_id='manual:exemplo')
+        atual=self.posto(mapbox_id='manual:exemplo')
+        vizinho=self.posto(id=2,nome='Outra empresa',endereco='Rua B, 5')
+        self.assertEqual([m['id'] for m in confrontar(novo,[vizinho,atual])],[1])
+    def test_incompleto_ja_existente_e_identificado_sem_inventar_campos(self):
+        from scripts.importar_eletropostos_planilha import classificar
+        captura={'status':'ok','linha':2,'url':'https://carregados.com.br/estacoes/sintetica-12',
+            'consultado_em_utc':'2026-12-03T00:00:00+00:00','dados':{'id':12,'name':'Empresa Exemplo',
+            'address':'Rua X, 20 - Centro, João Pessoa - PB, Brasil','latitude':-7.12,'longitude':-34.85}}
+        cat=[self.posto(nome='Empresa Exemplo',endereco='Rua X, 20')]
+        novos,decisoes=classificar([captura],cat)
+        self.assertEqual(novos,[]);self.assertEqual(decisoes[0]['estado'],'duplicado')
     def test_endereco_separa_bairro_sem_inventar(self):
         self.assertEqual(endereco_catalogo('Rua Tubal da Silva Brandão 33, Bancários, João Pessoa - Paraíba, 58051-240, Brasil'),('Rua Tubal da Silva Brandão 33','Bancários'))
         with self.assertRaises(ValueError): endereco_catalogo('Rua Exemplo, Maceió - AL')

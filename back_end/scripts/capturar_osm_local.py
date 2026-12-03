@@ -34,7 +34,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from services.validacao_fonte_osm import ErroCaptura, rejeitar_constante, numero, validar_fonte
-from services.fontes_overpass import ALTERNATIVO, PRINCIPAL, PERMITIDOS
+from services.fontes_overpass import ALTERNATIVO, REGIONAL, PERMITIDOS
 
 
 def consultar(comando, executar, servidores, dormir):
@@ -88,13 +88,13 @@ def main(argv=None, executar=None, dormir=time.sleep):
     )
     parser.add_argument(
         "--servidor",
-        choices=(*PERMITIDOS, URL_VK),
+        choices=PERMITIDOS,
         default=URL,
         help="Endpoint HTTPS já permitido no projeto; mantém TLS e os limites da captura.",
     )
     parser.add_argument(
         "--contingencia", action="store_true",
-        help="Em falha transitória, tenta private.coffee e principal, sem repetir recusas.",
+        help="Em falha transitória, tenta a regional sul-americana e private.coffee, sem repetir recusas.",
     )
 
     args = parser.parse_args(argv)
@@ -180,7 +180,7 @@ def main(argv=None, executar=None, dormir=time.sleep):
             comando.insert(1, "--ipv6")
 
         servidores = tuple(dict.fromkeys(
-            (args.servidor, ALTERNATIVO, PRINCIPAL)
+            (args.servidor, REGIONAL, ALTERNATIVO)
             if args.contingencia else (args.servidor,)
         ))
         resposta, info, tentativas = consultar(comando, executar, servidores, dormir)

@@ -17,6 +17,9 @@ from services.fontes_overpass import (
     PERMITIDOS,
     PRINCIPAL,
     TERCEIRO,
+    VK,
+    REGIONAL,
+    ATUAIS,
     ConfiguracaoOverpassInvalida,
     plano_captura,
     servidores_configurados,
@@ -99,15 +102,15 @@ def executor_falso(
 
 
 class ConfiguracaoTests(unittest.TestCase):
-    def test_padrao_da_captura_preservado_sem_terceiro_automatico(self):
+    def test_padrao_da_captura_respeita_politica_e_cobertura_regional(self):
         urls, ipv4 = plano_captura({})
 
         self.assertEqual(
             urls,
             (
-                PRINCIPAL,
-                ALTERNATIVO,
-                PRINCIPAL,
+                VK,
+                REGIONAL,
+                VK,
             ),
         )
         self.assertFalse(ipv4)
@@ -118,12 +121,12 @@ class ConfiguracaoTests(unittest.TestCase):
                 "",
                 diagnostico=True,
             ),
-            PERMITIDOS,
+            ATUAIS,
         )
 
         self.assertEqual(
             servidores_configurados(""),
-            (PRINCIPAL, ALTERNATIVO),
+            (VK, REGIONAL),
         )
 
     def test_ordem_terceiro_e_maximo_tres_tentativas(self):

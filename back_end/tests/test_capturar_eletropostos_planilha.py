@@ -30,6 +30,10 @@ class CapturaPlanilhaTests(unittest.TestCase):
         resultado=extrair(html)
         self.assertEqual(resultado['id'],123);self.assertEqual(resultado['latitude'],-7.1)
         self.assertNotIn('ownerEmail',resultado)
+        for acesso in ('Público','Restrito'):
+            with self.subTest(acesso=acesso):
+                self.assertEqual(extrair('<div>Acesso</div><div>'+acesso+'</div>'+html)['acesso_publicado'],acesso)
+        self.assertIsNone(resultado['acesso_publicado'])
 
 
 if __name__=='__main__':unittest.main()

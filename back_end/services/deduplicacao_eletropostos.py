@@ -35,28 +35,36 @@ def rua_numero(endereco):
 
 
 def confrontar(novo,existentes):
-    encontrados=[]
+    encontrados=[];identificadores=[]
     for atual in existentes:
-        if normalizar(atual.get('cidade'))!=normalizar(novo.get('cidade')) or atual.get('uf')!=novo.get('uf'): continue
         metros=distancia(novo,atual)
+        identidade=bool(novo.get('mapbox_id') and novo.get('mapbox_id')==atual.get('mapbox_id'))
+        conflito_municipio=any(normalizar(atual.get(k)) and normalizar(novo.get(k)) and
+            normalizar(atual.get(k))!=normalizar(novo.get(k)) for k in ('cidade','uf'))
+        if conflito_municipio and not identidade:
+            if metros>60:continue
+            encontrados.append({'estado':'pendente','motivo':'municipio_divergente','id':atual.get('id'),
+                'mapbox_id':atual.get('mapbox_id'),'nome':atual['nome'],'distancia_m':round(metros,2)})
+            continue
         a,b=tokens(novo['nome']),tokens(atual['nome'])
         comuns=a&b
-        identidade=bool(novo.get('mapbox_id') and novo.get('mapbox_id')==atual.get('mapbox_id'))
         endereco=rua_numero(novo.get('endereco'))
         mesmo_endereco=bool(endereco and endereco==rua_numero(atual.get('endereco')))
         mesmo_nome=bool(a and a==b)
         similar=bool(len(comuns)>=2 and (a<=b or b<=a or SequenceMatcher(None,' '.join(sorted(a)),' '.join(sorted(b))).ratio()>=.75))
         motivo=None; estado='duplicado'
         if identidade: motivo='mesmo_identificador'
-        elif mesmo_endereco: motivo='mesmo_logradouro_numero'
-        elif metros<=150 and (mesmo_nome or similar): motivo='nome_e_localizacao'
-        elif metros<=30 and comuns: motivo='nome_e_proximidade'
+        elif mesmo_endereco and metros<=150: motivo='mesmo_logradouro_numero'
+        elif mesmo_endereco: motivo='endereco_com_coordenadas_divergentes';estado='pendente'
+        elif metros<=150 and ((mesmo_nome and len(a)>=2) or similar): motivo='nome_e_localizacao'
+        elif metros<=30 and len(comuns)>=2: motivo='nome_e_proximidade'
         elif metros<=60 or (metros<=2000 and (mesmo_nome or similar)):
             motivo='identidade_fisica_ambigua';estado='pendente'
         if motivo:
-            encontrados.append({'estado':estado,'motivo':motivo,'id':atual.get('id'),
+            destino=identificadores if identidade else encontrados
+            destino.append({'estado':estado,'motivo':motivo,'id':atual.get('id'),
                 'mapbox_id':atual.get('mapbox_id'),'nome':atual['nome'],'distancia_m':round(metros,2)})
-    return encontrados
+    return identificadores or encontrados
 
 
 def endereco_catalogo(bruto):
@@ -68,44 +76,58 @@ def endereco_catalogo(bruto):
     return split[0].strip(),split[1].strip()
 
 
-HORARIOS={
-    5688:'Seg-sex 08h-18h; sáb 08h-13h; dom fechado',
-    7644:'Seg-sáb 07h-22h; dom 07h-20h',
-    193:'Seg-sex 08h-18h; sáb 08h-12h',
-    2076774:'Seg-sex 08h-18h; sáb 08h-13h',
-}
+HORARIOS={normalizar(original):curto for original,curto in (
+    ('Segunda a Sexta 08:00 às 18:00\nSábado 08:00 às 13:00\nDomingo fechado','Seg-sex 08h-18h; sáb 08h-13h; dom fechado'),
+    ('Segunda a Sábado - 07:00 às 22:00\nDomingo - 07:00 às 20:00','Seg-sáb 07h-22h; dom 07h-20h'),
+    ('De Segunda a Sexta 08:00 as 18:00h\nAos Sábados 08:00 as 12:00h','Seg-sex 08h-18h; sáb 08h-12h'),
+    ('Segunda a Sexta, das 08:00 às 18:00, e aos sábados, das 08:00 à 13:00 horas.','Seg-sex 08h-18h; sáb 08h-13h'),
+    ('07:00 até às 22:00 de segunda feira à sexta feira; 07:00 até às 13:00 aos sábados.','Seg-sex 07h-22h; sáb 07h-13h'),
+)}
 
 
-def preparar_registro(captura):
+def preparar_identidade(captura):
     if captura.get('status')!='ok': raise ValueError('Fonte indisponível.')
     if captura.get('validacao_externa',{}).get('estado')=='divergente':
         raise ValueError('Endereço diverge de fonte oficial: não cadastrar sem localização consistente.')
     d=captura['dados']
-    if d.get('isInactive') or d.get('isBlockedByAdmin') or d.get('sourceUnderRepairAt') or d.get('enabled') is not True:
-        raise ValueError('Estação indisponível ou em manutenção na fonte.')
     lat,lng=d.get('latitude'),d.get('longitude')
     if type(lat) not in (int,float) or type(lng) not in (int,float) or not (-7.29<=lat<=-7.02 and -35<=lng<=-34.78):
         raise ValueError('Coordenadas não confirmam a área de João Pessoa.')
     endereco,bairro=endereco_catalogo(d.get('address'))
-    horario=d.get('hours')
+    if not re.search(r'[a-zA-ZÀ-ÿ]',endereco) or re.match(r'^(?:coordenadas|gps|-?\d+[.,]\d+)',endereco,re.I):
+        raise ValueError('Logradouro não publicado; coordenadas não substituem endereço.')
+    nome=d.get('name') or d.get('displayName')
+    if not isinstance(nome,str) or not 1<=len(nome)<=100: raise ValueError('Nome ausente ou longo.')
+    return {'mapbox_id':'manual:eletroposto:carregados_'+str(d['id']),'nome':nome,
+        'endereco':endereco,'bairro':bairro,'cidade':'João Pessoa','uf':'PB','latitude':lat,'longitude':lng}
+
+
+def preparar_registro(captura):
+    identidade=preparar_identidade(captura);d=captura['dados']
+    if 'acesso_publicado' in d and normalizar(d['acesso_publicado'])!='publico':
+        raise ValueError('Acesso público não confirmado na fonte principal.')
+    if d.get('isInactive') or d.get('isBlockedByAdmin') or d.get('sourceUnderRepairAt') or d.get('enabled') is not True:
+        raise ValueError('Estação indisponível ou em manutenção na fonte.')
+    complemento={}
+    if captura.get('fonte_complementar'):
+        from services.fontes_eletropostos import combinar
+        complemento=combinar(captura,captura['fonte_complementar'])
+    extras=complemento.get('campos',{})
+    horario=d.get('hours') or extras.get('horario')
     if not horario or normalizar(horario) in ('9','a combinar') or normalizar(horario).startswith('ate as'):
         raise ValueError('Horário completo não informado.')
-    horario=HORARIOS.get(d['id'],'; '.join(str(horario).splitlines()))
+    horario=HORARIOS.get(normalizar(horario),'; '.join(str(horario).splitlines()))
     if len(horario)>50: raise ValueError('Horário precisa de revisão de abreviação.')
-    tarifa=d.get('priceKwh')
+    tarifa=d.get('priceKwh') if d.get('priceKwh') is not None else extras.get('tarifa')
     if type(tarifa) not in (int,float) or not math.isfinite(tarifa) or not 0<=tarifa<=25:
         raise ValueError('Tarifa por kWh não informada.')
     carregadores=d.get('stations') or []
     conectores=[o for s in carregadores for o in s.get('outlets',[]) if o.get('connectorName') or o.get('connector')]
-    potencias=[s.get('killowatts') for s in carregadores]+[o.get('kilowatts') for o in conectores]+[d.get('maxReportedPower')]
+    potencias=[s.get('killowatts') for s in carregadores]+[o.get('kilowatts') for o in conectores]+[d.get('maxReportedPower'),extras.get('potencia_kw')]
     if not conectores or not any(type(p) in (int,float) and math.isfinite(p) and p>0 for p in potencias):
         raise ValueError('Conector ou potência não informado.')
     rede=d.get('rede_publicada')
-    nome=d.get('name') or d.get('displayName')
-    if not isinstance(nome,str) or not 1<=len(nome)<=100: raise ValueError('Nome ausente ou longo.')
-    return {'mapbox_id':'manual:eletroposto:carregados_'+str(d['id']),'nome':nome,
-        'endereco':endereco,'bairro':bairro,'cidade':'João Pessoa','uf':'PB',
-        'latitude':lat,'longitude':lng,'horario_funcionamento':horario,'tipo_posto':'Eletroposto',
+    return {**identidade,'horario_funcionamento':horario,'tipo_posto':'Eletroposto',
         'marca':rede if rede and normalizar(rede) not in ('outro','outros') else None,'marca_origem':'manual',
         'oferta':{'combustivel_codigo':'recarga_eletrica','disponivel_manual':1,'disponivel_osm':None},
-        'referencia_kwh':None}  # Tarifa externa fica na proveniência, não vira preço observado.
+        'referencia_kwh':None,**({'proveniencia_complementar':complemento} if complemento else {})}  # Tarifa externa não vira preço observado.

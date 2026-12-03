@@ -1,0 +1,382 @@
+{
+  "status": "aplicado",
+  "planilha_sha256": "b7828eed8864b99f477de878e87e9575cea5b9470ffcf938185d7401f3a61617",
+  "previa_sha256": "601da0f97b2fdb6f7d3b314067c3c816c7e607b43004f7560dd104e6131708a3",
+  "estacoes": [
+    {
+      "id_tidb": 90001,
+      "mapbox_id": "manual:eletroposto:carregados_885203",
+      "fonte_principal": {
+        "url": "https://carregados.com.br/estacoes/estacao-sinapse-the-poke-885203",
+        "html_sha256": "df8188272d0c4427e76b2be2b9dcf53eb4c4f1e587e90ec9d492a68f3738497b",
+        "consultado_em_utc": "2026-12-03T19:41:24.686551+00:00"
+      },
+      "dados_publicados": {
+        "id": 885203,
+        "name": "Sinapse - The Poke",
+        "address": "R. Oceano Antártico, 14 - Jardim Oceania, João Pessoa - PB, 58037-655, Brazil",
+        "latitude": "-7.07651371382804",
+        "longitude": "-34.83650818102036",
+        "hours": null,
+        "acesso_publicado": "Público",
+        "priceKwh": "1.7",
+        "maxReportedPower": 10,
+        "averagePower": 10,
+        "rede_publicada": "Tupinambá"
+      },
+      "conectores_publicados": [
+        {
+          "potencia_kw": null,
+          "tomadas": [
+            {
+              "connectorName": "CCS2",
+              "kilowatts": null
+            }
+          ]
+        }
+      ],
+      "complemento_por_campo": {
+        "campos": {
+          "horario": "24h"
+        },
+        "distancia_m": "0.0",
+        "fonte": {
+          "consultado_em_utc": "2026-12-03T19:20:52.403876+00:00",
+          "endereco": "Rua Oceano Antártico, 14",
+          "html_sha256": "baa3cdde51199bc291f70a806306e3129b6c35e7e907a6fd121554f657eb12ec",
+          "latitude": "-7.07651371382804",
+          "longitude": "-34.83650818102036",
+          "nome": "Sinapse - The Poke",
+          "url": "https://vatts.com.br/eletropostos/pb/joao-pessoa/sinapse-the-poke/"
+        },
+        "fonte_principal_sha256": "df8188272d0c4427e76b2be2b9dcf53eb4c4f1e587e90ec9d492a68f3738497b"
+      },
+      "tarifa_externa_nao_cadastrada": "1.7"
+    },
+    {
+      "id_tidb": 90002,
+      "mapbox_id": "manual:eletroposto:carregados_884752",
+      "fonte_principal": {
+        "url": "https://carregados.com.br/estacoes/estacao-actimove-joao-pessoa-884752",
+        "html_sha256": "18368a9ca37734d5f20b9348b234094bbacb27f2dec49fa0922424a2684264b7",
+        "consultado_em_utc": "2026-12-03T19:41:28.159529+00:00"
+      },
+      "dados_publicados": {
+        "id": 884752,
+        "name": "Actimove - João Pessoa",
+        "address": "Av. Gov. Argemiro de Figueiredo, 4445 - Jardim Oceania, João Pessoa - PB, 58037-030, Brazil",
+        "latitude": "-7.073818999999999",
+        "longitude": "-34.8311876",
+        "hours": null,
+        "acesso_publicado": "Público",
+        "priceKwh": "1.7",
+        "maxReportedPower": 30,
+        "averagePower": 29,
+        "rede_publicada": "Tupinambá"
+      },
+      "conectores_publicados": [
+        {
+          "potencia_kw": null,
+          "tomadas": [
+            {
+              "connectorName": "CCS2",
+              "kilowatts": null
+            }
+          ]
+        }
+      ],
+      "complemento_por_campo": {
+        "campos": {
+          "horario": "24h"
+        },
+        "distancia_m": "0.0",
+        "fonte": {
+          "consultado_em_utc": "2026-12-03T19:20:21.643746+00:00",
+          "endereco": "av gov argemiro de figueiredo, 4445",
+          "html_sha256": "d2845fc174ea8ac497c97bcd9362eb881eaed1c90c666bf4adb16d6106b02141",
+          "latitude": "-7.073818999999999",
+          "longitude": "-34.8311876",
+          "nome": "Actimove - João Pessoa",
+          "url": "https://vatts.com.br/eletropostos/pb/joao-pessoa/actimove-joao-pessoa/"
+        },
+        "fonte_principal_sha256": "18368a9ca37734d5f20b9348b234094bbacb27f2dec49fa0922424a2684264b7"
+      },
+      "tarifa_externa_nao_cadastrada": "1.7"
+    },
+    {
+      "id_tidb": 90003,
+      "mapbox_id": "manual:eletroposto:carregados_2071970",
+      "fonte_principal": {
+        "url": "https://carregados.com.br/estacoes/estacao-cond-palazzo-milleluci-2071970",
+        "html_sha256": "a4ed0ba5e37cce7dba33ad98bf2c58b1dec6ccda7bca3961eb76b6f3e2943834",
+        "consultado_em_utc": "2026-12-03T19:41:40.435475+00:00"
+      },
+      "dados_publicados": {
+        "id": 2071970,
+        "name": "Cond Palazzo Milleluci",
+        "address": "R. das Acácias, 100 - Miramar, João Pessoa - PB, 58043-250, Brazil",
+        "latitude": "-7.120389740496335",
+        "longitude": "-34.83301565051079",
+        "hours": "Aberto 24h - Todos os dias",
+        "acesso_publicado": "Público",
+        "priceKwh": null,
+        "maxReportedPower": 22,
+        "averagePower": 22,
+        "rede_publicada": "movE"
+      },
+      "conectores_publicados": [
+        {
+          "potencia_kw": null,
+          "tomadas": [
+            {
+              "connectorName": "Type 2",
+              "kilowatts": null
+            }
+          ]
+        }
+      ],
+      "complemento_por_campo": {
+        "campos": {
+          "tarifa": "1.5"
+        },
+        "distancia_m": "0.0",
+        "fonte": {
+          "consultado_em_utc": "2026-12-03T19:20:31.700808+00:00",
+          "endereco": "R. das Acácias, 100 - Miramar, João Pessoa - PB, 58043-250",
+          "html_sha256": "ce5a897709580e82378494b456564c4ebd4df6ef68e90a27438219ff07824c0a",
+          "latitude": "-7.120389740496335",
+          "longitude": "-34.83301565051079",
+          "nome": "Cond Palazzo Milleluci",
+          "url": "https://vatts.com.br/eletropostos/pb/joao-pessoa/cond-palazzo-milleluci/"
+        },
+        "fonte_principal_sha256": "a4ed0ba5e37cce7dba33ad98bf2c58b1dec6ccda7bca3961eb76b6f3e2943834"
+      },
+      "tarifa_externa_nao_cadastrada": "1.5"
+    },
+    {
+      "id_tidb": 90004,
+      "mapbox_id": "manual:eletroposto:carregados_2072882",
+      "fonte_principal": {
+        "url": "https://carregados.com.br/estacoes/estacao-escola-luz-ii-joao-pessoa-pb-2072882",
+        "html_sha256": "1cd0a8681d99fc5953d8401bd3cf3596b5e237965e2a38fc25f761fc0afec31d",
+        "consultado_em_utc": "2026-12-03T19:41:40.929502+00:00"
+      },
+      "dados_publicados": {
+        "id": 2072882,
+        "name": "VAPT - Escola Luz Unidade II | 60kW | João Pessoa- PB",
+        "address": "Rua Hevangelina Francisca Diniz, 245 - Brisamar, João Pessoa - PB, 58033-000, Brazil",
+        "latitude": "-7.117510295699023",
+        "longitude": "-34.84108876436949",
+        "hours": null,
+        "acesso_publicado": "Público",
+        "priceKwh": null,
+        "maxReportedPower": 30,
+        "averagePower": 30,
+        "rede_publicada": "VAPT"
+      },
+      "conectores_publicados": [
+        {
+          "potencia_kw": null,
+          "tomadas": [
+            {
+              "connectorName": "CCS2",
+              "kilowatts": null
+            },
+            {
+              "connectorName": "CCS2",
+              "kilowatts": null
+            }
+          ]
+        },
+        {
+          "potencia_kw": null,
+          "tomadas": [
+            {
+              "connectorName": "CCS2",
+              "kilowatts": null
+            },
+            {
+              "connectorName": "CCS2",
+              "kilowatts": null
+            }
+          ]
+        }
+      ],
+      "complemento_por_campo": {
+        "campos": {
+          "horario": "24h",
+          "tarifa": "1.7"
+        },
+        "distancia_m": "0.0",
+        "fonte": {
+          "consultado_em_utc": "2026-12-03T19:20:59.871479+00:00",
+          "endereco": "Rua Hevangelina Francisca Diniz, 245 - Brisamar, João Pessoa - PB, 58033-000",
+          "html_sha256": "011a6904753492ec1a5a16849574225653c022f9b6010d65ebe8016c856561b4",
+          "latitude": "-7.117510295699023",
+          "longitude": "-34.84108876436949",
+          "nome": "VAPT - Escola Luz Unidade II | João Pessoa- PB",
+          "url": "https://vatts.com.br/eletropostos/pb/joao-pessoa/vapt-escola-luz-unidade-ii-joao-pessoa-pb/"
+        },
+        "fonte_principal_sha256": "1cd0a8681d99fc5953d8401bd3cf3596b5e237965e2a38fc25f761fc0afec31d"
+      },
+      "tarifa_externa_nao_cadastrada": "1.7"
+    },
+    {
+      "id_tidb": 90005,
+      "mapbox_id": "manual:eletroposto:carregados_2074832",
+      "fonte_principal": {
+        "url": "https://carregados.com.br/estacoes/estacao-ative-charge-mercado-da-hora-2074832",
+        "html_sha256": "5c2069cc45c034d96521a062956603ac94ea8123789a17d41b38dfbcc0aeb93a",
+        "consultado_em_utc": "2026-12-03T19:41:41.555593+00:00"
+      },
+      "dados_publicados": {
+        "id": 2074832,
+        "name": "Ative Charge - Mercado da Hora - João Pessoa - PB",
+        "address": "R. Ver. Gumercindo Barbosa Dunda, 21 - Aeroclube, João Pessoa - PB, 58036-850, Brazil",
+        "latitude": "-7.097003856064344",
+        "longitude": "-34.84414148343756",
+        "hours": null,
+        "acesso_publicado": "Público",
+        "priceKwh": null,
+        "maxReportedPower": null,
+        "averagePower": null,
+        "rede_publicada": "Tupinambá"
+      },
+      "conectores_publicados": [
+        {
+          "potencia_kw": null,
+          "tomadas": [
+            {
+              "connectorName": "CCS2",
+              "kilowatts": null
+            }
+          ]
+        }
+      ],
+      "complemento_por_campo": {
+        "campos": {
+          "horario": "24h",
+          "potencia_kw": "40.0",
+          "tarifa": "1.69"
+        },
+        "distancia_m": "0.0",
+        "fonte": {
+          "consultado_em_utc": "2026-12-03T19:20:25.112254+00:00",
+          "endereco": "-7.097022, -34.844237",
+          "html_sha256": "72a80ca6496154ab6b2a42dd13c12d27a275b0a2a18b1acda6bbf458d0be9909",
+          "latitude": "-7.097003856064344",
+          "longitude": "-34.84414148343756",
+          "nome": "Ative Charge - Mercado da Hora - João Pessoa - PB",
+          "url": "https://vatts.com.br/eletropostos/pb/joao-pessoa/ative-charge-mercado-da-hora-joao-pessoa-pb/"
+        },
+        "fonte_principal_sha256": "5c2069cc45c034d96521a062956603ac94ea8123789a17d41b38dfbcc0aeb93a"
+      },
+      "tarifa_externa_nao_cadastrada": "1.69"
+    },
+    {
+      "id_tidb": 90006,
+      "mapbox_id": "manual:eletroposto:carregados_2078038",
+      "fonte_principal": {
+        "url": "https://carregados.com.br/estacoes/estacao-gs-paratibe-2078038",
+        "html_sha256": "4c88e8eb7a257c8321b4d180fd0104fbf6fbe23398380816771f356516708872",
+        "consultado_em_utc": "2026-12-03T19:41:45.281920+00:00"
+      },
+      "dados_publicados": {
+        "id": 2078038,
+        "name": "GS Paratibe",
+        "address": "R. Sibipiruna, 81 - Paratibe, João Pessoa - PB, 58062-305, Brazil",
+        "latitude": "-7.204912481088735",
+        "longitude": "-34.83214120995164",
+        "hours": null,
+        "acesso_publicado": "Público",
+        "priceKwh": null,
+        "maxReportedPower": 40,
+        "averagePower": 40,
+        "rede_publicada": "Tupinambá"
+      },
+      "conectores_publicados": [
+        {
+          "potencia_kw": null,
+          "tomadas": [
+            {
+              "connectorName": "CCS2",
+              "kilowatts": null
+            }
+          ]
+        }
+      ],
+      "complemento_por_campo": {
+        "campos": {
+          "horario": "24h",
+          "tarifa": "1.69"
+        },
+        "distancia_m": "0.0",
+        "fonte": {
+          "consultado_em_utc": "2026-12-03T19:20:37.263969+00:00",
+          "endereco": "Rua Sibipiruna 81, Paratibe, João Pessoa-PB",
+          "html_sha256": "c75108ca8f7bc659bd539490f8497345e6f7b7d03f040bac7497dd26cd132fe0",
+          "latitude": "-7.204912481088735",
+          "longitude": "-34.83214120995164",
+          "nome": "GS Eletropostos | Paratibe",
+          "url": "https://vatts.com.br/eletropostos/pb/joao-pessoa/gs-eletropostos-paratibe/"
+        },
+        "fonte_principal_sha256": "4c88e8eb7a257c8321b4d180fd0104fbf6fbe23398380816771f356516708872"
+      },
+      "tarifa_externa_nao_cadastrada": "1.69"
+    },
+    {
+      "id_tidb": 90007,
+      "mapbox_id": "manual:eletroposto:carregados_2076083",
+      "fonte_principal": {
+        "url": "https://carregados.com.br/estacoes/estacao-krika-cosmeticos-2076083",
+        "html_sha256": "ba4259f7c6377041cee692bd85be096bb88e462d87d97253bdd4311130d6264c",
+        "consultado_em_utc": "2026-12-03T19:41:45.505689+00:00"
+      },
+      "dados_publicados": {
+        "id": 2076083,
+        "name": "Flash Recarga | Krika Cosméticos - 30kW",
+        "address": "R. Flodoaldo Peixoto Filho, 41 - Valentina, João Pessoa - PB, 58063-000, Brazil",
+        "latitude": "-7.20029000782022",
+        "longitude": "-34.8535543307662",
+        "hours": null,
+        "acesso_publicado": "Público",
+        "priceKwh": null,
+        "maxReportedPower": 30,
+        "averagePower": 30,
+        "rede_publicada": "Tupinambá"
+      },
+      "conectores_publicados": [
+        {
+          "potencia_kw": null,
+          "tomadas": [
+            {
+              "connectorName": "CCS2",
+              "kilowatts": null
+            }
+          ]
+        }
+      ],
+      "complemento_por_campo": {
+        "campos": {
+          "horario": "24h",
+          "tarifa": "1.69"
+        },
+        "distancia_m": "0.0",
+        "fonte": {
+          "consultado_em_utc": "2026-12-03T19:20:36.257990+00:00",
+          "endereco": "R. Flodoaldo Peixoto Filho, 41 - Conj. Valentina Figueredo I, João Pessoa - PB, 58063-330",
+          "html_sha256": "d9b07d144979bc51e0a721f67d9e5501618d63d279b4a9e2f6a8c704e3e84350",
+          "latitude": "-7.20029000782022",
+          "longitude": "-34.8535543307662",
+          "nome": "Flash Recarga | Krika Cosméticos",
+          "url": "https://vatts.com.br/eletropostos/pb/joao-pessoa/flash-recarga-krika-cosmeticos/"
+        },
+        "fonte_principal_sha256": "ba4259f7c6377041cee692bd85be096bb88e462d87d97253bdd4311130d6264c"
+      },
+      "tarifa_externa_nao_cadastrada": "1.69"
+    }
+  ],
+  "precos_inseridos": 0,
+  "karma_adicionado": 0,
+  "ressalva": "Diretórios públicos comunitários; não representam telemetria nem preço observado. Campos complementares têm origem explícita."
+}

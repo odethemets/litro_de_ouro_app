@@ -95,6 +95,8 @@ def extrair(html):
             dados={k:resolver(keys[k]) for k in campos if k in keys}
             redes=[pagina.textos[j+1] for j,t in enumerate(pagina.textos[:-1]) if t=='Rede']
             dados['rede_publicada']=redes[0] if redes and len(redes[0])<=120 else None
+            acessos={pagina.textos[j+1] for j,t in enumerate(pagina.textos[:-1]) if t=='Acesso'}
+            dados['acesso_publicado']=next(iter(acessos)) if len(acessos)==1 else None
             return dados
     raise ValueError('Dados estruturados da estação não encontrados.')
 

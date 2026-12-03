@@ -21,7 +21,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request
 from services.transporte_overpass import abrir_overpass as urlopen
-from services.fontes_overpass import servidores_configurados
+from services.fontes_overpass import servidores_configurados, VK, REGIONAL
 from services.validacao_fonte_osm import rejeitar_constante
 
 from services.grid_postos import BBox, ResultadoBusca
@@ -29,12 +29,12 @@ from services.grid_postos import BBox, ResultadoBusca
 
 OVERPASS_URL = (
     os.getenv("OSM_OVERPASS_URL", "").strip()
-    or "https://overpass-api.de/api/interpreter"
+    or VK
 )
 
 MIRRORS_PADRAO = (
-    "https://overpass-api.de/api/interpreter",
-    "https://overpass.private.coffee/api/interpreter",
+    VK,
+    REGIONAL,
 )
 
 ATRIBUICAO = "© OpenStreetMap contributors — ODbL"

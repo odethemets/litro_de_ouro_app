@@ -112,14 +112,22 @@ Esse comando grava somente os arquivos locais solicitados.
 No .env local:
 
 ```dotenv
-OSM_OVERPASS_URLS=https://overpass-api.de/api/interpreter,https://overpass.private.coffee/api/interpreter
+OSM_OVERPASS_URLS=https://maps.vk.com/osm/tools/overpass/api/interpreter,https://ovp.dresel.systems/api-sa/interpreter
 OSM_USER_AGENT=LitroDeOuro/1.1 (+https://github.com/odethemets/litro_de_ouro_app)
 ```
 
 São aceitos somente os endpoints explícitos de `services/fontes_overpass.py`:
-overpass-api.de, overpass.private.coffee e maps.mail.ru no caminho registrado.
+maps.vk.com, ovp.dresel.systems (região `api-sa`), overpass.private.coffee e os
+legados overpass-api.de e maps.mail.ru, nos caminhos registrados.
 Uma URL HTTPS arbitrária não é aceita. A configuração pode selecionar até três
 entradas dessa lista; não habilita um domínio fora dela.
+
+Sem configuração explícita, a ordem é VK global e Dresel América do Sul.
+FOSSGIS permanece permitido para seleção explícita, sem integrar o fallback
+rotineiro do aplicativo. A política e as capturas reais de 03/12/2026 estão em
+[Eletropostos e fontes OSM](../docs/auditorias/2026-12-03-fontes/RELATORIO.md).
+O CLI HTTP/1.1 `capturar_osm_local.py --contingencia`, usado pelo workflow,
+tenta VK, Dresel e Private Coffee apenas nas falhas transitórias admitidas.
 
 A variável antiga OSM_OVERPASS_URL continua sendo aceita como
 endpoint principal quando OSM_OVERPASS_URLS não estiver definida.

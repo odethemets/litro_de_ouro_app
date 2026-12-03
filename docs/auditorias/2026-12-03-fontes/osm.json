@@ -1,0 +1,276 @@
+{
+  "documentacao": "https://wiki.openstreetmap.org/wiki/Overpass_API#Public_Overpass_API_instances",
+  "atribuicao": "© OpenStreetMap contributors — ODbL",
+  "licenca_url": "https://www.openstreetmap.org/copyright",
+  "captura_vk": {
+    "status": "ok",
+    "etapa": "concluido",
+    "servidor": "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+    "protocolo_solicitado": "HTTP/1.1",
+    "ipv6_solicitado": false,
+    "consulta_sha256": "681e2e606ce1a64be30ec47baa0047899671e3c619d8ae24722a5bc4ebb151d4",
+    "osm_area_id_consultada": 3600301405,
+    "consulta_municipal_validada": true,
+    "mysql_consultado": false,
+    "gravacao_banco_habilitada": false,
+    "atribuicao": "© OpenStreetMap contributors — ODbL",
+    "licenca_url": "https://www.openstreetmap.org/copyright",
+    "tentativas": [
+      {
+        "servidor": "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+        "codigo_curl": 0,
+        "status_http": 200,
+        "duracao_s": 15.647974,
+        "retry_after_presente": false
+      }
+    ],
+    "codigo_curl": 0,
+    "status_http": 200,
+    "verificacao_tls": 0,
+    "duracao_s": 15.647974,
+    "http_version_negociada": "1.1",
+    "familia_ip_remota": "IPv4",
+    "municipio_ibge": "2507507",
+    "elementos_locais": 88,
+    "data_base_fonte_utc": "2026-12-03T19:15:32+00:00",
+    "sha256_fonte": "0514d835707b305271f0426653109ebf0da151b73a09a49c5dc4a7d3f49219fc"
+  },
+  "captura_regional": {
+    "endpoint": "https://ovp.dresel.systems/api-sa/interpreter",
+    "documentacao": "https://wiki.openstreetmap.org/wiki/Overpass_API#Public_Overpass_API_instances",
+    "capturado_em_utc": "2026-12-03T19:12:18.997841+00:00",
+    "status": "ok",
+    "mysql_consultado": false,
+    "gravacao_banco_habilitada": false,
+    "consulta_sha256": "681e2e606ce1a64be30ec47baa0047899671e3c619d8ae24722a5bc4ebb151d4",
+    "http": 200,
+    "http_version": 11,
+    "date": "Thu, 03 Dec 2026 19:12:19 GMT",
+    "retry_after_presente": false,
+    "consulta_municipal_validada": true,
+    "municipio_ibge": "2507507",
+    "elementos_locais": 88,
+    "data_base_fonte_utc": "2026-12-01T20:58:13+00:00",
+    "sha256_fonte": "e30460da52dbc67fc9b5eeb8d6d7d952069b9539f01a629fe9be399b8474ea2d",
+    "bytes": 22391,
+    "duracao_s": 2.097
+  },
+  "private_coffee": {
+    "endpoint": "https://overpass.private.coffee/api/interpreter",
+    "documentacao": "https://wiki.openstreetmap.org/wiki/Overpass_API#Public_Overpass_API_instances",
+    "capturado_em_utc": "2026-12-03T19:14:48.893500+00:00",
+    "status": "falha",
+    "mysql_consultado": false,
+    "gravacao_banco_habilitada": false,
+    "consulta_sha256": "681e2e606ce1a64be30ec47baa0047899671e3c619d8ae24722a5bc4ebb151d4",
+    "http": 200,
+    "http_version": 11,
+    "date": "Thu, 03 Dec 2026 19:14:49 GMT",
+    "retry_after_presente": false,
+    "erro_tipo": "ErroCaptura",
+    "codigo": "json_invalido_ou_nao_finito",
+    "duracao_s": 1.315
+  },
+  "aplicacao": {
+    "status": "ok",
+    "sha256_fonte": "0514d835707b305271f0426653109ebf0da151b73a09a49c5dc4a7d3f49219fc",
+    "data_base_utc": "2026-12-03T19:15:32",
+    "plano_metadados": [
+      {
+        "tipo": "oferta",
+        "posto_id": 35,
+        "codigo": "etanol",
+        "valor": 1,
+        "existe": true
+      },
+      {
+        "tipo": "oferta",
+        "posto_id": 53,
+        "codigo": "etanol",
+        "valor": 1,
+        "existe": true
+      },
+      {
+        "tipo": "oferta",
+        "posto_id": 53,
+        "codigo": "diesel",
+        "valor": 1,
+        "existe": true
+      },
+      {
+        "tipo": "oferta",
+        "posto_id": 54,
+        "codigo": "etanol",
+        "valor": 1,
+        "existe": true
+      },
+      {
+        "tipo": "oferta",
+        "posto_id": 54,
+        "codigo": "diesel",
+        "valor": 1,
+        "existe": true
+      }
+    ],
+    "metadados_planejados": 5,
+    "metadados_aplicados": 5,
+    "precos_modificados": 0,
+    "usuarios_criados": 0
+  },
+  "backup_metadados_sha256": "c042efa8a9f44c40300542451fd249314e6ed1a470577e2b1cd63d4507ef1444",
+  "repeticao": {
+    "status": "ok",
+    "metadados_planejados": 0,
+    "novos": 0
+  },
+  "ambiguidades_preservadas": [
+    {
+      "id_externo": "osm:node:631799017",
+      "nome": "Posto sem nome",
+      "categoria": "ambiguos",
+      "acao": "ignorar",
+      "motivo": "Candidatos próximos, conflitantes ou já vinculados a outro identificador.",
+      "posto_id": null,
+      "candidatos": [
+        {
+          "id": 8,
+          "distancia_m": 72.1
+        },
+        {
+          "id": "entrada:osm:node:2984979186",
+          "distancia_m": 72.1
+        }
+      ]
+    },
+    {
+      "id_externo": "osm:node:973662367",
+      "nome": "Master Gás",
+      "categoria": "ambiguos",
+      "acao": "ignorar",
+      "motivo": "Candidatos próximos, conflitantes ou já vinculados a outro identificador.",
+      "posto_id": null,
+      "candidatos": [
+        {
+          "id": "entrada:osm:way:262608966",
+          "distancia_m": 48.4
+        }
+      ]
+    },
+    {
+      "id_externo": "osm:node:973662370",
+      "nome": "Posto sem nome",
+      "categoria": "ambiguos",
+      "acao": "ignorar",
+      "motivo": "Candidatos próximos, conflitantes ou já vinculados a outro identificador.",
+      "posto_id": null,
+      "candidatos": [
+        {
+          "id": 25,
+          "distancia_m": 18.7
+        },
+        {
+          "id": "entrada:osm:way:216815061",
+          "distancia_m": 18.7
+        }
+      ]
+    },
+    {
+      "id_externo": "osm:node:2885800138",
+      "nome": "Posto sem nome",
+      "categoria": "ambiguos",
+      "acao": "ignorar",
+      "motivo": "Candidatos próximos, conflitantes ou já vinculados a outro identificador.",
+      "posto_id": null,
+      "candidatos": [
+        {
+          "id": 51,
+          "distancia_m": 48.5
+        },
+        {
+          "id": "entrada:osm:way:1278659960",
+          "distancia_m": 48.5
+        }
+      ]
+    },
+    {
+      "id_externo": "osm:node:2885800139",
+      "nome": "Posto sem nome",
+      "categoria": "ambiguos",
+      "acao": "ignorar",
+      "motivo": "Candidatos próximos, conflitantes ou já vinculados a outro identificador.",
+      "posto_id": null,
+      "candidatos": [
+        {
+          "id": 51,
+          "distancia_m": 9.0
+        },
+        {
+          "id": "entrada:osm:way:1278659960",
+          "distancia_m": 9.0
+        }
+      ]
+    },
+    {
+      "id_externo": "osm:node:4525208690",
+      "nome": "Posto A Gauchinha",
+      "categoria": "ambiguos",
+      "acao": "ignorar",
+      "motivo": "Candidatos próximos, conflitantes ou já vinculados a outro identificador.",
+      "posto_id": null,
+      "candidatos": [
+        {
+          "id": "entrada:osm:way:505487452",
+          "distancia_m": 77.5
+        }
+      ]
+    },
+    {
+      "id_externo": "osm:way:262608966",
+      "nome": "BR",
+      "categoria": "ambiguos",
+      "acao": "ignorar",
+      "motivo": "Candidatos próximos, conflitantes ou já vinculados a outro identificador.",
+      "posto_id": null,
+      "candidatos": [
+        {
+          "id": "entrada:osm:node:973662367",
+          "distancia_m": 48.4
+        }
+      ]
+    },
+    {
+      "id_externo": "osm:way:505487452",
+      "nome": "Posto Fanmah",
+      "categoria": "ambiguos",
+      "acao": "ignorar",
+      "motivo": "Candidatos próximos, conflitantes ou já vinculados a outro identificador.",
+      "posto_id": null,
+      "candidatos": [
+        {
+          "id": "entrada:osm:node:4525208690",
+          "distancia_m": 77.5
+        }
+      ]
+    },
+    {
+      "id_externo": "osm:way:539259093",
+      "nome": "Posto sem nome",
+      "categoria": "ambiguos",
+      "acao": "ignorar",
+      "motivo": "Candidatos próximos, conflitantes ou já vinculados a outro identificador.",
+      "posto_id": null,
+      "candidatos": [
+        {
+          "id": "entrada:osm:node:973662367",
+          "distancia_m": 15.2
+        },
+        {
+          "id": "entrada:osm:way:262608966",
+          "distancia_m": 50.8
+        }
+      ]
+    }
+  ],
+  "cron_alterado": false,
+  "timeouts_alterados": false
+}

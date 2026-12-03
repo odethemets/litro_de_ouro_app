@@ -4,11 +4,19 @@ import os
 PRINCIPAL = "https://overpass-api.de/api/interpreter"
 ALTERNATIVO = "https://overpass.private.coffee/api/interpreter"
 TERCEIRO = "https://maps.mail.ru/osm/tools/overpass/api/interpreter"
+VK = "https://maps.vk.com/osm/tools/overpass/api/interpreter"
+REGIONAL = "https://ovp.dresel.systems/api-sa/interpreter"
+
+# VK mantém dados globais; Dresel cobre a América do Sul. Os endereços legados
+# continuam aceitos explicitamente, mas FOSSGIS não é fallback de rotina do app.
+ATUAIS = (VK, REGIONAL, ALTERNATIVO)
 
 PERMITIDOS = (
     PRINCIPAL,
     ALTERNATIVO,
     TERCEIRO,
+    VK,
+    REGIONAL,
 )
 
 
@@ -30,9 +38,9 @@ def servidores_configurados(bruto=None, *, diagnostico=False):
 
     if not bruto.strip():
         return (
-            PERMITIDOS
+            ATUAIS
             if diagnostico
-            else (PRINCIPAL, ALTERNATIVO)
+            else (VK, REGIONAL)
         )
 
     partes = [p.strip() for p in bruto.split(",")]

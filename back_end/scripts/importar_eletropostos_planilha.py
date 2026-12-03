@@ -12,7 +12,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from dotenv import dotenv_values
 from services.database import config_from_mapping,get_db_connection
-from services.deduplicacao_eletropostos import confrontar,preparar_registro
+from services.deduplicacao_eletropostos import confrontar,preparar_registro,preparar_identidade
 from scripts import importar_catalogo_eletropostos as legado
 
 
@@ -22,11 +22,15 @@ def capturas(pasta):
     extras={str(r['dados']['id']):r for r in json.loads(detalhes.read_text(encoding='utf-8'))['estacoes']} if detalhes.exists() else {}
     validacoes=pasta/'validacoes-externas.json'
     verificacoes=json.loads(validacoes.read_text(encoding='utf-8')) if validacoes.exists() else {}
+    complemento=pasta/'complementos.json'
+    complementos=json.loads(complemento.read_text(encoding='utf-8')).get('fontes_por_id',{}) if complemento.exists() else {}
     linhas=[]
     for linha in dados['estacoes']:
         if linha.get('status')=='ok': linha=extras.get(str(linha['dados']['id']),linha)
         if linha.get('status')=='ok' and str(linha['dados']['id']) in verificacoes:
             linha={**linha,'validacao_externa':verificacoes[str(linha['dados']['id'])]}
+        if linha.get('status')=='ok' and str(linha['dados']['id']) in complementos:
+            linha={**linha,'fonte_complementar':complementos[str(linha['dados']['id'])]}
         data=datetime.fromisoformat(linha['consultado_em_utc'])
         if data.tzinfo is None or not datetime.now(timezone.utc)-timedelta(hours=48)<=data<=datetime.now(timezone.utc)+timedelta(minutes=5):
             raise ValueError('Captura expirada: reconsultar a fonte.')
@@ -39,7 +43,13 @@ def classificar(linhas,catalogo):
     for linha in linhas:
         base={'linha':linha['linha'],'url':linha['url'],'nome':linha.get('nome_planilha'),
             'html_sha256':linha.get('html_sha256'),'consultado_em_utc':linha['consultado_em_utc']}
-        try: posto=preparar_registro(linha)
+        try:
+            identidade=preparar_identidade(linha)
+            matches=confrontar(identidade,existentes)
+            if matches:
+                estado='duplicado' if all(m['estado']=='duplicado' for m in matches) and len(matches)==1 else 'pendente_identidade'
+                decisoes.append({**base,'estado':estado,'correspondencias':matches});continue
+            posto=preparar_registro(linha)
         except ValueError as erro:
             decisoes.append({**base,'estado':'incompleto','motivo':str(erro),
                 **({'validacao_externa':linha['validacao_externa']} if linha.get('validacao_externa') else {})});continue
@@ -48,8 +58,10 @@ def classificar(linhas,catalogo):
             estado='duplicado' if all(m['estado']=='duplicado' for m in matches) and len(matches)==1 else 'pendente_identidade'
             decisoes.append({**base,'estado':estado,'correspondencias':matches});continue
         novos.append(posto);existentes.append({**posto,'id':None})
+        complemento=posto.get('proveniencia_complementar')
         decisoes.append({**base,'estado':'inserir','mapbox_id':posto['mapbox_id'],
-            'tarifa_fonte_nao_cadastrada':linha['dados'].get('priceKwh'),'dados_fonte':linha['dados']})
+            'tarifa_fonte_nao_cadastrada':linha['dados'].get('priceKwh') if linha['dados'].get('priceKwh') is not None else (complemento or {}).get('campos',{}).get('tarifa'),
+            'dados_fonte':linha['dados'],**({'complemento_aplicado':complemento} if complemento else {})})
     return novos,decisoes
 
 

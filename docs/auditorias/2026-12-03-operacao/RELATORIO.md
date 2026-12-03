@@ -1,5 +1,9 @@
 # Operação e importação de eletropostos — 03/12/2026
 
+Continuação posterior: [eletropostos e fontes OSM](../2026-12-03-fontes/RELATORIO.md)
+registra mais sete cadastros completos, 83 pendências atuais e as capturas OSM
+validadas. Os números abaixo descrevem a operação anterior, sem somar essa carga.
+
 O TiDB recebeu as migrações 007/008 e 13 eletropostos completos. A API pública
 exibe os 13 novos registros. Uma nova prévia da mesma carga propõe zero
 inserções e reconhece os 13 como existentes. A autorização Dropbox foi concluída

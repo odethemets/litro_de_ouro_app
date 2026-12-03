@@ -1,0 +1,47 @@
+{
+  "backend": {
+    "arquivos": 62,
+    "casos_unittest": 846,
+    "scripts_assertivas": 2,
+    "falhas": 0
+  },
+  "pyright": {
+    "filesAnalyzed": 178,
+    "errorCount": 0,
+    "warningCount": 0,
+    "informationCount": 0,
+    "timeInSec": 14.634
+  },
+  "tidb": {
+    "status": "ok",
+    "resumo": {
+      "aparecem_no_catalogo": 7,
+      "conferidas": 7,
+      "estacoes": 7,
+      "precos_existentes": 0
+    },
+    "postos": 87,
+    "eletropostos": 32,
+    "identificadores_duplicados": []
+  },
+  "api_producao": {
+    "http": 200,
+    "total_recarga": 32,
+    "novos_presentes": 7,
+    "ids": [
+      90001,
+      90002,
+      90003,
+      90004,
+      90005,
+      90006,
+      90007
+    ],
+    "precos_observados_novos": 0
+  },
+  "repeticao_eletropostos": {
+    "inserir": 0,
+    "duplicado": 22
+  },
+  "backup_carga_sha256": "9ca5330f3b7bf3d5bc2fc9f71e4113908d54d4c51b5ff4ab99b256a1708cb73e"
+}
