@@ -1,0 +1,18 @@
+test_check_ausente_ou_duplicado_nao_passa (test_reconciliacao_servicos.CheckTiDBTests.test_check_ausente_ou_duplicado_nao_passa) ... ok
+test_check_precisa_pertencer_a_tabela_e_estar_enforced (test_reconciliacao_servicos.CheckTiDBTests.test_check_precisa_pertencer_a_tabela_e_estar_enforced) ... ok
+test_coluna_indice_collation_e_fk_continuam_obrigatorios (test_reconciliacao_servicos.CheckTiDBTests.test_coluna_indice_collation_e_fk_continuam_obrigatorios) ... ok
+test_expressao_permissiva_maiusculas_e_espacos_nao_passam (test_reconciliacao_servicos.CheckTiDBTests.test_expressao_permissiva_maiusculas_e_espacos_nao_passam) ... ok
+test_mysql_e_tidb_normalizam_sem_mudar_literais (test_reconciliacao_servicos.CheckTiDBTests.test_mysql_e_tidb_normalizam_sem_mudar_literais) ... ok
+test_tidb_com_join_vazio_e_check_direto_valido (test_reconciliacao_servicos.CheckTiDBTests.test_tidb_com_join_vazio_e_check_direto_valido) ... ok
+test_aplicacao_so_atualiza_ledger_apos_validacao (test_reconciliacao_servicos.ReconciliacaoTests.test_aplicacao_so_atualiza_ledger_apos_validacao) ... ok
+test_banco_ou_hash_local_divergente_nao_escreve (test_reconciliacao_servicos.ReconciliacaoTests.test_banco_ou_hash_local_divergente_nao_escreve) ... ok
+test_conflito_ou_falha_final_faz_rollback (test_reconciliacao_servicos.ReconciliacaoTests.test_conflito_ou_falha_final_faz_rollback) ... ok
+test_estado_passo_tipo_hash_e_historico_invalidos_nao_escrevem (test_reconciliacao_servicos.ReconciliacaoTests.test_estado_passo_tipo_hash_e_historico_invalidos_nao_escrevem) ... ok
+test_estrutura_invalida_nao_atualiza_historico (test_reconciliacao_servicos.ReconciliacaoTests.test_estrutura_invalida_nao_atualiza_historico) ... ok
+test_previa_valida_todas_sem_escrever (test_reconciliacao_servicos.ReconciliacaoTests.test_previa_valida_todas_sem_escrever) ... ok
+test_repeticao_de_aplicada_valida_sem_nova_escrita (test_reconciliacao_servicos.ReconciliacaoTests.test_repeticao_de_aplicada_valida_sem_nova_escrita) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.039s
+
+OK

@@ -1,0 +1,88 @@
+{
+  "linha": 62,
+  "ordem": "61",
+  "nome_planilha": "Ative Charge o Cestão (Geisel) João Pessoa",
+  "url": "https://carregados.com.br/estacoes/estacao-ative-charge-o-cestao-geisel-joao-pessoa-2073850",
+  "consultado_em_utc": "2026-12-03T02:36:04.427532+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:36:05 GMT",
+  "html_sha256": "4bddd3433fa77b374773fbb652f89ad97002ff4256f762c46a6929013134b15d",
+  "status": "ok",
+  "dados": {
+    "id": 2073850,
+    "name": "Ative Charge - O Cestão (Geisel) - João Pessoa",
+    "displayName": "Ative Charge o Cestão (Geisel) João Pessoa",
+    "address": "Av. Valdemar Naziazeno, 630 - Ernesto Geisel, João Pessoa - PB, 58075-240, Brazil",
+    "displayAddress": null,
+    "latitude": -7.177162502604492,
+    "longitude": -34.87394426351059,
+    "hours": null,
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "Brasil",
+    "priceKwh": 1.7,
+    "activationPrice": null,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 8353207,
+        "networkId": null,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9891655,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [
+      {
+        "isFromCommunity": false,
+        "periodBegin1": null,
+        "periodEnd1": null,
+        "weekday1": null,
+        "periodBegin2": null,
+        "periodEnd2": null,
+        "weekday2": null,
+        "periodBegin3": null,
+        "periodEnd3": null,
+        "weekday3": null,
+        "periodBegin4": null,
+        "periodEnd4": null,
+        "weekday4": null,
+        "periodBegin5": null,
+        "periodEnd5": null,
+        "weekday5": null,
+        "periodBegin6": null,
+        "periodEnd6": null,
+        "weekday6": null,
+        "periodBegin7": null,
+        "periodEnd7": null,
+        "weekday7": null
+      }
+    ],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796241412861
+    },
+    "majorityNetworkId": null,
+    "reverseGeocodedAddressComponents": [
+      {
+        "administrativeArea1": "PB",
+        "administrativeArea2": "João Pessoa"
+      }
+    ]
+  }
+}

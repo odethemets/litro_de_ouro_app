@@ -1,0 +1,63 @@
+{
+  "linha": 79,
+  "ordem": "78",
+  "nome_planilha": "Dna Mercado",
+  "url": "https://carregados.com.br/estacoes/estacao-dna-mercado-5693",
+  "consultado_em_utc": "2026-12-03T02:36:14.409020+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:36:15 GMT",
+  "html_sha256": "455d5c8fbe0e26259d39b7b16b3e2ec34c5e0d79ae20fc993f3b5d30c237dda1",
+  "status": "ok",
+  "dados": {
+    "id": 5693,
+    "name": "DNA Mercado",
+    "displayName": "Dna Mercado",
+    "address": "Av. Espírito Santo, 929 - Estados, João Pessoa - PB, 58030-110, Brazil",
+    "displayAddress": null,
+    "latitude": -7.113465782090129,
+    "longitude": -34.85241885747089,
+    "hours": null,
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "brasil",
+    "priceKwh": null,
+    "activationPrice": null,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 8346721,
+        "networkId": null,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9884151,
+            "connectorName": "Type 2",
+            "connector": 7,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796215637789
+    },
+    "majorityNetworkId": null,
+    "reverseGeocodedAddressComponents": [
+      {
+        "administrativeArea1": "PB",
+        "administrativeArea2": "João Pessoa"
+      }
+    ]
+  }
+}

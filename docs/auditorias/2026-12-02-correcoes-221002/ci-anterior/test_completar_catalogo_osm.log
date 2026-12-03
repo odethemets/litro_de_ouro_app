@@ -1,0 +1,38 @@
+test_aplicar_exige_todos_guardas_antes_de_conectar (test_completar_catalogo_osm.FonteCliTests.test_aplicar_exige_todos_guardas_antes_de_conectar) ... ok
+test_area_ausente_bloqueia_antes_de_conectar (test_completar_catalogo_osm.FonteCliTests.test_area_ausente_bloqueia_antes_de_conectar) ... ok
+test_backup_exclusivo_preserva_arquivo_anterior (test_completar_catalogo_osm.FonteCliTests.test_backup_exclusivo_preserva_arquivo_anterior) ... ok
+test_backup_relativo_e_rejeitado (test_completar_catalogo_osm.FonteCliTests.test_backup_relativo_e_rejeitado) ... ok
+test_conexao_sem_tls_verificado_e_rejeitada (test_completar_catalogo_osm.FonteCliTests.test_conexao_sem_tls_verificado_e_rejeitada) ... ok
+test_configuracao_online_bloqueia_antes_da_conexao (test_completar_catalogo_osm.FonteCliTests.test_configuracao_online_bloqueia_antes_da_conexao) ... ok
+test_data_sem_fuso_rejeitada (test_completar_catalogo_osm.FonteCliTests.test_data_sem_fuso_rejeitada) ... ok
+test_fonte_normaliza_bandeira_e_data_utc (test_completar_catalogo_osm.FonteCliTests.test_fonte_normaliza_bandeira_e_data_utc) ... ok
+test_id_conflitante_rejeitado (test_completar_catalogo_osm.FonteCliTests.test_id_conflitante_rejeitado) ... ok
+test_padrao_e_previa_sem_gravacao (test_completar_catalogo_osm.FonteCliTests.test_padrao_e_previa_sem_gravacao) ... ok
+test_sha_divergente_bloqueia_antes_de_conectar (test_completar_catalogo_osm.FonteCliTests.test_sha_divergente_bloqueia_antes_de_conectar) ... ok
+test_somente_fonte_nao_consulta_mysql (test_completar_catalogo_osm.FonteCliTests.test_somente_fonte_nao_consulta_mysql) ... ok
+test_atualiza_linha_desconhecida_sem_inserir_duplicata (test_completar_catalogo_osm.PlanoTests.test_atualiza_linha_desconhecida_sem_inserir_duplicata) ... ok
+test_duplicidade_local_bloqueia (test_completar_catalogo_osm.PlanoTests.test_duplicidade_local_bloqueia) ... ok
+test_fixtures_alteradas_bloqueiam_antes_da_escrita (test_completar_catalogo_osm.PlanoTests.test_fixtures_alteradas_bloqueiam_antes_da_escrita) ... ok
+test_fixtures_sao_opcionais_e_nao_derivadas_dos_precos (test_completar_catalogo_osm.PlanoTests.test_fixtures_sao_opcionais_e_nao_derivadas_dos_precos) ... ok
+test_marca_e_oferta_sao_operacoes_independentes (test_completar_catalogo_osm.PlanoTests.test_marca_e_oferta_sao_operacoes_independentes) ... ok
+test_oferta_ausente_nao_gera_linhas_falsas (test_completar_catalogo_osm.PlanoTests.test_oferta_ausente_nao_gera_linhas_falsas) ... ok
+test_preserva_estados_existentes_inclusive_nao (test_completar_catalogo_osm.PlanoTests.test_preserva_estados_existentes_inclusive_nao) ... ok
+test_preserva_marca_existente_e_origem_manual (test_completar_catalogo_osm.PlanoTests.test_preserva_marca_existente_e_origem_manual) ... ok
+test_so_id_externo_exato_sem_vinculos_por_nome (test_completar_catalogo_osm.PlanoTests.test_so_id_externo_exato_sem_vinculos_por_nome) ... ok
+test_alias_etanol_explicito (test_completar_catalogo_osm.TagsTests.test_alias_etanol_explicito) ... ok
+test_ausencia_preserva_desconhecidos (test_completar_catalogo_osm.TagsTests.test_ausencia_preserva_desconhecidos) ... ok
+test_categoria_negativa_explicita (test_completar_catalogo_osm.TagsTests.test_categoria_negativa_explicita) ... ok
+test_cng_e_gnv_mas_ar_comprimido_e_lpg_nao (test_completar_catalogo_osm.TagsTests.test_cng_e_gnv_mas_ar_comprimido_e_lpg_nao) ... ok
+test_conflito_diesel_nao_e_inventado (test_completar_catalogo_osm.TagsTests.test_conflito_diesel_nao_e_inventado) ... ok
+test_conflito_entre_aliases_preserva_desconhecido (test_completar_catalogo_osm.TagsTests.test_conflito_entre_aliases_preserva_desconhecido) ... ok
+test_diesel_subtipo_positivo_confirma_categoria (test_completar_catalogo_osm.TagsTests.test_diesel_subtipo_positivo_confirma_categoria) ... ok
+test_eletroposto_explicito_e_conflito (test_completar_catalogo_osm.TagsTests.test_eletroposto_explicito_e_conflito) ... ok
+test_gasoline_octanagem_e_e10_nao_distinguem_aditivacao (test_completar_catalogo_osm.TagsTests.test_gasoline_octanagem_e_e10_nao_distinguem_aditivacao) ... ok
+test_produto_explicito_comum_e_aditivada_separados (test_completar_catalogo_osm.TagsTests.test_produto_explicito_comum_e_aditivada_separados) ... ok
+test_subtipos_negativos_nao_negam_todo_diesel (test_completar_catalogo_osm.TagsTests.test_subtipos_negativos_nao_negam_todo_diesel) ... ok
+test_valores_nao_reconhecidos_nao_viram_sim (test_completar_catalogo_osm.TagsTests.test_valores_nao_reconhecidos_nao_viram_sim) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.120s
+
+OK

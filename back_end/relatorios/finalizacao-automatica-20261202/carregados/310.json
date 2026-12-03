@@ -1,0 +1,88 @@
+{
+  "linha": 29,
+  "ordem": "28",
+  "nome_planilha": "Hotel Manaíra",
+  "url": "https://carregados.com.br/estacoes/estacao-hotel-mana%C3%ADra-310",
+  "consultado_em_utc": "2026-12-03T02:35:45.583598+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:35:46 GMT",
+  "html_sha256": "260785fae53c48d6a2d3bb01a485578cf0920843e8f44caf3cbcb604db137965",
+  "status": "ok",
+  "dados": {
+    "id": 310,
+    "name": "Hotel Manaíra",
+    "displayName": "Hotel Manaíra",
+    "address": "Av. Gen. Edson Ramalho, 1131 - Manaíra, João Pessoa - PB, 58038-100, Brazil",
+    "displayAddress": null,
+    "latitude": -7.1001401,
+    "longitude": -34.8343728,
+    "hours": null,
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "brasil",
+    "priceKwh": null,
+    "activationPrice": null,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 8359551,
+        "networkId": null,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9899283,
+            "connectorName": "Type 2",
+            "connector": 7,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [
+      {
+        "isFromCommunity": false,
+        "periodBegin1": null,
+        "periodEnd1": null,
+        "weekday1": null,
+        "periodBegin2": null,
+        "periodEnd2": null,
+        "weekday2": null,
+        "periodBegin3": null,
+        "periodEnd3": null,
+        "weekday3": null,
+        "periodBegin4": null,
+        "periodEnd4": null,
+        "weekday4": null,
+        "periodBegin5": null,
+        "periodEnd5": null,
+        "weekday5": null,
+        "periodBegin6": null,
+        "periodEnd6": null,
+        "weekday6": null,
+        "periodBegin7": null,
+        "periodEnd7": null,
+        "weekday7": null
+      }
+    ],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796197029121
+    },
+    "majorityNetworkId": null,
+    "reverseGeocodedAddressComponents": [
+      {
+        "administrativeArea1": "PB",
+        "administrativeArea2": "João Pessoa"
+      }
+    ]
+  }
+}

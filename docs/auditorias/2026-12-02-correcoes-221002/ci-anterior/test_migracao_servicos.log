@@ -1,0 +1,9 @@
+test_arquivo_005_e_carregado_sem_reescrever_as_migracoes_anteriores (test_migracao_servicos.MigracaoServicosTests.test_arquivo_005_e_carregado_sem_reescrever_as_migracoes_anteriores) ... ok
+test_check_normaliza_mysql_e_tidb_sem_aceitar_expressao_permissiva (test_migracao_servicos.MigracaoServicosTests.test_check_normaliza_mysql_e_tidb_sem_aceitar_expressao_permissiva) ... ok
+test_migracoes_001_a_004_preservam_os_hashes_ja_publicados (test_migracao_servicos.MigracaoServicosTests.test_migracoes_001_a_004_preservam_os_hashes_ja_publicados) ... ok
+test_tabela_005_sem_ledger_nao_e_adotada (test_migracao_servicos.MigracaoServicosTests.test_tabela_005_sem_ledger_nao_e_adotada) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.010s
+
+OK

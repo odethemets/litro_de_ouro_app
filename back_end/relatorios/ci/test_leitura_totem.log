@@ -1,0 +1,13 @@
+test_corrige_orientacao_e_remove_metadados (test_leitura_totem.ImagemTests.test_corrige_orientacao_e_remove_metadados) ... ok
+test_formato_fora_do_contrato_e_recusado (test_leitura_totem.ImagemTests.test_formato_fora_do_contrato_e_recusado) ... ok
+test_pixels_excessivos_sao_recusados_antes_de_load (test_leitura_totem.ImagemTests.test_pixels_excessivos_sao_recusados_antes_de_load) ... ok
+test_png_vira_jpeg_e_respeita_dimensao (test_leitura_totem.ImagemTests.test_png_vira_jpeg_e_respeita_dimensao) ... ok
+test_vazio_invalido_e_arquivo_grande_sao_recusados (test_leitura_totem.ImagemTests.test_vazio_invalido_e_arquivo_grande_sao_recusados) ... ok
+test_limites_do_ocr_nao_alteram_cadastro_manual (test_leitura_totem.PrecosTests.test_limites_do_ocr_nao_alteram_cadastro_manual) ... ok
+test_preserva_preco_decimal_sem_fabricar_numeros (test_leitura_totem.PrecosTests.test_preserva_preco_decimal_sem_fabricar_numeros) ... ok
+test_produtos_de_outras_unidades_nao_viram_litros (test_leitura_totem.PrecosTests.test_produtos_de_outras_unidades_nao_viram_litros) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.142s
+
+OK

@@ -1,0 +1,102 @@
+{
+  "linha": 38,
+  "ordem": "37",
+  "nome_planilha": "Atacadão",
+  "url": "https://carregados.com.br/estacoes/estacao-atacadao-1139446",
+  "consultado_em_utc": "2026-12-03T02:35:50.624047+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:35:51 GMT",
+  "html_sha256": "453c8c609606410b61f7762b3f5415a73af15a1f752d59cb849dd8e56b98da18",
+  "status": "ok",
+  "dados": {
+    "id": 1139446,
+    "name": "ChargeOn - Atacadão João Pessoa",
+    "displayName": "Atacadão",
+    "address": "R. Dr. Manoel Lopes de Carvalho, 200 - Ernesto Geisel, João Pessoa - PB, 58075-427, Brazil",
+    "displayAddress": null,
+    "latitude": -7.170783911326525,
+    "longitude": -34.86567825078964,
+    "hours": null,
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "Brasil",
+    "priceKwh": 1.5,
+    "activationPrice": null,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 8362015,
+        "networkId": null,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9902334,
+            "connectorName": "Type 2",
+            "connector": 7,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      },
+      {
+        "id": 8362016,
+        "networkId": null,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9902335,
+            "connectorName": "Type 2",
+            "connector": 7,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [
+      {
+        "isFromCommunity": false,
+        "periodBegin1": null,
+        "periodEnd1": null,
+        "weekday1": null,
+        "periodBegin2": null,
+        "periodEnd2": null,
+        "weekday2": null,
+        "periodBegin3": null,
+        "periodEnd3": null,
+        "weekday3": null,
+        "periodBegin4": null,
+        "periodEnd4": null,
+        "weekday4": null,
+        "periodBegin5": null,
+        "periodEnd5": null,
+        "weekday5": null,
+        "periodBegin6": null,
+        "periodEnd6": null,
+        "weekday6": null,
+        "periodBegin7": null,
+        "periodEnd7": null,
+        "weekday7": null
+      }
+    ],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796246746982
+    },
+    "majorityNetworkId": null,
+    "reverseGeocodedAddressComponents": [
+      {
+        "administrativeArea1": "PB",
+        "administrativeArea2": "João Pessoa"
+      }
+    ]
+  }
+}

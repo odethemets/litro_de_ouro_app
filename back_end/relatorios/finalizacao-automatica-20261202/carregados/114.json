@@ -1,0 +1,88 @@
+{
+  "linha": 104,
+  "ordem": "103",
+  "nome_planilha": "Sávio IEV20",
+  "url": "https://carregados.com.br/estacoes/estacao-s%C3%A1vio-iev20-114",
+  "consultado_em_utc": "2026-12-03T02:36:28.355922+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:36:29 GMT",
+  "html_sha256": "5fe22b786bc817984933b9400f91851fd587a92913253a43edebc8bf37347c62",
+  "status": "ok",
+  "dados": {
+    "id": 114,
+    "name": "Sávio IEV20",
+    "displayName": "Sávio IEV20",
+    "address": "Rua Bancário Wagner Alexandrino Bezerra Japyassu, 137 - Bancários, João Pessoa - PB, 58051-320, Brazil",
+    "displayAddress": null,
+    "latitude": -7.145386,
+    "longitude": -34.841508,
+    "hours": null,
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "brasil",
+    "priceKwh": null,
+    "activationPrice": 30,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 8357083,
+        "networkId": null,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9896302,
+            "connectorName": "Type 2",
+            "connector": 7,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [
+      {
+        "isFromCommunity": false,
+        "periodBegin1": null,
+        "periodEnd1": null,
+        "weekday1": null,
+        "periodBegin2": null,
+        "periodEnd2": null,
+        "weekday2": null,
+        "periodBegin3": null,
+        "periodEnd3": null,
+        "weekday3": null,
+        "periodBegin4": null,
+        "periodEnd4": null,
+        "weekday4": null,
+        "periodBegin5": null,
+        "periodEnd5": null,
+        "weekday5": null,
+        "periodBegin6": null,
+        "periodEnd6": null,
+        "weekday6": null,
+        "periodBegin7": null,
+        "periodEnd7": null,
+        "weekday7": null
+      }
+    ],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796196409471
+    },
+    "majorityNetworkId": null,
+    "reverseGeocodedAddressComponents": [
+      {
+        "administrativeArea1": "PB",
+        "administrativeArea2": "João Pessoa"
+      }
+    ]
+  }
+}

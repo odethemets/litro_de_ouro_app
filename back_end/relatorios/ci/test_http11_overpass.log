@@ -1,0 +1,16 @@
+test_403_interrompe_sem_tentar_outro_perfil (test_http11_overpass.HTTP11Tests.test_403_interrompe_sem_tentar_outro_perfil) ... ok
+test_429_interrompe_sem_repetir (test_http11_overpass.HTTP11Tests.test_429_interrompe_sem_repetir) ... ok
+test_automatico_falha_e_ipv4_funciona (test_http11_overpass.HTTP11Tests.test_automatico_falha_e_ipv4_funciona) ... ok
+test_falha_tls_nao_e_contornada (test_http11_overpass.HTTP11Tests.test_falha_tls_nao_e_contornada) ... ok
+test_http11_valido_nos_dois_perfis (test_http11_overpass.HTTP11Tests.test_http11_valido_nos_dois_perfis) ... ok
+test_http200_html_nao_e_sucesso (test_http11_overpass.HTTP11Tests.test_http200_html_nao_e_sucesso) ... ok
+test_http2_reportado_nao_confirma_perfil_http1 (test_http11_overpass.HTTP11Tests.test_http2_reportado_nao_confirma_perfil_http1) ... ok
+test_protocolo_ausente_nao_e_confirmado (test_http11_overpass.HTTP11Tests.test_protocolo_ausente_nao_e_confirmado) ... ok
+test_relatorio_nao_expoe_stderr_ou_campos_extras (test_http11_overpass.HTTP11Tests.test_relatorio_nao_expoe_stderr_ou_campos_extras) ... ok
+test_retry_after_interrompe (test_http11_overpass.HTTP11Tests.test_retry_after_interrompe) ... ok
+test_timeouts_salvam_relatorio_com_codigo_2 (test_http11_overpass.HTTP11Tests.test_timeouts_salvam_relatorio_com_codigo_2) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.268s
+
+OK

@@ -1,0 +1,57 @@
+
+C:\litro_de_ouro\front_end\tests\apoio-assistente.cjs
+  1:11  warning  '__dirname' is already defined as a built-in global variable  no-redeclare
+
+C:\litro_de_ouro\front_end\tests\apoio-leitor-totem.cjs
+  1:11  warning  '__dirname' is already defined as a built-in global variable  no-redeclare
+
+C:\litro_de_ouro\front_end\tests\apoio-servicos.cjs
+  1:11  warning  '__dirname' is already defined as a built-in global variable  no-redeclare
+
+C:\litro_de_ouro\front_end\tests\busca-no-mapa.test.cjs
+  1:11  warning  '__dirname' is already defined as a built-in global variable  no-redeclare
+
+C:\litro_de_ouro\front_end\tests\cadastro-preco.test.cjs
+  1:11  warning  '__dirname' is already defined as a built-in global variable  no-redeclare
+
+C:\litro_de_ouro\front_end\tests\catalogo.test.cjs
+  1:11  warning  '__dirname' is already defined as a built-in global variable  no-redeclare
+
+C:\litro_de_ouro\front_end\tests\conta.test.cjs
+  1:11  warning  '__dirname' is already defined as a built-in global variable  no-redeclare
+
+C:\litro_de_ouro\front_end\tests\diagnosticar-notificacoes.test.cjs
+  1:11  warning  '__dirname' is already defined as a built-in global variable  no-redeclare
+
+C:\litro_de_ouro\front_end\tests\fundacao.test.cjs
+  1:11  warning  '__dirname' is already defined as a built-in global variable  no-redeclare
+
+C:\litro_de_ouro\front_end\tests\leitura-totem.test.cjs
+  1:11  warning  '__dirname' is already defined as a built-in global variable  no-redeclare
+
+C:\litro_de_ouro\front_end\tests\mapa-links.test.cjs
+  1:11  warning  '__dirname' is already defined as a built-in global variable  no-redeclare
+
+C:\litro_de_ouro\front_end\tests\medias-iniciais.test.cjs
+  1:11  warning  '__dirname' is already defined as a built-in global variable  no-redeclare
+
+C:\litro_de_ouro\front_end\tests\notificacoes.test.cjs
+  1:11  warning  '__dirname' is already defined as a built-in global variable  no-redeclare
+
+C:\litro_de_ouro\front_end\tests\participacao.test.cjs
+  1:11  warning  '__dirname' is already defined as a built-in global variable  no-redeclare
+
+C:\litro_de_ouro\front_end\tests\precos-admin.test.cjs
+  1:11  warning  '__dirname' is already defined as a built-in global variable  no-redeclare
+
+C:\litro_de_ouro\front_end\tests\rodada-oficial.test.cjs
+  1:11  warning  '__dirname' is already defined as a built-in global variable  no-redeclare
+
+C:\litro_de_ouro\front_end\tests\servicos.test.cjs
+  1:11  warning  '__dirname' is already defined as a built-in global variable  no-redeclare
+
+C:\litro_de_ouro\front_end\tests\voz-revisao.test.cjs
+  1:11  warning  '__dirname' is already defined as a built-in global variable  no-redeclare
+
+✖ 18 problems (0 errors, 18 warnings)
+

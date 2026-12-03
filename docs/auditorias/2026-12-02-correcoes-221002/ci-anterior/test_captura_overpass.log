@@ -1,0 +1,9 @@
+test_captura_sem_segredos_banco_ou_cron_proprio (test_captura_overpass.WorkflowCapturaTests.test_captura_sem_segredos_banco_ou_cron_proprio) ... ok
+test_hash_e_artefato_preservam_contrato_dos_consumidores (test_captura_overpass.WorkflowCapturaTests.test_hash_e_artefato_preservam_contrato_dos_consumidores) ... ok
+test_workflow_invoca_capturador_compartilhado_sem_banco (test_captura_overpass.WorkflowCapturaTests.test_workflow_invoca_capturador_compartilhado_sem_banco)
+O comando publicado deve ser aceito pelo parser do mesmo CLI testado. ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.154s
+
+OK

@@ -1,0 +1,70 @@
+{
+  "linha": 73,
+  "ordem": "72",
+  "nome_planilha": "Hardman Hotel",
+  "url": "https://carregados.com.br/estacoes/estacao-hardman-hotel-10129",
+  "consultado_em_utc": "2026-12-03T02:36:11.086685+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:36:12 GMT",
+  "html_sha256": "4e2f126c5693786622df090259041dd9f442d8420e5cab12f836979a65572ccb",
+  "status": "ok",
+  "dados": {
+    "id": 10129,
+    "name": "Hardman Hotel",
+    "displayName": "Hardman Hotel",
+    "address": "Av. João Maurício, 1341 - Manaíra, João Pessoa - PB, 58038-000, Brazil",
+    "displayAddress": null,
+    "latitude": -7.101084742331672,
+    "longitude": -34.832819970182605,
+    "hours": null,
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "brasil",
+    "priceKwh": null,
+    "activationPrice": null,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 8352162,
+        "networkId": null,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9890331,
+            "connectorName": "Type 2",
+            "connector": 7,
+            "kilowatts": null,
+            "prices": []
+          },
+          {
+            "id": 9890332,
+            "connectorName": "Type 2",
+            "connector": 7,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796233575609
+    },
+    "majorityNetworkId": null,
+    "reverseGeocodedAddressComponents": [
+      {
+        "administrativeArea1": "PB",
+        "administrativeArea2": "João Pessoa"
+      }
+    ]
+  }
+}

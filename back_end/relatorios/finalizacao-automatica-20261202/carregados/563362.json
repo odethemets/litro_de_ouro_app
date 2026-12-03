@@ -1,0 +1,102 @@
+{
+  "linha": 19,
+  "ordem": "18",
+  "nome_planilha": "Vapt - Reuel Pet Shop",
+  "url": "https://carregados.com.br/estacoes/estacao-vapt-reuel-pet-shop-563362",
+  "consultado_em_utc": "2026-12-03T02:35:39.445121+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:35:40 GMT",
+  "html_sha256": "34af28192dc2e8ff4963df1f44fb97fb564a9312ccfa4e7dda4b3d37b5fe443e",
+  "status": "ok",
+  "dados": {
+    "id": 563362,
+    "name": "VAPT - Reuel Pet Shop - 60 kW - João Pessoa/PB",
+    "displayName": "Vapt - Reuel Pet Shop",
+    "address": "R. Gen. Francisco de Assis A. Bezerra, 116 - Portal do Sol, João Pessoa - PB, 58046-512, Brazil",
+    "displayAddress": null,
+    "latitude": -7.145187128989497,
+    "longitude": -34.817083579097044,
+    "hours": null,
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "Brasil",
+    "priceKwh": 1.7,
+    "activationPrice": 2,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 8354414,
+        "networkId": 4048,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9893126,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      },
+      {
+        "id": 8354415,
+        "networkId": 4048,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9893127,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [
+      {
+        "isFromCommunity": false,
+        "periodBegin1": null,
+        "periodEnd1": null,
+        "weekday1": null,
+        "periodBegin2": null,
+        "periodEnd2": null,
+        "weekday2": null,
+        "periodBegin3": null,
+        "periodEnd3": null,
+        "weekday3": null,
+        "periodBegin4": null,
+        "periodEnd4": null,
+        "weekday4": null,
+        "periodBegin5": null,
+        "periodEnd5": null,
+        "weekday5": null,
+        "periodBegin6": null,
+        "periodEnd6": null,
+        "weekday6": null,
+        "periodBegin7": null,
+        "periodEnd7": null,
+        "weekday7": null
+      }
+    ],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796181220508
+    },
+    "majorityNetworkId": 4048,
+    "reverseGeocodedAddressComponents": [
+      {
+        "administrativeArea1": "PB",
+        "administrativeArea2": "João Pessoa"
+      }
+    ]
+  }
+}

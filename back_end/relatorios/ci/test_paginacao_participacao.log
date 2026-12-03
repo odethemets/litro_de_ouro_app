@@ -1,0 +1,12 @@
+C:\litro_de_ouro\back_end\venv\Lib\site-packages\dropbox\session.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+test_insercao_entre_paginas_nao_desloca_cursor (test_paginacao_participacao.PaginacaoTests.test_insercao_entre_paginas_nao_desloca_cursor) ... ok
+test_karma_paginado_preserva_saldo_global (test_paginacao_participacao.PaginacaoTests.test_karma_paginado_preserva_saldo_global) ... ok
+test_parametros_invalidos_sao_recusados (test_paginacao_participacao.PaginacaoTests.test_parametros_invalidos_sao_recusados) ... ok
+test_percorre_todos_os_avisos_sem_duplicar_ou_omitir (test_paginacao_participacao.PaginacaoTests.test_percorre_todos_os_avisos_sem_duplicar_ou_omitir) ... ok
+test_ultima_pagina_e_cursor_vazio (test_paginacao_participacao.PaginacaoTests.test_ultima_pagina_e_cursor_vazio) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 5.805s
+
+OK

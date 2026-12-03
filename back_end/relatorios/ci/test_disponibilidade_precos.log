@@ -1,0 +1,23 @@
+C:\litro_de_ouro\back_end\venv\Lib\site-packages\dropbox\session.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+test_admin_disponivel_sem_gps_e_sem_karma (test_disponibilidade_precos.DisponibilidadePrecosTests.test_admin_disponivel_sem_gps_e_sem_karma) ... ok
+test_admin_respeita_negativa_nas_tres_rotas (test_disponibilidade_precos.DisponibilidadePrecosTests.test_admin_respeita_negativa_nas_tres_rotas) ... ok
+test_campos_do_cliente_nao_superam_negativa_do_banco (test_disponibilidade_precos.DisponibilidadePrecosTests.test_campos_do_cliente_nao_superam_negativa_do_banco) ... ok
+test_commit_incerto_nao_afirma_ausencia_de_gravacao (test_disponibilidade_precos.DisponibilidadePrecosTests.test_commit_incerto_nao_afirma_ausencia_de_gravacao) ... [2026-12-02 23:10:26,105] WARNING in precos_lote: Nao foi possivel confirmar o cadastro do lote.
+ok
+test_cooldown_rele_commit_apos_espera_pelo_lock (test_disponibilidade_precos.DisponibilidadePrecosTests.test_cooldown_rele_commit_apos_espera_pelo_lock) ... ok
+test_falha_de_escrita_reverte_efeitos_do_lote (test_disponibilidade_precos.DisponibilidadePrecosTests.test_falha_de_escrita_reverte_efeitos_do_lote) ... [2026-12-02 23:10:26,113] WARNING in precos_lote: Nao foi possivel confirmar o cadastro do lote.
+ok
+test_individual_e_alias_recusam_negativa_sem_efeitos (test_disponibilidade_precos.DisponibilidadePrecosTests.test_individual_e_alias_recusam_negativa_sem_efeitos) ... ok
+test_lote_recusa_todos_se_segundo_produto_indisponivel (test_disponibilidade_precos.DisponibilidadePrecosTests.test_lote_recusa_todos_se_segundo_produto_indisponivel) ... ok
+test_mudanca_antes_da_leitura_da_oferta_e_revalidada (test_disponibilidade_precos.DisponibilidadePrecosTests.test_mudanca_antes_da_leitura_da_oferta_e_revalidada) ... ok
+test_prioridade_manual_e_triestado_em_sql (test_disponibilidade_precos.DisponibilidadePrecosTests.test_prioridade_manual_e_triestado_em_sql) ... ok
+test_reenvio_confirmado_apos_mudanca_preserva_resultado_anterior (test_disponibilidade_precos.DisponibilidadePrecosTests.test_reenvio_confirmado_apos_mudanca_preserva_resultado_anterior) ... ok
+test_registro_recente_do_segundo_item_e_reconhecido_antes_da_primeira_oferta (test_disponibilidade_precos.DisponibilidadePrecosTests.test_registro_recente_do_segundo_item_e_reconhecido_antes_da_primeira_oferta) ... ok
+test_relacao_ausente_nao_confirma_oferta_nem_bloqueia_liquido (test_disponibilidade_precos.DisponibilidadePrecosTests.test_relacao_ausente_nao_confirma_oferta_nem_bloqueia_liquido) ... ok
+test_tipo_e_recarga_convencional_desconhecida_sao_preservados (test_disponibilidade_precos.DisponibilidadePrecosTests.test_tipo_e_recarga_convencional_desconhecida_sao_preservados) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.165s
+
+OK

@@ -1,0 +1,88 @@
+{
+  "linha": 87,
+  "ordem": "86",
+  "nome_planilha": "Krika Cosméticos",
+  "url": "https://carregados.com.br/estacoes/estacao-krika-cosmeticos-2076083",
+  "consultado_em_utc": "2026-12-03T02:36:18.992632+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:36:20 GMT",
+  "html_sha256": "1c3ac1a7f39086ed039829c76833eba7602fde9823a7e78eaae4d49baf032ecc",
+  "status": "ok",
+  "dados": {
+    "id": 2076083,
+    "name": "Flash Recarga | Krika Cosméticos - 30kW",
+    "displayName": "Krika Cosméticos",
+    "address": "R. Flodoaldo Peixoto Filho, 41 - Valentina, João Pessoa - PB, 58063-000, Brazil",
+    "displayAddress": null,
+    "latitude": -7.20029000782022,
+    "longitude": -34.8535543307662,
+    "hours": null,
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "Brasil",
+    "priceKwh": null,
+    "activationPrice": null,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 8360649,
+        "networkId": 1718,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9900613,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [
+      {
+        "isFromCommunity": false,
+        "periodBegin1": null,
+        "periodEnd1": null,
+        "weekday1": null,
+        "periodBegin2": null,
+        "periodEnd2": null,
+        "weekday2": null,
+        "periodBegin3": null,
+        "periodEnd3": null,
+        "weekday3": null,
+        "periodBegin4": null,
+        "periodEnd4": null,
+        "weekday4": null,
+        "periodBegin5": null,
+        "periodEnd5": null,
+        "weekday5": null,
+        "periodBegin6": null,
+        "periodEnd6": null,
+        "weekday6": null,
+        "periodBegin7": null,
+        "periodEnd7": null,
+        "weekday7": null
+      }
+    ],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796258768016
+    },
+    "majorityNetworkId": 1718,
+    "reverseGeocodedAddressComponents": [
+      {
+        "administrativeArea1": "PB",
+        "administrativeArea2": "João Pessoa"
+      }
+    ]
+  }
+}

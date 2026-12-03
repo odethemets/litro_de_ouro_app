@@ -1,0 +1,24 @@
+
+> litro-de-ouro-app@1.0.0 preweb
+> node scripts/gerar-mapa-web.cjs
+
+
+> litro-de-ouro-app@1.0.0 web
+> expo start --web --localhost --port 18766
+
+env: load .env.local
+env: export EXPO_PUBLIC_AVALIACAO_URL
+Starting project at C:\litro_de_ouro\front_end
+React Compiler enabled
+Error: Invalid value for environment variable $CI: "". Set it to "true", "false", "1", or "0" (case-insensitive).
+Error: Invalid value for environment variable $CI: "". Set it to "true", "false", "1", or "0" (case-insensitive).
+    at boolish (C:\litro_de_ouro\front_end\node_modules\@expo\env\build\getenv.js:45:11)
+    at get CI (C:\litro_de_ouro\front_end\node_modules\@expo\cli\build\src\utils\env.js:68:35)
+    at withExtendedResolver (C:\litro_de_ouro\front_end\node_modules\@expo\cli\build\src\start\server\metro\withMetroMultiPlatform.js:415:46)
+    at withMetroMultiPlatformAsync (C:\litro_de_ouro\front_end\node_modules\@expo\cli\build\src\start\server\metro\withMetroMultiPlatform.js:784:12)
+    at loadMetroConfigAsync (C:\litro_de_ouro\front_end\node_modules\@expo\cli\build\src\start\server\metro\instantiateMetro.js:309:76)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async instantiateMetroAsync (C:\litro_de_ouro\front_end\node_modules\@expo\cli\build\src\start\server\metro\instantiateMetro.js:349:65)
+    at async MetroBundlerDevServer.startImplementationAsync (C:\litro_de_ouro\front_end\node_modules\@expo\cli\build\src\start\server\metro\MetroBundlerDevServer.js:971:82)
+    at async MetroBundlerDevServer.startAsync (C:\litro_de_ouro\front_end\node_modules\@expo\cli\build\src\start\server\BundlerDevServer.js:138:24)
+    at async DevServerManager.startAsync (C:\litro_de_ouro\front_end\node_modules\@expo\cli\build\src\start\server\DevServerManager.js:198:13)

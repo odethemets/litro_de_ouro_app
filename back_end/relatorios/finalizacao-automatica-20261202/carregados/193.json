@@ -1,0 +1,108 @@
+{
+  "linha": 36,
+  "ordem": "35",
+  "nome_planilha": "PG Prime Volvo",
+  "url": "https://carregados.com.br/estacoes/estacao-pg-prime-volvo-193",
+  "consultado_em_utc": "2026-12-03T02:35:49.519909+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:35:50 GMT",
+  "html_sha256": "f455011648d2f4ffa6e72a5603c97dc5862391ed55ea7f5fe5a68354ca6e5e3f",
+  "status": "ok",
+  "dados": {
+    "id": 193,
+    "name": "Volvo - Concessionária PG Prime - João Pessoa",
+    "displayName": "PG Prime Volvo",
+    "address": "Av. Pres. Epitácio Pessoa, 2080 - Expedicionários, João Pessoa - PB, 58041-006, Brazil",
+    "displayAddress": null,
+    "latitude": -7.119948,
+    "longitude": -34.851766,
+    "hours": "De Segunda a Sexta 08:00 as 18:00h\nAos Sábados 08:00 as 12:00h",
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "brasil",
+    "priceKwh": 3.5,
+    "activationPrice": null,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 4708725,
+        "networkId": 88,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 5563521,
+            "connectorName": "Type 2",
+            "connector": 7,
+            "kilowatts": 7,
+            "prices": [
+              {
+                "activationPrice": null,
+                "priceKwh": null,
+                "isFromCommunity": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": 8357441,
+        "networkId": null,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9896748,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [
+      {
+        "isFromCommunity": false,
+        "periodBegin1": null,
+        "periodEnd1": null,
+        "weekday1": null,
+        "periodBegin2": null,
+        "periodEnd2": null,
+        "weekday2": null,
+        "periodBegin3": null,
+        "periodEnd3": null,
+        "weekday3": null,
+        "periodBegin4": null,
+        "periodEnd4": null,
+        "weekday4": null,
+        "periodBegin5": null,
+        "periodEnd5": null,
+        "weekday5": null,
+        "periodBegin6": null,
+        "periodEnd6": null,
+        "weekday6": null,
+        "periodBegin7": null,
+        "periodEnd7": null,
+        "weekday7": null
+      }
+    ],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796196703204
+    },
+    "majorityNetworkId": 88,
+    "reverseGeocodedAddressComponents": [
+      {
+        "administrativeArea1": "PB",
+        "administrativeArea2": "João Pessoa"
+      }
+    ]
+  }
+}

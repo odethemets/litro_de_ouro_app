@@ -1,0 +1,441 @@
+{"suite": "test_alertas_agendados.py", "codigo": 0, "casos": 7}
+{"suite": "test_alertas_configuracao.py", "codigo": 0, "casos": 5}
+{"suite": "test_auditar_cargas_seed.py", "codigo": 0, "casos": 22}
+{"suite": "test_auditar_catalogo_eletropostos.py", "codigo": 0, "casos": 6}
+{"suite": "test_auditoria_medias.py", "codigo": 0, "casos": 11}
+{"suite": "test_auth_regressoes.py", "codigo": 0, "casos": 13}
+{"suite": "test_captura_osm_local.py", "codigo": 0, "casos": 20}
+{"suite": "test_captura_osm_robusta.py", "codigo": 0, "casos": 11}
+{"suite": "test_captura_overpass.py", "codigo": 0, "casos": 3}
+{"suite": "test_catalogo_postos.py", "codigo": 0, "casos": 25}
+{"suite": "test_completar_catalogo_osm.py", "codigo": 0, "casos": 33}
+{"suite": "test_consulta_catalogo_sql.py", "codigo": 0, "casos": 16}
+{"suite": "test_correcao_transcricao_voz.py", "codigo": 0, "casos": 19}
+{"suite": "test_datas.py", "codigo": 0, "casos": 7}
+{"suite": "test_diagnostico_overpass.py", "codigo": 0, "casos": 26}
+{"suite": "test_disponibilidade_precos.py", "codigo": 0, "casos": 14}
+{"suite": "test_dropbox_totem.py", "codigo": 0, "casos": 3}
+{"suite": "test_entradas_operacionais.py", "codigo": 0, "casos": 6}
+{"suite": "test_exclusao_conta.py", "codigo": 0, "casos": 9}
+{"suite": "test_executar_alertas_cli.py", "codigo": 0, "casos": 9}
+{"suite": "test_executar_job_osm.py", "codigo": 0, "casos": 13}
+{"suite": "test_executar_retencao.py", "codigo": 0, "casos": 6}
+{"suite": "test_executor_alertas.py", "codigo": 0, "casos": 17}
+{"suite": "test_fonte_arquivada_osm.py", "codigo": 0, "casos": 25}
+{"suite": "test_fotos_servicos.py", "codigo": 0, "casos": 7}
+{"suite": "test_geofence.py", "codigo": 0, "casos": null}
+{"suite": "test_http11_overpass.py", "codigo": 0, "casos": 11}
+{"suite": "test_ia.py", "codigo": 0, "casos": null}
+{"suite": "test_idempotencia_precos.py", "codigo": 0, "casos": 8}
+{"suite": "test_importadores_seed.py", "codigo": 0, "casos": 29}
+{"suite": "test_infra_banco.py", "codigo": 1, "casos": 23}
+test_connection_closed_if_session_setup_fails (test_infra_banco.ConfigurationTests.test_connection_closed_if_session_setup_fails) ... ok
+test_invalid_url_and_tls_downgrade (test_infra_banco.ConfigurationTests.test_invalid_url_and_tls_downgrade) ... ok
+test_legacy_requires_explicit_parameters (test_infra_banco.ConfigurationTests.test_legacy_requires_explicit_parameters) ... ok
+test_tls_verification_and_readonly_transaction (test_infra_banco.ConfigurationTests.test_tls_verification_and_readonly_transaction) ... ok
+test_url_precedence_and_encoded_password (test_infra_banco.ConfigurationTests.test_url_precedence_and_encoded_password) ... ok
+test_apply_and_repeat_without_rerunning_ddl (test_infra_banco.MigrationTests.test_apply_and_repeat_without_rerunning_ddl) ... ok
+test_check_disabled_or_old_mysql_blocked (test_infra_banco.MigrationTests.test_check_disabled_or_old_mysql_blocked) ... ok
+test_checksum_change_blocks_applied_migration (test_infra_banco.MigrationTests.test_checksum_change_blocks_applied_migration) ... ok
+test_competing_claim_does_not_change_another_execution (test_infra_banco.MigrationTests.test_competing_claim_does_not_change_another_execution) ... ok
+test_damaged_sql_is_rejected_before_database_access (test_infra_banco.MigrationTests.test_damaged_sql_is_rejected_before_database_access) ... ok
+test_dry_run_never_creates_control_or_changes_data (test_infra_banco.MigrationTests.test_dry_run_never_creates_control_or_changes_data) ... ok
+test_partial_ddl_failure_is_recorded_and_never_auto_resumed (test_infra_banco.MigrationTests.test_partial_ddl_failure_is_recorded_and_never_auto_resumed) ... ok
+test_running_migration_is_not_overwritten (test_infra_banco.MigrationTests.test_running_migration_is_not_overwritten) ... ok
+test_schema_drift_blocks_even_with_matching_checksum (test_infra_banco.MigrationTests.test_schema_drift_blocks_even_with_matching_checksum) ... ok
+test_split_sql_respects_quotes_comments_and_semicolons (test_infra_banco.MigrationTests.test_split_sql_respects_quotes_comments_and_semicolons) ... ok
+test_untracked_existing_structure_is_not_silently_adopted (test_infra_banco.MigrationTests.test_untracked_existing_structure_is_not_silently_adopted) ... ok
+test_wrong_target_blocks_before_any_ddl (test_infra_banco.MigrationTests.test_wrong_target_blocks_before_any_ddl) ... ok
+test_cli_requests_readonly_and_omits_connection_secrets (test_infra_banco.PreviewTests.test_cli_requests_readonly_and_omits_connection_secrets) ... ok
+test_migration_apply_requires_explicit_database (test_infra_banco.PreviewTests.test_migration_apply_requires_explicit_database) ... ok
+test_migration_default_cli_is_readonly (test_infra_banco.PreviewTests.test_migration_default_cli_is_readonly) ... ok
+test_preview_lists_votes_and_all_users_without_writes (test_infra_banco.PreviewTests.test_preview_lists_votes_and_all_users_without_writes) ... ok
+test_preview_rejects_apply_flag_before_opening_connection (test_infra_banco.PreviewTests.test_preview_rejects_apply_flag_before_opening_connection) ... ok
+test_report_preserves_existing_file (test_infra_banco.PreviewTests.test_report_preserves_existing_file) ... ERROR
+
+======================================================================
+ERROR: test_report_preserves_existing_file (test_infra_banco.PreviewTests.test_report_preserves_existing_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\litro_de_ouro\back_end\tests\test_infra_banco.py", line 374, in test_report_preserves_existing_file
+    emit_report({"versao": 1}, str(path))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\litro_de_ouro\back_end\services\admin_reports.py", line 53, in emit_report
+    os.link(name, path)
+    ~~~~~~~^^^^^^^^^^^^
+PermissionError: [WinError 5] Acesso negado: 'C:\\Users\\ph_sa\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{ff78b2da-ac45-4d95-9770-c75497914d18}\\Temp\\tmp823_va_y\\.relatorio-39pyxk1s.tmp' -> 'C:\\Users\\ph_sa\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{ff78b2da-ac45-4d95-9770-c75497914d18}\\Temp\\tmp823_va_y\\relatorio.json'
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.214s
+
+FAILED (errors=1)
+
+{"suite": "test_infra_web.py", "codigo": 1, "casos": 19}
+test_cache_expira_apos_cinco_segundos (test_infra_web.InfraTests.test_cache_expira_apos_cinco_segundos) ... ok
+test_cors_anterior_precisa_ser_substituido (test_infra_web.InfraTests.test_cors_anterior_precisa_ser_substituido) ... ok
+test_cors_producao_aceita_somente_origem_exata (test_infra_web.InfraTests.test_cors_producao_aceita_somente_origem_exata) ... ok
+test_deploy_gradual_sem_tabelas_opcionais_e_flag_exige_recibos (test_infra_web.InfraTests.test_deploy_gradual_sem_tabelas_opcionais_e_flag_exige_recibos) ... ok
+test_falha_de_banco_nao_expoe_detalhes (test_infra_web.InfraTests.test_falha_de_banco_nao_expoe_detalhes) ... ok
+test_falha_temporaria_e_reavaliada (test_infra_web.InfraTests.test_falha_temporaria_e_reavaliada) ... ok
+test_live_nao_consulta_banco (test_infra_web.InfraTests.test_live_nao_consulta_banco) ... ok
+test_local_preserva_acesso_web (test_infra_web.InfraTests.test_local_preserva_acesso_web) ... ok
+test_migracoes_divergentes_retornam_503 (test_infra_web.InfraTests.test_migracoes_divergentes_retornam_503) ... 
+  test_migracoes_divergentes_retornam_503 (test_infra_web.InfraTests.test_migracoes_divergentes_retornam_503) (tipo='ausente') ... FAIL
+test_mobile_sem_origin_continua_respondendo (test_infra_web.InfraTests.test_mobile_sem_origin_continua_respondendo) ... ok
+test_normaliza_e_deduplica_origens (test_infra_web.InfraTests.test_normaliza_e_deduplica_origens) ... ok
+test_opcional_aplicada_com_hash_divergente_continua_falhando (test_infra_web.InfraTests.test_opcional_aplicada_com_hash_divergente_continua_falhando) ... ok
+test_origem_invalida_e_recusada (test_infra_web.InfraTests.test_origem_invalida_e_recusada) ... ok
+test_perfil_desconhecido_e_recusado (test_infra_web.InfraTests.test_perfil_desconhecido_e_recusado) ... ok
+test_preflight_suporta_jwt_e_metodos_da_conta (test_infra_web.InfraTests.test_preflight_suporta_jwt_e_metodos_da_conta) ... ok
+test_producao_exige_origens (test_infra_web.InfraTests.test_producao_exige_origens) ... ok
+test_ready_confere_migracoes_e_fecha_conexao (test_infra_web.InfraTests.test_ready_confere_migracoes_e_fecha_conexao) ... ok
+test_rollback_falho_ainda_fecha_conexao (test_infra_web.InfraTests.test_rollback_falho_ainda_fecha_conexao) ... ok
+test_sondagens_concorrentes_compartilham_consulta (test_infra_web.InfraTests.test_sondagens_concorrentes_compartilham_consulta) ... ok
+
+======================================================================
+FAIL: test_migracoes_divergentes_retornam_503 (test_infra_web.InfraTests.test_migracoes_divergentes_retornam_503) (tipo='ausente')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\litro_de_ouro\back_end\tests\test_infra_web.py", line 338, in test_migracoes_divergentes_retornam_503
+    self.assertEqual(r.status_code, 503)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 200 != 503
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.334s
+
+FAILED (failures=1)
+
+{"suite": "test_leitura_totem.py", "codigo": 0, "casos": 8}
+{"suite": "test_medias_iniciais.py", "codigo": 1, "casos": 19}
+test_006_exige_colunas_indices_collations_e_relacoes (test_medias_iniciais.MediasTests.test_006_exige_colunas_indices_collations_e_relacoes) ... ok
+test_006_parcial_sem_ledger_nao_e_adotada (test_medias_iniciais.MediasTests.test_006_parcial_sem_ledger_nao_e_adotada) ... FAIL
+test_api_ignora_media_se_oferta_virar_negativa_ou_posto_eletrico (test_medias_iniciais.MediasTests.test_api_ignora_media_se_oferta_virar_negativa_ou_posto_eletrico) ... ok
+test_api_nao_confirma_disponibilidade_por_ter_media (test_medias_iniciais.MediasTests.test_api_nao_confirma_disponibilidade_por_ter_media) ... ok
+test_api_opt_in_preserva_caminho_legado (test_medias_iniciais.MediasTests.test_api_opt_in_preserva_caminho_legado) ... ok
+test_api_registro_real_prevalece_sobre_media_e_na_ordenacao (test_medias_iniciais.MediasTests.test_api_registro_real_prevalece_sobre_media_e_na_ordenacao) ... ok
+test_carga_so_grava_referencias_e_repete_sem_duplicar (test_medias_iniciais.MediasTests.test_carga_so_grava_referencias_e_repete_sem_duplicar) ... ok
+test_commit_perdido_recupera_por_previa_sem_repeticao (test_medias_iniciais.MediasTests.test_commit_perdido_recupera_por_previa_sem_repeticao) ... ok
+test_erro_no_segundo_insert_reverte_o_primeiro (test_medias_iniciais.MediasTests.test_erro_no_segundo_insert_reverte_o_primeiro) ... ok
+test_hash_trocado_csv_incompleto_e_produto_desconhecido_recusados (test_medias_iniciais.MediasTests.test_hash_trocado_csv_incompleto_e_produto_desconhecido_recusados) ... ok
+test_migracao_006_e_um_create_sem_reescrever_sql_anterior (test_medias_iniciais.MediasTests.test_migracao_006_e_um_create_sem_reescrever_sql_anterior) ... FAIL
+test_mudanca_de_oferta_para_indisponivel_bloqueia (test_medias_iniciais.MediasTests.test_mudanca_de_oferta_para_indisponivel_bloqueia) ... ok
+test_parametro_publico_so_aceita_opt_in_explicito (test_medias_iniciais.MediasTests.test_parametro_publico_so_aceita_opt_in_explicito) ... C:\litro_de_ouro\back_end\venv\Lib\site-packages\dropbox\session.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+C:\litro_de_ouro\back_end\venv\Lib\site-packages\pkg_resources\__init__.py:3148: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('google')`.
+Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+  declare_namespace(pkg)
+ok
+test_posto_removido_renomeado_ou_de_outra_cidade_bloqueia (test_medias_iniciais.MediasTests.test_posto_removido_renomeado_ou_de_outra_cidade_bloqueia) ... ok
+test_preco_existente_preservado_e_novo_registro_prevalece (test_medias_iniciais.MediasTests.test_preco_existente_preservado_e_novo_registro_prevalece) ... ok
+test_previa_nao_grava_e_mostra_oito_referencias (test_medias_iniciais.MediasTests.test_previa_nao_grava_e_mostra_oito_referencias) ... ok
+test_referencia_divergente_nao_e_sobrescrita (test_medias_iniciais.MediasTests.test_referencia_divergente_nao_e_sobrescrita) ... ok
+test_schema_pendente_e_banco_errado_bloqueiam (test_medias_iniciais.MediasTests.test_schema_pendente_e_banco_errado_bloqueiam) ... ok
+test_snapshot_com_registro_removido_nao_e_substituido (test_medias_iniciais.MediasTests.test_snapshot_com_registro_removido_nao_e_substituido) ... ok
+
+======================================================================
+FAIL: test_006_parcial_sem_ledger_nao_e_adotada (test_medias_iniciais.MediasTests.test_006_parcial_sem_ledger_nao_e_adotada)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\litro_de_ouro\back_end\tests\test_medias_iniciais.py", line 804, in test_006_parcial_sem_ledger_nao_e_adotada
+    with self.assertRaisesRegex(
+         ~~~~~~~~~~~~~~~~~~~~~~^
+        MigrationError,
+        ^^^^^^^^^^^^^^^
+        "Estrutura sem registro",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ):
+    ^
+AssertionError: MigrationError not raised
+
+======================================================================
+FAIL: test_migracao_006_e_um_create_sem_reescrever_sql_anterior (test_medias_iniciais.MediasTests.test_migracao_006_e_um_create_sem_reescrever_sql_anterior)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\litro_de_ouro\back_end\tests\test_medias_iniciais.py", line 687, in test_migracao_006_e_um_create_sem_reescrever_sql_anterior
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        migracoes[-1]["versao"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+        "006_referencias_medias_iniciais",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: '008_retencao_arquivos' != '006_referencias_medias_iniciais'
+- 008_retencao_arquivos
++ 006_referencias_medias_iniciais
+
+
+----------------------------------------------------------------------
+Ran 19 tests in 3.229s
+
+FAILED (failures=2)
+
+{"suite": "test_migracao_servicos.py", "codigo": 0, "casos": 4}
+{"suite": "test_operacao_osm.py", "codigo": 0, "casos": 21}
+{"suite": "test_osm_batch.py", "codigo": 0, "casos": 20}
+{"suite": "test_osm_bbox_consulta_unica.py", "codigo": 0, "casos": 2}
+{"suite": "test_osm_online.py", "codigo": 0, "casos": 22}
+{"suite": "test_paginacao_participacao.py", "codigo": 0, "casos": 5}
+{"suite": "test_precos_admin.py", "codigo": 0, "casos": 21}
+{"suite": "test_precos_lote.py", "codigo": 0, "casos": 15}
+{"suite": "test_preparacao_anp.py", "codigo": 0, "casos": 42}
+{"suite": "test_preparar_banco_novo.py", "codigo": 0, "casos": 17}
+{"suite": "test_preparar_revisao_osm.py", "codigo": 0, "casos": 5}
+{"suite": "test_prever_osm_github.py", "codigo": 0, "casos": 11}
+{"suite": "test_previa_importacao_anp.py", "codigo": 0, "casos": 19}
+{"suite": "test_reconciliacao_servicos.py", "codigo": 0, "casos": 13}
+{"suite": "test_retencao.py", "codigo": 0, "casos": 11}
+{"suite": "test_revisar_osm.py", "codigo": 0, "casos": 11}
+{"suite": "test_solicitacoes_servico.py", "codigo": 0, "casos": 25}
+{"suite": "test_solicitacoes_servicos.py", "codigo": 0, "casos": 30}
+{"suite": "test_transcricao_voz.py", "codigo": 0, "casos": 9}
+{"suite": "test_transferencia_tidb.py", "codigo": 1, "casos": 27}
+test_copy_preserves_ids_password_hash_dates_prices_karma_and_sql_backup (test_transferencia_tidb.CopyTests.test_copy_preserves_ids_password_hash_dates_prices_karma_and_sql_backup) ... ERROR
+test_insert_failure_rolls_back_all_data_but_keeps_created_structure (test_transferencia_tidb.CopyTests.test_insert_failure_rolls_back_all_data_but_keeps_created_structure) ... ERROR
+test_lost_commit_ack_is_reported_as_unknown_not_as_rolled_back (test_transferencia_tidb.CopyTests.test_lost_commit_ack_is_reported_as_unknown_not_as_rolled_back) ... FAIL
+test_nonempty_destination_blocked_without_backup (test_transferencia_tidb.CopyTests.test_nonempty_destination_blocked_without_backup) ... ok
+test_partial_ddl_is_not_auto_deleted (test_transferencia_tidb.CopyTests.test_partial_ddl_is_not_auto_deleted) ... ERROR
+test_preview_has_no_ddl_dml_or_backup (test_transferencia_tidb.CopyTests.test_preview_has_no_ddl_dml_or_backup) ... ok
+test_readback_difference_blocks_commit (test_transferencia_tidb.CopyTests.test_readback_difference_blocks_commit) ... ERROR
+test_source_change_blocks_commit (test_transferencia_tidb.CopyTests.test_source_change_blocks_commit) ... ERROR
+test_wrong_schema_name_blocked (test_transferencia_tidb.CopyTests.test_wrong_schema_name_blocked) ... ok
+test_default_diagnostic_never_creates_or_modifies_tables (test_transferencia_tidb.DiagnosticTests.test_default_diagnostic_never_creates_or_modifies_tables) ... ok
+test_destination_wrapper_restores_active_configuration_even_on_exit (test_transferencia_tidb.DiagnosticTests.test_destination_wrapper_restores_active_configuration_even_on_exit) ... ok
+test_failed_probe_drops_only_tables_it_created (test_transferencia_tidb.DiagnosticTests.test_failed_probe_drops_only_tables_it_created) ... ok
+test_get_lock_uses_two_sessions_and_disconnect_without_timeout_zero (test_transferencia_tidb.DiagnosticTests.test_get_lock_uses_two_sessions_and_disconnect_without_timeout_zero) ... ok
+test_integrity_probe_never_accepts_an_arbitrary_error (test_transferencia_tidb.DiagnosticTests.test_integrity_probe_never_accepts_an_arbitrary_error) ... ok
+test_nonexclusive_get_lock_is_rejected (test_transferencia_tidb.DiagnosticTests.test_nonexclusive_get_lock_is_rejected) ... ok
+test_cli_apply_needs_schema_before_any_connection (test_transferencia_tidb.StructureTests.test_cli_apply_needs_schema_before_any_connection) ... ok
+test_digest_detects_password_date_decimal_and_id_changes (test_transferencia_tidb.StructureTests.test_digest_detects_password_date_decimal_and_id_changes) ... ok
+test_empty_tidb_table_uses_actual_allocator_when_information_schema_returns_zero (test_transferencia_tidb.StructureTests.test_empty_tidb_table_uses_actual_allocator_when_information_schema_returns_zero) ... ok
+test_error_report_does_not_print_driver_message (test_transferencia_tidb.StructureTests.test_error_report_does_not_print_driver_message) ... ok
+test_external_reference_is_rejected (test_transferencia_tidb.StructureTests.test_external_reference_is_rejected) ... ok
+test_index_metadata_is_compared_independently_of_server_collation_and_wire_type (test_transferencia_tidb.StructureTests.test_index_metadata_is_compared_independently_of_server_collation_and_wire_type) ... ok
+test_matching_endpoints_rejected_before_connect (test_transferencia_tidb.StructureTests.test_matching_endpoints_rejected_before_connect) ... ok
+test_previous_migration_tool_accepts_tidb_numeric_metadata (test_transferencia_tidb.StructureTests.test_previous_migration_tool_accepts_tidb_numeric_metadata) ... ok
+test_profiles_do_not_inherit_active_aiven_ca (test_transferencia_tidb.StructureTests.test_profiles_do_not_inherit_active_aiven_ca) ... ok
+test_qualified_foreign_keys_are_rewritten_without_touching_literal_defaults (test_transferencia_tidb.StructureTests.test_qualified_foreign_keys_are_rewritten_without_touching_literal_defaults) ... ok
+test_readonly_start_uses_portable_syntax_and_preserves_verified_tls (test_transferencia_tidb.StructureTests.test_readonly_start_uses_portable_syntax_and_preserves_verified_tls) ... ok
+test_signature_preserves_collation_but_normalizes_mysql_display_width (test_transferencia_tidb.StructureTests.test_signature_preserves_collation_but_normalizes_mysql_display_width) ... ok
+
+======================================================================
+ERROR: test_copy_preserves_ids_password_hash_dates_prices_karma_and_sql_backup (test_transferencia_tidb.CopyTests.test_copy_preserves_ids_password_hash_dates_prices_karma_and_sql_backup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\litro_de_ouro\back_end\tests\test_transferencia_tidb.py", line 356, in test_copy_preserves_ids_password_hash_dates_prices_karma_and_sql_backup
+    result = self.run_copy(
+        apply=True,
+        expected_database="ensaio",
+    )
+  File "C:\litro_de_ouro\back_end\tests\test_transferencia_tidb.py", line 334, in run_copy
+    return core.transfer(
+           ~~~~~~~~~~~~~^
+        self.origin_cfg,
+        ^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "C:\litro_de_ouro\back_end\services\transferencia_banco.py", line 801, in transfer
+    state["backup_arquivo"] = write_backup(
+                              ~~~~~~~~~~~~^
+        source,
+        ^^^^^^^
+        captured,
+        ^^^^^^^^^
+        backup_folder,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\litro_de_ouro\back_end\services\transferencia_banco.py", line 638, in write_backup
+    os.link(temp_name, path)
+    ~~~~~~~^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] Acesso negado: 'C:\\Users\\ph_sa\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{ff78b2da-ac45-4d95-9770-c75497914d18}\\Temp\\tmpsa57dc9b\\.backup-sagi0smm.tmp' -> 'C:\\Users\\ph_sa\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{ff78b2da-ac45-4d95-9770-c75497914d18}\\Temp\\tmpsa57dc9b\\aiven_20261203T020704Z_8d3710a0.sql'
+
+======================================================================
+ERROR: test_insert_failure_rolls_back_all_data_but_keeps_created_structure (test_transferencia_tidb.CopyTests.test_insert_failure_rolls_back_all_data_but_keeps_created_structure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\litro_de_ouro\back_end\tests\test_transferencia_tidb.py", line 412, in test_insert_failure_rolls_back_all_data_but_keeps_created_structure
+    self.run_copy(
+    ~~~~~~~~~~~~~^
+        apply=True,
+        ^^^^^^^^^^^
+        expected_database="ensaio",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        state=state,
+        ^^^^^^^^^^^^
+    )
+    ^
+  File "C:\litro_de_ouro\back_end\tests\test_transferencia_tidb.py", line 334, in run_copy
+    return core.transfer(
+           ~~~~~~~~~~~~~^
+        self.origin_cfg,
+        ^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "C:\litro_de_ouro\back_end\services\transferencia_banco.py", line 801, in transfer
+    state["backup_arquivo"] = write_backup(
+                              ~~~~~~~~~~~~^
+        source,
+        ^^^^^^^
+        captured,
+        ^^^^^^^^^
+        backup_folder,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\litro_de_ouro\back_end\services\transferencia_banco.py", line 638, in write_backup
+    os.link(temp_name, path)
+    ~~~~~~~^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] Acesso negado: 'C:\\Users\\ph_sa\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{ff78b2da-ac45-4d95-9770-c75497914d18}\\Temp\\tmpulrb_6uz\\.backup-8tc89vcr.tmp' -> 'C:\\Users\\ph_sa\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{ff78b2da-ac45-4d95-9770-c75497914d18}\\Temp\\tmpulrb_6uz\\aiven_20261203T020704Z_e7bf1968.sql'
+
+======================================================================
+ERROR: test_partial_ddl_is_not_auto_deleted (test_transferencia_tidb.CopyTests.test_partial_ddl_is_not_auto_deleted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\litro_de_ouro\back_end\tests\test_transferencia_tidb.py", line 439, in test_partial_ddl_is_not_auto_deleted
+    self.run_copy(
+    ~~~~~~~~~~~~~^
+        apply=True,
+        ^^^^^^^^^^^
+        expected_database="ensaio",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\litro_de_ouro\back_end\tests\test_transferencia_tidb.py", line 334, in run_copy
+    return core.transfer(
+           ~~~~~~~~~~~~~^
+        self.origin_cfg,
+        ^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "C:\litro_de_ouro\back_end\services\transferencia_banco.py", line 801, in transfer
+    state["backup_arquivo"] = write_backup(
+                              ~~~~~~~~~~~~^
+        source,
+        ^^^^^^^
+        captured,
+        ^^^^^^^^^
+        backup_folder,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\litro_de_ouro\back_end\services\transferencia_banco.py", line 638, in write_backup
+    os.link(temp_name, path)
+    ~~~~~~~^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] Acesso negado: 'C:\\Users\\ph_sa\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{ff78b2da-ac45-4d95-9770-c75497914d18}\\Temp\\tmpxvs234e1\\.backup-_k1_0le_.tmp' -> 'C:\\Users\\ph_sa\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{ff78b2da-ac45-4d95-9770-c75497914d18}\\Temp\\tmpxvs234e1\\aiven_20261203T020704Z_9f28bc3e.sql'
+
+======================================================================
+ERROR: test_readback_difference_blocks_commit (test_transferencia_tidb.CopyTests.test_readback_difference_blocks_commit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\litro_de_ouro\back_end\tests\test_transferencia_tidb.py", line 510, in test_readback_difference_blocks_commit
+    self.run_copy(
+    ~~~~~~~~~~~~~^
+        apply=True,
+        ^^^^^^^^^^^
+        expected_database="ensaio",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\litro_de_ouro\back_end\tests\test_transferencia_tidb.py", line 334, in run_copy
+    return core.transfer(
+           ~~~~~~~~~~~~~^
+        self.origin_cfg,
+        ^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "C:\litro_de_ouro\back_end\services\transferencia_banco.py", line 801, in transfer
+    state["backup_arquivo"] = write_backup(
+                              ~~~~~~~~~~~~^
+        source,
+        ^^^^^^^
+        captured,
+        ^^^^^^^^^
+        backup_folder,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\litro_de_ouro\back_end\services\transferencia_banco.py", line 638, in write_backup
+    os.link(temp_name, path)
+    ~~~~~~~^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] Acesso negado: 'C:\\Users\\ph_sa\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{ff78b2da-ac45-4d95-9770-c75497914d18}\\Temp\\tmpqbcauzww\\.backup-67j31weh.tmp' -> 'C:\\Users\\ph_sa\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{ff78b2da-ac45-4d95-9770-c75497914d18}\\Temp\\tmpqbcauzww\\aiven_20261203T020704Z_6060ed41.sql'
+
+======================================================================
+ERROR: test_source_change_blocks_commit (test_transferencia_tidb.CopyTests.test_source_change_blocks_commit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\litro_de_ouro\back_end\tests\test_transferencia_tidb.py", line 467, in test_source_change_blocks_commit
+    self.run_copy(
+    ~~~~~~~~~~~~~^
+        apply=True,
+        ^^^^^^^^^^^
+        expected_database="ensaio",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        state=state,
+        ^^^^^^^^^^^^
+    )
+    ^
+  File "C:\litro_de_ouro\back_end\tests\test_transferencia_tidb.py", line 334, in run_copy
+    return core.transfer(
+           ~~~~~~~~~~~~~^
+        self.origin_cfg,
+        ^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "C:\litro_de_ouro\back_end\services\transferencia_banco.py", line 801, in transfer
+    state["backup_arquivo"] = write_backup(
+                              ~~~~~~~~~~~~^
+        source,
+        ^^^^^^^
+        captured,
+        ^^^^^^^^^
+        backup_folder,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\litro_de_ouro\back_end\services\transferencia_banco.py", line 638, in write_backup
+    os.link(temp_name, path)
+    ~~~~~~~^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] Acesso negado: 'C:\\Users\\ph_sa\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{ff78b2da-ac45-4d95-9770-c75497914d18}\\Temp\\tmparfdcobp\\.backup-ir8ry2y9.tmp' -> 'C:\\Users\\ph_sa\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{ff78b2da-ac45-4d95-9770-c75497914d18}\\Temp\\tmparfdcobp\\aiven_20261203T020704Z_a35896ee.sql'
+
+======================================================================
+FAIL: test_lost_commit_ack_is_reported_as_unknown_not_as_rolled_back (test_transferencia_tidb.CopyTests.test_lost_commit_ack_is_reported_as_unknown_not_as_rolled_back)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\litro_de_ouro\back_end\tests\test_transferencia_tidb.py", line 493, in test_lost_commit_ack_is_reported_as_unknown_not_as_rolled_back
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        state["etapa"],
+        ^^^^^^^^^^^^^^^
+        "confirmar_commit",
+        ^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: 'backup_local' != 'confirmar_commit'
+- backup_local
++ confirmar_commit
+
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.197s
+
+FAILED (failures=1, errors=5)
+
+{"suite": "test_verificar_assistente.py", "codigo": 0, "casos": 8}
+{"suite": "test_votos_karma.py", "codigo": 0, "casos": 11}

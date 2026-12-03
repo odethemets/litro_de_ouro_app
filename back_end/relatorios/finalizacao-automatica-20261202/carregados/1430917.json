@@ -1,0 +1,88 @@
+{
+  "linha": 35,
+  "ordem": "34",
+  "nome_planilha": "Bar Do Cuscuz - João Pessoa",
+  "url": "https://carregados.com.br/estacoes/estacao-ative-recharge-bar-do-cuscuz-joao-pessoa-1430917",
+  "consultado_em_utc": "2026-12-03T02:35:49.091627+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:35:50 GMT",
+  "html_sha256": "176fe7ca4e8a5f1c1fdf25d308a69b7b979d9303be9ab197a01c976d80911536",
+  "status": "ok",
+  "dados": {
+    "id": 1430917,
+    "name": "Ative Recharge - Bar do Cuscuz - João Pessoa - 80kw",
+    "displayName": "Bar Do Cuscuz - João Pessoa",
+    "address": "Av. Cabo Branco, 3040 - Cabo Branco, João Pessoa - PB, 58045-010, Brazil",
+    "displayAddress": null,
+    "latitude": -7.136615985504728,
+    "longitude": -34.81975697471184,
+    "hours": "Ate as 00:00",
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "Brasil",
+    "priceKwh": 2,
+    "activationPrice": 2,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 8363349,
+        "networkId": null,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9904020,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [
+      {
+        "isFromCommunity": true,
+        "periodBegin1": null,
+        "periodEnd1": null,
+        "weekday1": null,
+        "periodBegin2": null,
+        "periodEnd2": null,
+        "weekday2": null,
+        "periodBegin3": null,
+        "periodEnd3": null,
+        "weekday3": null,
+        "periodBegin4": null,
+        "periodEnd4": null,
+        "weekday4": null,
+        "periodBegin5": null,
+        "periodEnd5": null,
+        "weekday5": null,
+        "periodBegin6": null,
+        "periodEnd6": null,
+        "weekday6": null,
+        "periodBegin7": null,
+        "periodEnd7": null,
+        "weekday7": null
+      }
+    ],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796251558073
+    },
+    "majorityNetworkId": null,
+    "reverseGeocodedAddressComponents": [
+      {
+        "administrativeArea1": "PB",
+        "administrativeArea2": "João Pessoa"
+      }
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "linha": 91,
+  "ordem": "90",
+  "nome_planilha": "BM Barbearia",
+  "url": "https://carregados.com.br/estacoes/estacao-bm-barbearia-2074408",
+  "consultado_em_utc": "2026-12-03T02:44:57.287397+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:44:58 GMT",
+  "html_sha256": "4b8d9e87c0bf5899d4c045284964fe825945f9245e96f9a6e4e8f0bdf9f532a8",
+  "status": "ok",
+  "dados": {
+    "id": 2074408,
+    "name": "Eletroposto BM Barbearia",
+    "displayName": "BM Barbearia",
+    "address": "Rua Helena Freire 553, Altiplano Cabo Branco, João Pessoa - Paraíba, 58046-190, Brasil",
+    "displayAddress": null,
+    "latitude": -7.133784,
+    "longitude": -34.829164,
+    "hours": "24h",
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "Brasil",
+    "priceKwh": 1.6,
+    "activationPrice": null,
+    "priceKwhComment": "ociosidade - R$ 1,00/min",
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 6245066,
+        "networkId": 1718,
+        "killowatts": 7,
+        "outlets": [
+          {
+            "id": 7384324,
+            "connectorName": "CCS / TIPO 2",
+            "connector": 13,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [],
+    "isInactive": false,
+    "enabled": null,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796202328014
+    },
+    "majorityNetworkId": 1718,
+    "reverseGeocodedAddressComponents": [],
+    "averagePower": null,
+    "maxReportedPower": null,
+    "rede_publicada": "Tupinambá"
+  }
+}

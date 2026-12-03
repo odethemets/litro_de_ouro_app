@@ -1,0 +1,22 @@
+test_aplicar_cria_somente_quatro_tabelas_vazias (test_preparar_banco_novo.PreparoTests.test_aplicar_cria_somente_quatro_tabelas_vazias) ... ok
+test_arquivo_de_configuracao_ausente_nao_conecta (test_preparar_banco_novo.PreparoTests.test_arquivo_de_configuracao_ausente_nao_conecta) ... ok
+test_banco_divergente_para_antes_de_ddl (test_preparar_banco_novo.PreparoTests.test_banco_divergente_para_antes_de_ddl) ... ok
+test_bancos_de_sistema_e_nome_invalido_sao_recusados (test_preparar_banco_novo.PreparoTests.test_bancos_de_sistema_e_nome_invalido_sao_recusados) ... ok
+test_compatibilidade_usa_caminho_tidb_existente (test_preparar_banco_novo.PreparoTests.test_compatibilidade_usa_caminho_tidb_existente) ... ok
+test_configuracao_separada_e_passada_ao_conector (test_preparar_banco_novo.PreparoTests.test_configuracao_separada_e_passada_ao_conector) ... ok
+test_falha_ddl_preserva_indicacao_de_base_parcial (test_preparar_banco_novo.PreparoTests.test_falha_ddl_preserva_indicacao_de_base_parcial) ... ok
+test_hash_igual_com_lf_crlf_e_bom (test_preparar_banco_novo.PreparoTests.test_hash_igual_com_lf_crlf_e_bom) ... ok
+test_hash_incorreto_para_antes_de_consultar_banco (test_preparar_banco_novo.PreparoTests.test_hash_incorreto_para_antes_de_consultar_banco) ... ok
+test_main_fecha_conexao_e_nao_divulga_erro_do_driver (test_preparar_banco_novo.PreparoTests.test_main_fecha_conexao_e_nao_divulga_erro_do_driver) ... ok
+test_main_previa_pede_conexao_de_leitura (test_preparar_banco_novo.PreparoTests.test_main_previa_pede_conexao_de_leitura) ... ok
+test_previa_nao_cria_tabelas_nem_commit (test_preparar_banco_novo.PreparoTests.test_previa_nao_cria_tabelas_nem_commit) ... ok
+test_qualquer_tabela_ou_view_bloqueia_aplicacao (test_preparar_banco_novo.PreparoTests.test_qualquer_tabela_ou_view_bloqueia_aplicacao) ... ok
+test_recusa_banco_existente_sem_indicar_ddl_iniciado (test_preparar_banco_novo.PreparoTests.test_recusa_banco_existente_sem_indicar_ddl_iniciado) ... ok
+test_relatorio_existente_bloqueia_antes_de_conectar (test_preparar_banco_novo.PreparoTests.test_relatorio_existente_bloqueia_antes_de_conectar) ... ok
+test_repeticao_recusa_base_ja_criada (test_preparar_banco_novo.PreparoTests.test_repeticao_recusa_base_ja_criada) ... ok
+test_sql_com_seed_e_recusado (test_preparar_banco_novo.PreparoTests.test_sql_com_seed_e_recusado) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.111s
+
+OK

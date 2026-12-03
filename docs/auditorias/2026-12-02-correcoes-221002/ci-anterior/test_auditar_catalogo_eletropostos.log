@@ -1,0 +1,11 @@
+test_auditoria_so_emite_select_e_ausencia_de_preco_permanece_nula (test_auditar_catalogo_eletropostos.AuditoriaCatalogoTests.test_auditoria_so_emite_select_e_ausencia_de_preco_permanece_nula) ... ok
+test_ausente_ou_duplicada_nao_confirma_carga (test_auditar_catalogo_eletropostos.AuditoriaCatalogoTests.test_ausente_ou_duplicada_nao_confirma_carga) ... ok
+test_confere_id_real_sem_usar_id_do_seed (test_auditar_catalogo_eletropostos.AuditoriaCatalogoTests.test_confere_id_real_sem_usar_id_do_seed) ... ok
+test_divergencia_de_campos_e_id_e_identificada (test_auditar_catalogo_eletropostos.AuditoriaCatalogoTests.test_divergencia_de_campos_e_id_e_identificada) ... ok
+test_negativa_existente_nao_e_corrigida (test_auditar_catalogo_eletropostos.AuditoriaCatalogoTests.test_negativa_existente_nao_e_corrigida) ... ok
+test_oferta_e_unidade_sao_conferidas (test_auditar_catalogo_eletropostos.AuditoriaCatalogoTests.test_oferta_e_unidade_sao_conferidas) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.012s
+
+OK

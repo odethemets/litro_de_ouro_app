@@ -1,0 +1,102 @@
+{
+  "linha": 47,
+  "ordem": "46",
+  "nome_planilha": "Lb Cargasolar Manaíra Bracol",
+  "url": "https://carregados.com.br/estacoes/estacao-lb-cargasolar-manaira-bracol-2073730",
+  "consultado_em_utc": "2026-12-03T02:35:55.847668+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:35:57 GMT",
+  "html_sha256": "0cde3b524299f4d63b482b165ef65693965aa1b18d8c8c73f18d852d218738da",
+  "status": "ok",
+  "dados": {
+    "id": 2073730,
+    "name": "LB CargaSolar | Manaíra - Bracol",
+    "displayName": "Lb Cargasolar Manaíra Bracol",
+    "address": "Av. Gen. Edson Ramalho, 221 - Manaíra, João Pessoa - PB, 58038-100, Brazil",
+    "displayAddress": null,
+    "latitude": -7.109468048760027,
+    "longitude": -34.82723079621792,
+    "hours": null,
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "Brasil",
+    "priceKwh": null,
+    "activationPrice": null,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 8353339,
+        "networkId": 1718,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9891825,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      },
+      {
+        "id": 8366144,
+        "networkId": 1718,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9907609,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [
+      {
+        "isFromCommunity": false,
+        "periodBegin1": null,
+        "periodEnd1": null,
+        "weekday1": null,
+        "periodBegin2": null,
+        "periodEnd2": null,
+        "weekday2": null,
+        "periodBegin3": null,
+        "periodEnd3": null,
+        "weekday3": null,
+        "periodBegin4": null,
+        "periodEnd4": null,
+        "weekday4": null,
+        "periodBegin5": null,
+        "periodEnd5": null,
+        "weekday5": null,
+        "periodBegin6": null,
+        "periodEnd6": null,
+        "weekday6": null,
+        "periodBegin7": null,
+        "periodEnd7": null,
+        "weekday7": null
+      }
+    ],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796192923124
+    },
+    "majorityNetworkId": 1718,
+    "reverseGeocodedAddressComponents": [
+      {
+        "administrativeArea1": "PB",
+        "administrativeArea2": "João Pessoa"
+      }
+    ]
+  }
+}

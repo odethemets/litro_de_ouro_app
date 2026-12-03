@@ -1,0 +1,88 @@
+{
+  "linha": 48,
+  "ordem": "47",
+  "nome_planilha": "Posto Shell Av. Maranhão - João Pessoa",
+  "url": "https://carregados.com.br/estacoes/estacao-zon-pb-posto-shell-av-maranhao-joao-pessoa-2072697",
+  "consultado_em_utc": "2026-12-03T02:35:56.106024+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:35:57 GMT",
+  "html_sha256": "187298159471ccd35e14c8cb449cda4d84f798470c34d5e4a9a60bdb0d89939c",
+  "status": "ok",
+  "dados": {
+    "id": 2072697,
+    "name": "ZON (PB) - POSTO SHELL AV. MARANHÃO - JOÃO PESSOA - 40KW",
+    "displayName": "Posto Shell Av. Maranhão - João Pessoa",
+    "address": "Av. Maranhão, 665 - Sl 102 - Estados, João Pessoa - PB, 58030-260, Brazil",
+    "displayAddress": null,
+    "latitude": -7.113652106440102,
+    "longitude": -34.8553979873761,
+    "hours": null,
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "Brasil",
+    "priceKwh": 2,
+    "activationPrice": null,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 8355386,
+        "networkId": 1997,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9894288,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [
+      {
+        "isFromCommunity": false,
+        "periodBegin1": null,
+        "periodEnd1": null,
+        "weekday1": null,
+        "periodBegin2": null,
+        "periodEnd2": null,
+        "weekday2": null,
+        "periodBegin3": null,
+        "periodEnd3": null,
+        "weekday3": null,
+        "periodBegin4": null,
+        "periodEnd4": null,
+        "weekday4": null,
+        "periodBegin5": null,
+        "periodEnd5": null,
+        "weekday5": null,
+        "periodBegin6": null,
+        "periodEnd6": null,
+        "weekday6": null,
+        "periodBegin7": null,
+        "periodEnd7": null,
+        "weekday7": null
+      }
+    ],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796183407681
+    },
+    "majorityNetworkId": 1997,
+    "reverseGeocodedAddressComponents": [
+      {
+        "administrativeArea1": "PB",
+        "administrativeArea2": "João Pessoa"
+      }
+    ]
+  }
+}

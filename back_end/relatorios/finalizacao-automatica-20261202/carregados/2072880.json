@@ -1,0 +1,88 @@
+{
+  "linha": 44,
+  "ordem": "43",
+  "nome_planilha": "Boi E Brasa João Pessoa",
+  "url": "https://carregados.com.br/estacoes/estacao-boi-e-brasa-joao-pessoa-2072880",
+  "consultado_em_utc": "2026-12-03T02:35:53.963395+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:35:55 GMT",
+  "html_sha256": "4b34323f05d2b54f33b6b521182ea04b944849363d3c07b3ae9ef3d0ee6b51ad",
+  "status": "ok",
+  "dados": {
+    "id": 2072880,
+    "name": "Sinapse - Boi e Brasa João Pessoa",
+    "displayName": "Boi E Brasa João Pessoa",
+    "address": "R. Herberto Pereira de Lucena, 267 - Jardim Oceania, João Pessoa - PB, 58037-235, Brazil",
+    "displayAddress": null,
+    "latitude": -7.090735503490429,
+    "longitude": -34.835987244056696,
+    "hours": null,
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "Brasil",
+    "priceKwh": null,
+    "activationPrice": null,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 8356350,
+        "networkId": 1718,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9895424,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [
+      {
+        "isFromCommunity": false,
+        "periodBegin1": null,
+        "periodEnd1": null,
+        "weekday1": null,
+        "periodBegin2": null,
+        "periodEnd2": null,
+        "weekday2": null,
+        "periodBegin3": null,
+        "periodEnd3": null,
+        "weekday3": null,
+        "periodBegin4": null,
+        "periodEnd4": null,
+        "weekday4": null,
+        "periodBegin5": null,
+        "periodEnd5": null,
+        "weekday5": null,
+        "periodBegin6": null,
+        "periodEnd6": null,
+        "weekday6": null,
+        "periodBegin7": null,
+        "periodEnd7": null,
+        "weekday7": null
+      }
+    ],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796184986407
+    },
+    "majorityNetworkId": 1718,
+    "reverseGeocodedAddressComponents": [
+      {
+        "administrativeArea1": "PB",
+        "administrativeArea2": "João Pessoa"
+      }
+    ]
+  }
+}

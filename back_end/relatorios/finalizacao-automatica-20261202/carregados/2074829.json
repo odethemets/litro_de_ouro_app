@@ -1,0 +1,102 @@
+{
+  "linha": 106,
+  "ordem": "105",
+  "nome_planilha": "VAPT Comfort | João Pessoa - PB",
+  "url": "https://carregados.com.br/estacoes/estacao-vapt-comfort-joao-pessoa-2074829",
+  "consultado_em_utc": "2026-12-03T02:36:29.483769+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:36:30 GMT",
+  "html_sha256": "31a90f13cc07880f9b7ce7acc697d308e43b0cc9629b8edb02ddca0034676b6d",
+  "status": "ok",
+  "dados": {
+    "id": 2074829,
+    "name": "[01] VAPT Comfort | João Pessoa - PB",
+    "displayName": "VAPT Comfort | João Pessoa - PB",
+    "address": "R. Joaquim Antônio Marquês, 61 - Bairro dos Ipês, João Pessoa - PB, 58028-370, Brazil",
+    "displayAddress": null,
+    "latitude": -7.09972543053133,
+    "longitude": -34.85592139223655,
+    "hours": null,
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "Brasil",
+    "priceKwh": null,
+    "activationPrice": null,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 8351282,
+        "networkId": 4048,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9889293,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      },
+      {
+        "id": 8351283,
+        "networkId": 4048,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9889294,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [
+      {
+        "isFromCommunity": false,
+        "periodBegin1": null,
+        "periodEnd1": null,
+        "weekday1": null,
+        "periodBegin2": null,
+        "periodEnd2": null,
+        "weekday2": null,
+        "periodBegin3": null,
+        "periodEnd3": null,
+        "weekday3": null,
+        "periodBegin4": null,
+        "periodEnd4": null,
+        "weekday4": null,
+        "periodBegin5": null,
+        "periodEnd5": null,
+        "weekday5": null,
+        "periodBegin6": null,
+        "periodEnd6": null,
+        "weekday6": null,
+        "periodBegin7": null,
+        "periodEnd7": null,
+        "weekday7": null
+      }
+    ],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796247783437
+    },
+    "majorityNetworkId": 4048,
+    "reverseGeocodedAddressComponents": [
+      {
+        "administrativeArea1": "PB",
+        "administrativeArea2": "João Pessoa"
+      }
+    ]
+  }
+}

@@ -9,6 +9,8 @@ __pycache__/
 # Variáveis de ambiente (Senhas e Chaves JWT)
 .env
 .env.tidb
+# Backups consistentes e certificados/configuração dos ensaios locais.
+/backups/
 # Configurações de IDEs
 .vscode/
 .idea/

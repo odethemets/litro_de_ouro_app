@@ -1,0 +1,17 @@
+C:\litro_de_ouro\back_end\venv\Lib\site-packages\dropbox\session.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+test_chave_ausente_e_invalida_nao_expoem_outros_recibos (test_idempotencia_precos.IdempotenciaTests.test_chave_ausente_e_invalida_nao_expoem_outros_recibos) ... ok
+test_commit_confirmado_mas_resposta_perdida_e_recuperado (test_idempotencia_precos.IdempotenciaTests.test_commit_confirmado_mas_resposta_perdida_e_recuperado) ... [2026-12-02 23:10:52,960] WARNING in precos_lote: Nao foi possivel confirmar o cadastro do lote.
+ok
+test_consulta_recupera_recebido_sem_novo_gps (test_idempotencia_precos.IdempotenciaTests.test_consulta_recupera_recebido_sem_novo_gps) ... ok
+test_conteudo_diferente_com_mesma_chave_e_recusado (test_idempotencia_precos.IdempotenciaTests.test_conteudo_diferente_com_mesma_chave_e_recusado) ... ok
+test_falha_no_recibo_reverte_toda_operacao (test_idempotencia_precos.IdempotenciaTests.test_falha_no_recibo_reverte_toda_operacao) ... [2026-12-02 23:10:52,970] WARNING in precos_lote: Nao foi possivel confirmar o cadastro do lote.
+ok
+test_recurso_desativado_recusa_chave_sem_gravar (test_idempotencia_precos.IdempotenciaTests.test_recurso_desativado_recusa_chave_sem_gravar) ... ok
+test_repeticao_devolve_ids_originais_sem_karma_eventos_ou_precos_novos (test_idempotencia_precos.IdempotenciaTests.test_repeticao_devolve_ids_originais_sem_karma_eventos_ou_precos_novos) ... ok
+test_replay_precede_disponibilidade_alterada_e_cooldown (test_idempotencia_precos.IdempotenciaTests.test_replay_precede_disponibilidade_alterada_e_cooldown) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.112s
+
+OK

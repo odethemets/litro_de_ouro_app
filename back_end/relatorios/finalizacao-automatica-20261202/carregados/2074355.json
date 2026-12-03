@@ -1,0 +1,102 @@
+{
+  "linha": 82,
+  "ordem": "81",
+  "nome_planilha": "VAPT Ilha Do Bispo",
+  "url": "https://carregados.com.br/estacoes/estacao-vapt-ilha-do-bispo-2074355",
+  "consultado_em_utc": "2026-12-03T02:36:16.083160+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:36:17 GMT",
+  "html_sha256": "9954249e94c490a668541a4f49aea7682e1aab77dfe4ab8b7b5562c79580df5a",
+  "status": "ok",
+  "dados": {
+    "id": 2074355,
+    "name": "VAPT | ILHA DO BISPO",
+    "displayName": "VAPT Ilha Do Bispo",
+    "address": "R. Bacharel Joao Americo De Carvalho, 138 - Alto do Mateus, João Pessoa - PB, 58011-585, Brazil",
+    "displayAddress": null,
+    "latitude": -7.145496949164341,
+    "longitude": -34.905820024124594,
+    "hours": null,
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "Brasil",
+    "priceKwh": null,
+    "activationPrice": null,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 8351114,
+        "networkId": 4048,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9889110,
+            "connectorName": "CCS1",
+            "connector": 13,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      },
+      {
+        "id": 8351115,
+        "networkId": 4048,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9889111,
+            "connectorName": "CCS1",
+            "connector": 13,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [
+      {
+        "isFromCommunity": false,
+        "periodBegin1": null,
+        "periodEnd1": null,
+        "weekday1": null,
+        "periodBegin2": null,
+        "periodEnd2": null,
+        "weekday2": null,
+        "periodBegin3": null,
+        "periodEnd3": null,
+        "weekday3": null,
+        "periodBegin4": null,
+        "periodEnd4": null,
+        "weekday4": null,
+        "periodBegin5": null,
+        "periodEnd5": null,
+        "weekday5": null,
+        "periodBegin6": null,
+        "periodEnd6": null,
+        "weekday6": null,
+        "periodBegin7": null,
+        "periodEnd7": null,
+        "weekday7": null
+      }
+    ],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796244657399
+    },
+    "majorityNetworkId": 4048,
+    "reverseGeocodedAddressComponents": [
+      {
+        "administrativeArea1": "PB",
+        "administrativeArea2": "João Pessoa"
+      }
+    ]
+  }
+}

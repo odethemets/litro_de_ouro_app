@@ -1,0 +1,30 @@
+{
+    "version": "1.1.414",
+    "time": "1796263598518",
+    "generalDiagnostics": [
+        {
+            "file": "c:\\litro_de_ouro\\back_end\\tests\\test_retencao.py",
+            "severity": "error",
+            "message": "Cannot assign to attribute \"files_list_folder_continue\" for class \"Dropbox\"\n  Attribute \"files_list_folder_continue\" is unknown",
+            "range": {
+                "start": {
+                    "line": 105,
+                    "character": 21
+                },
+                "end": {
+                    "line": 105,
+                    "character": 47
+                }
+            },
+            "rule": "reportAttributeAccessIssue"
+        }
+    ],
+    "summary": {
+        "filesAnalyzed": 163,
+        "errorCount": 1,
+        "warningCount": 0,
+        "informationCount": 0,
+        "timeInSec": 21.901
+    }
+}
+

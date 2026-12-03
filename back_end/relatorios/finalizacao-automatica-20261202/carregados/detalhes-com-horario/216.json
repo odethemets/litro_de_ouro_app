@@ -1,0 +1,103 @@
+{
+  "linha": 20,
+  "ordem": "19",
+  "nome_planilha": "Eco Business Center",
+  "url": "https://carregados.com.br/estacoes/estacao-eco-business-center-216",
+  "consultado_em_utc": "2026-12-03T02:44:51.292501+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:44:52 GMT",
+  "html_sha256": "5a12abcc3ccbe3a60b72b1ee317a5d9f77ae5ae3f759d92d2dfb64df45813052",
+  "status": "ok",
+  "dados": {
+    "id": 216,
+    "name": "Eco Business Center",
+    "displayName": "Eco Business Center",
+    "address": "R. Antônio Rabelo Júnior, 161 - Miramar, João Pessoa - PB, 58032-090, Brazil",
+    "displayAddress": null,
+    "latitude": -7.118205955248535,
+    "longitude": -34.837214313447475,
+    "hours": "07:00 até às 22:00 de segunda feira á sexta feira; 07:00 até às 13:00 aos sábados.",
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "brasil",
+    "priceKwh": null,
+    "activationPrice": null,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 7859444,
+        "networkId": null,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9304614,
+            "connectorName": "Tipo 2",
+            "connector": 6,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      },
+      {
+        "id": 7859445,
+        "networkId": null,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9304615,
+            "connectorName": "Tipo 2",
+            "connector": 7,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [
+      {
+        "isFromCommunity": false,
+        "periodBegin1": null,
+        "periodEnd1": null,
+        "weekday1": null,
+        "periodBegin2": null,
+        "periodEnd2": null,
+        "weekday2": null,
+        "periodBegin3": null,
+        "periodEnd3": null,
+        "weekday3": null,
+        "periodBegin4": null,
+        "periodEnd4": null,
+        "weekday4": null,
+        "periodBegin5": null,
+        "periodEnd5": null,
+        "weekday5": null,
+        "periodBegin6": null,
+        "periodEnd6": null,
+        "weekday6": null,
+        "periodBegin7": null,
+        "periodEnd7": null,
+        "weekday7": null
+      }
+    ],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": "2026-12-02T07:31:58.539Z",
+    "majorityNetworkId": null,
+    "reverseGeocodedAddressComponents": [
+      {
+        "administrativeArea1": "PB",
+        "administrativeArea2": "João Pessoa"
+      }
+    ],
+    "averagePower": 4,
+    "maxReportedPower": 6,
+    "rede_publicada": null
+  }
+}

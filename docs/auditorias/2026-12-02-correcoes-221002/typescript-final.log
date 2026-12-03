@@ -1,0 +1,3 @@
+src/components/mapa/MapaLeaflet.web.tsx(7,8): error TS2882: Cannot find module or type declarations for side-effect import of 'leaflet/dist/leaflet.css'.
+src/components/mapa/MapaLeaflet.web.tsx(8,8): error TS2882: Cannot find module or type declarations for side-effect import of './mapaRuntime.gerado.css'.
+src/components/mapa/MapaLeaflet.web.tsx(93,28): error TS2551: Property 'absoluteFillObject' does not exist on type 'typeof import("C:/litro_de_ouro/front_end/node_modules/react-native/types_generated/Libraries/StyleSheet/StyleSheetExports")'. Did you mean 'absoluteFill'?

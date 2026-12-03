@@ -1,0 +1,12 @@
+test_ca_temporaria_preservada_e_removida (test_alertas_agendados.AlertasAgendadosTests.test_ca_temporaria_preservada_e_removida) ... ok
+test_configuracao_incompleta_nao_executa (test_alertas_agendados.AlertasAgendadosTests.test_configuracao_incompleta_nao_executa) ... ok
+test_dependencias_declaradas_carregam_executor_sem_flask (test_alertas_agendados.AlertasAgendadosTests.test_dependencias_declaradas_carregam_executor_sem_flask) ... ok
+test_erro_do_processo_nao_expoe_mensagem (test_alertas_agendados.AlertasAgendadosTests.test_erro_do_processo_nao_expoe_mensagem) ... ok
+test_modo_invalido_nao_executa (test_alertas_agendados.AlertasAgendadosTests.test_modo_invalido_nao_executa) ... ok
+test_padrao_somente_diagnostica (test_alertas_agendados.AlertasAgendadosTests.test_padrao_somente_diagnostica) ... ok
+test_processamento_explicito_e_falha_propagada (test_alertas_agendados.AlertasAgendadosTests.test_processamento_explicito_e_falha_propagada) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.738s
+
+OK

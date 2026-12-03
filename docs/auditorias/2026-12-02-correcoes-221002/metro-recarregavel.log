@@ -1,0 +1,194 @@
+
+> litro-de-ouro-app@1.0.0 preweb
+> node scripts/gerar-mapa-web.cjs
+
+
+> litro-de-ouro-app@1.0.0 web
+> expo start --web --localhost --port 18766
+
+env: load .env.local
+env: export EXPO_PUBLIC_AVALIACAO_URL
+Starting project at C:\litro_de_ouro\front_end
+React Compiler enabled
+Starting Metro Bundler
+
+Waiting on http://localhost:18766
+
+An update for expo is available: 58.0.25 → ~58.1.1
+8 other packages may need updating. Run npx expo install --check for details.
+Logs for your project will appear below.
+| (node:9364) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:9364) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:9364) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:9364) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:9364) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:9364) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:9364) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:9364) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:9364) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+| (node:9364) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+| (Use `node --trace-warnings ...` to show where the warning was created)
+Web Bundled 2228ms node_modules\expo\AppEntry.js (1298 modules)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web  LOG  Running application "main" with appParams:
+ {"hydrate": undefined, "rootTag": "#root"} 
+Development-level warnings: ON.
+Performance optimizations: OFF.
+Web  ERROR  [Error: Requiring unknown module "1329". If you are sure the module exists, try restarting Metro. You may also want to run `yarn` or `npm install`.] 
+
+Code: MapaLeaflet.web.tsx
+[0m [90m 2 |[39m [36mimport[39m { [33mActivityIndicator[39m[33m,[39m [33mPressable[39m[33m,[39m [33mStyleSheet[39m[33m,[39m [33mText[39m[33m,[39m [33mView[39m } [36mfrom[39m [32m"react-native"[39m[33m;[39m
+ [90m 3 |[39m [36mimport[39m { [33mCONFIG_MAPA[39m } [36mfrom[39m [32m"./mapaHtml"[39m[33m;[39m
+[31m[1m>[22m[39m[90m 4 |[39m [36mimport[39m iniciarMapa[33m,[39m { type [33mDocumentoMapa[39m[33m,[39m type [33mJanelaMapa[39m } [36mfrom[39m [32m"./mapaRuntime.gerado"[39m[33m;[39m
+ [90m   |[39m [31m[1m^[22m[39m
+ [90m 5 |[39m [36mimport[39m type { [33mMapaLeafletHandle[39m[33m,[39m [33mMapaLeafletProps[39m } [36mfrom[39m [32m"./tipos"[39m[33m;[39m
+ [90m 6 |[39m [36mimport[39m { useMapaBridge } [36mfrom[39m [32m"./useMapaBridge"[39m[33m;[39m
+ [90m 7 |[39m[0m
+Call Stack
+  <global> (src\components\mapa\MapaLeaflet.web.tsx:4)
+Unable to resolve "./mapaRuntime.gerado.css" from "src\components\mapa\MapaLeaflet.web.tsx"
+[0m [90m  6 |[39m [36mimport[39m { useMapaBridge } [36mfrom[39m [32m"./useMapaBridge"[39m[33m;[39m
+ [90m  7 |[39m [36mimport[39m [32m"leaflet/dist/leaflet.css"[39m[33m;[39m
+[31m[1m>[22m[39m[90m  8 |[39m [36mimport[39m [32m"./mapaRuntime.gerado.css"[39m[33m;[39m
+ [90m    |[39m         [31m[1m^[22m[39m
+ [90m  9 |[39m
+ [90m 10 |[39m [90m// Leaflet vem do pacote local. O inicializador é gerado do mesmo HTML nativo.[39m
+ [90m 11 |[39m [90m// Sem iframe opaco ou scripts de CDN, os tiles recebem a origem real do site.[39m[0m
+
+Import stack:
+
+ src\components\mapa\MapaLeaflet.web.tsx
+ | import "./mapaRuntime.gerado.css"
+
+ 
+ | import "./src/components/mapa/MapaLeaflet.web"
+
+Web  ERROR  [UnableToResolveError: Unable to resolve module ./mapaRuntime.gerado.css from C:\litro_de_ouro\front_end\src\components\mapa\MapaLeaflet.web.tsx: 
+
+None of these files exist:
+  * src\components\mapa\mapaRuntime.gerado.css(.web.ts|.ts|.web.tsx|.tsx|.web.mjs|.mjs|.web.js|.js|.web.jsx|.jsx|.web.json|.json|.web.cjs|.cjs|.web.scss|.scss|.web.sass|.sass|.web.css|.css)
+  * src\components\mapa\mapaRuntime.gerado.css
+   6 | import { useMapaBridge } from "./useMapaBridge";
+   7 | import "leaflet/dist/leaflet.css";
+>  8 | import "./mapaRuntime.gerado.css";
+     |         ^
+   9 |
+  10 | // Leaflet vem do pacote local. O inicializador é gerado do mesmo HTML nativo.
+  11 | // Sem iframe opaco ou scripts de CDN, os tiles recebem a origem real do site.]
+Unable to resolve "./mapaRuntime.gerado.css" from "src\components\mapa\MapaLeaflet.web.tsx"
+[0m [90m  6 |[39m [36mimport[39m { useMapaBridge } [36mfrom[39m [32m"./useMapaBridge"[39m[33m;[39m
+ [90m  7 |[39m [36mimport[39m [32m"leaflet/dist/leaflet.css"[39m[33m;[39m
+[31m[1m>[22m[39m[90m  8 |[39m [36mimport[39m [32m"./mapaRuntime.gerado.css"[39m[33m;[39m
+ [90m    |[39m         [31m[1m^[22m[39m
+ [90m  9 |[39m
+ [90m 10 |[39m [90m// Leaflet vem do pacote local. O inicializador é gerado do mesmo HTML nativo.[39m
+ [90m 11 |[39m [90m// Sem iframe opaco ou scripts de CDN, os tiles recebem a origem real do site.[39m[0m
+
+Import stack:
+
+ src\components\mapa\MapaLeaflet.web.tsx
+ | import "./mapaRuntime.gerado.css"
+
+ 
+ | import "./src/components/mapa/MapaLeaflet.web"
+
+Web  ERROR  [UnableToResolveError: Unable to resolve module ./mapaRuntime.gerado.css from C:\litro_de_ouro\front_end\src\components\mapa\MapaLeaflet.web.tsx: 
+
+None of these files exist:
+  * src\components\mapa\mapaRuntime.gerado.css(.web.ts|.ts|.web.tsx|.tsx|.web.mjs|.mjs|.web.js|.js|.web.jsx|.jsx|.web.json|.json|.web.cjs|.cjs|.web.scss|.scss|.web.sass|.sass|.web.css|.css)
+  * src\components\mapa\mapaRuntime.gerado.css
+   6 | import { useMapaBridge } from "./useMapaBridge";
+   7 | import "leaflet/dist/leaflet.css";
+>  8 | import "./mapaRuntime.gerado.css";
+     |         ^
+   9 |
+  10 | // Leaflet vem do pacote local. O inicializador é gerado do mesmo HTML nativo.
+  11 | // Sem iframe opaco ou scripts de CDN, os tiles recebem a origem real do site.]
+Unable to resolve "./mapaRuntime.gerado.css" from "src\components\mapa\MapaLeaflet.web.tsx"
+[0m [90m  6 |[39m [36mimport[39m { useMapaBridge } [36mfrom[39m [32m"./useMapaBridge"[39m[33m;[39m
+ [90m  7 |[39m [36mimport[39m [32m"leaflet/dist/leaflet.css"[39m[33m;[39m
+[31m[1m>[22m[39m[90m  8 |[39m [36mimport[39m [32m"./mapaRuntime.gerado.css"[39m[33m;[39m
+ [90m    |[39m         [31m[1m^[22m[39m
+ [90m  9 |[39m
+ [90m 10 |[39m [90m// Leaflet vem do pacote local. O inicializador é gerado do mesmo HTML nativo.[39m
+ [90m 11 |[39m [90m// Sem iframe opaco ou scripts de CDN, os tiles recebem a origem real do site.[39m[0m
+
+Import stack:
+
+ src\components\mapa\MapaLeaflet.web.tsx
+ | import "./mapaRuntime.gerado.css"
+
+ 
+ | import "./src/components/mapa/MapaLeaflet.web"
+
+Web  ERROR  [UnableToResolveError: Unable to resolve module ./mapaRuntime.gerado.css from C:\litro_de_ouro\front_end\src\components\mapa\MapaLeaflet.web.tsx: 
+
+None of these files exist:
+  * src\components\mapa\mapaRuntime.gerado.css(.web.ts|.ts|.web.tsx|.tsx|.web.mjs|.mjs|.web.js|.js|.web.jsx|.jsx|.web.json|.json|.web.cjs|.cjs|.web.scss|.scss|.web.sass|.sass|.web.css|.css)
+  * src\components\mapa\mapaRuntime.gerado.css
+   6 | import { useMapaBridge } from "./useMapaBridge";
+   7 | import "leaflet/dist/leaflet.css";
+>  8 | import "./mapaRuntime.gerado.css";
+     |         ^
+   9 |
+  10 | // Leaflet vem do pacote local. O inicializador é gerado do mesmo HTML nativo.
+  11 | // Sem iframe opaco ou scripts de CDN, os tiles recebem a origem real do site.]
+| Importing local resources in CSS is not supported yet. (node_modules\leaflet\dist\leaflet.css:359:24):
+|   357 | 	}
+|   358 | .leaflet-control-layers-toggle {
+| > 359 | 	background-image: url(images/layers.png);
+|       | 	                      ^
+|   360 | 	width: 36px;
+|   361 | 	height: 36px;
+|   362 | 	}
+| Importing local resources in CSS is not supported yet. (node_modules\leaflet\dist\leaflet.css:364:24):
+|   362 | 	}
+|   363 | .leaflet-retina .leaflet-control-layers-toggle {
+| > 364 | 	background-image: url(images/layers-2x.png);
+|       | 	                      ^
+|   365 | 	background-size: 26px 26px;
+|   366 | 	}
+|   367 | .leaflet-touch .leaflet-control-layers-toggle {
+| Importing local resources in CSS is not supported yet. (node_modules\leaflet\dist\leaflet.css:407:24):
+|   405 | /* Default icon URLs */
+|   406 | .leaflet-default-icon-path { /* used only in path-guessing heuristic, see L.Icon.Default */
+| > 407 | 	background-image: url(images/marker-icon.png);
+|       | 	                      ^
+|   408 | 	}
+|   409 |
+|   410 |
+Web  ERROR  [Error: Requiring unknown module "1329". If you are sure the module exists, try restarting Metro. You may also want to run `yarn` or `npm install`.] 
+
+Code: MapaLeaflet.web.tsx
+[0m [90m 2 |[39m [36mimport[39m { [33mActivityIndicator[39m[33m,[39m [33mPressable[39m[33m,[39m [33mStyleSheet[39m[33m,[39m [33mText[39m[33m,[39m [33mView[39m } [36mfrom[39m [32m"react-native"[39m[33m;[39m
+ [90m 3 |[39m [36mimport[39m { [33mCONFIG_MAPA[39m } [36mfrom[39m [32m"./mapaHtml"[39m[33m;[39m
+[31m[1m>[22m[39m[90m 4 |[39m [36mimport[39m iniciarMapa[33m,[39m { type [33mDocumentoMapa[39m[33m,[39m type [33mJanelaMapa[39m } [36mfrom[39m [32m"./mapaRuntime.gerado"[39m[33m;[39m
+ [90m   |[39m [31m[1m^[22m[39m
+ [90m 5 |[39m [36mimport[39m type { [33mMapaLeafletHandle[39m[33m,[39m [33mMapaLeafletProps[39m } [36mfrom[39m [32m"./tipos"[39m[33m;[39m
+ [90m 6 |[39m [36mimport[39m { useMapaBridge } [36mfrom[39m [32m"./useMapaBridge"[39m[33m;[39m
+ [90m 7 |[39m [36mimport[39m [32m"leaflet/dist/leaflet.css"[39m[33m;[39m[0m
+Call Stack
+  <global> (src\components\mapa\MapaLeaflet.web.tsx:4)
+Web Bundled 106ms node_modules\expo\AppEntry.js (1 module)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web  LOG  Running application "main" with appParams:
+ {"hydrate": undefined, "rootTag": "#root"} 
+Development-level warnings: ON.
+Performance optimizations: OFF.
+Web Bundled 1698ms node_modules\leaflet\dist\leaflet-src.js (1 module)
+Web Bundled 107ms node_modules\expo\AppEntry.js (1 module)
+Web  INFO  %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Web  LOG  Running application "main" with appParams:
+ {"hydrate": undefined, "rootTag": "#root"} 
+Development-level warnings: ON.
+Performance optimizations: OFF.
+Web Bundled 14ms node_modules\leaflet\dist\leaflet-src.js (1 module)

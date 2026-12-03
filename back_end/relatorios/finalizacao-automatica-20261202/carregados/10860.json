@@ -1,0 +1,144 @@
+{
+  "linha": 10,
+  "ordem": "9",
+  "nome_planilha": "Tcharge - Parque Parahyba",
+  "url": "https://carregados.com.br/estacoes/estacao-tcharge-parque-parahyba-3-10860",
+  "consultado_em_utc": "2026-12-03T02:35:34.319763+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:35:35 GMT",
+  "html_sha256": "4d3bab4888ab91b72905088ca43264e8a6475910212ef5101788c83bc35cd18d",
+  "status": "ok",
+  "dados": {
+    "id": 10860,
+    "name": "Tcharge - Parque Parahyba 3 - 120kW/30kW/7kW",
+    "displayName": "Tcharge - Parque Parahyba",
+    "address": "R. Maria José Noronha Teixeira, S/N - Aeroclube, João Pessoa - PB, 58036-575, Brazil",
+    "displayAddress": null,
+    "latitude": -7.086519143726562,
+    "longitude": -34.84048608696364,
+    "hours": "24h",
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "brasil",
+    "priceKwh": 1.64,
+    "activationPrice": null,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 8358307,
+        "networkId": null,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9897805,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      },
+      {
+        "id": 8358308,
+        "networkId": null,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9897806,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      },
+      {
+        "id": 8358309,
+        "networkId": null,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9897807,
+            "connectorName": "Type 2",
+            "connector": 7,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      },
+      {
+        "id": 8358310,
+        "networkId": null,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9897808,
+            "connectorName": "Type 2",
+            "connector": 7,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      },
+      {
+        "id": 8358311,
+        "networkId": null,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9897809,
+            "connectorName": "Type 2",
+            "connector": 7,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [
+      {
+        "isFromCommunity": false,
+        "periodBegin1": null,
+        "periodEnd1": null,
+        "weekday1": null,
+        "periodBegin2": null,
+        "periodEnd2": null,
+        "weekday2": null,
+        "periodBegin3": null,
+        "periodEnd3": null,
+        "weekday3": null,
+        "periodBegin4": null,
+        "periodEnd4": null,
+        "weekday4": null,
+        "periodBegin5": null,
+        "periodEnd5": null,
+        "weekday5": null,
+        "periodBegin6": null,
+        "periodEnd6": null,
+        "weekday6": null,
+        "periodBegin7": null,
+        "periodEnd7": null,
+        "weekday7": null
+      }
+    ],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796235964386
+    },
+    "majorityNetworkId": null,
+    "reverseGeocodedAddressComponents": [
+      {
+        "administrativeArea1": "PB",
+        "administrativeArea2": "João Pessoa"
+      }
+    ]
+  }
+}

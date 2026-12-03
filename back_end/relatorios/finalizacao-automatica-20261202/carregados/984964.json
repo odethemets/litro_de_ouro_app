@@ -1,0 +1,63 @@
+{
+  "linha": 66,
+  "ordem": "65",
+  "nome_planilha": "Janeide Cabeleireiros",
+  "url": "https://carregados.com.br/estacoes/estacao-janeide-cabeleireiros-984964",
+  "consultado_em_utc": "2026-12-03T02:36:06.743637+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:36:07 GMT",
+  "html_sha256": "78d16acd50b9345404a821753812899ddbd595930adf944a9616fa7e951f0f11",
+  "status": "ok",
+  "dados": {
+    "id": 984964,
+    "name": "Janeide Cabeleireiros",
+    "displayName": "Janeide Cabeleireiros",
+    "address": "R. Universitário Walber Belo Rabelo Pessoa da Costa, 131 - Manaíra, João Pessoa - PB, 58038-200, Brazil",
+    "displayAddress": null,
+    "latitude": -7.098007698331808,
+    "longitude": -34.83684091363046,
+    "hours": null,
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "Brasil",
+    "priceKwh": null,
+    "activationPrice": null,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 8356624,
+        "networkId": null,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9895760,
+            "connectorName": "Type 2",
+            "connector": 7,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796244854019
+    },
+    "majorityNetworkId": null,
+    "reverseGeocodedAddressComponents": [
+      {
+        "administrativeArea1": "PB",
+        "administrativeArea2": "João Pessoa"
+      }
+    ]
+  }
+}

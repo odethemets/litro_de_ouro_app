@@ -1,0 +1,91 @@
+{
+  "linha": 30,
+  "ordem": "29",
+  "nome_planilha": "Altiplano",
+  "url": "https://carregados.com.br/estacoes/estacao-ev-ponto-altiplano-884750",
+  "consultado_em_utc": "2026-12-03T02:44:52.458826+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:44:53 GMT",
+  "html_sha256": "4fb92d270fb52ca05ea8e98910008d60ab85087507743262a1313e34936bc8c7",
+  "status": "ok",
+  "dados": {
+    "id": 884750,
+    "name": "EV PONTO - Altiplano",
+    "displayName": "Altiplano",
+    "address": "R. Severino Garcia Galvão, 110 - Cabo Branco, João Pessoa - PB, 58045-205, Brazil",
+    "displayAddress": null,
+    "latitude": -7.127629692696328,
+    "longitude": -34.82775617390871,
+    "hours": "24h - todos os dias",
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "Brasil",
+    "priceKwh": 1.8,
+    "activationPrice": 2,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 8356118,
+        "networkId": 1862,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9895143,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [
+      {
+        "isFromCommunity": true,
+        "periodBegin1": null,
+        "periodEnd1": null,
+        "weekday1": null,
+        "periodBegin2": null,
+        "periodEnd2": null,
+        "weekday2": null,
+        "periodBegin3": null,
+        "periodEnd3": null,
+        "weekday3": null,
+        "periodBegin4": null,
+        "periodEnd4": null,
+        "weekday4": null,
+        "periodBegin5": null,
+        "periodEnd5": null,
+        "weekday5": null,
+        "periodBegin6": null,
+        "periodEnd6": null,
+        "weekday6": null,
+        "periodBegin7": null,
+        "periodEnd7": null,
+        "weekday7": null
+      }
+    ],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796241842195
+    },
+    "majorityNetworkId": 1862,
+    "reverseGeocodedAddressComponents": [
+      {
+        "administrativeArea1": "PB",
+        "administrativeArea2": "João Pessoa"
+      }
+    ],
+    "averagePower": 39,
+    "maxReportedPower": 40,
+    "rede_publicada": "movE"
+  }
+}

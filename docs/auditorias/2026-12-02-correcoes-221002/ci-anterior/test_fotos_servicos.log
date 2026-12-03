@@ -1,0 +1,17 @@
+test_arquivo_grande_ou_nao_jpeg_e_recusado (test_fotos_servicos.FotosTests.test_arquivo_grande_ou_nao_jpeg_e_recusado) ... ok
+test_download_fecha_resposta_e_nao_aceita_caminho_arbitrario (test_fotos_servicos.FotosTests.test_download_fecha_resposta_e_nao_aceita_caminho_arbitrario) ... ok
+test_download_sem_retorno_e_recusado (test_fotos_servicos.FotosTests.test_download_sem_retorno_e_recusado) ... ok
+test_falha_sdk_nao_expoe_mensagem_original (test_fotos_servicos.FotosTests.test_falha_sdk_nao_expoe_mensagem_original) ... C:\litro_de_ouro\back_end\venv\Lib\site-packages\dropbox\session.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+C:\litro_de_ouro\back_end\venv\Lib\site-packages\pkg_resources\__init__.py:3148: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('google')`.
+Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+  declare_namespace(pkg)
+ok
+test_limpeza_compensatoria_tem_resultado_controlado (test_fotos_servicos.FotosTests.test_limpeza_compensatoria_tem_resultado_controlado) ... ok
+test_pasta_existente_e_aceita_mas_conflito_com_arquivo_e_recusado (test_fotos_servicos.FotosTests.test_pasta_existente_e_aceita_mas_conflito_com_arquivo_e_recusado) ... ok
+test_upload_nao_cria_link_publico_e_usa_nome_gerado (test_fotos_servicos.FotosTests.test_upload_nao_cria_link_publico_e_usa_nome_gerado) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.856s
+
+OK

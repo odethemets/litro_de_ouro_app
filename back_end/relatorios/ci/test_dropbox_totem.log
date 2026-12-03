@@ -1,0 +1,10 @@
+C:\litro_de_ouro\back_end\venv\Lib\site-packages\dropbox\session.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+test_erro_nao_expoe_detalhes (test_dropbox_totem.DropboxTotemTests.test_erro_nao_expoe_detalhes) ... ok
+test_link_valido (test_dropbox_totem.DropboxTotemTests.test_link_valido) ... ok
+test_resposta_ausente (test_dropbox_totem.DropboxTotemTests.test_resposta_ausente) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.006s
+
+OK

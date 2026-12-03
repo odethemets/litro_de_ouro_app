@@ -1,0 +1,1928 @@
+diff --git a/.github/workflows/alertas.yml b/.github/workflows/alertas.yml
+index fd0e450..ee5bdcb 100644
+--- a/.github/workflows/alertas.yml
++++ b/.github/workflows/alertas.yml
+@@ -23,7 +23,6 @@ jobs:
+     if: >-
+       github.ref == 'refs/heads/main' &&
+       (github.event_name == 'workflow_dispatch' || vars.ALERTAS_AGENDADOS == 'true')
+-
+     runs-on: ubuntu-24.04
+     timeout-minutes: 5
+ 
+@@ -31,23 +30,29 @@ jobs:
+       run:
+         working-directory: back_end
+ 
+-    env:
+-      DATABASE_URL: ${{ secrets.ALERTAS_DATABASE_URL }}
+-      ALERTAS_DB_CA_PEM: ${{ secrets.ALERTAS_DB_CA_PEM }}
+-      ALERTAS_BANCO_ESPERADO: ${{ vars.ALERTAS_BANCO_ESPERADO }}
+-      ALERTAS_PROCESSAR: ${{ github.event_name == 'schedule' || inputs.processar }}
+-
+     steps:
+-      - uses: actions/checkout@v4
++      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+         with:
+           persist-credentials: false
+ 
+-      - uses: actions/setup-python@v5
++      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+         with:
+           python-version: '3.12'
+ 
+       - name: Instalar dependências do executor
+         run: python -m pip install -r requirements-alertas.txt
+ 
++      - name: Testar antes de acessar o banco
++        run: |
++          python -B -m unittest discover -s tests -p 'test_alertas_agendados.py'
++          python -B -m unittest discover -s tests -p 'test_alertas_configuracao.py'
++          python -B -m unittest discover -s tests -p 'test_executor_alertas.py'
++          python -B -m unittest discover -s tests -p 'test_executar_alertas_cli.py'
++
+       - name: Diagnosticar ou processar uma rodada limitada
+-        run: python -B scripts/rodar_alertas_agendados.py
+\ No newline at end of file
++        env:
++          DATABASE_URL: ${{ secrets.ALERTAS_DATABASE_URL }}
++          ALERTAS_DB_CA_PEM: ${{ secrets.ALERTAS_DB_CA_PEM }}
++          ALERTAS_BANCO_ESPERADO: ${{ vars.ALERTAS_BANCO_ESPERADO }}
++          ALERTAS_PROCESSAR: ${{ github.event_name == 'schedule' || inputs.processar }}
++        run: python -B scripts/rodar_alertas_agendados.py
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+new file mode 100644
+index 0000000..56c073e
+--- /dev/null
++++ b/.github/workflows/ci.yml
+@@ -0,0 +1,76 @@
++name: CI - testes e tipos
++
++on:
++  push:
++    branches: [main]
++  pull_request:
++  workflow_dispatch:
++
++permissions:
++  contents: read
++
++concurrency:
++  group: ci-${{ github.workflow }}-${{ github.ref }}
++  cancel-in-progress: true
++
++jobs:
++  backend:
++    runs-on: ubuntu-24.04
++    timeout-minutes: 20
++    defaults:
++      run:
++        working-directory: back_end
++    steps:
++      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
++        with:
++          persist-credentials: false
++      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
++        with:
++          python-version: '3.12'
++      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
++        with:
++          node-version: '24'
++      - name: Instalar ambiente de testes
++        run: |
++          python -m venv venv
++          venv/bin/python -m pip install -r requirements-docker.txt
++      - name: Executar suites isoladas e assertivas offline
++        run: venv/bin/python -B scripts/testar_ci.py
++      - name: Checar todos os tipos do backend
++        run: npm exec --yes --package=pyright@1.1.414 -- pyright --project pyrightconfig.json
++      - name: Guardar resultados por suite
++        if: always()
++        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
++        with:
++          name: ci-backend-${{ github.run_id }}-${{ github.run_attempt }}
++          path: back_end/relatorios/ci/
++          if-no-files-found: warn
++          retention-days: 14
++
++  frontend:
++    runs-on: ubuntu-24.04
++    timeout-minutes: 20
++    defaults:
++      run:
++        working-directory: front_end
++    env:
++      EXPO_PUBLIC_API_URL: https://litro-de-ouro-app.onrender.com
++    steps:
++      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
++        with:
++          persist-credentials: false
++      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
++        with:
++          node-version: '24'
++          cache: npm
++          cache-dependency-path: front_end/package-lock.json
++      - name: Instalar dependencias
++        run: npm ci
++      - name: Testar contratos e estados
++        run: node --test tests/*.test.cjs
++      - name: Checar TypeScript
++        run: npm exec -- tsc --noEmit
++      - name: Checar lint
++        run: npm run lint
++      - name: Exportar com API HTTPS
++        run: node scripts/check-vercel-env.cjs && npm run vercel-build
+diff --git a/.github/workflows/osm_operacao.yml b/.github/workflows/osm_operacao.yml
+index f6e874e..dc2252c 100644
+--- a/.github/workflows/osm_operacao.yml
++++ b/.github/workflows/osm_operacao.yml
+@@ -9,6 +9,19 @@ on:
+         default: false
+         required: true
+ 
++      fonte_run_id:
++        description: Run da fonte arquivada (opcional; preencher os tres campos)
++        type: string
++        default: ''
++      fonte_artefato_id:
++        description: ID do artefato osm-fonte previamente conferido
++        type: string
++        default: ''
++      fonte_sha256:
++        description: SHA256 dos bytes de fonte.json revisados
++        type: string
++        default: ''
++
+   schedule:
+     # Segunda-feira, 06:17 em Fortaleza.
+     # Só executa com OSM_OPERACAO_AGENDADA=true.
+@@ -25,7 +38,9 @@ concurrency:
+ jobs:
+   fonte:
+     if: >-
+-      github.ref == 'refs/heads/main' &&
++      (github.ref == 'refs/heads/main' ||
++      (github.event_name == 'workflow_dispatch' && !inputs.aplicar)) &&
++      !(inputs.fonte_run_id || inputs.fonte_artefato_id || inputs.fonte_sha256) &&
+       (github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'schedule' &&
+       vars.OSM_OPERACAO_AGENDADA == 'true'))
+@@ -33,6 +48,15 @@ jobs:
+ 
+   operar:
+     needs: fonte
++    if: >-
++      always() && !cancelled() &&
++      (github.ref == 'refs/heads/main' ||
++      (github.event_name == 'workflow_dispatch' && !inputs.aplicar)) &&
++      ((github.event_name == 'workflow_dispatch' &&
++      (needs.fonte.result == 'success' ||
++      inputs.fonte_run_id || inputs.fonte_artefato_id || inputs.fonte_sha256)) ||
++      (github.event_name == 'schedule' && needs.fonte.result == 'success' &&
++      vars.OSM_OPERACAO_AGENDADA == 'true'))
+     runs-on: ubuntu-24.04
+     timeout-minutes: 20
+ 
+@@ -43,7 +67,9 @@ jobs:
+     env:
+       OSM_APLICAR: ${{ (github.event_name == 'workflow_dispatch' && inputs.aplicar) || (github.event_name == 'schedule' && vars.OSM_ESCRITA_AGENDADA == 'true') }}
+       OSM_BANCO_ESPERADO: ${{ vars.OSM_BANCO_ESPERADO }}
+-      OSM_FONTE_SHA256: ${{ needs.fonte.outputs.sha256_fonte }}
++      OSM_FONTE_SHA256: ${{ needs.fonte.outputs.sha256_fonte || inputs.fonte_sha256 }}
++      OSM_FONTE_RUN_ID: ${{ inputs.fonte_run_id }}
++      OSM_FONTE_ARTEFATO_ID: ${{ inputs.fonte_artefato_id }}
+       OSM_SAIDA: ${{ github.workspace }}/back_end/relatorios/osm-operacao
+ 
+       OSM_MAX_NOVOS: ${{ vars.OSM_MAX_NOVOS || '20' }}
+@@ -67,11 +93,11 @@ jobs:
+       OSM_WRITE_DB_CA_PEM: ${{ secrets.OSM_WRITE_DB_CA_PEM }}
+ 
+     steps:
+-      - uses: actions/checkout@v4
++      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+         with:
+           persist-credentials: false
+ 
+-      - uses: actions/setup-python@v5
++      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+         with:
+           python-version: '3.12'
+           cache: pip
+@@ -82,17 +108,35 @@ jobs:
+ 
+       - name: Testar antes de acessar o banco
+         run: |
++          python -B -m unittest discover -s tests -p 'test_fonte_arquivada_osm.py'
+           python -B -m unittest discover -s tests -p 'test_osm_online.py'
+           python -B -m unittest discover -s tests -p 'test_operacao_osm.py'
+           python -B -m unittest discover -s tests -p 'test_preparar_revisao_osm.py'
+           python -B -m unittest discover -s tests -p 'test_prever_osm_github.py'
+ 
++      - name: Validar origem da fonte arquivada
++        if: inputs.fonte_run_id || inputs.fonte_artefato_id || inputs.fonte_sha256
++        run: >-
++          python -B scripts/validar_fonte_arquivada_osm.py --fase origem
++          --saida relatorios/osm-operacao/origem_fonte.json
++
+       - name: Baixar a mesma fonte validada
+-        uses: actions/download-artifact@v4
++        if: needs.fonte.result == 'success'
++        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+         with:
+           name: ${{ needs.fonte.outputs.artefato_fonte }}
+           path: ${{ runner.temp }}/osm-fonte-validada
+ 
++      - name: Baixar fonte arquivada conferida
++        if: inputs.fonte_run_id || inputs.fonte_artefato_id || inputs.fonte_sha256
++        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
++        with:
++          artifact-ids: ${{ inputs.fonte_artefato_id }}
++          run-id: ${{ inputs.fonte_run_id }}
++          github-token: ${{ github.token }}
++          repository: ${{ github.repository }}
++          path: ${{ runner.temp }}/osm-fonte-validada
++
+       - name: Definir caminho da fonte OSM
+         shell: python
+         run: |
+@@ -139,6 +183,10 @@ jobs:
+               "arquivo": str(fonte),
+           }, ensure_ascii=False))
+ 
++      - name: Conferir bytes e validade da fonte arquivada
++        if: inputs.fonte_run_id || inputs.fonte_artefato_id || inputs.fonte_sha256
++        run: python -B scripts/validar_fonte_arquivada_osm.py --fase conteudo
++
+       - name: Preparar previa e backup sem alterar dados
+         id: preparar
+         run: python -B scripts/operar_osm_github.py --fase preparar
+@@ -153,7 +201,7 @@ jobs:
+       - name: Arquivar backup antes da escrita
+         if: env.OSM_APLICAR == 'true'
+         id: backup
+-        uses: actions/upload-artifact@v4
++        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+         with:
+           name: osm-backup-${{ github.run_id }}-${{ github.run_attempt }}
+           path: back_end/relatorios/osm-operacao/preparar/backup_catalogo.json
+@@ -196,10 +244,12 @@ jobs:
+ 
+       - name: Guardar relatorios e revisao
+         if: always()
+-        uses: actions/upload-artifact@v4
++        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+         with:
+           name: osm-operacao-${{ github.run_id }}-${{ github.run_attempt }}
+           path: |
++            back_end/relatorios/osm-operacao/origem_fonte.json
++            back_end/relatorios/osm-operacao/preparar/backup_catalogo.json
+             back_end/relatorios/osm-operacao/preparar/fonte.json
+             back_end/relatorios/osm-operacao/preparar/relatorio.json
+             back_end/relatorios/osm-operacao/preparar/manifesto.json
+@@ -210,4 +260,4 @@ jobs:
+             back_end/relatorios/osm-operacao/revisao/revisao.csv
+             back_end/relatorios/osm-operacao/revisao/revisao.json
+           if-no-files-found: warn
+-          retention-days: 30
+\ No newline at end of file
++          retention-days: 30
+diff --git a/.github/workflows/osm_sync.yml b/.github/workflows/osm_sync.yml
+index 086e358..c151947 100644
+--- a/.github/workflows/osm_sync.yml
++++ b/.github/workflows/osm_sync.yml
+@@ -41,11 +41,11 @@ jobs:
+         working-directory: back_end
+ 
+     steps:
+-      - uses: actions/checkout@v4
++      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+         with:
+           persist-credentials: false
+ 
+-      - uses: actions/setup-python@v5
++      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+         with:
+           python-version: '3.12'
+           cache: pip
+@@ -60,7 +60,7 @@ jobs:
+           python -B -m unittest discover -s tests -p 'test_prever_osm_github.py'
+ 
+       - name: Baixar a mesma fonte validada
+-        uses: actions/download-artifact@v4
++        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+         with:
+           name: ${{ needs.fonte.outputs.artefato_fonte }}
+           path: ${{ runner.temp }}/osm-fonte-validada
+@@ -93,7 +93,7 @@ jobs:
+ 
+       - name: Guardar a previa
+         if: always()
+-        uses: actions/upload-artifact@v4
++        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+         with:
+           name: osm-tidb-previa-${{ github.run_id }}-${{ github.run_attempt }}
+           path: |
+diff --git a/back_end/AUTOMACAO_OSM.md b/back_end/AUTOMACAO_OSM.md
+index 10f2f54..4128b4c 100644
+--- a/back_end/AUTOMACAO_OSM.md
++++ b/back_end/AUTOMACAO_OSM.md
+@@ -175,16 +175,19 @@ em resposta a uma captura falha ou vazia.
+ O diagnóstico HTTP/1.1/IPv6 antigo permanece disponível para inspecionar a
+ negociação de transporte; não é uma segunda implementação de captura agendada.
+ 
+-### Integração pendente no GitHub
++### Integração no GitHub
+ 
+-`.github/workflows/osm_fonte.yml` ainda contém captura/validação inline. Deve ser
+-alterado posteriormente para checkout + Python + dependências específicas e
+-execução do comando acima, preservando outputs e upload de artefato. O CLI escreve
+-`sha256_fonte` em GITHUB_OUTPUT quando esse arquivo é fornecido pelo runner.
+-O artefato deve conter a pasta validada e a operação consumir exatamente esses
+-bytes/hash. Preservar `concurrency` atual e não habilitar escrita/cron como efeito
+-colateral. Workflows de diagnóstico devem continuar distinguindo diagnóstico de
+-captura. Nenhum workflow foi editado: a duplicação inline **ainda não foi eliminada**.
++`.github/workflows/osm_fonte.yml` chama `capturar_fonte_osm.py`, após checkout,
++instalação das dependências específicas e testes offline. O CLI publica
++`sha256_fonte` em GITHUB_OUTPUT somente após a validação. O artefato preserva
++`fonte.json`, `manifesto.json` e `relatorio.json`; as operações seguintes
++consomem exatamente esses bytes e conferem seu hash. O workflow de captura
++não recebe secrets de banco nem tem modo de aplicação.
++
++A suíte `test_captura_overpass.py` agora testa o serviço compartilhado e o CLI,
++em vez de extrair funções do YAML. Diagnósticos HTTP/1.1 permanecem separados.
++Grupos de concorrência e barreiras de habilitação foram preservados. Alterar
++os arquivos do workflow não habilita cron ou escrita por si só.
+ 
+ Pastas novas impedem colisão local no mesmo caminho, mas não coordenam máquinas
+ diferentes. Os grupos de concorrência dos workflows e a coordenação transacional
+@@ -262,56 +265,63 @@ Se houver falha de comunicação durante a confirmação do commit,
+ o resultado pode ficar indeterminado para o cliente. Confira o banco
+ antes de repetir a aplicação.
+ 
+-## GitHub Actions
+-
+-O workflow fica na raiz do repositório:
+-
+-.github/workflows/osm_sync.yml
++## GitHub Actions — configuração atual no TiDB
+ 
+-Execução agendada:
+-- Segunda-feira, 09:17 UTC.
+-- Segunda-feira, 06:17 em João Pessoa.
+-- O horário está sujeito ao agendamento do GitHub.
++Os workflows estão em `.github/workflows/` na raiz:
+ 
+-Execução manual:
+-- Actions → workflow → Run workflow.
+-- aplicar começa desmarcado.
++- `osm_fonte.yml`: captura municipal e artefato, sem banco.
++- `osm_sync.yml`: prévia opcional com conexão de leitura.
++- `osm_operacao.yml`: preparação e aplicação controlada, com backup arquivado.
++- `alertas.yml`: diagnóstico ou uma rodada limitada da fila de eventos.
+ 
+-O cron executa somente prévia enquanto OSM_SYNC_APPLY não for true.
++As actions destes quatro arquivos estão fixadas em commits oficiais de versões
++que usam Node.js 24. Isso não altera a versão Python do executor: continua 3.12.
++O log de sucesso da Vercel é independente da execução destes workflows.
+ 
+-Uma execução manual com aplicar=true solicita gravação explicitamente,
+-independentemente do modo configurado para o cron.
++### Fonte e prévia OSM
+ 
+-O workflow precisa estar na branch padrão para o agendamento.
+-Ele não executa deploy.
++Comece em Actions → Fonte OSM - Joao Pessoa - sem banco → Run workflow na main.
++Esse fluxo não precisa de secrets de banco. Revise seu artefato e hash antes
++de habilitar comparação com o banco.
+ 
+-## Secrets do GitHub
++Para comparação somente de leitura, o workflow `osm_sync.yml` espera os secrets:
++`OSM_DB_HOST`, `OSM_DB_PORT`, `OSM_DB_USER`, `OSM_DB_PASSWORD`, `OSM_DB_NAME` e,
++quando necessária para a cadeia TLS, `OSM_DB_CA_PEM`.
+ 
+-Em Settings → Secrets and variables → Actions:
++As variáveis são `OSM_BANCO_ESPERADO=litro_de_ouro`, `OSM_PREVIA_AGENDADA` e
++`OSM_PREVIA_COM_BANCO`. As duas últimas podem ficar `false` durante a validação.
++A execução manual pode capturar a fonte com comparar_banco desmarcado.
++O cron existente é segunda-feira às 09:17 UTC, 06:17 em Fortaleza/João Pessoa;
++pode sofrer atraso no GitHub e exige o workflow na branch padrão.
+ 
+-- DB_HOST
+-- DB_PASSWORD
+-- DB_USER, opcional; padrão avnadmin
+-- AIVEN_CA_PEM, conteúdo integral do certificado CA
++### Operação OSM
+ 
+-O certificado deve incluir as linhas BEGIN e END.
++O workflow `osm_operacao.yml` usa os mesmos secrets de leitura. A aplicação
++exige os secrets separados `OSM_WRITE_DB_HOST`, `OSM_WRITE_DB_PORT`,
++`OSM_WRITE_DB_USER`, `OSM_WRITE_DB_PASSWORD`, `OSM_WRITE_DB_NAME` e a CA opcional
++`OSM_WRITE_DB_CA_PEM`. Os usuários reais devem ter as permissões adequadas;
++não são criados ou concedidos privilégios pelo workflow.
+ 
+-## Variables do GitHub
++Mantenha `OSM_OPERACAO_AGENDADA=false` e `OSM_ESCRITA_AGENDADA=false` até concluir
++a validação operacional. `OSM_MAX_NOVOS` e `OSM_MAX_METADADOS` mantêm defaults de
++20 e 1000. Aplicação manual exige aplicar marcado; backup deve ser arquivado
++antes da escrita. Não habilite escrita para simplesmente testar configuração.
+ 
+-- OSM_DB_PORT, opcional; padrão 26841
+-- OSM_DB_NAME, opcional; padrão defaultdb
+-- OSM_OVERPASS_URLS, opcional
+-- OSM_SYNC_APPLY, começar com false
++### Alertas
+ 
+-Ativar OSM_SYNC_APPLY=true habilita gravações no cron.
++Secrets: `ALERTAS_DATABASE_URL` e CA opcional `ALERTAS_DB_CA_PEM`.
++Variáveis: `ALERTAS_BANCO_ESPERADO=litro_de_ouro` e `ALERTAS_AGENDADOS`.
++O workflow mapeia o secret de conexão para DATABASE_URL somente na etapa do
++executor. Instalação e testes anteriores não recebem esses secrets.
+ 
+-Comece com uma execução manual em prévia e revise seu relatório.
++Run workflow com processar desmarcado é diagnóstico. Com processar marcado,
++processa uma rodada limitada a 100 eventos. O cron é a cada 10 minutos, nos
++minutos 7/17/27/37/47/57, e só processa com ALERTAS_AGENDADOS=true. O agendamento
++do GitHub pode atrasar e não oferece garantia de execução nesse intervalo.
+ 
+-Os relatórios e a resposta da fonte são guardados como artifacts
+-por 30 dias. As execuções do workflow não se sobrepõem.
+-
+-Se houver restrições de rede na Aiven, o executor precisará ter acesso
+-ao serviço conforme a política de rede existente.
++Nenhum secret ou variável foi criado por esta atualização de arquivos.
++Configure os campos em Settings → Secrets and variables → Actions; não use
++nomes antigos da Aiven como instrução para estes workflows do TiDB.
+ 
+ ## Testes offline
+ 
+@@ -338,3 +348,12 @@ Cobrem:
+ 
+ A conexão real com a Overpass e a prévia no seu banco precisam
+ ser confirmadas pelos testes locais.
++
++## Reutilização explícita de fonte arquivada
++
++A operação controlada aceita opcionalmente fonte_run_id, fonte_artefato_id e
++fonte_sha256. Os três campos juntos selecionam uma captura conferida do mesmo
++repositório/main, sem nova chamada Overpass. Município, data, manifesto e bytes
++continuam validados. Sem esses campos, mantém a captura nova. Consulte
++[operacao_osm_fonte_arquivada.md](../docs/operacao_osm_fonte_arquivada.md) para
++referência conferida e as barreiras de aplicação que continuam obrigatórias.
+diff --git a/back_end/relatorios/blocos5-8-20261201/resultado-final.json b/back_end/relatorios/blocos5-8-20261201/resultado-final.json
+index 8258214..514a486 100644
+--- a/back_end/relatorios/blocos5-8-20261201/resultado-final.json
++++ b/back_end/relatorios/blocos5-8-20261201/resultado-final.json
+@@ -1,343 +1,343 @@
+-{
+-  "referencia": "2026-12-01",
+-  "registrado_em_utc": "2026-12-01T20:29:05.241283+00:00",
+-  "main_remota_sha": "ca2c2fa8bd6f67484dabf70d3e24c91fa7ad1205",
+-  "backend": {
+-    "suites_unittest": 48,
+-    "casos_unittest": 742,
+-    "scripts_assertivas": 2,
+-    "resultados": [
+-      {
+-        "suite": "test_alertas_agendados.py",
+-        "codigo": 0,
+-        "casos": 7,
+-        "log_final": "test_alertas_agendados.log"
+-      },
+-      {
+-        "suite": "test_alertas_configuracao.py",
+-        "codigo": 0,
+-        "casos": 5,
+-        "log_final": "test_alertas_configuracao.log"
+-      },
+-      {
+-        "suite": "test_auditar_cargas_seed.py",
+-        "codigo": 0,
+-        "casos": 22,
+-        "log_final": "test_auditar_cargas_seed.log"
+-      },
+-      {
+-        "suite": "test_auditar_catalogo_eletropostos.py",
+-        "codigo": 0,
+-        "casos": 6,
+-        "log_final": "test_auditar_catalogo_eletropostos.log"
+-      },
+-      {
+-        "suite": "test_auditoria_medias.py",
+-        "codigo": 0,
+-        "casos": 11,
+-        "log_final": "test_auditoria_medias.log"
+-      },
+-      {
+-        "suite": "test_auth_regressoes.py",
+-        "codigo": 0,
+-        "casos": 13,
+-        "log_final": "test_auth_regressoes.log"
+-      },
+-      {
+-        "suite": "test_captura_osm_local.py",
+-        "codigo": 0,
+-        "casos": 13,
+-        "log_final": "test_captura_osm_local.log"
+-      },
+-      {
+-        "suite": "test_captura_osm_robusta.py",
+-        "codigo": 0,
+-        "casos": 11,
+-        "log_final": "test_captura_osm_robusta.log"
+-      },
+-      {
+-        "suite": "test_captura_overpass.py",
+-        "codigo": 0,
+-        "casos": 19,
+-        "log_final": "test_captura_overpass.log"
+-      },
+-      {
+-        "suite": "test_catalogo_postos.py",
+-        "codigo": 0,
+-        "casos": 25,
+-        "log_final": "test_catalogo_postos.log"
+-      },
+-      {
+-        "suite": "test_completar_catalogo_osm.py",
+-        "codigo": 0,
+-        "casos": 33,
+-        "log_final": "test_completar_catalogo_osm.log"
+-      },
+-      {
+-        "suite": "test_consulta_catalogo_sql.py",
+-        "codigo": 0,
+-        "casos": 16,
+-        "log_final": "test_consulta_catalogo_sql.log"
+-      },
+-      {
+-        "suite": "test_correcao_transcricao_voz.py",
+-        "codigo": 0,
+-        "casos": 19,
+-        "log_final": "test_correcao_transcricao_voz.log"
+-      },
+-      {
+-        "suite": "test_datas.py",
+-        "codigo": 0,
+-        "casos": 7,
+-        "log_final": "test_datas.log"
+-      },
+-      {
+-        "suite": "test_diagnostico_overpass.py",
+-        "codigo": 0,
+-        "casos": 26,
+-        "log_final": "test_diagnostico_overpass.log"
+-      },
+-      {
+-        "suite": "test_disponibilidade_precos.py",
+-        "codigo": 0,
+-        "casos": 14,
+-        "log_final": "test_disponibilidade_precos.log"
+-      },
+-      {
+-        "suite": "test_entradas_operacionais.py",
+-        "codigo": 0,
+-        "casos": 6,
+-        "log_final": "test_entradas_operacionais.log"
+-      },
+-      {
+-        "suite": "test_executar_alertas_cli.py",
+-        "codigo": 0,
+-        "casos": 9,
+-        "log_final": "test_executar_alertas_cli.log"
+-      },
+-      {
+-        "suite": "test_executar_job_osm.py",
+-        "codigo": 0,
+-        "casos": 13,
+-        "log_final": "test_executar_job_osm.log"
+-      },
+-      {
+-        "suite": "test_executor_alertas.py",
+-        "codigo": 0,
+-        "casos": 17,
+-        "log_final": "test_executor_alertas.log"
+-      },
+-      {
+-        "suite": "test_fotos_servicos.py",
+-        "codigo": 0,
+-        "casos": 7,
+-        "log_final": "test_fotos_servicos.log"
+-      },
+-      {
+-        "suite": "test_geofence.py",
+-        "codigo": 0,
+-        "casos": null,
+-        "log_final": "test_geofence.log"
+-      },
+-      {
+-        "suite": "test_http11_overpass.py",
+-        "codigo": 0,
+-        "casos": 11,
+-        "log_final": "test_http11_overpass.log"
+-      },
+-      {
+-        "suite": "test_ia.py",
+-        "codigo": 0,
+-        "casos": null,
+-        "log_final": "test_ia.log"
+-      },
+-      {
+-        "suite": "test_importadores_seed.py",
+-        "codigo": 0,
+-        "casos": 29,
+-        "log_final": "test_importadores_seed.log"
+-      },
+-      {
+-        "suite": "test_infra_banco.py",
+-        "codigo": 0,
+-        "casos": 23,
+-        "codigo_inicial": 1,
+-        "log_final": "test_infra_banco-final.log"
+-      },
+-      {
+-        "suite": "test_infra_web.py",
+-        "codigo": 0,
+-        "casos": 17,
+-        "log_final": "test_infra_web.log"
+-      },
+-      {
+-        "suite": "test_leitura_totem.py",
+-        "codigo": 0,
+-        "casos": 8,
+-        "log_final": "test_leitura_totem.log"
+-      },
+-      {
+-        "suite": "test_medias_iniciais.py",
+-        "codigo": 0,
+-        "casos": 19,
+-        "log_final": "test_medias_iniciais.log"
+-      },
+-      {
+-        "suite": "test_migracao_servicos.py",
+-        "codigo": 0,
+-        "casos": 4,
+-        "log_final": "test_migracao_servicos.log"
+-      },
+-      {
+-        "suite": "test_operacao_osm.py",
+-        "codigo": 0,
+-        "casos": 21,
+-        "log_final": "test_operacao_osm.log"
+-      },
+-      {
+-        "suite": "test_osm_batch.py",
+-        "codigo": 0,
+-        "casos": 20,
+-        "log_final": "test_osm_batch.log"
+-      },
+-      {
+-        "suite": "test_osm_bbox_consulta_unica.py",
+-        "codigo": 0,
+-        "casos": 2,
+-        "codigo_inicial": 0,
+-        "log_final": "test_osm_bbox_consulta_unica-final.log"
+-      },
+-      {
+-        "suite": "test_osm_online.py",
+-        "codigo": 0,
+-        "casos": 22,
+-        "log_final": "test_osm_online.log"
+-      },
+-      {
+-        "suite": "test_precos_admin.py",
+-        "codigo": 0,
+-        "casos": 21,
+-        "log_final": "test_precos_admin.log"
+-      },
+-      {
+-        "suite": "test_precos_lote.py",
+-        "codigo": 0,
+-        "casos": 15,
+-        "log_final": "test_precos_lote.log"
+-      },
+-      {
+-        "suite": "test_preparacao_anp.py",
+-        "codigo": 0,
+-        "casos": 42,
+-        "log_final": "test_preparacao_anp.log"
+-      },
+-      {
+-        "suite": "test_preparar_banco_novo.py",
+-        "codigo": 0,
+-        "casos": 17,
+-        "log_final": "test_preparar_banco_novo.log"
+-      },
+-      {
+-        "suite": "test_preparar_revisao_osm.py",
+-        "codigo": 0,
+-        "casos": 5,
+-        "log_final": "test_preparar_revisao_osm.log"
+-      },
+-      {
+-        "suite": "test_prever_osm_github.py",
+-        "codigo": 0,
+-        "casos": 11,
+-        "log_final": "test_prever_osm_github.log"
+-      },
+-      {
+-        "suite": "test_previa_importacao_anp.py",
+-        "codigo": 0,
+-        "casos": 19,
+-        "log_final": "test_previa_importacao_anp.log"
+-      },
+-      {
+-        "suite": "test_reconciliacao_servicos.py",
+-        "codigo": 0,
+-        "casos": 13,
+-        "log_final": "test_reconciliacao_servicos.log"
+-      },
+-      {
+-        "suite": "test_revisar_osm.py",
+-        "codigo": 0,
+-        "casos": 11,
+-        "log_final": "test_revisar_osm.log"
+-      },
+-      {
+-        "suite": "test_solicitacoes_servico.py",
+-        "codigo": 0,
+-        "casos": 25,
+-        "log_final": "test_solicitacoes_servico.log"
+-      },
+-      {
+-        "suite": "test_solicitacoes_servicos.py",
+-        "codigo": 0,
+-        "casos": 30,
+-        "log_final": "test_solicitacoes_servicos.log"
+-      },
+-      {
+-        "suite": "test_transcricao_voz.py",
+-        "codigo": 0,
+-        "casos": 9,
+-        "log_final": "test_transcricao_voz.log"
+-      },
+-      {
+-        "suite": "test_transferencia_tidb.py",
+-        "codigo": 0,
+-        "casos": 27,
+-        "codigo_inicial": 1,
+-        "log_final": "test_transferencia_tidb-final.log"
+-      },
+-      {
+-        "suite": "test_verificar_assistente.py",
+-        "codigo": 0,
+-        "casos": 8,
+-        "log_final": "test_verificar_assistente.log"
+-      },
+-      {
+-        "suite": "test_votos_karma.py",
+-        "codigo": 0,
+-        "casos": 11,
+-        "log_final": "test_votos_karma.log"
+-      },
+-      {
+-        "suite": "test_dropbox_totem.py",
+-        "codigo": 0,
+-        "casos": 3,
+-        "log_final": "test_dropbox_totem.log"
+-      }
+-    ]
+-  },
+-  "frontend": {
+-    "casos": 299,
+-    "aprovados": 299,
+-    "falhas": 0,
+-    "ignorados": 0
+-  },
+-  "typescript_exit": 0,
+-  "lint_exit": 0,
+-  "export_web_exit": 0,
+-  "export_runtime_aprovado": false,
+-  "pyright_alterados_erros": 0,
+-  "pyright_geral_erros": 95,
+-  "navegador": {
+-    "ambiente": "desenvolvimento local e API ficticia",
+-    "viewports": [
+-      "1280x800",
+-      "390x844"
+-    ],
+-    "aparelho_fisico": false,
+-    "producao": false,
+-    "tiles": "403 observado",
+-    "data_observada": "2026-12-01T12:00:00Z -> 01/12/2026 09:00:00 America/Fortaleza"
+-  },
+-  "main_sha_inicial": "9948d6297424857453e0782eb5b4cddc6350c39a",
+-  "codigo_testes_publicados_na_main": true,
+-  "relatorio_consolidado_publicado": false,
+-  "commit_push_executado_pelo_agente": false,
+-  "deploy_verificado": false
+-}
++{
++  "referencia": "2026-12-01",
++  "registrado_em_utc": "2026-12-01T20:29:05.241283+00:00",
++  "main_remota_sha": "ca2c2fa8bd6f67484dabf70d3e24c91fa7ad1205",
++  "backend": {
++    "suites_unittest": 48,
++    "casos_unittest": 742,
++    "scripts_assertivas": 2,
++    "resultados": [
++      {
++        "suite": "test_alertas_agendados.py",
++        "codigo": 0,
++        "casos": 7,
++        "log_final": "test_alertas_agendados.log"
++      },
++      {
++        "suite": "test_alertas_configuracao.py",
++        "codigo": 0,
++        "casos": 5,
++        "log_final": "test_alertas_configuracao.log"
++      },
++      {
++        "suite": "test_auditar_cargas_seed.py",
++        "codigo": 0,
++        "casos": 22,
++        "log_final": "test_auditar_cargas_seed.log"
++      },
++      {
++        "suite": "test_auditar_catalogo_eletropostos.py",
++        "codigo": 0,
++        "casos": 6,
++        "log_final": "test_auditar_catalogo_eletropostos.log"
++      },
++      {
++        "suite": "test_auditoria_medias.py",
++        "codigo": 0,
++        "casos": 11,
++        "log_final": "test_auditoria_medias.log"
++      },
++      {
++        "suite": "test_auth_regressoes.py",
++        "codigo": 0,
++        "casos": 13,
++        "log_final": "test_auth_regressoes.log"
++      },
++      {
++        "suite": "test_captura_osm_local.py",
++        "codigo": 0,
++        "casos": 13,
++        "log_final": "test_captura_osm_local.log"
++      },
++      {
++        "suite": "test_captura_osm_robusta.py",
++        "codigo": 0,
++        "casos": 11,
++        "log_final": "test_captura_osm_robusta.log"
++      },
++      {
++        "suite": "test_captura_overpass.py",
++        "codigo": 0,
++        "casos": 19,
++        "log_final": "test_captura_overpass.log"
++      },
++      {
++        "suite": "test_catalogo_postos.py",
++        "codigo": 0,
++        "casos": 25,
++        "log_final": "test_catalogo_postos.log"
++      },
++      {
++        "suite": "test_completar_catalogo_osm.py",
++        "codigo": 0,
++        "casos": 33,
++        "log_final": "test_completar_catalogo_osm.log"
++      },
++      {
++        "suite": "test_consulta_catalogo_sql.py",
++        "codigo": 0,
++        "casos": 16,
++        "log_final": "test_consulta_catalogo_sql.log"
++      },
++      {
++        "suite": "test_correcao_transcricao_voz.py",
++        "codigo": 0,
++        "casos": 19,
++        "log_final": "test_correcao_transcricao_voz.log"
++      },
++      {
++        "suite": "test_datas.py",
++        "codigo": 0,
++        "casos": 7,
++        "log_final": "test_datas.log"
++      },
++      {
++        "suite": "test_diagnostico_overpass.py",
++        "codigo": 0,
++        "casos": 26,
++        "log_final": "test_diagnostico_overpass.log"
++      },
++      {
++        "suite": "test_disponibilidade_precos.py",
++        "codigo": 0,
++        "casos": 14,
++        "log_final": "test_disponibilidade_precos.log"
++      },
++      {
++        "suite": "test_entradas_operacionais.py",
++        "codigo": 0,
++        "casos": 6,
++        "log_final": "test_entradas_operacionais.log"
++      },
++      {
++        "suite": "test_executar_alertas_cli.py",
++        "codigo": 0,
++        "casos": 9,
++        "log_final": "test_executar_alertas_cli.log"
++      },
++      {
++        "suite": "test_executar_job_osm.py",
++        "codigo": 0,
++        "casos": 13,
++        "log_final": "test_executar_job_osm.log"
++      },
++      {
++        "suite": "test_executor_alertas.py",
++        "codigo": 0,
++        "casos": 17,
++        "log_final": "test_executor_alertas.log"
++      },
++      {
++        "suite": "test_fotos_servicos.py",
++        "codigo": 0,
++        "casos": 7,
++        "log_final": "test_fotos_servicos.log"
++      },
++      {
++        "suite": "test_geofence.py",
++        "codigo": 0,
++        "casos": null,
++        "log_final": "test_geofence.log"
++      },
++      {
++        "suite": "test_http11_overpass.py",
++        "codigo": 0,
++        "casos": 11,
++        "log_final": "test_http11_overpass.log"
++      },
++      {
++        "suite": "test_ia.py",
++        "codigo": 0,
++        "casos": null,
++        "log_final": "test_ia.log"
++      },
++      {
++        "suite": "test_importadores_seed.py",
++        "codigo": 0,
++        "casos": 29,
++        "log_final": "test_importadores_seed.log"
++      },
++      {
++        "suite": "test_infra_banco.py",
++        "codigo": 0,
++        "casos": 23,
++        "codigo_inicial": 1,
++        "log_final": "test_infra_banco-final.log"
++      },
++      {
++        "suite": "test_infra_web.py",
++        "codigo": 0,
++        "casos": 17,
++        "log_final": "test_infra_web.log"
++      },
++      {
++        "suite": "test_leitura_totem.py",
++        "codigo": 0,
++        "casos": 8,
++        "log_final": "test_leitura_totem.log"
++      },
++      {
++        "suite": "test_medias_iniciais.py",
++        "codigo": 0,
++        "casos": 19,
++        "log_final": "test_medias_iniciais.log"
++      },
++      {
++        "suite": "test_migracao_servicos.py",
++        "codigo": 0,
++        "casos": 4,
++        "log_final": "test_migracao_servicos.log"
++      },
++      {
++        "suite": "test_operacao_osm.py",
++        "codigo": 0,
++        "casos": 21,
++        "log_final": "test_operacao_osm.log"
++      },
++      {
++        "suite": "test_osm_batch.py",
++        "codigo": 0,
++        "casos": 20,
++        "log_final": "test_osm_batch.log"
++      },
++      {
++        "suite": "test_osm_bbox_consulta_unica.py",
++        "codigo": 0,
++        "casos": 2,
++        "codigo_inicial": 0,
++        "log_final": "test_osm_bbox_consulta_unica-final.log"
++      },
++      {
++        "suite": "test_osm_online.py",
++        "codigo": 0,
++        "casos": 22,
++        "log_final": "test_osm_online.log"
++      },
++      {
++        "suite": "test_precos_admin.py",
++        "codigo": 0,
++        "casos": 21,
++        "log_final": "test_precos_admin.log"
++      },
++      {
++        "suite": "test_precos_lote.py",
++        "codigo": 0,
++        "casos": 15,
++        "log_final": "test_precos_lote.log"
++      },
++      {
++        "suite": "test_preparacao_anp.py",
++        "codigo": 0,
++        "casos": 42,
++        "log_final": "test_preparacao_anp.log"
++      },
++      {
++        "suite": "test_preparar_banco_novo.py",
++        "codigo": 0,
++        "casos": 17,
++        "log_final": "test_preparar_banco_novo.log"
++      },
++      {
++        "suite": "test_preparar_revisao_osm.py",
++        "codigo": 0,
++        "casos": 5,
++        "log_final": "test_preparar_revisao_osm.log"
++      },
++      {
++        "suite": "test_prever_osm_github.py",
++        "codigo": 0,
++        "casos": 11,
++        "log_final": "test_prever_osm_github.log"
++      },
++      {
++        "suite": "test_previa_importacao_anp.py",
++        "codigo": 0,
++        "casos": 19,
++        "log_final": "test_previa_importacao_anp.log"
++      },
++      {
++        "suite": "test_reconciliacao_servicos.py",
++        "codigo": 0,
++        "casos": 13,
++        "log_final": "test_reconciliacao_servicos.log"
++      },
++      {
++        "suite": "test_revisar_osm.py",
++        "codigo": 0,
++        "casos": 11,
++        "log_final": "test_revisar_osm.log"
++      },
++      {
++        "suite": "test_solicitacoes_servico.py",
++        "codigo": 0,
++        "casos": 25,
++        "log_final": "test_solicitacoes_servico.log"
++      },
++      {
++        "suite": "test_solicitacoes_servicos.py",
++        "codigo": 0,
++        "casos": 30,
++        "log_final": "test_solicitacoes_servicos.log"
++      },
++      {
++        "suite": "test_transcricao_voz.py",
++        "codigo": 0,
++        "casos": 9,
++        "log_final": "test_transcricao_voz.log"
++      },
++      {
++        "suite": "test_transferencia_tidb.py",
++        "codigo": 0,
++        "casos": 27,
++        "codigo_inicial": 1,
++        "log_final": "test_transferencia_tidb-final.log"
++      },
++      {
++        "suite": "test_verificar_assistente.py",
++        "codigo": 0,
++        "casos": 8,
++        "log_final": "test_verificar_assistente.log"
++      },
++      {
++        "suite": "test_votos_karma.py",
++        "codigo": 0,
++        "casos": 11,
++        "log_final": "test_votos_karma.log"
++      },
++      {
++        "suite": "test_dropbox_totem.py",
++        "codigo": 0,
++        "casos": 3,
++        "log_final": "test_dropbox_totem.log"
++      }
++    ]
++  },
++  "frontend": {
++    "casos": 299,
++    "aprovados": 299,
++    "falhas": 0,
++    "ignorados": 0
++  },
++  "typescript_exit": 0,
++  "lint_exit": 0,
++  "export_web_exit": 0,
++  "export_runtime_aprovado": false,
++  "pyright_alterados_erros": 0,
++  "pyright_geral_erros": 95,
++  "navegador": {
++    "ambiente": "desenvolvimento local e API ficticia",
++    "viewports": [
++      "1280x800",
++      "390x844"
++    ],
++    "aparelho_fisico": false,
++    "producao": false,
++    "tiles": "403 observado",
++    "data_observada": "2026-12-01T12:00:00Z -> 01/12/2026 09:00:00 America/Fortaleza"
++  },
++  "main_sha_inicial": "9948d6297424857453e0782eb5b4cddc6350c39a",
++  "codigo_testes_publicados_na_main": true,
++  "relatorio_consolidado_publicado": false,
++  "commit_push_executado_pelo_agente": false,
++  "deploy_verificado": false
++}
+diff --git a/back_end/scripts/auditar_cargas_seed.py b/back_end/scripts/auditar_cargas_seed.py
+index 9a04d06..b596aab 100644
+--- a/back_end/scripts/auditar_cargas_seed.py
++++ b/back_end/scripts/auditar_cargas_seed.py
+@@ -8,6 +8,7 @@ import json
+ from pathlib import Path
+ import re
+ import sys
++from typing import Any
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+ if str(ROOT) not in sys.path:
+@@ -102,7 +103,7 @@ def ler(cursor, sql, params=()):
+     return linhas
+ 
+ 
+-def auditar(conn, itens, fontes, banco):
++def auditar(conn, itens, fontes, banco) -> dict[str, Any]:
+     if not isinstance(banco, str) or not banco.strip() or not itens:
+         raise ValueError("Informe destino e itens esperados.")
+     ids = sorted({i["id_seed"] for i in itens})
+diff --git a/back_end/scripts/testar_ci.py b/back_end/scripts/testar_ci.py
+new file mode 100644
+index 0000000..55b7173
+--- /dev/null
++++ b/back_end/scripts/testar_ci.py
+@@ -0,0 +1,35 @@
++"""Executa somente testes offline, em processos isolados, sem carregar .env."""
++from pathlib import Path
++import json
++import re
++import subprocess
++import sys
++
++ROOT = Path(__file__).resolve().parents[1]
++
++
++def main():
++    saida = ROOT / 'relatorios/ci'
++    saida.mkdir(parents=True, exist_ok=True)
++    resultados = []
++    for teste in sorted((ROOT / 'tests').glob('test_*.py')):
++        if teste.name in {'test_ia.py', 'test_geofence.py'}:
++            comando = [sys.executable, '-B', '-c', f"import runpy; runpy.run_path({str(teste)!r}, run_name='__main__')"]
++        else:
++            comando = [sys.executable, '-B', '-m', 'unittest', 'discover', '-s', 'tests', '-p', teste.name, '-v']
++        proc = subprocess.run(comando, cwd=ROOT, capture_output=True, text=True, timeout=180)
++        log = proc.stdout + proc.stderr
++        (saida / (teste.stem + '.log')).write_text(log, encoding='utf-8')
++        contagem = re.search(r'Ran (\d+) tests?', log)
++        item = dict(suite=teste.name, codigo=proc.returncode,
++                    casos=int(contagem.group(1)) if contagem else None)
++        resultados.append(item)
++        print(json.dumps(item), flush=True)
++        if proc.returncode:
++            print(log, flush=True)
++    (saida / 'resultado.json').write_text(json.dumps(resultados, indent=2) + '\n', encoding='utf-8')
++    return int(any(item['codigo'] != 0 for item in resultados))
++
++
++if __name__ == '__main__':
++    raise SystemExit(main())
+diff --git a/back_end/tests/integracao_participacao.py b/back_end/tests/integracao_participacao.py
+index 79a69db..5c87975 100644
+--- a/back_end/tests/integracao_participacao.py
++++ b/back_end/tests/integracao_participacao.py
+@@ -32,7 +32,8 @@ class IntegracaoParticipacao(unittest.TestCase):
+         cls.conn = get_db_connection()
+         with cls.conn.cursor() as c:
+             c.execute("SELECT DATABASE() AS banco")
+-            if c.fetchone()["banco"] != BANCO:
++            destino = c.fetchone()
++            if destino is None or destino["banco"] != BANCO:
+                 raise RuntimeError("Destino recusado")
+             c.execute("SHOW TABLES")
+             if c.fetchall():
+diff --git a/back_end/tests/test_auditar_cargas_seed.py b/back_end/tests/test_auditar_cargas_seed.py
+index da893fc..cc4128a 100644
+--- a/back_end/tests/test_auditar_cargas_seed.py
++++ b/back_end/tests/test_auditar_cargas_seed.py
+@@ -22,7 +22,7 @@ class Banco:
+     def __init__(self):
+         self.destino = [dict(banco="ensaio", versao="TiDB simulado", fuso_sessao="+00:00")]
+         self.postos = [dict(id=1, mapbox_id="osm:node:10", nome="Posto sintético")]
+-        self.precos = [dict(id=11, posto_id=1, usuario_id=7, tipo_combustivel="Diesel",
++        self.precos: list[dict[str, Any]] = [dict(id=11, posto_id=1, usuario_id=7, tipo_combustivel="Diesel",
+                            preco=Decimal("7.08"), data_registro=datetime(2026, 11, 25, 1, 10))]
+         self.ofertas = [dict(posto_id=1, combustivel_codigo="diesel", disponivel_osm=None,
+                             disponivel_manual=1, manual_atualizado_por=7)]
+diff --git a/back_end/tests/test_executor_alertas.py b/back_end/tests/test_executor_alertas.py
+index 6d8cc34..75296a5 100644
+--- a/back_end/tests/test_executor_alertas.py
++++ b/back_end/tests/test_executor_alertas.py
+@@ -45,6 +45,7 @@ class RodadaTests(unittest.TestCase):
+         conectar = Mock(return_value=conn)
+ 
+         resultado = diagnosticar(Configuracao("dev"), conectar)
++        assert resultado is not None, "Diagnóstico deve retornar resultado"
+ 
+         conectar.assert_called_once_with(read_only=True)
+         self.assertEqual(resultado["pendentes"], 3)
+diff --git a/back_end/tests/test_prever_osm_github.py b/back_end/tests/test_prever_osm_github.py
+index cc053e4..d93c5f2 100644
+--- a/back_end/tests/test_prever_osm_github.py
++++ b/back_end/tests/test_prever_osm_github.py
+@@ -79,7 +79,9 @@ class PreviaGithubTests(unittest.TestCase):
+         certificados = []
+         def rodar(comando, **_kwargs):
+             dados = dotenv_values(comando[comando.index("--env-file") + 1], interpolate=False)
+-            ca = Path(dados["DB_SSL_CA"])
++            caminho_ca = dados["DB_SSL_CA"]
++            assert isinstance(caminho_ca, str), "CA deve ter caminho definido"
++            ca = Path(caminho_ca)
+             self.assertEqual(ca.read_text(), self.env["OSM_DB_CA_PEM"])
+             certificados.append(ca)
+             return Mock(returncode=0)
+diff --git a/back_end/tests/test_revisar_osm.py b/back_end/tests/test_revisar_osm.py
+index 9d77098..aa76bee 100644
+--- a/back_end/tests/test_revisar_osm.py
++++ b/back_end/tests/test_revisar_osm.py
+@@ -35,7 +35,7 @@ def resposta(*elementos):
+     }
+ 
+ 
+-def posto(ident, lat=-7.11, nome="Posto de teste"):
++def posto(ident, lat=-7.11, nome: str | None="Posto de teste"):
+     tags = {"amenity": "fuel"}
+     if nome is not None:
+         tags["name"] = nome
+diff --git a/back_end/tests/test_solicitacoes_servico.py b/back_end/tests/test_solicitacoes_servico.py
+index 9bdb584..d755fc0 100644
+--- a/back_end/tests/test_solicitacoes_servico.py
++++ b/back_end/tests/test_solicitacoes_servico.py
+@@ -12,6 +12,7 @@ import secrets
+ import sqlite3
+ import sys
+ import unittest
++from typing import Any
+ from unittest.mock import patch
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+@@ -23,6 +24,13 @@ from services import fotos_servicos
+ from services.servicos_postos import produto_compativel
+ 
+ 
++def corpo(resposta) -> dict[str, Any]:
++    dados = resposta.get_json()
++    if not isinstance(dados, dict):
++        raise AssertionError("Resposta deve conter um objeto JSON")
++    return dados
++
++
+ class Cursor:
+     def __init__(self, conn):
+         self.conn, self.rows, self.lastrowid, self.rowcount = conn, [], 0, 0
+@@ -64,7 +72,8 @@ class Cursor:
+ 
+ class Conexao:
+     def __init__(self, db):
+-        self.db, self.log, self.falha, self.commit_perdido = db, [], None, False
++        self.db, self.log, self.commit_perdido = db, [], False
++        self.falha: str | None = None
+         self.versao = "8.4.0"
+ 
+     def cursor(self):
+@@ -154,17 +163,17 @@ class SolicitacoesTests(unittest.TestCase):
+     def test_solicitacao_pendente_nao_libera_oferta_preco_ou_karma(self):
+         r = self.enviar()
+         self.assertEqual(r.status_code, 201)
+-        self.assertEqual(r.json["estado"], "pendente")
+-        self.assertIsNone(r.json["revisado_em"])
+-        self.assertTrue(r.json["criado_em"].endswith("Z"))
++        self.assertEqual(corpo(r)["estado"], "pendente")
++        self.assertIsNone(corpo(r)["revisado_em"])
++        self.assertTrue(corpo(r)["criado_em"].endswith("Z"))
+         self.assertEqual(self.db.execute("SELECT COUNT(*) FROM postos_combustiveis").fetchone()[0], 0)
+-        self.assertNotRegex(str(r.json), "foto_arquivo|foto_sha256|chave_cliente|usuario_id|Bearer")
++        self.assertNotRegex(str(corpo(r)), "foto_arquivo|foto_sha256|chave_cliente|usuario_id|Bearer")
+         self.assertFalse(any(re.search(r"INSERT INTO (registos_preco|historico_karma|eventos_preco)", sql) for sql, _ in self.conn.log))
+ 
+     def test_aprovacao_confirma_recarga_sem_mudar_tipo_do_posto(self):
+         self.enviar(); r = self.decidir()
+         self.assertEqual(r.status_code, 200)
+-        self.assertEqual(r.json["estado"], "aprovada")
++        self.assertEqual(corpo(r)["estado"], "aprovada")
+         o = self.db.execute("SELECT * FROM postos_combustiveis").fetchone()
+         self.assertEqual((o["disponivel_manual"], o["manual_atualizado_por"]), (1, 2))
+         self.assertEqual(self.db.execute("SELECT tipo_posto FROM postos").fetchone()[0], "Convencional")
+@@ -174,13 +183,13 @@ class SolicitacoesTests(unittest.TestCase):
+         self.assertEqual(self.decidir(decisao="rejeitar", motivo=" ").status_code, 400)
+         r = self.decidir(decisao="rejeitar", motivo="Não identifica o posto", foto_revisada=False)
+         self.assertEqual(r.status_code, 200)
+-        self.assertEqual(r.json["estado"], "rejeitada")
++        self.assertEqual(corpo(r)["estado"], "rejeitada")
+         self.assertEqual(self.db.execute("SELECT COUNT(*) FROM postos_combustiveis").fetchone()[0], 0)
+ 
+     def test_admin_nao_pode_revisar_a_propria_solicitacao(self):
+         self.enviar(usuario=2)
+         r = self.decidir(usuario=2)
+-        self.assertEqual((r.status_code, r.json["codigo"]), (409, "REVISAO_PROPRIA"))
++        self.assertEqual((r.status_code, corpo(r)["codigo"]), (409, "REVISAO_PROPRIA"))
+         self.assertEqual(self.decidir(usuario=3).status_code, 200)
+ 
+     def test_sem_login_e_sem_admin_nao_acessam_foto_lista_ou_decisao(self):
+@@ -192,26 +201,26 @@ class SolicitacoesTests(unittest.TestCase):
+         fotos_servicos.ler.assert_not_called()
+ 
+     def test_corpo_nao_concede_privilegio_e_configuracao_invalida_falha_fechada(self):
+-        self.assertFalse(self.client.get("/admin/servicos/acesso", headers=self.headers()).json["pode_moderar"])
+-        self.assertTrue(self.client.get("/admin/servicos/acesso", headers=self.headers(2)).json["pode_moderar"])
++        self.assertFalse(corpo(self.client.get("/admin/servicos/acesso", headers=self.headers()))["pode_moderar"])
++        self.assertTrue(corpo(self.client.get("/admin/servicos/acesso", headers=self.headers(2)))["pode_moderar"])
+         with patch.dict(os.environ, {"ADMIN_USUARIO_IDS": "2,errado"}):
+             self.assertEqual(self.client.get("/admin/servicos/acesso", headers=self.headers(2)).status_code, 503)
+ 
+     def test_retry_mesma_chave_e_payload_nao_sobe_ou_insere_outra_foto(self):
+         a = self.enviar(); b = self.enviar()
+-        self.assertEqual((a.status_code, b.status_code, a.json["id"], b.json["id"]), (201, 200, 1, 1))
++        self.assertEqual((a.status_code, b.status_code, corpo(a)["id"], corpo(b)["id"]), (201, 200, 1, 1))
+         fotos_servicos.guardar.assert_called_once()
+         self.assertEqual(self.enviar(observacao="Outra descrição").status_code, 409)
+ 
+     def test_outra_chave_nao_cria_duas_pendencias_do_mesmo_produto(self):
+         self.enviar()
+-        self.assertEqual(self.enviar(chave_cliente="b" * 32).json["codigo"], "SOLICITACAO_PENDENTE")
++        self.assertEqual(corpo(self.enviar(chave_cliente="b" * 32))["codigo"], "SOLICITACAO_PENDENTE")
+         fotos_servicos.guardar.assert_called_once()
+ 
+     def test_decisao_repetida_e_conflitante_nao_alteram_auditoria(self):
+         self.enviar(); a = self.decidir(); b = self.decidir()
+         self.assertEqual((a.status_code, b.status_code), (200, 200))
+-        self.assertEqual(a.json["revisado_em"], b.json["revisado_em"])
++        self.assertEqual(corpo(a)["revisado_em"], corpo(b)["revisado_em"])
+         self.assertEqual(self.decidir(usuario=3).status_code, 409)
+         self.assertEqual(self.decidir(decisao="rejeitar").status_code, 409)
+ 
+@@ -225,7 +234,7 @@ class SolicitacoesTests(unittest.TestCase):
+     def test_commit_perdido_preserva_evidencia_e_retry_recupera_solicitacao(self):
+         self.conn.commit_perdido = True
+         r = self.enviar()
+-        self.assertEqual((r.status_code, r.json["codigo"]), (503, "RESULTADO_INCERTO"))
++        self.assertEqual((r.status_code, corpo(r)["codigo"]), (503, "RESULTADO_INCERTO"))
+         fotos_servicos.remover.assert_not_called()
+         self.conn.commit_perdido = False
+         self.assertEqual(self.enviar().status_code, 200)
+@@ -233,9 +242,9 @@ class SolicitacoesTests(unittest.TestCase):
+ 
+     def test_commit_perdido_da_revisao_nao_repete_mutacao(self):
+         self.enviar(); self.conn.commit_perdido = True
+-        self.assertEqual(self.decidir().json["codigo"], "RESULTADO_INCERTO")
++        self.assertEqual(corpo(self.decidir())["codigo"], "RESULTADO_INCERTO")
+         self.conn.commit_perdido = False
+-        self.assertEqual(self.decidir().json["estado"], "aprovada")
++        self.assertEqual(corpo(self.decidir())["estado"], "aprovada")
+ 
+     def test_falha_antes_do_commit_remove_foto_sem_registro(self):
+         self.conn.falha = "INSERT INTO solicitacoes_servicos"
+@@ -247,9 +256,9 @@ class SolicitacoesTests(unittest.TestCase):
+         self.enviar()
+         r = self.client.get("/admin/servicos/solicitacoes/1/foto", headers=self.headers(2))
+         self.assertEqual(r.status_code, 200)
+-        self.assertEqual(r.json["mime"], "image/jpeg")
++        self.assertEqual(corpo(r)["mime"], "image/jpeg")
+         self.assertEqual(r.headers["Cache-Control"], "no-store")
+-        self.assertNotIn("http", str(r.json))
++        self.assertNotIn("http", str(corpo(r)))
+ 
+     def test_foto_alterada_no_storage_nao_chega_a_revisao(self):
+         self.enviar()
+@@ -257,14 +266,14 @@ class SolicitacoesTests(unittest.TestCase):
+             self.storage[nome] = b"\xff\xd8\xff\xd9"
+         r = self.client.get("/admin/servicos/solicitacoes/1/foto", headers=self.headers(2))
+         self.assertEqual(r.status_code, 503)
+-        self.assertNotIn("base64", r.json)
++        self.assertNotIn("base64", corpo(r))
+ 
+     def test_minhas_nao_expoe_solicitacao_de_outra_conta(self):
+         self.enviar()
+-        self.assertEqual(len(self.client.get("/servicos/solicitacoes/minhas", headers=self.headers()).json["itens"]), 1)
+-        self.assertEqual(self.client.get("/servicos/solicitacoes/minhas", headers=self.headers(4)).json["itens"], [])
++        self.assertEqual(len(corpo(self.client.get("/servicos/solicitacoes/minhas", headers=self.headers()))["itens"]), 1)
++        self.assertEqual(corpo(self.client.get("/servicos/solicitacoes/minhas", headers=self.headers(4)))["itens"], [])
+         r = self.client.get("/admin/servicos/solicitacoes", headers=self.headers(2))
+-        self.assertTrue(r.json["itens"][0]["pode_revisar"])
++        self.assertTrue(corpo(r)["itens"][0]["pode_revisar"])
+ 
+     def test_formato_gps_consentimento_e_foto_invalidos_nao_fazem_upload(self):
+         for extra in [dict(consentimento="false"), dict(presenca_observada="false"),
+@@ -292,7 +301,7 @@ class SolicitacoesTests(unittest.TestCase):
+     def test_solicitacao_antiga_nao_aprova_e_exige_nova_evidencia(self):
+         self.enviar()
+         self.db.execute("UPDATE solicitacoes_servicos SET criado_em=?", (datetime.utcnow() - timedelta(days=31),)); self.db.commit()
+-        self.assertEqual(self.decidir().json["codigo"], "EVIDENCIA_ANTIGA")
++        self.assertEqual(corpo(self.decidir())["codigo"], "EVIDENCIA_ANTIGA")
+         self.assertEqual(self.decidir(decisao="rejeitar", motivo="Envie foto atual").status_code, 200)
+ 
+     def test_aprovacao_exige_foto_revisada_e_negativa_anterior_e_preservada_ate_aprovar(self):
+@@ -304,7 +313,7 @@ class SolicitacoesTests(unittest.TestCase):
+ 
+     def test_servico_confirmado_nao_gera_nova_pendencia(self):
+         self.db.execute("INSERT INTO postos_combustiveis VALUES (1,'recarga_eletrica',NULL,1,NULL,NULL)"); self.db.commit()
+-        self.assertEqual(self.enviar().json["codigo"], "OFERTA_CONFIRMADA")
++        self.assertEqual(corpo(self.enviar())["codigo"], "OFERTA_CONFIRMADA")
+         fotos_servicos.guardar.assert_not_called()
+ 
+     def test_paginacao_e_validacao_de_filtros(self):
+@@ -313,8 +322,8 @@ class SolicitacoesTests(unittest.TestCase):
+                 chave_cliente,foto_arquivo,foto_sha256,observacao,distancia_m,precisao_m,estado,criado_em)
+                 VALUES (1,1,'gnv',?,?,?,'Foto',0,10,'pendente',datetime('now'))""", (str(i), str(i), str(i)))
+         self.db.commit()
+-        a = self.client.get("/servicos/solicitacoes/minhas", headers=self.headers()).json
+-        b = self.client.get("/servicos/solicitacoes/minhas?antes_de=" + str(a["antes_de"]), headers=self.headers()).json
++        a = corpo(self.client.get("/servicos/solicitacoes/minhas", headers=self.headers()))
++        b = corpo(self.client.get("/servicos/solicitacoes/minhas?antes_de=" + str(a["antes_de"]), headers=self.headers()))
+         self.assertEqual((len(a["itens"]), len(b["itens"])), (20, 3))
+         self.assertFalse({x["id"] for x in a["itens"]} & {x["id"] for x in b["itens"]})
+         for q in ["estado=outro", "antes_de=-1", "antes_de=NaN", "antes_de=2147483648"]:
+diff --git a/back_end/tests/test_transferencia_tidb.py b/back_end/tests/test_transferencia_tidb.py
+index adb0203..8546ec0 100644
+--- a/back_end/tests/test_transferencia_tidb.py
++++ b/back_end/tests/test_transferencia_tidb.py
+@@ -12,6 +12,7 @@ from contextlib import ExitStack, redirect_stdout
+ from datetime import datetime
+ from decimal import Decimal
+ from pathlib import Path
++from typing import Any
+ from unittest.mock import Mock, patch
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+@@ -111,18 +112,23 @@ def captured():
+     return result
+ 
+ 
++class ConexaoOffline(pymysql.Connection):
++    server_status: int = 0
++
++
+ class MemoryConnection:
+     def __init__(self, origin=False):
+         self.origin = origin
+         self.tables = set(core.TABLES) if origin else set()
+-        self.data = {t: [] for t in core.TABLES}
++        self.data: dict[str, list[dict[str, Any]]] = {t: [] for t in core.TABLES}
+         self.pending = None
+         self.log = []
+-        self.fail_ddl = self.fail_insert = None
++        self.fail_ddl: str | None = None
++        self.fail_insert: str | None = None
+         self.lose_ack = False
+         self.closed = False
+ 
+-        self.offline = pymysql.Connection(
++        self.offline = ConexaoOffline(
+             defer_connect=True,
+             charset="utf8mb4",
+         )
+@@ -201,7 +207,7 @@ class MemoryCursor:
+             ]
+ 
+             self.conn.pending[table].append(
+-                dict(zip(fields, params))
++                dict(zip(fields, params or ()))
+             )
+ 
+         else:
+@@ -328,7 +334,7 @@ class CopyTests(unittest.TestCase):
+         return core.transfer(
+             self.origin_cfg,
+             self.dest_cfg,
+-            backup_folder=self.tmp.name,
++            backup_folder=Path(self.tmp.name),
+             **kwargs,
+         )
+ 
+diff --git a/back_end/tests/transferencia_tidb.py b/back_end/tests/transferencia_tidb.py
+index 3c61641..e548544 100644
+--- a/back_end/tests/transferencia_tidb.py
++++ b/back_end/tests/transferencia_tidb.py
+@@ -12,6 +12,7 @@ from contextlib import ExitStack, redirect_stdout
+ from datetime import datetime
+ from decimal import Decimal
+ from pathlib import Path
++from typing import Any
+ from unittest.mock import Mock, patch
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+@@ -51,17 +52,22 @@ def captured():
+     return result
+ 
+ 
++class ConexaoOffline(pymysql.Connection):
++    server_status: int = 0
++
++
+ class MemoryConnection:
+     def __init__(self, origin=False):
+         self.origin = origin
+         self.tables = set(core.TABLES) if origin else set()
+-        self.data = {t: [] for t in core.TABLES}
++        self.data: dict[str, list[dict[str, Any]]] = {t: [] for t in core.TABLES}
+         self.pending = None
+         self.log = []
+-        self.fail_ddl = self.fail_insert = None
++        self.fail_ddl: str | None = None
++        self.fail_insert: str | None = None
+         self.lose_ack = False
+         self.closed = False
+-        self.offline = pymysql.Connection(defer_connect=True, charset='utf8mb4')
++        self.offline = ConexaoOffline(defer_connect=True, charset='utf8mb4')
+         self.offline.server_status = 0
+ 
+     def cursor(self):
+@@ -117,7 +123,7 @@ class MemoryCursor:
+                 raise RuntimeError("insercao rejeitada")
+             fields = sql.split('(',1)[1].split(')',1)[0]
+             fields = [c.strip().strip('`') for c in fields.split(',')]
+-            self.conn.pending[table].append(dict(zip(fields, params)))
++            self.conn.pending[table].append(dict(zip(fields, params or ())))
+         else:
+             raise AssertionError("SQL inesperado no simulador: " + n)
+ 
+@@ -154,7 +160,7 @@ class CopyTests(unittest.TestCase):
+         self.addCleanup(self.tmp.cleanup)
+ 
+     def run_copy(self, **kwargs):
+-        return core.transfer(self.origin_cfg,self.dest_cfg,backup_folder=self.tmp.name,**kwargs)
++        return core.transfer(self.origin_cfg,self.dest_cfg,backup_folder=Path(self.tmp.name),**kwargs)
+ 
+     def test_preview_has_no_ddl_dml_or_backup(self):
+         result=self.run_copy()
+diff --git a/docs/ATUALIZACAO_CI_GITHUB_2026-12-01.md b/docs/ATUALIZACAO_CI_GITHUB_2026-12-01.md
+new file mode 100644
+index 0000000..1f709ee
+--- /dev/null
++++ b/docs/ATUALIZACAO_CI_GITHUB_2026-12-01.md
+@@ -0,0 +1,46 @@
++# Atualização posterior aos relatórios locais — 01/12/2026
++
++Os relatórios VALIDACAO_BLOCOS_5_A_8 e REQUISITOS_E_TESTES e o JSON em
++back_end/relatorios/blocos5-8-20261201/resultado-final.json são evidências da
++validação local de ca2c2fa. Foram preservados, incluindo os 95 erros gerais
++registrados naquela execução. Esta nota registra o avanço posterior na PR #1.
++
++## Resultados posteriores
++
++- Diagnóstico real dos alertas, processar=false: run 46740088959, success.
++- Captura OSM real pelo CLI compartilhado: run 46741319996, success, com upload
++  do artefato osm-fonte-46741319996-1. Não acessou banco nem aplicou alterações.
++- O YAML da PR utiliza o CLI; a main ainda depende da integração da PR.
++- Os testes antigos de extração do YAML foram migrados para serviços e CLI reais.
++- Pyright nesta branch: 88 erros reproduzidos inicialmente; após correções,
++  zero erros/avisos em 150 arquivos. O recorte não foi reduzido e não se adicionou
++  supressão de diagnósticos. O relatório original de 95 erros permanece histórico.
++- Regressão local completa: 48 suítes, 746 casos unittest e 2 scripts de
++  assertivas aprovados, com processos isolados. A suíte migrada da captura passou
++  de 19 a 23 casos; os totais de execuções históricas não são somados entre si.
++- CI adicionada para backend isolado/Pyright geral e frontend Node/tsc/lint/export
++  com URL HTTPS pública. Execução do runner deve ser conferida no SHA correspondente;
++  o resultado local não é apresentado como resultado do GitHub.
++
++## Correções dos tipos
++
++Verificações explícitas de resposta/linha/caminho opcionais, tipos de fixtures
++mutáveis, retorno JSON heterogêneo do auditor e subclasse tipada da conexão
++PyMySQL desconectada usada pelo simulador. Nenhuma regra de preço, autenticação,
++Karma, transação ou disponibilidade foi alterada para resolver a tipagem.
++
++## Documentação recebida e limites
++
++Recebidos e acrescentados: relatório dos blocos, matriz e JSON de resultados.
++Não foram recebidas as versões locais restantes de front_end/README.md,
++docs/RELATORIO_RECEBIDO_2026-11-13.md, git-status-final.txt e da atualização local
++original de AUTOMACAO_OSM.md. A PR já atualiza este último para os workflows
++reais; é necessário reconciliar eventual conteúdo adicional antes de substituí-lo.
++
++Permanecem pendentes: integração da PR, conferência/ativação de variáveis pela
++interface do GitHub, deploy do backend, runtime do export com API HTTPS, tiles
++403 e homologação em aparelho físico. A validação HTTP direta Render/Vercel foi
++bloqueada pela rede deste ambiente. Overpass e tiles têm endpoints distintos.
++
++Os checks da CI não recebem secrets de produção e não executam migrações,
++importações, ensaios de banco descartável ou processamento da fila.
+diff --git a/docs/github_publicacao.md b/docs/github_publicacao.md
+new file mode 100644
+index 0000000..92c661f
+--- /dev/null
++++ b/docs/github_publicacao.md
+@@ -0,0 +1,197 @@
++# GitHub Actions e publicação — 01/12/2026
++
++## Base e evidências
++
++Base revisada: `ca2c2fa8bd6f67484dabf70d3e24c91fa7ad1205`.
++Os 789 arquivos do ZIP recebido coincidiram com os blobs da árvore desse commit.
++O status Vercel desse commit foi `success`; isso comprova o status reportado pela
++integração, não os fluxos visuais ou o acesso ao banco pelo backend publicado.
++
++Um diagnóstico manual de `alertas.yml` foi solicitado com `processar=false`:
++https://github.com/odethemets/litro_de_ouro_app/actions/runs/46740088959
++
++O GitHub registrou conclusão `success` no commit base. Nenhuma rodada de
++processamento foi solicitada. O conteúdo JSON do log não pôde ser obtido pela
++rede deste ambiente; não há uma contagem nova de eventos publicada aqui.
++Uma execução agendada anterior constava como `skipped`. Confira a variável de
++habilitação na interface; seus valores não puderam ser consultados pela API.
++
++A API do GitHub recusou a leitura da lista de secrets e variáveis com HTTP 403.
++Isso é uma limitação de escopo da integração, não prova de que esses campos
++estejam ausentes. Não foi criado, alterado ou apagado nenhum deles.
++
++A rede deste ambiente bloqueou as requisições HTTP aos domínios públicos Render
++e Vercel. Não é uma resposta de erro comprovada da aplicação; as verificações
++HTTP abaixo permanecem para execução fora deste ambiente.
++
++## Alterações preparadas
++
++- `alertas.yml`: actions oficiais com Node.js 24, testes antes do acesso ao banco
++  e secrets restritos à etapa do executor. Python permanece 3.12.
++- `osm_fonte.yml`: chama o CLI compartilhado `capturar_fonte_osm.py`; mantém
++  outputs, hash, artefato e concorrência. Não recebe secrets de banco.
++- `osm_sync.yml` e `osm_operacao.yml`: actions atualizadas, preservando flags,
++  agendamentos, backup e lógica de aplicação.
++- `test_captura_overpass.py`: migra testes que extraíam funções do YAML para os
++  serviços e CLI reais. Mantém testes temporais e de recuperação, com a política
++  atual de recusar JSON/fonte inválida sem repetir; inclui o contrato GITHUB_OUTPUT.
++- `AUTOMACAO_OSM.md`: substitui a seção antiga de configuração Aiven pelos nomes
++  efetivamente usados pelos workflows atuais no TiDB.
++
++As quatro actions foram fixadas em commits oficiais verificados via GitHub:
++checkout v6, setup-python v6, upload-artifact v6 e download-artifact v7.
++Workflows manuais de diagnóstico HTTP antigos foram preservados.
++
++Validação local: 164 testes em 12 suítes, todos aprovados; actionlint 1.7.12
++aprovou os quatro workflows; Pyright do teste migrado sem erros ou avisos.
++Transporte externo e banco foram simulados nessas suítes. Não houve aplicação
++OSM, migração, seed ou processamento de fila nesta validação.
++
++
++A captura municipal atualizada também foi executada no GitHub, na branch da
++PR, no commit 8e38f536210f99ae39338990122ffd3fda406572. Testes, captura/validação
++e upload do artefato concluíram com sucesso, sem secrets ou acesso ao banco:
++https://github.com/odethemets/litro_de_ouro_app/actions/runs/46741319996
++
++Essa execução valida a captura e seu upload; não comprova comparação com o TiDB,
++aplicação OSM ou agendamento automático.
++
++## 1. Publicar os arquivos da revisão
++
++Revise a PR ou aplique os arquivos completos sobre a mesma base e publique na
++main. Preserve alterações posteriores, se a main já tiver avançado. Não aplique
++um patch invertido nem substitua arquivos indiscriminadamente de outra revisão.
++A publicação da main pode acionar as integrações automáticas já configuradas.
++
++## 2. Alertas — configuração na interface
++
++Settings → Secrets and variables → Actions.
++
++Secrets:
++
++| Nome | Conferência |
++| --- | --- |
++| `ALERTAS_DATABASE_URL` | Preserve a conexão válida já utilizada no diagnóstico; não copie seu valor para o chat. |
++| `ALERTAS_DB_CA_PEM` | Opcional quando a cadeia TLS já é confiável no runner. Preserve a CA existente quando necessária. |
++
++Variables:
++
++| Nome | Valor |
++| --- | --- |
++| `ALERTAS_BANCO_ESPERADO` | `litro_de_ouro` |
++| `ALERTAS_AGENDADOS` | `true` para habilitar o processamento agendado; `false` para mantê-lo desativado. |
++
++Depois do merge, execute Actions → Alertas - processar fila → Run workflow na
++main, com processar desmarcado. Confira status e modo diagnóstico. Para uma
++rodada limitada, marque processar explicitamente. O cron processa até 100 eventos
++por rodada nos minutos 7/17/27/37/47/57, sujeito a atrasos e limites do GitHub.
++Não é um serviço contínuo com garantia de latência de dez minutos.
++
++Para confirmar ativação do cron, confira uma execução com evento `schedule`
++concluída, não apenas uma execução manual verde. Se for `skipped`, verifique a
++branch e a variável de habilitação. Alertas são avisos na central do app; o job
++não implementa push do navegador ou e-mail por si só.
++
++## 3. OSM — começar sem acesso ao banco
++
++Execute Actions → Fonte OSM - Joao Pessoa - sem banco → Run workflow na main.
++Revise os arquivos fonte.json, manifesto.json e relatorio.json do artefato.
++A execução deve conferir a fonte municipal e publicar sha256_fonte.
++
++Não habilite escrita para testar captura. Mantenha `OSM_OPERACAO_AGENDADA` e
++`OSM_ESCRITA_AGENDADA` em `false` nesta validação. A prévia agendada e comparação
++podem permanecer desligadas com `OSM_PREVIA_AGENDADA=false` e
++`OSM_PREVIA_COM_BANCO=false`.
++
++Para comparação posterior somente de leitura, configure `OSM_BANCO_ESPERADO`
++como `litro_de_ouro` e os secrets de leitura: OSM_DB_HOST, OSM_DB_PORT,
++OSM_DB_USER, OSM_DB_PASSWORD, OSM_DB_NAME e a CA opcional OSM_DB_CA_PEM.
++Use um usuário com permissões de leitura adequadas. Não foram criados usuários
++ou concessões de banco nesta revisão.
++
++Os secrets OSM_WRITE_DB_* são destinados à aplicação, que continua dependente
++da decisão de escrita, de backup e dos limites existentes. Não são necessários
++para a captura sem banco.
++
++## 4. Render — conferir a publicação do backend
++
++Serviço: https://litro-de-ouro-app.onrender.com
++
++Confira no painel o commit implantado. Deve conter ca2c2fa ou revisão posterior
++que preserve suas mudanças. Um status Vercel não comprova deploy do Render.
++
++Configuração coerente com o repositório:
++
++- Branch de produção: main.
++- Root Directory: back_end.
++- Build Command: python -m pip install -r requirements.txt.
++- Start Command: gunicorn run:app --bind 0.0.0.0:$PORT --timeout 120.
++- APP_ENV: production.
++- CORS_ORIGINS: https://litrodeouroapp-frontend.vercel.app.
++- ADMIN_USUARIO_IDS: preservar a lista autorizada; a conta conhecida é 30001.
++- SECRET_KEY: preservar o segredo privado válido já utilizado.
++- Conexão TiDB e CA: preservar a configuração privada válida do serviço.
++
++Não coloque migrações, seeds ou importadores no Build/Start Command.
++Não desative TLS nem sobrescreva todos os campos de ambiente com exemplos.
++Confira que não ficaram workers antigos dedicados gravando horários locais;
++a política UTC e os limites legados estão em datas_utc.md.
++
++Use /health/ready como verificação de prontidão após confirmar HTTP 200. Um 503
++exige diagnóstico de configuração ou migrações; não é motivo para aplicar DDL
++automaticamente. /health/live comprova apenas saúde do processo.
++
++## 5. Vercel — conferir o frontend
++
++Produção: https://litrodeouroapp-frontend.vercel.app
++
++- Branch de produção: main.
++- Root Directory: front_end.
++- EXPO_PUBLIC_API_URL no ambiente Production:
++  https://litro-de-ouro-app.onrender.com
++- Preserve os comandos definidos em front_end/vercel.json: npm ci, validação
++  da URL e npm run vercel-build, saída dist.
++
++A URL pública do backend é incorporada ao build web. Alterá-la exige novo build.
++Não coloque credenciais de banco, SECRET_KEY ou chaves privadas em EXPO_PUBLIC_*.
++
++## 6. Conferência HTTP somente de leitura no PowerShell
++
++```powershell
++& {
++    $apiLdo = "https://litro-de-ouro-app.onrender.com"
++    $origemLdo = "https://litrodeouroapp-frontend.vercel.app"
++
++    Invoke-RestMethod -Uri ($apiLdo + "/health/live") -TimeoutSec 90
++    Invoke-RestMethod -Uri ($apiLdo + "/health/ready") -TimeoutSec 90
++
++    $postosLdo = @(Invoke-RestMethod -Uri (
++        $apiLdo + "/postos?combustiveis=recarga_eletrica&referencia=recarga_eletrica&incluir_estimativas=0"
++    ) -TimeoutSec 90)
++    Write-Host "Estações retornadas: $($postosLdo.Count)"
++    $postosLdo | Select-Object id, nome, unidade_referencia, preco_referencia
++
++    $corsLdo = Invoke-WebRequest -UseBasicParsing -Method Options -Uri (
++        $apiLdo + "/notificacoes/1/lida"
++    ) -Headers @{
++        Origin = $origemLdo
++        "Access-Control-Request-Method" = "PUT"
++        "Access-Control-Request-Headers" = "authorization,content-type"
++    } -TimeoutSec 90
++    $corsLdo.Headers["Access-Control-Allow-Origin"]
++    $corsLdo.Headers["Access-Control-Allow-Methods"]
++    $corsLdo.Headers["Access-Control-Allow-Headers"]
++}
++```
++
++O OPTIONS não marca a notificação como lida e não precisa de token. A origem
++permitida deve ser a origem exata da Vercel, métodos devem incluir PUT e os
++cabeçalhos devem permitir Authorization/Content-Type. Isso não substitui testar
++o PUT autenticado na interface com uma notificação da própria conta.
++
++No navegador, confira lote com dois produtos no celular, senha incorreta na
++alteração de e-mail com mensagem visível, leitura de notificações, zoom e voz.
++Preços observados e referências médias devem permanecer distintos; estação sem
++tarifa observada não significa gratuita. Não foi executado teste físico nesta
++revisão. Idempotência persistente e concorrência real continuam com os limites
++registrados em disponibilidade_precos.md.
+diff --git a/docs/operacao_osm_fonte_arquivada.md b/docs/operacao_osm_fonte_arquivada.md
+new file mode 100644
+index 0000000..64f9302
+--- /dev/null
++++ b/docs/operacao_osm_fonte_arquivada.md
+@@ -0,0 +1,76 @@
++# OSM com fonte arquivada e conferida — 01/12/2026
++
++## Problema observado
++
++A preparação da operação 46757908542 falhou na captura, antes do banco.
++Na tentativa 2, a Overpass apresentou URLError/OSError errno 101 e depois
++TimeoutError. O relatório arquivado registra mysql_consultado=false,
++gravacao_banco_habilitada=false e OSMIndisponivel. Esses sinais não comprovam
++uma causa exclusiva de IPv6 nem uma falha TLS ou no TiDB.
++
++Uma captura anterior do mesmo dia, run 46756718986, foi bem-sucedida e comparada
++com litro_de_ouro: 55 existentes, zero novos, 9 ambíguos, 24 sem nome válido,
++cinco propostas de disponibilidade OSM. Fonte e relatório foram conferidos
++contra seus manifests; a fonte dos dois artefatos é idêntica byte a byte.
++
++## Operação com a mesma fonte revisada
++
++Em Actions → OSM - operacao controlada → Run workflow, preencha os três campos
++abaixo juntos. Deixá-los todos vazios mantém a captura nova como padrão.
++Não há reutilização automática depois de uma falha.
++
++| Campo | Referência conferida nesta revisão |
++| --- | --- |
++| fonte_run_id | 46756718986 |
++| fonte_artefato_id | 15545384399 |
++| fonte_sha256 | d39cfb8e7033eba6712f57ffeee9201cf11e92d3380e2cb2bb84be372ddf3d33 |
++
++Comece com aplicar desmarcado. O fluxo verifica o artefato, o repositório,
++a branch main e o sucesso da tentativa de origem. Após o download oficial,
++confere os bytes contra o hash revisado, o manifesto, o relatório, o município
++e a validade temporal original. A data-base não é atualizada artificialmente.
++
++A prévia manual sem escrita também pode ser executada numa branch da própria
++PR para validar essa integração. Aplicação e cron mantêm a exigência de main.
++O script de aplicação conserva sua checagem independente da branch/tentativa.
++O workflow não aceita artefato de fork, backup ou captura malsucedida/expirada.
++
++origem_fonte.json identifica a execução, tentativa, artefato, commit e hash.
++O artefato operacional também passa a incluir preparar/backup_catalogo.json
++quando produzido, inclusive na preparação sem escrita. É um snapshot reduzido
++do catálogo/ofertas no escopo; não é um backup completo do TiDB.
++
++## Proposta conferida
++
++- Posto 35, Posto Opção: etanol.
++- Posto 53, BR: etanol e diesel.
++- Posto 54, Posto Opção Altiplano: etanol e diesel.
++
++São cinco relações de oferta já existentes. A prévia anterior não revela seus
++valores prévios; a atualização pode ser apenas da data OSM. A origem são tags
++explícitas da fonte. Não há preço, Karma, exclusão, alteração manual ou novo posto
++no plano revisado. O plano real é reconstruído contra o estado atual e pode
++mudar se houve intervenção posterior no catálogo; decisões manuais prevalecem.
++
++## Etapa de escrita permanece separada
++
++Depois de conferir a preparação, uma nova execução com aplicar marcado usa os
++secrets OSM_WRITE_DB_* e arquiva o backup antes da escrita. O hash da fonte,
++estado, assinatura do plano e prazo de duas horas do backup são conferidos.
++O prazo original da fonte continua em até 30 dias, com tolerância de cinco
++minutos para futuro. Fonte antiga não é apresentada como captura nova.
++
++Para a primeira aplicação da proposta acima, limites estreitos são
++OSM_MAX_NOVOS=0 e OSM_MAX_METADADOS=5. Se o plano exceder os limites, requer nova
++revisão; os limites não identificam individualmente os produtos autorizados.
++
++O histórico de falhas continua obrigatório. A falha de main 46757908542 foi
++conferida: a captura falhou e operar foi ignorado, sem escrita. Se ela continuar
++sendo a última falha, sua referência é OSM_FALHA_REVISADA_RUN_ID=46757908542.
++Uma falha posterior exige conferência própria; não copiar seu ID só para passar
++a barreira. A escrita exige uma execução nova, run_attempt=1. Reexecutar jobs
++antigos não satisfaz essa condição.
++
++A atualização não habilita cron, não altera secrets/variáveis nem executa
++aplicação por si só. A captura futura continua dependente da rede e do serviço
++Overpass. Tiles do mapa são um serviço distinto.

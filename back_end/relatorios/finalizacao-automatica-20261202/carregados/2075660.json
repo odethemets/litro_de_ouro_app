@@ -1,0 +1,88 @@
+{
+  "linha": 68,
+  "ordem": "67",
+  "nome_planilha": "UPZZ Posto Costa Do Sol",
+  "url": "https://carregados.com.br/estacoes/estacao-upzz-posto-costa-do-sol-2075660",
+  "consultado_em_utc": "2026-12-03T02:36:07.872369+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:36:09 GMT",
+  "html_sha256": "6f6f144397ea9efd9cb9bb0960918ca589f041e9e11add728cb14c2d4ea7742d",
+  "status": "ok",
+  "dados": {
+    "id": 2075660,
+    "name": "UPZZ POSTO COSTA DO SOL",
+    "displayName": "UPZZ Posto Costa Do Sol",
+    "address": "Av. Gov. Antonio da Silva Mariz, 297 - Portal do Sol, João Pessoa - PB, 58046-518, Brazil",
+    "displayAddress": null,
+    "latitude": -7.1597902372888536,
+    "longitude": -34.81912046670914,
+    "hours": null,
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "Brasil",
+    "priceKwh": null,
+    "activationPrice": null,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 8351475,
+        "networkId": 1718,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9889515,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [
+      {
+        "isFromCommunity": false,
+        "periodBegin1": null,
+        "periodEnd1": null,
+        "weekday1": null,
+        "periodBegin2": null,
+        "periodEnd2": null,
+        "weekday2": null,
+        "periodBegin3": null,
+        "periodEnd3": null,
+        "weekday3": null,
+        "periodBegin4": null,
+        "periodEnd4": null,
+        "weekday4": null,
+        "periodBegin5": null,
+        "periodEnd5": null,
+        "weekday5": null,
+        "periodBegin6": null,
+        "periodEnd6": null,
+        "weekday6": null,
+        "periodBegin7": null,
+        "periodEnd7": null,
+        "weekday7": null
+      }
+    ],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796254509612
+    },
+    "majorityNetworkId": 1718,
+    "reverseGeocodedAddressComponents": [
+      {
+        "administrativeArea1": "PB",
+        "administrativeArea2": "João Pessoa"
+      }
+    ]
+  }
+}

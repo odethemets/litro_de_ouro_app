@@ -1,0 +1,9 @@
+test_carregadas_em_ordem_somente_create (test_migracoes_007_008.MigracoesNovasTests.test_carregadas_em_ordem_somente_create) ... ok
+test_estruturas_parciais_nunca_adotadas (test_migracoes_007_008.MigracoesNovasTests.test_estruturas_parciais_nunca_adotadas) ... ok
+test_fila_exige_check_exato_e_indice (test_migracoes_007_008.MigracoesNovasTests.test_fila_exige_check_exato_e_indice) ... ok
+test_recibo_exige_fk_cascade_pk_e_collation (test_migracoes_007_008.MigracoesNovasTests.test_recibo_exige_fk_cascade_pk_e_collation) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.036s
+
+OK

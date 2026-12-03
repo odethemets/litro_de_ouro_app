@@ -1,0 +1,98 @@
+{
+  "linha": 7,
+  "ordem": "6",
+  "nome_planilha": "Audi Center João Pessoa",
+  "url": "https://carregados.com.br/estacoes/estacao-audi-center-jo%C3%A3o-pessoa-192",
+  "consultado_em_utc": "2026-12-03T02:44:48.112500+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:44:49 GMT",
+  "html_sha256": "d2f5a444a1a885826a7fb9e09a394fe424c3a99cf1982887338c232b2842a800",
+  "status": "ok",
+  "dados": {
+    "id": 192,
+    "name": "Audi Center João Pessoa",
+    "displayName": "Audi Center João Pessoa",
+    "address": "Av. Pres. Epitácio Pessoa, 3020 - Tambauzinho, João Pessoa - PB, 58042-006, Brazil",
+    "displayAddress": null,
+    "latitude": -7.120024778938205,
+    "longitude": -34.84307661652565,
+    "hours": "Eletro posto 24 horas",
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "brasil",
+    "priceKwh": 3.5,
+    "activationPrice": null,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 8364315,
+        "networkId": 1337,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9905270,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          },
+          {
+            "id": 9905271,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [
+      {
+        "isFromCommunity": false,
+        "periodBegin1": null,
+        "periodEnd1": null,
+        "weekday1": null,
+        "periodBegin2": null,
+        "periodEnd2": null,
+        "weekday2": null,
+        "periodBegin3": null,
+        "periodEnd3": null,
+        "weekday3": null,
+        "periodBegin4": null,
+        "periodEnd4": null,
+        "weekday4": null,
+        "periodBegin5": null,
+        "periodEnd5": null,
+        "weekday5": null,
+        "periodBegin6": null,
+        "periodEnd6": null,
+        "weekday6": null,
+        "periodBegin7": null,
+        "periodEnd7": null,
+        "weekday7": null
+      }
+    ],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796196702313
+    },
+    "majorityNetworkId": 1337,
+    "reverseGeocodedAddressComponents": [
+      {
+        "administrativeArea1": "PB",
+        "administrativeArea2": "João Pessoa"
+      }
+    ],
+    "averagePower": 68,
+    "maxReportedPower": 68,
+    "rede_publicada": "Enel X Way"
+  }
+}

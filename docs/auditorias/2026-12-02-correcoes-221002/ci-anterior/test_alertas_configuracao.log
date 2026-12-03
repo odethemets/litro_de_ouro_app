@@ -1,0 +1,10 @@
+test_ambos_ausentes (test_alertas_configuracao.ConfiguracaoAlertasTests.test_ambos_ausentes) ... ok
+test_conexao_ausente_nao_expoe_nome_do_banco (test_alertas_configuracao.ConfiguracaoAlertasTests.test_conexao_ausente_nao_expoe_nome_do_banco) ... ok
+test_configuracao_completa_preserva_diagnostico_sem_processamento (test_alertas_configuracao.ConfiguracaoAlertasTests.test_configuracao_completa_preserva_diagnostico_sem_processamento) ... ok
+test_espacos_sao_tratados_como_ausencia (test_alertas_configuracao.ConfiguracaoAlertasTests.test_espacos_sao_tratados_como_ausencia) ... ok
+test_nome_do_banco_ausente_nao_expoe_conexao (test_alertas_configuracao.ConfiguracaoAlertasTests.test_nome_do_banco_ausente_nao_expoe_conexao) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.004s
+
+OK

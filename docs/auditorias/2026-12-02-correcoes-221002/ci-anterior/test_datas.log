@@ -1,0 +1,17 @@
+test_ausente_invalido (test_datas.DatasTests.test_ausente_invalido) ... ok
+test_data_civil_nao_ganha_hora_ou_fuso (test_datas.DatasTests.test_data_civil_nao_ganha_hora_ou_fuso) ... ok
+test_driver_recebe_utc_ingenuo_convertido_antes_de_escapar (test_datas.DatasTests.test_driver_recebe_utc_ingenuo_convertido_antes_de_escapar) ... ok
+test_historico_converte_dia_so_com_evento_utc (test_datas.DatasTests.test_historico_converte_dia_so_com_evento_utc) ... ok
+test_instante_comprovado_e_offset_explicito (test_datas.DatasTests.test_instante_comprovado_e_offset_explicito) ... ok
+test_naive_legado_nao_recebe_offset_inventado (test_datas.DatasTests.test_naive_legado_nao_recebe_offset_inventado) ... ok
+test_rotas_e_catalogo_usam_ancora_utc_sem_alterar_data_armazenada (test_datas.DatasTests.test_rotas_e_catalogo_usam_ancora_utc_sem_alterar_data_armazenada) ... C:\litro_de_ouro\back_end\venv\Lib\site-packages\dropbox\session.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+C:\litro_de_ouro\back_end\venv\Lib\site-packages\pkg_resources\__init__.py:3148: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('google')`.
+Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+  declare_namespace(pkg)
+ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.476s
+
+OK

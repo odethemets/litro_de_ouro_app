@@ -1,0 +1,102 @@
+{
+  "linha": 31,
+  "ordem": "30",
+  "nome_planilha": "Sinapse Solar - Atrás Do Mundial Lanches",
+  "url": "https://carregados.com.br/estacoes/estacao-sinapse-solar-atras-do-mundial-lanches-2074833",
+  "consultado_em_utc": "2026-12-03T02:35:46.788979+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:35:47 GMT",
+  "html_sha256": "58cecd515f1539c09cf4d60d98379262ab0d559f4181d3e3f7caf720dfaffbff",
+  "status": "ok",
+  "dados": {
+    "id": 2074833,
+    "name": "Sinapse Solar - Atrás do Mundial Lanches - 60kw",
+    "displayName": "Sinapse Solar - Atrás Do Mundial Lanches",
+    "address": "R. Manuel Miguel Morais, 48 - Bancários, João Pessoa - PB, 58051-122, Brazil",
+    "displayAddress": null,
+    "latitude": -7.146172524060826,
+    "longitude": -34.84825026243925,
+    "hours": null,
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "Brasil",
+    "priceKwh": null,
+    "activationPrice": null,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 8361908,
+        "networkId": 1718,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9902196,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      },
+      {
+        "id": 8361909,
+        "networkId": 1718,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9902197,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [
+      {
+        "isFromCommunity": false,
+        "periodBegin1": null,
+        "periodEnd1": null,
+        "weekday1": null,
+        "periodBegin2": null,
+        "periodEnd2": null,
+        "weekday2": null,
+        "periodBegin3": null,
+        "periodEnd3": null,
+        "weekday3": null,
+        "periodBegin4": null,
+        "periodEnd4": null,
+        "weekday4": null,
+        "periodBegin5": null,
+        "periodEnd5": null,
+        "weekday5": null,
+        "periodBegin6": null,
+        "periodEnd6": null,
+        "weekday6": null,
+        "periodBegin7": null,
+        "periodEnd7": null,
+        "weekday7": null
+      }
+    ],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796213341412
+    },
+    "majorityNetworkId": 1718,
+    "reverseGeocodedAddressComponents": [
+      {
+        "administrativeArea1": "PB",
+        "administrativeArea2": "João Pessoa"
+      }
+    ]
+  }
+}

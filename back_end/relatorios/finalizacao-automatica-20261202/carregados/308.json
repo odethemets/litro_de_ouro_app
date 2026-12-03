@@ -1,0 +1,63 @@
+{
+  "linha": 75,
+  "ordem": "74",
+  "nome_planilha": "Sicredi Evolução Epitácio Pessoa",
+  "url": "https://carregados.com.br/estacoes/estacao-sicredi-evolu%C3%A7%C3%A3o-epit%C3%A1cio-pessoa-308",
+  "consultado_em_utc": "2026-12-03T02:36:12.182705+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:36:13 GMT",
+  "html_sha256": "38f7bdfa9627b3005993b2c19913b285d7aad77b59a4830ccd0eceb5210eabab",
+  "status": "ok",
+  "dados": {
+    "id": 308,
+    "name": "Sicredi Evolução Epitácio Pessoa",
+    "displayName": "Sicredi Evolução Epitácio Pessoa",
+    "address": "Av. Pres. Epitácio Pessoa, 1817 - Expedicionários, João Pessoa - PB, 58030-002, Brazil",
+    "displayAddress": null,
+    "latitude": -7.119464,
+    "longitude": -34.854268,
+    "hours": null,
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "brasil",
+    "priceKwh": null,
+    "activationPrice": null,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 8364366,
+        "networkId": null,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9905328,
+            "connectorName": "Type 2",
+            "connector": 7,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796197022328
+    },
+    "majorityNetworkId": null,
+    "reverseGeocodedAddressComponents": [
+      {
+        "administrativeArea1": "PB",
+        "administrativeArea2": "João Pessoa"
+      }
+    ]
+  }
+}

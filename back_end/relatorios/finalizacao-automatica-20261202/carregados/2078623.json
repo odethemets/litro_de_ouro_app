@@ -1,0 +1,88 @@
+{
+  "linha": 102,
+  "ordem": "101",
+  "nome_planilha": "Sinapse Solar - Estacionamento da Academia LoopFit",
+  "url": "https://carregados.com.br/estacoes/estacao-sinapse-solar-estacionamento-da-academia-loopfit-2078623",
+  "consultado_em_utc": "2026-12-03T02:36:27.245204+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:36:28 GMT",
+  "html_sha256": "58c4862368f5726342980cee6917b7b04b5a084098cb5a2a08b18b1299ad6673",
+  "status": "ok",
+  "dados": {
+    "id": 2078623,
+    "name": "Sinapse Solar - Estacionamento da Academia LoopFit",
+    "displayName": "Sinapse Solar - Estacionamento da Academia LoopFit",
+    "address": "Av. Cruz das Armas, 544 - Cruz das Armas, João Pessoa - PB, 58085-000, Brazil",
+    "displayAddress": null,
+    "latitude": -7.137295426096893,
+    "longitude": -34.88754831254482,
+    "hours": null,
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "Brasil",
+    "priceKwh": null,
+    "activationPrice": null,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 8368007,
+        "networkId": null,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9909887,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [
+      {
+        "isFromCommunity": false,
+        "periodBegin1": null,
+        "periodEnd1": null,
+        "weekday1": null,
+        "periodBegin2": null,
+        "periodEnd2": null,
+        "weekday2": null,
+        "periodBegin3": null,
+        "periodEnd3": null,
+        "weekday3": null,
+        "periodBegin4": null,
+        "periodEnd4": null,
+        "weekday4": null,
+        "periodBegin5": null,
+        "periodEnd5": null,
+        "weekday5": null,
+        "periodBegin6": null,
+        "periodEnd6": null,
+        "weekday6": null,
+        "periodBegin7": null,
+        "periodEnd7": null,
+        "weekday7": null
+      }
+    ],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796192287056
+    },
+    "majorityNetworkId": null,
+    "reverseGeocodedAddressComponents": [
+      {
+        "administrativeArea1": "PB",
+        "administrativeArea2": "João Pessoa"
+      }
+    ]
+  }
+}

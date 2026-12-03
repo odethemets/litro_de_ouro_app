@@ -1,0 +1,16 @@
+test_banco_diferente_impede_subprocesso (test_prever_osm_github.PreviaGithubTests.test_banco_diferente_impede_subprocesso) ... ok
+test_ca_opcional_e_removida_com_env (test_prever_osm_github.PreviaGithubTests.test_ca_opcional_e_removida_com_env) ... ok
+test_credencial_ausente_impede_subprocesso (test_prever_osm_github.PreviaGithubTests.test_credencial_ausente_impede_subprocesso) ... ok
+test_fonte_vazia_impede_subprocesso (test_prever_osm_github.PreviaGithubTests.test_fonte_vazia_impede_subprocesso) ... ok
+test_hash_divergente_impede_subprocesso (test_prever_osm_github.PreviaGithubTests.test_hash_divergente_impede_subprocesso) ... ok
+test_hash_invalido_impede_subprocesso (test_prever_osm_github.PreviaGithubTests.test_hash_invalido_impede_subprocesso) ... ok
+test_invoca_so_dry_run_e_remove_credenciais (test_prever_osm_github.PreviaGithubTests.test_invoca_so_dry_run_e_remove_credenciais) ... ok
+test_nao_herda_database_url_nem_ca_local (test_prever_osm_github.PreviaGithubTests.test_nao_herda_database_url_nem_ca_local) ... ok
+test_preserva_senha_com_caracteres_especiais (test_prever_osm_github.PreviaGithubTests.test_preserva_senha_com_caracteres_especiais) ... ok
+test_propaga_falha_do_sincronizador (test_prever_osm_github.PreviaGithubTests.test_propaga_falha_do_sincronizador) ... ok
+test_timeout_nao_repete_execucao_nem_expoe_mensagem (test_prever_osm_github.PreviaGithubTests.test_timeout_nao_repete_execucao_nem_expoe_mensagem) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.357s
+
+OK

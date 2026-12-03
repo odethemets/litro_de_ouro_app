@@ -1,0 +1,35 @@
+test_categoria_marca_nao_informada (test_catalogo_postos.CatalogoTests.test_categoria_marca_nao_informada) ... ok
+test_consulta_em_lote_sem_n_mais_um_ou_escrita (test_catalogo_postos.CatalogoTests.test_consulta_em_lote_sem_n_mais_um_ou_escrita) ... ok
+test_coordenadas_invalidas_ignoradas (test_catalogo_postos.CatalogoTests.test_coordenadas_invalidas_ignoradas) ... ok
+test_eletrico_nao_reutiliza_preco_gasolina (test_catalogo_postos.CatalogoTests.test_eletrico_nao_reutiliza_preco_gasolina) ... ok
+test_filtro_exige_oferta_confirmada_e_nao_preco (test_catalogo_postos.CatalogoTests.test_filtro_exige_oferta_confirmada_e_nao_preco) ... ok
+test_manual_negativo_prevalece_sobre_osm_positivo (test_catalogo_postos.CatalogoTests.test_manual_negativo_prevalece_sobre_osm_positivo) ... ok
+test_marca_normalizada_e_cruzada_com_combustivel (test_catalogo_postos.CatalogoTests.test_marca_normalizada_e_cruzada_com_combustivel) ... ok
+test_ordenacao_compara_somente_referencia_e_nulos_por_ultimo (test_catalogo_postos.CatalogoTests.test_ordenacao_compara_somente_referencia_e_nulos_por_ultimo) ... ok
+test_parametros_invalidos_rejeitados (test_catalogo_postos.CatalogoTests.test_parametros_invalidos_rejeitados) ... ok
+test_preco_e_autoria_data_do_mesmo_produto (test_catalogo_postos.CatalogoTests.test_preco_e_autoria_data_do_mesmo_produto) ... ok
+test_primeira_selecao_define_referencia_e_remove_duplicadas (test_catalogo_postos.CatalogoTests.test_primeira_selecao_define_referencia_e_remove_duplicadas) ... ok
+test_referencia_desconhecida_nao_aparece_como_oferta_no_filtro_multiplo (test_catalogo_postos.CatalogoTests.test_referencia_desconhecida_nao_aparece_como_oferta_no_filtro_multiplo) ... ok
+test_referencia_pode_ser_trocada_sem_mudar_produtos (test_catalogo_postos.CatalogoTests.test_referencia_pode_ser_trocada_sem_mudar_produtos) ... ok
+test_referencia_sem_preco_nao_empresta_etanol (test_catalogo_postos.CatalogoTests.test_referencia_sem_preco_nao_empresta_etanol) ... ok
+test_selecao_multipla_usa_intersecao_na_oferta (test_catalogo_postos.CatalogoTests.test_selecao_multipla_usa_intersecao_na_oferta) ... ok
+test_sem_coordenadas_nao_inventa_distancia (test_catalogo_postos.CatalogoTests.test_sem_coordenadas_nao_inventa_distancia) ... ok
+test_todos_preserva_desconhecidos_e_seis_produtos (test_catalogo_postos.CatalogoTests.test_todos_preserva_desconhecidos_e_seis_produtos) ... ok
+test_rota_bandeira_e_produto (test_catalogo_postos.RotasCatalogoTests.test_rota_bandeira_e_produto) ... C:\litro_de_ouro\back_end\venv\Lib\site-packages\dropbox\session.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+C:\litro_de_ouro\back_end\venv\Lib\site-packages\pkg_resources\__init__.py:3148: DeprecationWarning: Deprecated call to `pkg_resources.declare_namespace('google')`.
+Implementing implicit namespace packages (as specified in PEP 420) is preferred to `pkg_resources.declare_namespace`. See https://setuptools.pypa.io/en/latest/references/keywords.html#keyword-namespace-packages
+  declare_namespace(pkg)
+ok
+test_rota_coordenada_invalida_antes_de_conectar (test_catalogo_postos.RotasCatalogoTests.test_rota_coordenada_invalida_antes_de_conectar) ... ok
+test_rota_eletrica (test_catalogo_postos.RotasCatalogoTests.test_rota_eletrica) ... ok
+test_rota_gasolina (test_catalogo_postos.RotasCatalogoTests.test_rota_gasolina) ... ok
+test_rota_multiplos_referencia_e_ordem (test_catalogo_postos.RotasCatalogoTests.test_rota_multiplos_referencia_e_ordem) ... ok
+test_rota_produto_invalido_antes_de_conectar (test_catalogo_postos.RotasCatalogoTests.test_rota_produto_invalido_antes_de_conectar) ... ok
+test_rota_publica_sem_token (test_catalogo_postos.RotasCatalogoTests.test_rota_publica_sem_token) ... ok
+test_rota_referencia_invalida_antes_de_conectar (test_catalogo_postos.RotasCatalogoTests.test_rota_referencia_invalida_antes_de_conectar) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 1.927s
+
+OK

@@ -1,0 +1,25 @@
+C:\litro_de_ouro\back_end\venv\Lib\site-packages\dropbox\session.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+test_commit_com_resposta_perdida_nao_alega_que_nada_foi_salvo (test_precos_lote.PrecosLoteTests.test_commit_com_resposta_perdida_nao_alega_que_nada_foi_salvo) ... [2026-12-02 23:11:27,165] WARNING in precos_lote: Nao foi possivel confirmar o cadastro do lote.
+ok
+test_conta_e_posto_ausentes (test_precos_lote.PrecosLoteTests.test_conta_e_posto_ausentes) ... ok
+test_dois_precos_karma_e_eventos_compartilham_commit (test_precos_lote.PrecosLoteTests.test_dois_precos_karma_e_eventos_compartilham_commit) ... ok
+test_falha_no_evento_reverte_preco_e_karma (test_precos_lote.PrecosLoteTests.test_falha_no_evento_reverte_preco_e_karma) ... [2026-12-02 23:11:27,173] WARNING in precos_lote: Nao foi possivel confirmar o cadastro do lote.
+ok
+test_falha_no_segundo_insert_reverte_primeiro_karma_e_evento (test_precos_lote.PrecosLoteTests.test_falha_no_segundo_insert_reverte_primeiro_karma_e_evento) ... [2026-12-02 23:11:27,174] WARNING in precos_lote: Nao foi possivel confirmar o cadastro do lote.
+ok
+test_gps_distante_ou_impreciso_nao_grava (test_precos_lote.PrecosLoteTests.test_gps_distante_ou_impreciso_nao_grava) ... ok
+test_item_recente_recusa_todo_lote_antes_dos_inserts (test_precos_lote.PrecosLoteTests.test_item_recente_recusa_todo_lote_antes_dos_inserts) ... ok
+test_limite_de_corpo_antes_da_transacao (test_precos_lote.PrecosLoteTests.test_limite_de_corpo_antes_da_transacao) ... ok
+test_lote_vazio_duplicado_ou_foto_invalida_nao_grava (test_precos_lote.PrecosLoteTests.test_lote_vazio_duplicado_ou_foto_invalida_nao_grava) ... ok
+test_precos_invalidos_nao_abrem_transacao (test_precos_lote.PrecosLoteTests.test_precos_invalidos_nao_abrem_transacao) ... ok
+test_produto_indisponivel_bloqueia_todo_lote (test_precos_lote.PrecosLoteTests.test_produto_indisponivel_bloqueia_todo_lote) ... ok
+test_repetir_lote_confirmado_nao_duplica_precos_ou_karma (test_precos_lote.PrecosLoteTests.test_repetir_lote_confirmado_nao_duplica_precos_ou_karma) ... ok
+test_rota_exige_autenticacao (test_precos_lote.PrecosLoteTests.test_rota_exige_autenticacao) ... ok
+test_simulada_e_precisao_invalidas_nao_abrem_transacao (test_precos_lote.PrecosLoteTests.test_simulada_e_precisao_invalidas_nao_abrem_transacao) ... ok
+test_tipo_do_posto_continua_sendo_respeitado (test_precos_lote.PrecosLoteTests.test_tipo_do_posto_continua_sendo_respeitado) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.144s
+
+OK

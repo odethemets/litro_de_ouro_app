@@ -1,0 +1,16 @@
+test_banco_errado_falha_antes_de_classificar (test_revisar_osm.RevisaoTests.test_banco_errado_falha_antes_de_classificar) ... ok
+test_cursor_bloqueia_escrita_multiplas_instrucoes_e_travas (test_revisar_osm.RevisaoTests.test_cursor_bloqueia_escrita_multiplas_instrucoes_e_travas) ... ok
+test_falha_http_nao_expoe_mensagem_nem_consulta_banco (test_revisar_osm.RevisaoTests.test_falha_http_nao_expoe_mensagem_nem_consulta_banco) ... ok
+test_fonte_incompleta_nao_chega_ao_banco (test_revisar_osm.RevisaoTests.test_fonte_incompleta_nao_chega_ao_banco) ... ok
+test_fonte_online_reutiliza_limites_sem_rede_real (test_revisar_osm.RevisaoTests.test_fonte_online_reutiliza_limites_sem_rede_real) ... ok
+test_json_corrompido_ou_sem_postos_nao_chega_ao_banco (test_revisar_osm.RevisaoTests.test_json_corrompido_ou_sem_postos_nao_chega_ao_banco) ... ok
+test_manual_compativel_nao_recebe_vinculo_automatico (test_revisar_osm.RevisaoTests.test_manual_compativel_nao_recebe_vinculo_automatico) ... ok
+test_outro_municipio_e_recusado (test_revisar_osm.RevisaoTests.test_outro_municipio_e_recusado) ... ok
+test_pasta_existente_nao_e_sobrescrita (test_revisar_osm.RevisaoTests.test_pasta_existente_nao_e_sobrescrita) ... ok
+test_previa_classifica_sem_modificar_cadastro (test_revisar_osm.RevisaoTests.test_previa_classifica_sem_modificar_cadastro) ... ok
+test_somente_fonte_preserva_bytes_hash_e_data (test_revisar_osm.RevisaoTests.test_somente_fonte_preserva_bytes_hash_e_data) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.242s
+
+OK

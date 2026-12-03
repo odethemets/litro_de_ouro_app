@@ -1,0 +1,61 @@
+{
+  "linha": 92,
+  "ordem": "91",
+  "nome_planilha": "BYD | Parvi João Pessoa (Epitácio)",
+  "url": "https://carregados.com.br/estacoes/estacao-parvi-byd-joao-pessoa-epitacio-2076774",
+  "consultado_em_utc": "2026-12-03T02:44:58.105782+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:44:59 GMT",
+  "html_sha256": "914a69db06acbd0b42a54c7adf31d8f2ed0f66371682029450cbd05958121598",
+  "status": "ok",
+  "dados": {
+    "id": 2076774,
+    "name": "Parvi BYD - João Pessoa (Epitácio)",
+    "displayName": "BYD | Parvi João Pessoa (Epitácio)",
+    "address": "Avenida Marechal Deodoro da Fonseca 58, Centro, João Pessoa - Paraíba, 58040-140, Brasil",
+    "displayAddress": null,
+    "latitude": -7.12077,
+    "longitude": -34.870401,
+    "hours": "Segunda a Sexta, das 08:00 ás 18:00, e aos sábados, das 08:00 á 13:00 horas.",
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "Brasil",
+    "priceKwh": 1.99,
+    "activationPrice": null,
+    "priceKwhComment": "Cupom de desconto dísponivel na concessionária BYD",
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 8354687,
+        "networkId": null,
+        "killowatts": 120,
+        "outlets": [
+          {
+            "id": 9893445,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796202368215
+    },
+    "majorityNetworkId": null,
+    "reverseGeocodedAddressComponents": [],
+    "averagePower": null,
+    "maxReportedPower": null,
+    "rede_publicada": null
+  }
+}

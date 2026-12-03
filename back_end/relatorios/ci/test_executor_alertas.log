@@ -1,0 +1,22 @@
+test_certificado_invalido_nao_repete (test_executor_alertas.CicloTests.test_certificado_invalido_nao_repete) ... ok
+test_espera_interrompida_nao_repete_rodada (test_executor_alertas.CicloTests.test_espera_interrompida_nao_repete_rodada) ... ok
+test_falha_permanente_nao_repete (test_executor_alertas.CicloTests.test_falha_permanente_nao_repete) ... ok
+test_recuo_crescente_e_limite_de_falhas (test_executor_alertas.CicloTests.test_recuo_crescente_e_limite_de_falhas) ... ok
+test_sucesso_reinicia_contador_de_falhas (test_executor_alertas.CicloTests.test_sucesso_reinicia_contador_de_falhas) ... ok
+test_teto_do_recuo_e_300_segundos (test_executor_alertas.CicloTests.test_teto_do_recuo_e_300_segundos) ... ok
+test_destino_diferente_nao_processa (test_executor_alertas.RodadaTests.test_destino_diferente_nao_processa) ... ok
+test_diagnostico_so_select_e_sem_commit (test_executor_alertas.RodadaTests.test_diagnostico_so_select_e_sem_commit) ... ok
+test_falha_de_limpeza_preserva_contagem (test_executor_alertas.RodadaTests.test_falha_de_limpeza_preserva_contagem) ... ok
+test_falha_no_rollback_preserva_erro_principal (test_executor_alertas.RodadaTests.test_falha_no_rollback_preserva_erro_principal) ... ok
+test_falha_parcial_preserva_contagem_confirmada (test_executor_alertas.RodadaTests.test_falha_parcial_preserva_contagem_confirmada) ... ok
+test_limite_de_eventos_e_respeitado (test_executor_alertas.RodadaTests.test_limite_de_eventos_e_respeitado) ... ok
+test_mesma_conexao_e_um_evento_por_chamada (test_executor_alertas.RodadaTests.test_mesma_conexao_e_um_evento_por_chamada) ... ok
+test_parametros_invalidos_nao_conectam (test_executor_alertas.RodadaTests.test_parametros_invalidos_nao_conectam) ... ok
+test_retorno_incompativel_nao_e_aceito (test_executor_alertas.RodadaTests.test_retorno_incompativel_nao_e_aceito) ... ok
+test_sinal_antes_da_rodada_nao_abre_conexao (test_executor_alertas.RodadaTests.test_sinal_antes_da_rodada_nao_abre_conexao) ... ok
+test_sinal_durante_evento_impede_proximo_evento (test_executor_alertas.RodadaTests.test_sinal_durante_evento_impede_proximo_evento) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.027s
+
+OK

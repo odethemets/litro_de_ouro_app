@@ -1,0 +1,93 @@
+{
+  "linha": 81,
+  "ordem": "80",
+  "nome_planilha": "VAPT Clinic Allure - João Pessoa - PB",
+  "url": "https://carregados.com.br/estacoes/estacao-vapt-clinic-allure-joao-pessoa-pb-2076720",
+  "consultado_em_utc": "2026-12-03T02:36:15.569478+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:36:16 GMT",
+  "html_sha256": "c670fd382a5cdcf911a8a2fc4d60ccbbbd52503d6b3ba3c19b5c9d8fa4a8c7a7",
+  "status": "ok",
+  "dados": {
+    "id": 2076720,
+    "name": "VAPT Clinic Allure | João Pessoa - PB",
+    "displayName": "VAPT Clinic Allure - João Pessoa - PB",
+    "address": "Av. Manoel Candido Leite, 83 - Tambauzinho, João Pessoa - PB, 58042-320, Brazil",
+    "displayAddress": null,
+    "latitude": -7.12472374850029,
+    "longitude": -34.8444464847029,
+    "hours": null,
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "Brasil",
+    "priceKwh": null,
+    "activationPrice": null,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 8352101,
+        "networkId": null,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9890254,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          },
+          {
+            "id": 9890255,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [
+      {
+        "isFromCommunity": false,
+        "periodBegin1": null,
+        "periodEnd1": null,
+        "weekday1": null,
+        "periodBegin2": null,
+        "periodEnd2": null,
+        "weekday2": null,
+        "periodBegin3": null,
+        "periodEnd3": null,
+        "weekday3": null,
+        "periodBegin4": null,
+        "periodEnd4": null,
+        "weekday4": null,
+        "periodBegin5": null,
+        "periodEnd5": null,
+        "weekday5": null,
+        "periodBegin6": null,
+        "periodEnd6": null,
+        "weekday6": null,
+        "periodBegin7": null,
+        "periodEnd7": null,
+        "weekday7": null
+      }
+    ],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": "2026-12-02T04:02:20.528Z",
+    "majorityNetworkId": null,
+    "reverseGeocodedAddressComponents": [
+      {
+        "administrativeArea1": "PB",
+        "administrativeArea2": "João Pessoa"
+      }
+    ]
+  }
+}

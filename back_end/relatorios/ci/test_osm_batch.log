@@ -1,0 +1,29 @@
+test_ambiguo_no_banco_nao_grava (test_osm_batch.AutomacaoTests.test_ambiguo_no_banco_nao_grava) ... ok
+test_erro_certificado_nao_desativa_tls (test_osm_batch.AutomacaoTests.test_erro_certificado_nao_desativa_tls) ... Overpass: etapa=conexao_leitura tipo=URLError causa=SSLCertVerificationError errno=1 tls_codigo=None
+ok
+test_escopo_municipal_nao_trunca_na_bbox_legada (test_osm_batch.AutomacaoTests.test_escopo_municipal_nao_trunca_na_bbox_legada) ... ok
+test_falha_db_nao_expoe_segredos (test_osm_batch.AutomacaoTests.test_falha_db_nao_expoe_segredos) ... ERROR: Rotina interrompida: tipo=RuntimeError. Dados de conexão foram omitidos.
+ok
+test_fallback_respeita_retry_after (test_osm_batch.AutomacaoTests.test_fallback_respeita_retry_after) ... WARNING: Overpass indisponível; próxima tentativa 2/2 após 75s.
+ok
+test_fonte_sem_area_nao_chega_ao_banco_e_grava_falha (test_osm_batch.AutomacaoTests.test_fonte_sem_area_nao_chega_ao_banco_e_grava_falha) ... ok
+test_http_user_agent_e_tls_padrao (test_osm_batch.AutomacaoTests.test_http_user_agent_e_tls_padrao) ... ok
+test_json_municipal_salvo_permite_previa_offline (test_osm_batch.AutomacaoTests.test_json_municipal_salvo_permite_previa_offline) ... ok
+test_json_sem_area_so_permite_previa (test_osm_batch.AutomacaoTests.test_json_sem_area_so_permite_previa) ... ERROR: Rotina interrompida: tipo=ValueError. Dados de conexão foram omitidos.
+ok
+test_match_manual_nao_vincula (test_osm_batch.AutomacaoTests.test_match_manual_nao_vincula) ... ok
+test_municipio_ausente_errado_ou_ambiguo (test_osm_batch.AutomacaoTests.test_municipio_ausente_errado_ou_ambiguo) ... ok
+test_nao_contorna_espera_excessiva_nem_erro_permanente (test_osm_batch.AutomacaoTests.test_nao_contorna_espera_excessiva_nem_erro_permanente) ... ok
+test_novo_nomeado_insert_e_idempotencia (test_osm_batch.AutomacaoTests.test_novo_nomeado_insert_e_idempotencia) ... ok
+test_pares_proximos_ambos_ignorados_sem_depender_da_ordem (test_osm_batch.AutomacaoTests.test_pares_proximos_ambos_ignorados_sem_depender_da_ordem) ... ok
+test_previa_so_select (test_osm_batch.AutomacaoTests.test_previa_so_select) ... ok
+test_query_area_sem_bbox (test_osm_batch.AutomacaoTests.test_query_area_sem_bbox) ... ok
+test_sem_nome_e_brand_isolada_nao_sao_importados (test_osm_batch.AutomacaoTests.test_sem_nome_e_brand_isolada_nao_sao_importados) ... ok
+test_teste_conexao_e_somente_fonte_nao_abrem_mysql (test_osm_batch.AutomacaoTests.test_teste_conexao_e_somente_fonte_nao_abrem_mysql) ... ok
+test_transacao_reverte_e_nao_altera_historicos (test_osm_batch.AutomacaoTests.test_transacao_reverte_e_nao_altera_historicos) ... ok
+test_urls_e_header_invalidos (test_osm_batch.AutomacaoTests.test_urls_e_header_invalidos) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.235s
+
+OK

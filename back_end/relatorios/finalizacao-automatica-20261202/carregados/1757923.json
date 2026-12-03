@@ -1,0 +1,72 @@
+{
+  "linha": 103,
+  "ordem": "102",
+  "nome_planilha": "Super Fácil Atacado",
+  "url": "https://carregados.com.br/estacoes/estacao-estao-da-gente-super-fcil-atacado-1757923",
+  "consultado_em_utc": "2026-12-03T02:36:27.869962+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:36:29 GMT",
+  "html_sha256": "1e9db637cdebc82ddd1aabd856cba46b3f587dca7d6c1c6ef9b4db7de4b31db0",
+  "status": "ok",
+  "dados": {
+    "id": 1757923,
+    "name": "Estação Da Gente - Super Fácil Atacado",
+    "displayName": "Super Fácil Atacado",
+    "address": "Rua Aposentado Cláudio de Santana 78, Água Fria, João Pessoa - Paraíba, 58073-493, Brasil",
+    "displayAddress": null,
+    "latitude": -7.166840333560629,
+    "longitude": -34.86103464576371,
+    "hours": null,
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "Brasil",
+    "priceKwh": null,
+    "activationPrice": null,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 2673601,
+        "networkId": null,
+        "killowatts": 7,
+        "outlets": [
+          {
+            "id": 3153365,
+            "connectorName": "Tipo 2",
+            "connector": 6,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      },
+      {
+        "id": 2673602,
+        "networkId": null,
+        "killowatts": 7,
+        "outlets": [
+          {
+            "id": 3153366,
+            "connectorName": "Tipo 2",
+            "connector": 6,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [],
+    "isInactive": false,
+    "enabled": null,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1793679055905
+    },
+    "majorityNetworkId": null,
+    "reverseGeocodedAddressComponents": []
+  }
+}

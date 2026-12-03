@@ -1,0 +1,88 @@
+{
+  "linha": 51,
+  "ordem": "50",
+  "nome_planilha": "Upzz Posto Excel",
+  "url": "https://carregados.com.br/estacoes/estacao-upzz-posto-excel-2073848",
+  "consultado_em_utc": "2026-12-03T02:35:58.089746+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:35:59 GMT",
+  "html_sha256": "bd0f372ca2aee481deaf6941b207f3b8962b8cbbea2d0d2718b70d84874898fa",
+  "status": "ok",
+  "dados": {
+    "id": 2073848,
+    "name": "UPZZ Posto EXCEL",
+    "displayName": "Upzz Posto Excel",
+    "address": "BR-230 KM27.1, SN - loja 101 - Cristo Redentor, João Pessoa - PB, 58087, Brazil",
+    "displayAddress": null,
+    "latitude": -7.166158337328152,
+    "longitude": -34.88777093589306,
+    "hours": null,
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "Brasil",
+    "priceKwh": 1.39,
+    "activationPrice": null,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 8362084,
+        "networkId": 1718,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9902425,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [
+      {
+        "isFromCommunity": false,
+        "periodBegin1": null,
+        "periodEnd1": null,
+        "weekday1": null,
+        "periodBegin2": null,
+        "periodEnd2": null,
+        "weekday2": null,
+        "periodBegin3": null,
+        "periodEnd3": null,
+        "weekday3": null,
+        "periodBegin4": null,
+        "periodEnd4": null,
+        "weekday4": null,
+        "periodBegin5": null,
+        "periodEnd5": null,
+        "weekday5": null,
+        "periodBegin6": null,
+        "periodEnd6": null,
+        "weekday6": null,
+        "periodBegin7": null,
+        "periodEnd7": null,
+        "weekday7": null
+      }
+    ],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796241410866
+    },
+    "majorityNetworkId": 1718,
+    "reverseGeocodedAddressComponents": [
+      {
+        "administrativeArea1": "PB",
+        "administrativeArea2": "João Pessoa"
+      }
+    ]
+  }
+}

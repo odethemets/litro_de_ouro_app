@@ -1,0 +1,11 @@
+{
+  "arquivos": 51,
+  "suites_unittest": 49,
+  "casos_unittest": 758,
+  "scripts_assertivas": 2,
+  "falhas": [],
+  "pyright_erros": 0,
+  "pyright_avisos": 0,
+  "pyright_arquivos": 152,
+  "logs_backend": "back_end/relatorios/ci"
+}

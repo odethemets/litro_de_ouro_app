@@ -1,0 +1,102 @@
+{
+  "linha": 17,
+  "ordem": "16",
+  "nome_planilha": "LB Busto De Tamandaré",
+  "url": "https://carregados.com.br/estacoes/estacao-lb-busto-de-tamandare-1905565",
+  "consultado_em_utc": "2026-12-03T02:35:38.320124+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:35:39 GMT",
+  "html_sha256": "437abe87ce9b9d275198b9edf96103d7ef23c764d3e740873fa33c02cc2897ba",
+  "status": "ok",
+  "dados": {
+    "id": 1905565,
+    "name": "LB CargaSolar | Busto de Tamandaré",
+    "displayName": "LB Busto De Tamandaré",
+    "address": "Av. Antônio Lira, 822 - Cabo Branco, João Pessoa - PB, 58045-030, Brazil",
+    "displayAddress": null,
+    "latitude": -7.12036789795004,
+    "longitude": -34.82495172442963,
+    "hours": null,
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "Brasil",
+    "priceKwh": null,
+    "activationPrice": null,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 8359668,
+        "networkId": 1718,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9899422,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      },
+      {
+        "id": 8359669,
+        "networkId": 1718,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9899423,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [
+      {
+        "isFromCommunity": false,
+        "periodBegin1": null,
+        "periodEnd1": null,
+        "weekday1": null,
+        "periodBegin2": null,
+        "periodEnd2": null,
+        "weekday2": null,
+        "periodBegin3": null,
+        "periodEnd3": null,
+        "weekday3": null,
+        "periodBegin4": null,
+        "periodEnd4": null,
+        "weekday4": null,
+        "periodBegin5": null,
+        "periodEnd5": null,
+        "weekday5": null,
+        "periodBegin6": null,
+        "periodEnd6": null,
+        "weekday6": null,
+        "periodBegin7": null,
+        "periodEnd7": null,
+        "weekday7": null
+      }
+    ],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796257450863
+    },
+    "majorityNetworkId": 1718,
+    "reverseGeocodedAddressComponents": [
+      {
+        "administrativeArea1": "PB",
+        "administrativeArea2": "João Pessoa"
+      }
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+✖ resposta perdida preserva chave; reabrir e consultar recupera sem novo POST (338.7892ms)
+✖ 404 permite repetição somente com a mesma chave (122.9039ms)
+✖ falha na consulta preserva pendência e não reenvia automaticamente (107.483ms)
+✔ paginação acrescenta itens e bloqueia dois toques durante a mesma chamada (162.0985ms)
+✔ falha da página preserva itens e permite tentar novamente (26.9045ms)
+✔ atualização descarta resposta antiga de paginação (18.8344ms)
+✔ troca de conta descarta página da sessão anterior (18.7111ms)
+✔ cursor repetido ou itens sobrepostos não corrompem histórico (22.4157ms)
+✔ permissão só aceita contratos coerentes de usuário comum ou administrador (1.5876ms)
+✔ individual: administrador envia sem consultar GPS e sem campos de localização (1.1779ms)
+✔ individual: preço inválido é bloqueado antes da API (0.947ms)
+✔ individual: resposta com Karma ou sem confirmação administrativa fica incerta (0.5036ms)
+✔ individual: sessão alterada antes do envio não chama API nem GPS (0.2898ms)
+✔ individual: resposta antiga não é entregue à nova sessão (0.3219ms)
+✔ individual: falha de rede não repete o envio (0.3859ms)
+✔ lote: administrador envia sem consultar GPS e sem campos de localização (1.0323ms)
+✔ lote: preço inválido é bloqueado antes da API (0.3303ms)
+✔ lote: resposta com Karma ou sem confirmação administrativa fica incerta (0.7036ms)
+✔ lote: sessão alterada antes do envio não chama API nem GPS (0.2464ms)
+✔ lote: resposta antiga não é entregue à nova sessão (0.3928ms)
+✔ lote: falha de rede não repete o envio (0.5287ms)
+✔ formulário sem permissão confirmada bloqueia revisão, GPS e envio (170.2834ms)
+✔ formulário administrativo confirma lote com GPS negado e não concede pontos (113.9428ms)
+✔ formulário comum mantém a solicitação de GPS e não envia quando negada (102.7939ms)
+✔ duplo toque administrativo mantém uma chamada e resultado incerto bloqueia repetição (85.1917ms)
+✔ desmontagem durante envio administrativo impede publicação de resposta tardia (83.6198ms)
+✔ leitura de foto administrativa não pede GPS nem cadastra preços (73.1715ms)
+✔ a interface só libera envio com foto e as duas confirmações (348.1344ms)
+✔ sucesso exibe pendência sem atualizar oferta ou registrar preço (144.1499ms)
+✔ seleção que termina após desmontagem não publica foto (106.2247ms)
+✔ troca de conta durante GPS impede envio e respostas tardias não publicam estado (95.4036ms)
+✔ duplo toque faz um upload e falha incerta bloqueia nova tentativa (92.0915ms)
+✔ cancelamento local de envio iniciado não publica a resposta em outra tela (75.6294ms)
+✔ painel não aceita lista que termina após desmontagem (62.9288ms)
+✔ administrador precisa carregar e conferir a foto para aprovar (75.7291ms)
+✔ a interface não oferece decisão para pedido do próprio administrador (63.8666ms)
+✔ conta visitante recebe apenas o convite de login (68.0408ms)
+✔ aprovação libera recarga em rascunho já aberto sem apagar preços digitados (75.9658ms)
+✔ erro de exibição da foto impede a aprovação (59.3511ms)
+✔ evento tardio de foto anterior não libera aprovação de outra solicitação (69.8194ms)
+✔ decisão incerta exige conferir a lista antes de abrir nova revisão (71.0007ms)
+✔ picker web cancelado sem resposta pode ser aberto novamente e seleção antiga é ignorada (62.2314ms)
+✔ duplo toque não abre dois pickers nativos (63.2415ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 40
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1961.9482
+
+✖ failing tests:
+
+test at tests\idempotencia-lote.test.cjs:15:1
+✖ resposta perdida preserva chave; reabrir e consultar recupera sem novo POST (338.7892ms)
+  TypeError: Cannot read properties of undefined (reading '3')
+      at TestContext.<anonymous> (C:\litro_de_ouro\front_end\tests\idempotencia-lote.test.cjs:19:30)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+
+test at tests\idempotencia-lote.test.cjs:30:1
+✖ 404 permite repetição somente com a mesma chave (122.9039ms)
+  TypeError: Cannot read properties of undefined (reading '3')
+      at TestContext.<anonymous> (C:\litro_de_ouro\front_end\tests\idempotencia-lote.test.cjs:33:30)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\idempotencia-lote.test.cjs:41:1
+✖ falha na consulta preserva pendência e não reenvia automaticamente (107.483ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (C:\litro_de_ouro\front_end\tests\idempotencia-lote.test.cjs:46:48)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,36 @@
+test_400_403_406_nao_sao_repetidos (test_captura_osm_robusta.CapturaRobustaTests.test_400_403_406_nao_sao_repetidos) ... Overpass: etapa=http status=400
+Overpass: etapa=http status=403
+Overpass: etapa=http status=406
+ok
+test_429_respeita_retry_after_e_troca_endpoint_aprovado (test_captura_osm_robusta.CapturaRobustaTests.test_429_respeita_retry_after_e_troca_endpoint_aprovado) ... Overpass: etapa=http status=429
+Overpass indisponível; próxima tentativa 2/2 após 45s.
+ok
+test_503_ou_falha_conexao_podem_ser_seguidos_de_sucesso (test_captura_osm_robusta.CapturaRobustaTests.test_503_ou_falha_conexao_podem_ser_seguidos_de_sucesso) ... Overpass: etapa=http status=503
+Overpass indisponível; próxima tentativa 2/2 após 30s.
+Overpass: etapa=conexao_leitura tipo=URLError causa=ConnectionResetError errno=None tls_codigo=None
+Overpass indisponível; próxima tentativa 2/2 após 30s.
+ok
+test_falha_preserva_fonte_anterior_e_nao_publica_fonte_vazia (test_captura_osm_robusta.CapturaRobustaTests.test_falha_preserva_fonte_anterior_e_nao_publica_fonte_vazia) ... Overpass: etapa=conexao_leitura tipo=TimeoutError causa=TimeoutError errno=None tls_codigo=None
+ok
+test_json_invalido_estrutura_remark_e_nao_finito_nao_sao_repetidos (test_captura_osm_robusta.CapturaRobustaTests.test_json_invalido_estrutura_remark_e_nao_finito_nao_sao_repetidos) ... Overpass: etapa=json tipo=JSONDecodeError
+Overpass: etapa=resposta_incompleta
+Overpass: etapa=resposta_incompleta
+Overpass: etapa=json tipo=ErroCaptura
+ok
+test_pasta_existente_nao_e_sobrescrita (test_captura_osm_robusta.CapturaRobustaTests.test_pasta_existente_nao_e_sobrescrita) ... ok
+test_retry_after_excessivo_nao_e_antecipado (test_captura_osm_robusta.CapturaRobustaTests.test_retry_after_excessivo_nao_e_antecipado) ... Overpass: etapa=http status=429
+ok
+test_sucesso_arquiva_hash_e_nao_consulta_banco (test_captura_osm_robusta.CapturaRobustaTests.test_sucesso_arquiva_hash_e_nao_consulta_banco) ... ok
+test_timeout_conexao_e_leitura_separados_com_tls (test_captura_osm_robusta.CapturaRobustaTests.test_timeout_conexao_e_leitura_separados_com_tls) ... ok
+test_timeout_esgota_tres_tentativas_com_espera_limitada (test_captura_osm_robusta.CapturaRobustaTests.test_timeout_esgota_tres_tentativas_com_espera_limitada) ... Overpass: etapa=conexao_leitura tipo=TimeoutError causa=TimeoutError errno=None tls_codigo=None
+Overpass indisponível; próxima tentativa 2/3 após 30s.
+Overpass: etapa=conexao_leitura tipo=TimeoutError causa=TimeoutError errno=None tls_codigo=None
+Overpass indisponível; próxima tentativa 3/3 após 60s.
+Overpass: etapa=conexao_leitura tipo=TimeoutError causa=TimeoutError errno=None tls_codigo=None
+ok
+test_url_arbitraria_e_redirect_nao_sao_aceitos (test_captura_osm_robusta.CapturaRobustaTests.test_url_arbitraria_e_redirect_nao_sao_aceitos) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.097s
+
+OK

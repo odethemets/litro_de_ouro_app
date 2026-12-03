@@ -1,0 +1,61 @@
+{
+  "linha": 105,
+  "ordem": "104",
+  "nome_planilha": "Turbo Charge - Av. Ruy Carneiro - Martins Auto",
+  "url": "https://carregados.com.br/estacoes/estacao-turbo-charge-av-ruy-carneiro-martins-auto-2077220",
+  "consultado_em_utc": "2026-12-03T02:44:59.548530+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:45:00 GMT",
+  "html_sha256": "262f1ff4a819d7e1de0f5bb1237074d951fdbfcb467e3356800799620cb8ef05",
+  "status": "ok",
+  "dados": {
+    "id": 2077220,
+    "name": "TURBO CHARGE - Av. Ruy Carneiro - MARTINS AUTO",
+    "displayName": "Turbo Charge - Av. Ruy Carneiro - Martins Auto",
+    "address": "Avenida Senador Ruy Carneiro 595, Tambaú, João Pessoa - Paraíba, 58039-181, Brasil",
+    "displayAddress": null,
+    "latitude": -7.112435359608213,
+    "longitude": -34.82825458524886,
+    "hours": "24 horas",
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "Brasil",
+    "priceKwh": 1.59,
+    "activationPrice": 1.5,
+    "priceKwhComment": "Cupom de 10% direto no app, exibe quando vai recarregar!",
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 8365586,
+        "networkId": 99991,
+        "killowatts": 40,
+        "outlets": [
+          {
+            "id": 9906882,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796202379535
+    },
+    "majorityNetworkId": null,
+    "reverseGeocodedAddressComponents": [],
+    "averagePower": null,
+    "maxReportedPower": null,
+    "rede_publicada": "Outro"
+  }
+}

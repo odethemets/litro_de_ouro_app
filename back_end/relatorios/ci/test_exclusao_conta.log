@@ -1,0 +1,18 @@
+C:\litro_de_ouro\back_end\venv\Lib\site-packages\dropbox\session.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+test_admin_nao_recebe_karma_de_avaliacao (test_exclusao_conta.ExclusaoTests.test_admin_nao_recebe_karma_de_avaliacao) ... C:\litro_de_ouro\back_end\app\rotas\conta.py:48: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  agora = datetime.utcnow()
+ok
+test_estorno_de_credito_antigo_apos_promocao_a_admin (test_exclusao_conta.ExclusaoTests.test_estorno_de_credito_antigo_apos_promocao_a_admin) ... ok
+test_excluir_votante_negativo_reverte_debito (test_exclusao_conta.ExclusaoTests.test_excluir_votante_negativo_reverte_debito) ... ok
+test_excluir_votante_positivo_estorna_confianca_e_karma (test_exclusao_conta.ExclusaoTests.test_excluir_votante_positivo_estorna_confianca_e_karma) ... ok
+test_falha_final_reverte_conta_votos_karma_e_historico (test_exclusao_conta.ExclusaoTests.test_falha_final_reverte_conta_votos_karma_e_historico) ... ok
+test_multiplos_autores_na_mesma_exclusao (test_exclusao_conta.ExclusaoTests.test_multiplos_autores_na_mesma_exclusao) ... ok
+test_senha_errada_nao_remove_votos_nem_efeitos (test_exclusao_conta.ExclusaoTests.test_senha_errada_nao_remove_votos_nem_efeitos) ... ok
+test_trocas_estornam_somente_efeito_liquido (test_exclusao_conta.ExclusaoTests.test_trocas_estornam_somente_efeito_liquido) ... ok
+test_voto_bloqueia_as_duas_contas_em_ordem (test_exclusao_conta.ExclusaoTests.test_voto_bloqueia_as_duas_contas_em_ordem) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 11.048s
+
+OK

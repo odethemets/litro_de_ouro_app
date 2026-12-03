@@ -1,0 +1,18 @@
+{
+  "sha_enviado_main": "94152603df4074e3084338e85bb07324fa7a6efe",
+  "main_remota_confirmada": true,
+  "ci_run": 47018544152,
+  "banco_real_usado": false,
+  "limpeza_real_executada": false,
+  "evidencias": {
+    "backend-resultados.json": "dc7e7d57a5290b8a599e03ed3aeedcae03c15aa601e2fdf266b8c1274062224f",
+    "build.log": "7d0d24bd0e7f51660594bdd48374dde3f9e6cc7b033d30bb9aebc346a5983812",
+    "frontend.log": "7c53f8643f23de6bf18019442e13e3866b5bce44a43aef6a641b9dddc1b84c9a",
+    "lint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pyright.json": "9df10207ef983d8c6c819c28b65e59ce80560d0c55edb291ae974cb85d4b1921",
+    "RELATORIO.md": "dd8160a3c6d0936afd76a7325454851d21b595b283c78828bf5bec19387caf54",
+    "typescript.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "ci_url": "https://github.com/odethemets/litro_de_ouro_app/actions/runs/47018544152",
+  "ci_conclusao": "success"
+}

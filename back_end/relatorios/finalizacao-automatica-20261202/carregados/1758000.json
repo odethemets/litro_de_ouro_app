@@ -1,0 +1,88 @@
+{
+  "linha": 61,
+  "ordem": "60",
+  "nome_planilha": "Viella Móveis",
+  "url": "https://carregados.com.br/estacoes/estacao-viella-moveis-1758000",
+  "consultado_em_utc": "2026-12-03T02:36:04.046590+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:36:05 GMT",
+  "html_sha256": "ff39e076757d61ebac445e9df9fcb674f0d68093259c66c49b94e73a0c6f991c",
+  "status": "ok",
+  "dados": {
+    "id": 1758000,
+    "name": "ECOCARGA - Viella Móveis",
+    "displayName": "Viella Móveis",
+    "address": "R. Abelardo Targino da Fonseca, 400 - Cuiá, João Pessoa - PB, 58077-038, Brazil",
+    "displayAddress": null,
+    "latitude": -7.179843466263173,
+    "longitude": -34.864870368351255,
+    "hours": null,
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "Brasil",
+    "priceKwh": null,
+    "activationPrice": null,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 8350454,
+        "networkId": 2061,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9888388,
+            "connectorName": "Type 2",
+            "connector": 7,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [
+      {
+        "isFromCommunity": false,
+        "periodBegin1": null,
+        "periodEnd1": null,
+        "weekday1": null,
+        "periodBegin2": null,
+        "periodEnd2": null,
+        "weekday2": null,
+        "periodBegin3": null,
+        "periodEnd3": null,
+        "weekday3": null,
+        "periodBegin4": null,
+        "periodEnd4": null,
+        "weekday4": null,
+        "periodBegin5": null,
+        "periodEnd5": null,
+        "weekday5": null,
+        "periodBegin6": null,
+        "periodEnd6": null,
+        "weekday6": null,
+        "periodBegin7": null,
+        "periodEnd7": null,
+        "weekday7": null
+      }
+    ],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796255765953
+    },
+    "majorityNetworkId": 2061,
+    "reverseGeocodedAddressComponents": [
+      {
+        "administrativeArea1": "PB",
+        "administrativeArea2": "João Pessoa"
+      }
+    ]
+  }
+}

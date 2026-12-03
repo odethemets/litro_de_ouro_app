@@ -1,0 +1,30 @@
+{"status": "ok", "fase": "previa_importacao_sem_gravacao", "apto_importacao": false, "resumo": {"linhas_revisadas": 1, "observacoes": 1, "por_acao": {"aguardando_snapshot": 1}}, "sha256_previa": "5c2889da5fffc6211ab3a180ee42e900277430564990e3767ee83672fdcec25f"}
+{"status": "ok", "fase": "previa_importacao_sem_gravacao", "apto_importacao": false, "resumo": {"linhas_revisadas": 1, "observacoes": 1, "por_acao": {"candidata_a_importacao_futura": 1}}, "sha256_previa": "c6f7a5937a3943804f70ad0553561ec7dd6177a30dfe01873ff0c920ed86028b"}
+test_chave_nao_depende_nome_hash_arquivo_ou_ordem (test_previa_importacao_anp.PreviaImportacaoANPTests.test_chave_nao_depende_nome_hash_arquivo_ou_ordem) ... ok
+test_cli_falha_sem_criar_ou_sobrescrever_saida (test_previa_importacao_anp.PreviaImportacaoANPTests.test_cli_falha_sem_criar_ou_sobrescrever_saida) ... {"status": "erro", "error": "O plano diverge do hash esperado."}
+{"status": "erro", "error": "Saída já existe; preserve a revisão anterior."}
+ok
+test_cli_fonte_diferente_nao_produz_previa (test_previa_importacao_anp.PreviaImportacaoANPTests.test_cli_fonte_diferente_nao_produz_previa) ... {"status": "erro", "error": "Os bytes da fonte divergem da preparação."}
+ok
+test_cli_reconstroi_fontes_e_vinculos_sem_escrever_banco (test_previa_importacao_anp.PreviaImportacaoANPTests.test_cli_reconstroi_fontes_e_vinculos_sem_escrever_banco) ... ok
+test_cli_rehash_forgedo_nao_substitui_reconstrucao (test_previa_importacao_anp.PreviaImportacaoANPTests.test_cli_rehash_forgedo_nao_substitui_reconstrucao) ... {"status": "erro", "error": "A reconstrução diverge; confira fonte, catálogo e vínculos."}
+ok
+test_cli_snapshot_simulado_identifica_candidata (test_previa_importacao_anp.PreviaImportacaoANPTests.test_cli_snapshot_simulado_identifica_candidata) ... ok
+test_diesel_glp_e_unidade_incompativel_recusados (test_previa_importacao_anp.PreviaImportacaoANPTests.test_diesel_glp_e_unidade_incompativel_recusados) ... ok
+test_hash_alterado_ou_externo_divergente (test_previa_importacao_anp.PreviaImportacaoANPTests.test_hash_alterado_ou_externo_divergente) ... ok
+test_importacao_identica_ou_correcao_divergente (test_previa_importacao_anp.PreviaImportacaoANPTests.test_importacao_identica_ou_correcao_divergente) ... ok
+test_item_omitido_linha_duplicada_e_pendencia_recusados (test_previa_importacao_anp.PreviaImportacaoANPTests.test_item_omitido_linha_duplicada_e_pendencia_recusados) ... ok
+test_json_nao_finito_e_chaves_repetidas_recusados (test_previa_importacao_anp.PreviaImportacaoANPTests.test_json_nao_finito_e_chaves_repetidas_recusados) ... ok
+test_nao_modifica_entradas (test_previa_importacao_anp.PreviaImportacaoANPTests.test_nao_modifica_entradas) ... ok
+test_preserva_mesmo_dia_ou_mais_recente (test_previa_importacao_anp.PreviaImportacaoANPTests.test_preserva_mesmo_dia_ou_mais_recente) ... ok
+test_referencia_explicita_e_preparacao_recente_obrigatorias (test_previa_importacao_anp.PreviaImportacaoANPTests.test_referencia_explicita_e_preparacao_recente_obrigatorias) ... ok
+test_rehash_nao_legitima_preco_invalido (test_previa_importacao_anp.PreviaImportacaoANPTests.test_rehash_nao_legitima_preco_invalido) ... ok
+test_sem_snapshot_nunca_autoriza_escrita (test_previa_importacao_anp.PreviaImportacaoANPTests.test_sem_snapshot_nunca_autoriza_escrita) ... ok
+test_snapshot_incompleto_duplicado_ou_futuro_recusado (test_previa_importacao_anp.PreviaImportacaoANPTests.test_snapshot_incompleto_duplicado_ou_futuro_recusado) ... ok
+test_snapshot_vazio_propoe_candidata_mas_nao_autoriza (test_previa_importacao_anp.PreviaImportacaoANPTests.test_snapshot_vazio_propoe_candidata_mas_nao_autoriza) ... ok
+test_vinculo_ausente_sem_revisor_ou_futuro (test_previa_importacao_anp.PreviaImportacaoANPTests.test_vinculo_ausente_sem_revisor_ou_futuro) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.291s
+
+OK

@@ -1,0 +1,180 @@
+{
+  "linha": 98,
+  "ordem": "97",
+  "nome_planilha": "Praça da Paz",
+  "url": "https://carregados.com.br/estacoes/estacao-praca-da-paz-2078387",
+  "consultado_em_utc": "2026-12-03T02:44:59.207903+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:45:00 GMT",
+  "html_sha256": "059e1cda955cd590f81ebbbf8d3bf5aa865861108ad01d132be555bd298fe562",
+  "status": "ok",
+  "dados": {
+    "id": 2078387,
+    "name": "Praça da Paz",
+    "displayName": null,
+    "address": "Rua Tubal da Silva Brandão 33, Bancários, João Pessoa - Paraíba, 58051-240, Brasil",
+    "displayAddress": null,
+    "latitude": -7.147909,
+    "longitude": -34.842803,
+    "hours": "24 horas, todos os dias",
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "brasil",
+    "priceKwh": 2,
+    "activationPrice": 0,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": {
+      "version": 1,
+      "perKwh": 2,
+      "activationPrice": 0,
+      "isMinimum": true,
+      "groups": [
+        {
+          "points": [
+            "Ponto 1",
+            "Ponto 2"
+          ],
+          "tariffs": [
+            {
+              "key": "[\"BR\",\"EVX\",\"81fe09e4-fb34-44ce-8adf-05e687e97926\"]",
+              "currency": "BRL",
+              "type": null,
+              "texts": [
+                {
+                  "language": "pt",
+                  "text": "Há cobrança por ociosidade enquanto o veículo permanece conectado sem carregar. A tolerância de ociosidade é de 20 min."
+                }
+              ],
+              "url": null,
+              "rules": [],
+              "schedule": {
+                "validFrom": null,
+                "validUntil": null,
+                "timeZone": "America/Sao_Paulo"
+              },
+              "elements": [
+                {
+                  "conditions": [],
+                  "restrictions": {},
+                  "rates": [
+                    {
+                      "type": "PARKING_TIME",
+                      "price": 180,
+                      "taxIncluded": true,
+                      "stepSize": 60
+                    }
+                  ]
+                },
+                {
+                  "conditions": [],
+                  "restrictions": {},
+                  "rates": [
+                    {
+                      "type": "ENERGY",
+                      "price": 2,
+                      "taxIncluded": true,
+                      "stepSize": 1
+                    }
+                  ]
+                }
+              ],
+              "conditional": true
+            }
+          ]
+        }
+      ]
+    },
+    "chargingBusinesses": {
+      "operator": {
+        "name": "evMax",
+        "website": "https://evmax.app/",
+        "logo": "https://evbk.fly.storage.tigris.dev/charging-business-logos/8057f3e7a332edd72e877af58d5cd07f.webp"
+      },
+      "suboperator": null,
+      "owner": {
+        "name": "Viva Electrics",
+        "website": null,
+        "logo": "https://evbk.fly.storage.tigris.dev/charging-business-logos/046abe5a1f0772f4176601871bb8f9fa.webp"
+      }
+    },
+    "chargingSiteDetails": {
+      "version": 1,
+      "timeZone": "America/Sao_Paulo",
+      "directions": [],
+      "supportPhone": null,
+      "facilities": [],
+      "images": [],
+      "entrances": [],
+      "chargingWhenClosed": true,
+      "points": [
+        {
+          "label": "Ponto 1",
+          "floorLevel": null,
+          "physicalReference": null,
+          "directions": [],
+          "images": [],
+          "schedule": []
+        },
+        {
+          "label": "Ponto 2",
+          "floorLevel": null,
+          "physicalReference": null,
+          "directions": [],
+          "images": [],
+          "schedule": []
+        }
+      ]
+    },
+    "chargingAccessHours": {
+      "timeZone": "America/Sao_Paulo",
+      "twentyFourSeven": true,
+      "regular": [],
+      "exceptionalOpenings": [],
+      "exceptionalClosings": []
+    },
+    "stations": [
+      {
+        "id": 8367633,
+        "networkId": 1000000001,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9909459,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": 60,
+            "prices": []
+          }
+        ]
+      },
+      {
+        "id": 8367634,
+        "networkId": 1000000001,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9909460,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": 60,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796202438039
+    },
+    "majorityNetworkId": 1000000001,
+    "reverseGeocodedAddressComponents": [],
+    "averagePower": null,
+    "maxReportedPower": null,
+    "rede_publicada": "evMax"
+  }
+}

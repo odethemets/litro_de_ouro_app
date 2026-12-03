@@ -1,0 +1,88 @@
+{
+  "linha": 23,
+  "ordem": "22",
+  "nome_planilha": "Flash Recarga | Maison Imobiliária",
+  "url": "https://carregados.com.br/estacoes/estacao-flash-recarga-maison-imobiliaria-1243478",
+  "consultado_em_utc": "2026-12-03T02:35:41.681220+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:35:42 GMT",
+  "html_sha256": "6a38dce6853b020efa402c89e9abcfd1933527f92d2c135c79d44e66e9368b1b",
+  "status": "ok",
+  "dados": {
+    "id": 1243478,
+    "name": "Flash Recarga | Maison Imobiliária",
+    "displayName": "Flash Recarga | Maison Imobiliária",
+    "address": "R. Rad. Antônio Assunção de Jesus, 366 - Jardim Cidade Universitária, João Pessoa - PB, 58051-591, Brazil",
+    "displayAddress": null,
+    "latitude": -7.153355515049837,
+    "longitude": -34.835215732455254,
+    "hours": null,
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "Brasil",
+    "priceKwh": 1.69,
+    "activationPrice": 2,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 8363176,
+        "networkId": 1718,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9903808,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [
+      {
+        "isFromCommunity": false,
+        "periodBegin1": null,
+        "periodEnd1": null,
+        "weekday1": null,
+        "periodBegin2": null,
+        "periodEnd2": null,
+        "weekday2": null,
+        "periodBegin3": null,
+        "periodEnd3": null,
+        "weekday3": null,
+        "periodBegin4": null,
+        "periodEnd4": null,
+        "weekday4": null,
+        "periodBegin5": null,
+        "periodEnd5": null,
+        "weekday5": null,
+        "periodBegin6": null,
+        "periodEnd6": null,
+        "weekday6": null,
+        "periodBegin7": null,
+        "periodEnd7": null,
+        "weekday7": null
+      }
+    ],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796249436567
+    },
+    "majorityNetworkId": 1718,
+    "reverseGeocodedAddressComponents": [
+      {
+        "administrativeArea1": "PB",
+        "administrativeArea2": "João Pessoa"
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+C:\litro_de_ouro\back_end\venv\Lib\site-packages\dropbox\session.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+test_admin_nao_pode_revisar_a_propria_solicitacao (test_solicitacoes_servico.SolicitacoesTests.test_admin_nao_pode_revisar_a_propria_solicitacao) ... C:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py:70: DeprecationWarning: The default timestamp converter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+  self.rows = [dict(r) for r in cur.fetchall()] if cur.description else []
+ok
+test_aprovacao_confirma_recarga_sem_mudar_tipo_do_posto (test_solicitacoes_servico.SolicitacoesTests.test_aprovacao_confirma_recarga_sem_mudar_tipo_do_posto) ... C:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py:177: DeprecationWarning: The default timestamp converter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+  o = self.db.execute("SELECT * FROM postos_combustiveis").fetchone()
+ok
+test_aprovacao_exige_foto_revisada_e_negativa_anterior_e_preservada_ate_aprovar (test_solicitacoes_servico.SolicitacoesTests.test_aprovacao_exige_foto_revisada_e_negativa_anterior_e_preservada_ate_aprovar) ... ok
+test_commit_perdido_da_revisao_nao_repete_mutacao (test_solicitacoes_servico.SolicitacoesTests.test_commit_perdido_da_revisao_nao_repete_mutacao) ... [2026-12-02 23:11:37,662] WARNING in servicos: Não foi possível confirmar a revisão de serviço.
+ok
+test_commit_perdido_preserva_evidencia_e_retry_recupera_solicitacao (test_solicitacoes_servico.SolicitacoesTests.test_commit_perdido_preserva_evidencia_e_retry_recupera_solicitacao) ... [2026-12-02 23:11:37,672] WARNING in servicos: Não foi possível confirmar a solicitação de serviço.
+ok
+test_corpo_nao_concede_privilegio_e_configuracao_invalida_falha_fechada (test_solicitacoes_servico.SolicitacoesTests.test_corpo_nao_concede_privilegio_e_configuracao_invalida_falha_fechada) ... ok
+test_decisao_repetida_e_conflitante_nao_alteram_auditoria (test_solicitacoes_servico.SolicitacoesTests.test_decisao_repetida_e_conflitante_nao_alteram_auditoria) ... ok
+test_falha_antes_do_commit_remove_foto_sem_registro (test_solicitacoes_servico.SolicitacoesTests.test_falha_antes_do_commit_remove_foto_sem_registro) ... [2026-12-02 23:11:37,711] WARNING in servicos: Não foi possível confirmar a solicitação de serviço.
+ok
+test_falha_na_decisao_reverte_oferta_e_estado_juntos (test_solicitacoes_servico.SolicitacoesTests.test_falha_na_decisao_reverte_oferta_e_estado_juntos) ... [2026-12-02 23:11:37,723] WARNING in servicos: Não foi possível confirmar a revisão de serviço.
+ok
+test_formato_gps_consentimento_e_foto_invalidos_nao_fazem_upload (test_solicitacoes_servico.SolicitacoesTests.test_formato_gps_consentimento_e_foto_invalidos_nao_fazem_upload) ... ok
+test_foto_alterada_no_storage_nao_chega_a_revisao (test_solicitacoes_servico.SolicitacoesTests.test_foto_alterada_no_storage_nao_chega_a_revisao) ... [2026-12-02 23:11:37,901] WARNING in servicos: Comprovante de serviço indisponível.
+ok
+test_foto_privada_so_sai_em_rota_admin_sem_cache (test_solicitacoes_servico.SolicitacoesTests.test_foto_privada_so_sai_em_rota_admin_sem_cache) ... ok
+test_limite_de_corpo_antes_de_ler_arquivo (test_solicitacoes_servico.SolicitacoesTests.test_limite_de_corpo_antes_de_ler_arquivo) ... ok
+test_limite_diario_antes_do_upload (test_solicitacoes_servico.SolicitacoesTests.test_limite_diario_antes_do_upload) ... ok
+test_minhas_nao_expoe_solicitacao_de_outra_conta (test_solicitacoes_servico.SolicitacoesTests.test_minhas_nao_expoe_solicitacao_de_outra_conta) ... ok
+test_outra_chave_nao_cria_duas_pendencias_do_mesmo_produto (test_solicitacoes_servico.SolicitacoesTests.test_outra_chave_nao_cria_duas_pendencias_do_mesmo_produto) ... ok
+test_paginacao_e_validacao_de_filtros (test_solicitacoes_servico.SolicitacoesTests.test_paginacao_e_validacao_de_filtros) ... ok
+test_produtos_conservam_unidades_e_posto_pode_ter_recarga_confirmada (test_solicitacoes_servico.SolicitacoesTests.test_produtos_conservam_unidades_e_posto_pode_ter_recarga_confirmada) ... ok
+test_rejeicao_exige_motivo_e_nao_muda_oferta (test_solicitacoes_servico.SolicitacoesTests.test_rejeicao_exige_motivo_e_nao_muda_oferta) ... ok
+test_retry_mesma_chave_e_payload_nao_sobe_ou_insere_outra_foto (test_solicitacoes_servico.SolicitacoesTests.test_retry_mesma_chave_e_payload_nao_sobe_ou_insere_outra_foto) ... ok
+test_sem_login_e_sem_admin_nao_acessam_foto_lista_ou_decisao (test_solicitacoes_servico.SolicitacoesTests.test_sem_login_e_sem_admin_nao_acessam_foto_lista_ou_decisao) ... ok
+test_servico_confirmado_nao_gera_nova_pendencia (test_solicitacoes_servico.SolicitacoesTests.test_servico_confirmado_nao_gera_nova_pendencia) ... ok
+test_solicitacao_antiga_nao_aprova_e_exige_nova_evidencia (test_solicitacoes_servico.SolicitacoesTests.test_solicitacao_antiga_nao_aprova_e_exige_nova_evidencia) ... C:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py:303: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  self.db.execute("UPDATE solicitacoes_servicos SET criado_em=?", (datetime.utcnow() - timedelta(days=31),)); self.db.commit()
+C:\litro_de_ouro\back_end\tests\test_solicitacoes_servico.py:303: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+  self.db.execute("UPDATE solicitacoes_servicos SET criado_em=?", (datetime.utcnow() - timedelta(days=31),)); self.db.commit()
+ok
+test_solicitacao_pendente_nao_libera_oferta_preco_ou_karma (test_solicitacoes_servico.SolicitacoesTests.test_solicitacao_pendente_nao_libera_oferta_preco_ou_karma) ... ok
+test_tidb_usa_transacao_pessimista (test_solicitacoes_servico.SolicitacoesTests.test_tidb_usa_transacao_pessimista) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.667s
+
+OK

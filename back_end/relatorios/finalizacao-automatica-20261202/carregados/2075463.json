@@ -1,0 +1,77 @@
+{
+  "linha": 69,
+  "ordem": "68",
+  "nome_planilha": "Volvo - Sam's Club - Aeroclube",
+  "url": "https://carregados.com.br/estacoes/estacao-volvo-sams-club-aeroclube-2075463",
+  "consultado_em_utc": "2026-12-03T02:36:08.725877+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:36:10 GMT",
+  "html_sha256": "7673927fe24b91cb318f4d1f21e239115b90c5ea59c56c6f0dce94fda17283b6",
+  "status": "ok",
+  "dados": {
+    "id": 2075463,
+    "name": "Volvo - Sam's Club - Aeroclube",
+    "displayName": "Volvo - Sam's Club - Aeroclube",
+    "address": "Rua Edgar Sales de Miranda Henrique, 400 - Aeroclube, João Pessoa - PB, 58036-880, Brazil",
+    "displayAddress": null,
+    "latitude": -7.090736237126929,
+    "longitude": -34.84649241621645,
+    "hours": null,
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "Brasil",
+    "priceKwh": null,
+    "activationPrice": null,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 8359204,
+        "networkId": null,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9898874,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      },
+      {
+        "id": 8359205,
+        "networkId": null,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9898875,
+            "connectorName": "Type 2",
+            "connector": 7,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796253776070
+    },
+    "majorityNetworkId": null,
+    "reverseGeocodedAddressComponents": [
+      {
+        "administrativeArea1": "PB",
+        "administrativeArea2": "João Pessoa"
+      }
+    ]
+  }
+}

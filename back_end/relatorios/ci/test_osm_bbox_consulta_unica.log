@@ -1,0 +1,7 @@
+test_falha_da_fonte_nao_provoca_segunda_consulta_no_cli (test_osm_bbox_consulta_unica.ConsultaBboxTests.test_falha_da_fonte_nao_provoca_segunda_consulta_no_cli) ... ok
+test_primeira_resposta_nao_e_descartada_por_segunda_chamada (test_osm_bbox_consulta_unica.ConsultaBboxTests.test_primeira_resposta_nao_e_descartada_por_segunda_chamada) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.026s
+
+OK

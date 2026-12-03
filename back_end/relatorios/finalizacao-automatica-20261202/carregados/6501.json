@@ -1,0 +1,95 @@
+{
+  "linha": 8,
+  "ordem": "7",
+  "nome_planilha": "Grupo Centry",
+  "url": "https://carregados.com.br/estacoes/estacao-vapt---recarga-r%C3%A1pida-6501",
+  "consultado_em_utc": "2026-12-03T02:35:33.014156+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:35:34 GMT",
+  "html_sha256": "54528863389a287d675a40bd7bc811e721e8cab40f3b06cb4f73008ef36ac12c",
+  "status": "ok",
+  "dados": {
+    "id": 6501,
+    "name": "VAPT – Grupo Centry– 60 kW – João Pessoa/PB",
+    "displayName": "Grupo Centry",
+    "address": "Av. Camilo De Holanda, 670 - Centro, João Pessoa - PB, 58013-360, Brazil",
+    "displayAddress": null,
+    "latitude": -7.124415270933627,
+    "longitude": -34.87328731783189,
+    "hours": null,
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "brasil",
+    "priceKwh": 1.7,
+    "activationPrice": 2,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 8358717,
+        "networkId": 4048,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9898290,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          },
+          {
+            "id": 9898291,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [
+      {
+        "isFromCommunity": false,
+        "periodBegin1": null,
+        "periodEnd1": null,
+        "weekday1": null,
+        "periodBegin2": null,
+        "periodEnd2": null,
+        "weekday2": null,
+        "periodBegin3": null,
+        "periodEnd3": null,
+        "weekday3": null,
+        "periodBegin4": null,
+        "periodEnd4": null,
+        "weekday4": null,
+        "periodBegin5": null,
+        "periodEnd5": null,
+        "weekday5": null,
+        "periodBegin6": null,
+        "periodEnd6": null,
+        "weekday6": null,
+        "periodBegin7": null,
+        "periodEnd7": null,
+        "weekday7": null
+      }
+    ],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796218252982
+    },
+    "majorityNetworkId": 4048,
+    "reverseGeocodedAddressComponents": [
+      {
+        "administrativeArea1": "PB",
+        "administrativeArea2": "João Pessoa"
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+test_configuracao_ausente_nao_inicia_processo (test_executar_retencao.CliTests.test_configuracao_ausente_nao_inicia_processo) ... ok
+test_diretorio_externo_recusado (test_executar_retencao.CliTests.test_diretorio_externo_recusado) ... ok
+test_imagens_aplicacao_exige_banco_explicito (test_executar_retencao.CliTests.test_imagens_aplicacao_exige_banco_explicito) ... ok
+test_previa_local_nunca_chama_remocao (test_executar_retencao.CliTests.test_previa_local_nunca_chama_remocao) ... ok
+test_runner_previa_e_ca_temporaria (test_executar_retencao.CliTests.test_runner_previa_e_ca_temporaria) ... ok
+test_runner_so_aplica_modo_explicito (test_executar_retencao.CliTests.test_runner_so_aplica_modo_explicito) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.037s
+
+OK

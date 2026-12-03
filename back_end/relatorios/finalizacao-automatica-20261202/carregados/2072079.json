@@ -1,0 +1,88 @@
+{
+  "linha": 43,
+  "ordem": "42",
+  "nome_planilha": "Bem Conecta - João Pessoa/PB",
+  "url": "https://carregados.com.br/estacoes/estacao-bem-conecta-joao-pessoapb-2072079",
+  "consultado_em_utc": "2026-12-03T02:35:53.563069+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:35:54 GMT",
+  "html_sha256": "2d96df5bec30a1a679ee0f8379559261f8252120aed705052652efd7208041b2",
+  "status": "ok",
+  "dados": {
+    "id": 2072079,
+    "name": "VAPT - BemConecta | 40 kW | João Pessoa/PB",
+    "displayName": "Bem Conecta - João Pessoa/PB",
+    "address": "Av. Pres. Epitácio Pessoa, 724 - Torre, João Pessoa - PB, 58040-000, Brazil",
+    "displayAddress": null,
+    "latitude": -7.120093645908967,
+    "longitude": -34.863968677818775,
+    "hours": null,
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "Brasil",
+    "priceKwh": null,
+    "activationPrice": null,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 8358821,
+        "networkId": 4048,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9898405,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [
+      {
+        "isFromCommunity": false,
+        "periodBegin1": null,
+        "periodEnd1": null,
+        "weekday1": null,
+        "periodBegin2": null,
+        "periodEnd2": null,
+        "weekday2": null,
+        "periodBegin3": null,
+        "periodEnd3": null,
+        "weekday3": null,
+        "periodBegin4": null,
+        "periodEnd4": null,
+        "weekday4": null,
+        "periodBegin5": null,
+        "periodEnd5": null,
+        "weekday5": null,
+        "periodBegin6": null,
+        "periodEnd6": null,
+        "weekday6": null,
+        "periodBegin7": null,
+        "periodEnd7": null,
+        "weekday7": null
+      }
+    ],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796260767384
+    },
+    "majorityNetworkId": 4048,
+    "reverseGeocodedAddressComponents": [
+      {
+        "administrativeArea1": "PB",
+        "administrativeArea2": "João Pessoa"
+      }
+    ]
+  }
+}

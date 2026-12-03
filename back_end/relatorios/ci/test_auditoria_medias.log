@@ -1,0 +1,16 @@
+test_auditoria_preserva_dados_e_so_executa_select (test_auditoria_medias.AuditoriaMediasTests.test_auditoria_preserva_dados_e_so_executa_select) ... ok
+test_banco_divergente_e_migracao_pendente_interrompem_antes_da_leitura (test_auditoria_medias.AuditoriaMediasTests.test_banco_divergente_e_migracao_pendente_interrompem_antes_da_leitura) ... ok
+test_banco_esperado_vazio_e_recusado_antes_de_consultar (test_auditoria_medias.AuditoriaMediasTests.test_banco_esperado_vazio_e_recusado_antes_de_consultar) ... ok
+test_cli_exige_conexao_somente_leitura_e_salva_relatorio_novo (test_auditoria_medias.AuditoriaMediasTests.test_cli_exige_conexao_somente_leitura_e_salva_relatorio_novo) ... ok
+test_cli_nao_expoe_mensagem_do_driver_e_recusa_aplicar (test_auditoria_medias.AuditoriaMediasTests.test_cli_nao_expoe_mensagem_do_driver_e_recusa_aplicar) ... ok
+test_cli_nao_sobrescreve_relatorio_nem_conecta (test_auditoria_medias.AuditoriaMediasTests.test_cli_nao_sobrescreve_relatorio_nem_conecta) ... ok
+test_posto_ausente_e_detectado (test_auditoria_medias.AuditoriaMediasTests.test_posto_ausente_e_detectado) ... ok
+test_referencia_divergente_e_recusada_sem_reparacao (test_auditoria_medias.AuditoriaMediasTests.test_referencia_divergente_e_recusada_sem_reparacao) ... ok
+test_registro_posterior_e_oferta_manual_negativa_sao_relato_nao_correcao (test_auditoria_medias.AuditoriaMediasTests.test_registro_posterior_e_oferta_manual_negativa_sao_relato_nao_correcao) ... ok
+test_tabela_vazia_nao_vira_carga (test_auditoria_medias.AuditoriaMediasTests.test_tabela_vazia_nao_vira_carga) ... ok
+test_tipo_alterado_e_relatado_sem_apagar_referencias (test_auditoria_medias.AuditoriaMediasTests.test_tipo_alterado_e_relatado_sem_apagar_referencias) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.077s
+
+OK

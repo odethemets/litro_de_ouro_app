@@ -1,0 +1,50 @@
+ M back_end/app/rotas/conta.py
+ M back_end/app/rotas/votos.py
+ M back_end/services/atividade_alertas.py
+ M back_end/tests/servidor_interface_local.py
+ M docs/auditorias/2026-12-02-finalizacao/CHECKLIST_HOMOLOGACAO.md
+ M docs/auditorias/2026-12-02-finalizacao/PLANO_FINALIZACAO.md
+ M front_end/README.md
+ M front_end/eslint.config.js
+ M front_end/package.json
+ M front_end/src/components/mapa/MapaLeaflet.web.tsx
+ M front_end/src/components/mapa/mapaHtml.ts
+ M front_end/src/screens/ApagarConta/index.tsx
+ M front_end/src/screens/Configuracoes/index.tsx
+ M front_end/tests/apoio-assistente.cjs
+ M front_end/tests/apoio-leitor-totem.cjs
+ M front_end/tests/apoio-servicos.cjs
+ M front_end/tests/busca-no-mapa.test.cjs
+ M front_end/tests/cadastro-preco.test.cjs
+ M front_end/tests/catalogo.test.cjs
+ M front_end/tests/conta.test.cjs
+ M front_end/tests/diagnosticar-notificacoes.test.cjs
+ M front_end/tests/fundacao.test.cjs
+ M front_end/tests/leitura-totem.test.cjs
+ M front_end/tests/mapa-links.test.cjs
+ M front_end/tests/medias-iniciais.test.cjs
+ M front_end/tests/notificacoes.test.cjs
+ M front_end/tests/participacao.test.cjs
+ M front_end/tests/precos-admin.test.cjs
+ M front_end/tests/rodada-oficial.test.cjs
+ M front_end/tests/servicos.test.cjs
+ M front_end/tests/voz-revisao.test.cjs
+ M front_end/vercel.json
+?? back_end/relatorios/auditoria-correcoes-caminho.txt
+?? back_end/relatorios/ci/
+?? back_end/relatorios/lint-amplo-20261202.log
+?? back_end/relatorios/pyright-auditoria-20261202.json
+?? back_end/relatorios/typescript-20261202.log
+?? back_end/services/exclusao_conta.py
+?? back_end/tests/test_exclusao_conta.py
+?? docs/auditorias/2026-12-02-correcoes-221002/
+?? docs/conciliacao/
+?? front_end/.env.production.example
+?? front_end/scripts/export-web.cjs
+?? front_end/scripts/gerar-mapa-web.cjs
+?? front_end/src/components/mapa/mapaRuntime.gerado.css
+?? front_end/src/components/mapa/mapaRuntime.gerado.d.ts
+?? front_end/src/components/mapa/mapaRuntime.gerado.js
+?? front_end/src/types/css.d.ts
+?? front_end/tests/export-web.test.cjs
+?? front_end/tests/mapa-runtime.test.cjs

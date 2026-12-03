@@ -1,0 +1,24 @@
+test_cache_expira_apos_cinco_segundos (test_infra_web.InfraTests.test_cache_expira_apos_cinco_segundos) ... ok
+test_cors_anterior_precisa_ser_substituido (test_infra_web.InfraTests.test_cors_anterior_precisa_ser_substituido) ... ok
+test_cors_producao_aceita_somente_origem_exata (test_infra_web.InfraTests.test_cors_producao_aceita_somente_origem_exata) ... ok
+test_deploy_gradual_sem_tabelas_opcionais_e_flag_exige_recibos (test_infra_web.InfraTests.test_deploy_gradual_sem_tabelas_opcionais_e_flag_exige_recibos) ... ok
+test_falha_de_banco_nao_expoe_detalhes (test_infra_web.InfraTests.test_falha_de_banco_nao_expoe_detalhes) ... ok
+test_falha_temporaria_e_reavaliada (test_infra_web.InfraTests.test_falha_temporaria_e_reavaliada) ... ok
+test_live_nao_consulta_banco (test_infra_web.InfraTests.test_live_nao_consulta_banco) ... ok
+test_local_preserva_acesso_web (test_infra_web.InfraTests.test_local_preserva_acesso_web) ... ok
+test_migracoes_divergentes_retornam_503 (test_infra_web.InfraTests.test_migracoes_divergentes_retornam_503) ... ok
+test_mobile_sem_origin_continua_respondendo (test_infra_web.InfraTests.test_mobile_sem_origin_continua_respondendo) ... ok
+test_normaliza_e_deduplica_origens (test_infra_web.InfraTests.test_normaliza_e_deduplica_origens) ... ok
+test_opcional_aplicada_com_hash_divergente_continua_falhando (test_infra_web.InfraTests.test_opcional_aplicada_com_hash_divergente_continua_falhando) ... ok
+test_origem_invalida_e_recusada (test_infra_web.InfraTests.test_origem_invalida_e_recusada) ... ok
+test_perfil_desconhecido_e_recusado (test_infra_web.InfraTests.test_perfil_desconhecido_e_recusado) ... ok
+test_preflight_suporta_jwt_e_metodos_da_conta (test_infra_web.InfraTests.test_preflight_suporta_jwt_e_metodos_da_conta) ... ok
+test_producao_exige_origens (test_infra_web.InfraTests.test_producao_exige_origens) ... ok
+test_ready_confere_migracoes_e_fecha_conexao (test_infra_web.InfraTests.test_ready_confere_migracoes_e_fecha_conexao) ... ok
+test_rollback_falho_ainda_fecha_conexao (test_infra_web.InfraTests.test_rollback_falho_ainda_fecha_conexao) ... ok
+test_sondagens_concorrentes_compartilham_consulta (test_infra_web.InfraTests.test_sondagens_concorrentes_compartilham_consulta) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.306s
+
+OK

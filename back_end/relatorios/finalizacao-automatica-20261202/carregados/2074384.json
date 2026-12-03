@@ -1,0 +1,86 @@
+{
+  "linha": 93,
+  "ordem": "92",
+  "nome_planilha": "Ba'Ra Hotel",
+  "url": "https://carregados.com.br/estacoes/estacao-bara-hotel-2074384",
+  "consultado_em_utc": "2026-12-03T02:36:22.291107+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:36:23 GMT",
+  "html_sha256": "0af89a050df43b34b08833d4338285bec139bd1352ca2d9e3a60bf9dd931afa0",
+  "status": "ok",
+  "dados": {
+    "id": 2074384,
+    "name": "Ba'ra hotel",
+    "displayName": "Ba'Ra Hotel",
+    "address": "Avenida Antônio Lira 786, Cabo Branco, João Pessoa - Paraíba, 58045-030, Brasil",
+    "displayAddress": null,
+    "latitude": -7.1199843,
+    "longitude": -34.8244618,
+    "hours": null,
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "Brasil",
+    "priceKwh": 1.29,
+    "activationPrice": 1.99,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 6071787,
+        "networkId": 1997,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 7178369,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      },
+      {
+        "id": 6071788,
+        "networkId": 1997,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 7178370,
+            "connectorName": "Tipo 2",
+            "connector": 6,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      },
+      {
+        "id": 6071789,
+        "networkId": 1997,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 7178371,
+            "connectorName": "Tipo 2",
+            "connector": 6,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [],
+    "isInactive": false,
+    "enabled": null,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796202324711
+    },
+    "majorityNetworkId": 1997,
+    "reverseGeocodedAddressComponents": []
+  }
+}

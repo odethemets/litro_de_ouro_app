@@ -1,0 +1,77 @@
+{
+  "linha": 42,
+  "ordem": "41",
+  "nome_planilha": "Luz Mobilidade Elétrica",
+  "url": "https://carregados.com.br/estacoes/estacao-luz-mobilidade-eletrica-2074837",
+  "consultado_em_utc": "2026-12-03T02:35:52.863675+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:35:54 GMT",
+  "html_sha256": "b7cf81620d73c0646bb5a4e86dffdc3158cf92e5ae67e107e697c98518354fa8",
+  "status": "ok",
+  "dados": {
+    "id": 2074837,
+    "name": "Luz Mobilidade Elétrica",
+    "displayName": "Luz Mobilidade Elétrica",
+    "address": "Condomínio do Edf Flat Manoel Morais - Av. Manoel Morais - Manaíra, João Pessoa - PB, 58015-680, Brazil",
+    "displayAddress": null,
+    "latitude": -7.108467748656677,
+    "longitude": -34.83273631208772,
+    "hours": null,
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "Brasil",
+    "priceKwh": null,
+    "activationPrice": null,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 8353272,
+        "networkId": null,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9891738,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      },
+      {
+        "id": 8353273,
+        "networkId": null,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9891739,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796247868552
+    },
+    "majorityNetworkId": null,
+    "reverseGeocodedAddressComponents": [
+      {
+        "administrativeArea1": "PB",
+        "administrativeArea2": "João Pessoa"
+      }
+    ]
+  }
+}

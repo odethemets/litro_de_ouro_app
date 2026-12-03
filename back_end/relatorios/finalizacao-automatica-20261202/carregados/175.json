@@ -1,0 +1,102 @@
+{
+  "linha": 4,
+  "ordem": "3",
+  "nome_planilha": "Pátio Altiplano Shopping",
+  "url": "https://carregados.com.br/estacoes/estacao-zletric---p%C3%A1tio-altiplano-shopping-175",
+  "consultado_em_utc": "2026-12-03T02:35:30.209364+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:35:31 GMT",
+  "html_sha256": "ebc991373fdf442f63ef59619236a386064f393c62050eafdf85ee720cb331e8",
+  "status": "ok",
+  "dados": {
+    "id": 175,
+    "name": "Pátio Altiplano Shopping",
+    "displayName": "Pátio Altiplano Shopping",
+    "address": "R. Poe. Targino Teixeira, 303 - Altiplano Cabo Branco, João Pessoa - PB, 58046-090, Brazil",
+    "displayAddress": null,
+    "latitude": -7.130475,
+    "longitude": -34.826167,
+    "hours": null,
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "brasil",
+    "priceKwh": 0.99,
+    "activationPrice": null,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 8364306,
+        "networkId": 1273,
+        "killowatts": 6,
+        "outlets": [
+          {
+            "id": 9905261,
+            "connectorName": "Type 2",
+            "connector": 7,
+            "kilowatts": 6,
+            "prices": []
+          }
+        ]
+      },
+      {
+        "id": 8364307,
+        "networkId": 1273,
+        "killowatts": 6,
+        "outlets": [
+          {
+            "id": 9905262,
+            "connectorName": "Type 2",
+            "connector": 7,
+            "kilowatts": 6,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [
+      {
+        "isFromCommunity": false,
+        "periodBegin1": null,
+        "periodEnd1": null,
+        "weekday1": null,
+        "periodBegin2": null,
+        "periodEnd2": null,
+        "weekday2": null,
+        "periodBegin3": null,
+        "periodEnd3": null,
+        "weekday3": null,
+        "periodBegin4": null,
+        "periodEnd4": null,
+        "weekday4": null,
+        "periodBegin5": null,
+        "periodEnd5": null,
+        "weekday5": null,
+        "periodBegin6": null,
+        "periodEnd6": null,
+        "weekday6": null,
+        "periodBegin7": null,
+        "periodEnd7": null,
+        "weekday7": null
+      }
+    ],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796213056491
+    },
+    "majorityNetworkId": 1273,
+    "reverseGeocodedAddressComponents": [
+      {
+        "administrativeArea1": "PB",
+        "administrativeArea2": "João Pessoa"
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+test_audio_invalido_nao_chama_provedor (test_transcricao_voz.TranscricaoVozTests.test_audio_invalido_nao_chama_provedor) ... ok
+test_contrato_e_limite_do_texto (test_transcricao_voz.TranscricaoVozTests.test_contrato_e_limite_do_texto) ... ok
+test_falha_do_provedor_nao_expoe_detalhe (test_transcricao_voz.TranscricaoVozTests.test_falha_do_provedor_nao_expoe_detalhe) ... ok
+test_formatos_e_bytes_preservados (test_transcricao_voz.TranscricaoVozTests.test_formatos_e_bytes_preservados) ... ok
+test_limite_de_tamanho (test_transcricao_voz.TranscricaoVozTests.test_limite_de_tamanho) ... ok
+test_normaliza_espacos (test_transcricao_voz.TranscricaoVozTests.test_normaliza_espacos) ... ok
+test_provedor_recebe_audio_e_configuracao (test_transcricao_voz.TranscricaoVozTests.test_provedor_recebe_audio_e_configuracao) ... ok
+test_resposta_invalida_do_provedor (test_transcricao_voz.TranscricaoVozTests.test_resposta_invalida_do_provedor) ... ok
+test_vazio_e_formato_invalido (test_transcricao_voz.TranscricaoVozTests.test_vazio_e_formato_invalido) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.002s
+
+OK

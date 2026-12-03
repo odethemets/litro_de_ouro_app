@@ -1,0 +1,88 @@
+{
+  "linha": 55,
+  "ordem": "54",
+  "nome_planilha": "Posto São José",
+  "url": "https://carregados.com.br/estacoes/estacao-posto-sao-jose-2073066",
+  "consultado_em_utc": "2026-12-03T02:36:00.463647+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:36:01 GMT",
+  "html_sha256": "1f23ee07c3ea6fe1d07d7d1d2f6084c21cd72cc57878e1648fdcbffc8ad66e10",
+  "status": "ok",
+  "dados": {
+    "id": 2073066,
+    "name": "UPZZ -POSTO SÃO JOSÉ",
+    "displayName": "Posto São José",
+    "address": "R. Manoel Furtado De Lacerda, 59 - Paratibe, João Pessoa - PB, 58062-017, Brazil",
+    "displayAddress": null,
+    "latitude": -7.194548554409844,
+    "longitude": -34.83925982173301,
+    "hours": null,
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "Brasil",
+    "priceKwh": null,
+    "activationPrice": null,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 8350791,
+        "networkId": null,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9888756,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [
+      {
+        "isFromCommunity": false,
+        "periodBegin1": null,
+        "periodEnd1": null,
+        "weekday1": null,
+        "periodBegin2": null,
+        "periodEnd2": null,
+        "weekday2": null,
+        "periodBegin3": null,
+        "periodEnd3": null,
+        "weekday3": null,
+        "periodBegin4": null,
+        "periodEnd4": null,
+        "weekday4": null,
+        "periodBegin5": null,
+        "periodEnd5": null,
+        "weekday5": null,
+        "periodBegin6": null,
+        "periodEnd6": null,
+        "weekday6": null,
+        "periodBegin7": null,
+        "periodEnd7": null,
+        "weekday7": null
+      }
+    ],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796186923041
+    },
+    "majorityNetworkId": null,
+    "reverseGeocodedAddressComponents": [
+      {
+        "administrativeArea1": "PB",
+        "administrativeArea2": "João Pessoa"
+      }
+    ]
+  }
+}

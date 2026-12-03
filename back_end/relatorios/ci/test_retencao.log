@@ -1,0 +1,20 @@
+C:\litro_de_ouro\back_end\venv\Lib\site-packages\dropbox\session.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+test_backup_fora_da_raiz_recusado (test_retencao.RetencaoTests.test_backup_fora_da_raiz_recusado) ... ok
+test_backups_preserva_recentes_e_confere_hash (test_retencao.RetencaoTests.test_backups_preserva_recentes_e_confere_hash) ... ok
+test_configuracao_fora_dos_limites_recusada (test_retencao.RetencaoTests.test_configuracao_fora_dos_limites_recusada) ... ok
+test_nao_remove_pastas_nem_caminhos_forjados (test_retencao.RetencaoTests.test_nao_remove_pastas_nem_caminhos_forjados) ... ok
+test_orfao_tem_carencia_e_previa_nao_remove (test_retencao.RetencaoTests.test_orfao_tem_carencia_e_previa_nao_remove) ... ok
+test_paginacao_dropbox_limitada (test_retencao.RetencaoTests.test_paginacao_dropbox_limitada) ... ok
+test_pendente_e_data_desconhecida_protegidas (test_retencao.RetencaoTests.test_pendente_e_data_desconhecida_protegidas) ... ok
+test_recibos_de_limpeza_expiram_so_apos_remocao_confirmada (test_retencao.RetencaoTests.test_recibos_de_limpeza_expiram_so_apos_remocao_confirmada) ... ok
+test_retomada_apos_remocao_externa_antes_do_commit (test_retencao.RetencaoTests.test_retomada_apos_remocao_externa_antes_do_commit) ... ok
+test_revisada_expira_pelo_relogio_da_revisao (test_retencao.RetencaoTests.test_revisada_expira_pelo_relogio_da_revisao) ... ok
+test_revisao_mudou_para_pendente_apos_previa (test_retencao.RetencaoTests.test_revisao_mudou_para_pendente_apos_previa) ... ok
+test_totem_desvincula_url_mas_preserva_preco (test_retencao.RetencaoTests.test_totem_desvincula_url_mas_preserva_preco) ... ok
+test_versao_alterada_impede_exclusao (test_retencao.RetencaoTests.test_versao_alterada_impede_exclusao) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.040s
+
+OK

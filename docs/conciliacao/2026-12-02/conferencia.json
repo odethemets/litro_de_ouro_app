@@ -1,0 +1,13 @@
+{
+  "anterior": "58a7263e72e5ea7e3ae780c5d9c922ead8b0b73c",
+  "remoto": "56d2cdafdba3ac8c83ed098bd073a5806dadba13",
+  "integracao": "3dc3c42c68941e4a8eed97433449d4521d3cf4c4",
+  "backup": "codex/backup-local-20261202-58a7263",
+  "arquivos_adicionados_localmente": 177,
+  "adicoes_locais_modificadas_ou_perdidas": [],
+  "diferencas_codigo_e_workflows_com_remoto": [],
+  "ancestralidade": {
+    "remoto_incorporado": true,
+    "commit_local_preservado": true
+  }
+}

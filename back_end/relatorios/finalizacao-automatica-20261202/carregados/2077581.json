@@ -1,0 +1,102 @@
+{
+  "linha": 60,
+  "ordem": "59",
+  "nome_planilha": "VIP Recharge 80kW - Escritório",
+  "url": "https://carregados.com.br/estacoes/estacao-vip-recharge-escritorio-2077581",
+  "consultado_em_utc": "2026-12-03T02:36:03.205421+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:36:04 GMT",
+  "html_sha256": "bb73168f8b0b1642ae52149b09c903fc70b24af10f17f1d6ef8a0eb0118d3029",
+  "status": "ok",
+  "dados": {
+    "id": 2077581,
+    "name": "VIP Recharge Escritório",
+    "displayName": "VIP Recharge 80kW - Escritório",
+    "address": "Rua Adalgisa Carneiro Cavalcante, 554 - Cuiá, João Pessoa - PB, 58077-274, Brazil",
+    "displayAddress": null,
+    "latitude": -7.1806945568663805,
+    "longitude": -34.86052505671978,
+    "hours": "24hrs",
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "Brasil",
+    "priceKwh": 1.49,
+    "activationPrice": 2,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 8366228,
+        "networkId": null,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9907719,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      },
+      {
+        "id": 8366959,
+        "networkId": null,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9908605,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [
+      {
+        "isFromCommunity": true,
+        "periodBegin1": null,
+        "periodEnd1": null,
+        "weekday1": null,
+        "periodBegin2": null,
+        "periodEnd2": null,
+        "weekday2": null,
+        "periodBegin3": null,
+        "periodEnd3": null,
+        "weekday3": null,
+        "periodBegin4": null,
+        "periodEnd4": null,
+        "weekday4": null,
+        "periodBegin5": null,
+        "periodEnd5": null,
+        "weekday5": null,
+        "periodBegin6": null,
+        "periodEnd6": null,
+        "weekday6": null,
+        "periodBegin7": null,
+        "periodEnd7": null,
+        "weekday7": null
+      }
+    ],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796253889543
+    },
+    "majorityNetworkId": null,
+    "reverseGeocodedAddressComponents": [
+      {
+        "administrativeArea1": "PB",
+        "administrativeArea2": "João Pessoa"
+      }
+    ]
+  }
+}

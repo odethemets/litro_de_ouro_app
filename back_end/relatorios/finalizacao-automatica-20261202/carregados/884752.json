@@ -1,0 +1,88 @@
+{
+  "linha": 37,
+  "ordem": "36",
+  "nome_planilha": "Actimove - João Pessoa",
+  "url": "https://carregados.com.br/estacoes/estacao-actimove-joao-pessoa-884752",
+  "consultado_em_utc": "2026-12-03T02:35:50.212137+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:35:51 GMT",
+  "html_sha256": "14c68f25119a92f8c7822d7d1a144f9277d230ac44782f2010d69bbf66ab8505",
+  "status": "ok",
+  "dados": {
+    "id": 884752,
+    "name": "Actimove - João Pessoa",
+    "displayName": "Actimove - João Pessoa",
+    "address": "Av. Gov. Argemiro de Figueiredo, 4445 - Jardim Oceania, João Pessoa - PB, 58037-030, Brazil",
+    "displayAddress": null,
+    "latitude": -7.073818999999999,
+    "longitude": -34.8311876,
+    "hours": null,
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "Brasil",
+    "priceKwh": 1.7,
+    "activationPrice": null,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 8356169,
+        "networkId": 1718,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9895205,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [
+      {
+        "isFromCommunity": false,
+        "periodBegin1": null,
+        "periodEnd1": null,
+        "weekday1": null,
+        "periodBegin2": null,
+        "periodEnd2": null,
+        "weekday2": null,
+        "periodBegin3": null,
+        "periodEnd3": null,
+        "weekday3": null,
+        "periodBegin4": null,
+        "periodEnd4": null,
+        "weekday4": null,
+        "periodBegin5": null,
+        "periodEnd5": null,
+        "weekday5": null,
+        "periodBegin6": null,
+        "periodEnd6": null,
+        "weekday6": null,
+        "periodBegin7": null,
+        "periodEnd7": null,
+        "weekday7": null
+      }
+    ],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796241903231
+    },
+    "majorityNetworkId": 1718,
+    "reverseGeocodedAddressComponents": [
+      {
+        "administrativeArea1": "PB",
+        "administrativeArea2": "João Pessoa"
+      }
+    ]
+  }
+}

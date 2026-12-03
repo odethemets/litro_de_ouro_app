@@ -1,0 +1,25 @@
+test_504_troca_servidor_e_publica_apenas_bytes_validados (test_captura_osm_local.CapturaLocalTests.test_504_troca_servidor_e_publica_apenas_bytes_validados) ... ok
+test_contingencia_limitada_a_tres_servidores (test_captura_osm_local.CapturaLocalTests.test_contingencia_limitada_a_tres_servidores) ... ok
+test_contingencia_nao_repete_recusa_tls_retry_after_ou_corpo_invalido (test_captura_osm_local.CapturaLocalTests.test_contingencia_nao_repete_recusa_tls_retry_after_ou_corpo_invalido) ... ok
+test_falha_nao_publica_output_github (test_captura_osm_local.CapturaLocalTests.test_falha_nao_publica_output_github) ... ok
+test_fonte_antiga_futura_sem_fuso_ou_sem_data (test_captura_osm_local.CapturaLocalTests.test_fonte_antiga_futura_sem_fuso_ou_sem_data) ... ok
+test_geometria_fora_do_recorte_e_booleanos (test_captura_osm_local.CapturaLocalTests.test_geometria_fora_do_recorte_e_booleanos) ... ok
+test_html_e_nan_sao_recusados (test_captura_osm_local.CapturaLocalTests.test_html_e_nan_sao_recusados) ... ok
+test_http2_nao_e_confirmacao_do_perfil (test_captura_osm_local.CapturaLocalTests.test_http2_nao_e_confirmacao_do_perfil) ... ok
+test_identificador_booleano_e_duplicado (test_captura_osm_local.CapturaLocalTests.test_identificador_booleano_e_duplicado) ... ok
+test_ipv6_solicitado_precisa_ser_confirmado (test_captura_osm_local.CapturaLocalTests.test_ipv6_solicitado_precisa_ser_confirmado) ... ok
+test_limites_de_bytes_e_elementos (test_captura_osm_local.CapturaLocalTests.test_limites_de_bytes_e_elementos) ... ok
+test_municipio_errado_e_area_ausente (test_captura_osm_local.CapturaLocalTests.test_municipio_errado_e_area_ausente) ... ok
+test_output_github_corresponde_aos_bytes_arquivados (test_captura_osm_local.CapturaLocalTests.test_output_github_corresponde_aos_bytes_arquivados) ... ok
+test_remark_impede_arquivamento (test_captura_osm_local.CapturaLocalTests.test_remark_impede_arquivamento) ... ok
+test_saida_existente_preserva_conteudo (test_captura_osm_local.CapturaLocalTests.test_saida_existente_preserva_conteudo) ... ok
+test_servidor_arbitrario_recusado_antes_da_rede (test_captura_osm_local.CapturaLocalTests.test_servidor_arbitrario_recusado_antes_da_rede) ... ok
+test_servidor_permitido_preserva_consulta_limites_e_proveniencia (test_captura_osm_local.CapturaLocalTests.test_servidor_permitido_preserva_consulta_limites_e_proveniencia) ... ok
+test_sucesso_preserva_bytes_hash_e_perfil (test_captura_osm_local.CapturaLocalTests.test_sucesso_preserva_bytes_hash_e_perfil) ... ok
+test_timeout_nao_publica_fonte (test_captura_osm_local.CapturaLocalTests.test_timeout_nao_publica_fonte) ... ok
+test_way_com_centro_valido (test_captura_osm_local.CapturaLocalTests.test_way_com_centro_valido) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.449s
+
+OK

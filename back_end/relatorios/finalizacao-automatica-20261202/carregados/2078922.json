@@ -1,0 +1,102 @@
+{
+  "linha": 84,
+  "ordem": "83",
+  "nome_planilha": "Berg Car | João Pessoa - PB",
+  "url": "https://carregados.com.br/estacoes/estacao-berg-car-joao-pessoa-pb-2078922",
+  "consultado_em_utc": "2026-12-03T02:36:17.247706+00:00",
+  "http_status": 200,
+  "http_date": "Thu, 03 Dec 2026 02:36:18 GMT",
+  "html_sha256": "b6b2c14eb50ff877fa62d34a778e32bef468bebc64ff7ce2a9750d9970f0c59b",
+  "status": "ok",
+  "dados": {
+    "id": 2078922,
+    "name": "Berg Car | João Pessoa - PB",
+    "displayName": "Berg Car | João Pessoa - PB",
+    "address": "R. Ivanise Lopes Lordão, 40 - José Américo de Almeida, João Pessoa - PB, 58074-020, Brazil",
+    "displayAddress": null,
+    "latitude": -7.1721674,
+    "longitude": -34.8626985,
+    "hours": null,
+    "city": "joão pessoa",
+    "state": "paraíba (pb)",
+    "country": "Brasil",
+    "priceKwh": null,
+    "activationPrice": null,
+    "priceKwhComment": null,
+    "hasDynamicPricing": null,
+    "chargingTariffs": null,
+    "chargingBusinesses": null,
+    "chargingSiteDetails": null,
+    "chargingAccessHours": null,
+    "stations": [
+      {
+        "id": 8368520,
+        "networkId": null,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9910641,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      },
+      {
+        "id": 8368590,
+        "networkId": null,
+        "killowatts": null,
+        "outlets": [
+          {
+            "id": 9910741,
+            "connectorName": "CCS2",
+            "connector": 20,
+            "kilowatts": null,
+            "prices": []
+          }
+        ]
+      }
+    ],
+    "openingTimes": [
+      {
+        "isFromCommunity": false,
+        "periodBegin1": null,
+        "periodEnd1": null,
+        "weekday1": null,
+        "periodBegin2": null,
+        "periodEnd2": null,
+        "weekday2": null,
+        "periodBegin3": null,
+        "periodEnd3": null,
+        "weekday3": null,
+        "periodBegin4": null,
+        "periodEnd4": null,
+        "weekday4": null,
+        "periodBegin5": null,
+        "periodEnd5": null,
+        "weekday5": null,
+        "periodBegin6": null,
+        "periodEnd6": null,
+        "weekday6": null,
+        "periodBegin7": null,
+        "periodEnd7": null,
+        "weekday7": null
+      }
+    ],
+    "isInactive": false,
+    "enabled": true,
+    "isBlockedByAdmin": false,
+    "sourceUnderRepairAt": null,
+    "updatedAt": {
+      "data": 1796262148812
+    },
+    "majorityNetworkId": null,
+    "reverseGeocodedAddressComponents": [
+      {
+        "administrativeArea1": "PB",
+        "administrativeArea2": "João Pessoa"
+      }
+    ]
+  }
+}
