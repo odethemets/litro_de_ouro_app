@@ -1,0 +1,30 @@
+{
+  "sha": "d8571d98e827c1862fcdb7d8d19da97e662cede2",
+  "previa": {
+    "run_id": 47141855148,
+    "conclusion": "success",
+    "resultado": {
+      "status": "ok",
+      "aplicar": false,
+      "criado_em_utc": "2026-12-03T15:43:04.981593+00:00",
+      "candidatos": 0,
+      "removidos": 0,
+      "erros": [],
+      "imagens": []
+    }
+  },
+  "aplicacao": {
+    "run_id": 47142222190,
+    "conclusion": "success",
+    "resultado": {
+      "status": "ok",
+      "aplicar": true,
+      "criado_em_utc": "2026-12-03T15:45:07.500812+00:00",
+      "candidatos": 0,
+      "removidos": 0,
+      "erros": [],
+      "imagens": [],
+      "recibos_limpeza_removidos": 0
+    }
+  }
+}

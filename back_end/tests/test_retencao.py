@@ -136,6 +136,24 @@ class RetencaoTests(unittest.TestCase):
         sql,args=cursor.execute.call_args.args
         self.assertIn("estado='removido'",sql); self.assertIn('removido_em<',sql)
         self.assertEqual(args[1],(AGORA-timedelta(days=90)).replace(tzinfo=None))
+
+    def test_totem_moderno_reconhece_url_direta_e_url_original(self):
+        assert self.dropbox.meta is not None
+        self.dropbox.meta.path_lower='/litro_de_ouro_totens/totem_'+'b'*32+'.jpg'
+        base='https://www.dropbox.com/scl/fi/offline/foto.jpg?rlkey=chave-sintetica&'
+        self.dropbox.sharing_list_shared_links=lambda **_:NS(has_more=False,links=[NS(url=base+'dl=0')])
+        self.banco.work['precos']={7:base+'raw=1',8:base+'dl=0',9:'https://exemplo.invalid/outra.jpg'}
+        self.banco.commit()
+        with self.banco.cursor() as cursor:
+            contexto=r.contexto_imagem(cursor,self.dropbox,'totem',self.dropbox.meta,r.Politica(),AGORA)
+        assert contexto is not None
+        self.assertEqual({v['id'] for v in contexto['registos']},{7,8})
+        item={'categoria':'totem','caminho':self.dropbox.meta.path_lower,'versao':self.dropbox.meta.rev,'contexto':contexto}
+        item['id']=r.identificador(item)
+        self.assertTrue(r.aplicar_imagem(self.banco,self.dropbox,item,agora=AGORA))
+        self.assertIsNone(self.banco.salvo['precos'][7]);self.assertIsNone(self.banco.salvo['precos'][8])
+        self.assertEqual(self.banco.salvo['precos'][9],'https://exemplo.invalid/outra.jpg')
+        self.assertEqual(len(self.banco.salvo['precos']),3)
     def test_backups_preserva_recentes_e_confere_hash(self):
         with tempfile.TemporaryDirectory() as pasta:
             root=Path(pasta)

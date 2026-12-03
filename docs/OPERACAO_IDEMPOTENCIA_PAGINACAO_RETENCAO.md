@@ -1,14 +1,15 @@
 # Operação: idempotência, paginação e retenção
 
-Atualizado em 02/12/2026 (America/Fortaleza). A implementação e os testes são
-locais e isolados. Este documento não registra aplicação de migrações, limpeza
-no Dropbox ou alteração de configuração de produção.
+Guia operacional atualizado em 03/12/2026 (America/Fortaleza). As evidências
+atuais de banco, publicação, Dropbox e retenção estão no relatório abaixo.
 
 > Atualização de 03/12/2026: migrações 007/008 aplicadas no TiDB após backup e
 > ensaio de restauração; idempotência ativa e conferida no Render. A conexão da
 > retenção foi configurada como secret cifrado no GitHub com autorização
-> específica. O token Dropbox existente expirou e sua renovação exige login do
-> responsável. Ver [resultado operacional](auditorias/2026-12-03-operacao/RELATORIO.md).
+> específica. A autorização Dropbox renovável foi concluída no plano gratuito,
+> com fotos sintéticas e prévia de retenção conferidas.
+> Ver [resultado operacional](auditorias/2026-12-03-operacao/RELATORIO.md) e
+> [fotos/retenção](auditorias/2026-12-03-operacao/DROPBOX_RETENCAO.md).
 
 ## Publicação gradual
 
@@ -39,9 +40,9 @@ no Dropbox ou alteração de configuração de produção.
 5. Configurar e executar primeiro a prévia de retenção abaixo. Não há novo cron
    nem exclusão automática ao implantar o código.
 
-Não foi feita alteração de configuração do Render/TiDB nesta execução. O flag
-desligado mantém o caminho anterior, incluindo a limitação de confirmação
-incerta desse caminho; habilitar a 007 é necessário para a garantia durável.
+As migrações e a ativação do flag descritas acima já foram aplicadas e conferidas
+no projeto. O roteiro permanece como referência para novos ambientes; a garantia
+durável exige a 007 e o flag ativo.
 
 ## Envios de preços
 
@@ -105,13 +106,15 @@ a restauração precisam de verificação externa separada.
 O workflow **Retencao - previa e limpeza manual** só executa por
 `workflow_dispatch` na main. `aplicar=false` é o padrão. Antes de usar, conferir:
 
-- Secrets `RETENCAO_DATABASE_URL`, `RETENCAO_DROPBOX_TOKEN` e
-  `RETENCAO_DB_CA_PEM` quando a CA específica for necessária.
+- Secret `RETENCAO_DATABASE_URL` e `RETENCAO_DB_CA_PEM` quando a CA específica
+  for necessária. Usar um dos modos Dropbox abaixo.
 - Para autenticação renovável, preferir `RETENCAO_DROPBOX_REFRESH_TOKEN` e
   `RETENCAO_DROPBOX_APP_KEY`. `RETENCAO_DROPBOX_APP_SECRET` é opcional no fluxo
   PKCE e necessário quando o aplicativo usa o fluxo confidencial correspondente.
   No Render, os nomes equivalentes são `DROPBOX_REFRESH_TOKEN`,
   `DROPBOX_APP_KEY` e, quando necessário, `DROPBOX_APP_SECRET`.
+- Como alternativa legada, `RETENCAO_DROPBOX_TOKEN`. O token expirado anterior
+  não foi copiado para os secrets; o projeto usa a renovação via PKCE.
 - Variable `RETENCAO_BANCO_ESPERADO`, com o nome exato do banco revisado.
 - Variáveis de dias, se diferentes dos padrões; mesmas definições na API.
 - Migração 008 aplicada e permissões mínimas do usuário do banco e do token
@@ -147,6 +150,8 @@ Os testes offline cobrem perda de confirmação de commit, rollback, conteúdo
 divergente, recuperação de rascunho, páginas com inserção concorrente, retomada de
 limpeza, mudança de versão, fotos pendentes, hashes e confinamento de backups.
 Simulação/SQLite não comprovam DDL, concorrência e deadlocks em InnoDB/TiDB.
-Docker estava sem daemon disponível; não foi criado um banco real de testes.
-Faltam esse ensaio e a validação dos provedores/aparelhos antes de afirmar aceite
-integral de produção. Ver o checklist de homologação, preservado no repositório.
+O ensaio complementar restaurou o backup em MySQL 8.4 local com TLS e conferiu
+duas requisições concorrentes, conforme o relatório operacional. O Dropbox foi
+validado com imagens exclusivamente sintéticas e credenciais renováveis reais.
+Os testes de aparelho e uso humano continuam no checklist de homologação,
+preservado no repositório.

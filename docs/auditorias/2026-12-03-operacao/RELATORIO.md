@@ -2,8 +2,9 @@
 
 O TiDB recebeu as migrações 007/008 e 13 eletropostos completos. A API pública
 exibe os 13 novos registros. Uma nova prévia da mesma carga propõe zero
-inserções e reconhece os 13 como existentes. A retenção ainda depende de renovar
-a autenticação Dropbox; nenhum arquivo real foi excluído.
+inserções e reconhece os 13 como existentes. A autorização Dropbox foi concluída
+com PKCE no plano gratuito, e fotos/retenção foram validadas conforme o
+[relatório específico](DROPBOX_RETENCAO.md). Nenhum arquivo de usuário foi excluído.
 
 ## Banco e idempotência
 
@@ -23,7 +24,9 @@ a autenticação Dropbox; nenhum arquivo real foi excluído.
 - `/health/live` e `/health/ready` retornaram 200. O primeiro acesso à instância
   gratuita expirou; os timeouts não foram aumentados como correção.
 
-O Render foi observado no SHA `0d5eef1863d8b971fae2d6967749e6d72207103e`.
+O Render foi inicialmente observado no SHA `0d5eef1863d8b971fae2d6967749e6d72207103e`
+e depois publicado em `d8571d98e827c1862fcdb7d8d19da97e662cede2`, com CI e Vercel
+aprovadas. As variáveis Dropbox foram aplicadas nesse último SHA.
 O deploy automático estava desativado após rollback e essa preferência foi
 preservada. As alterações desta etapa recebem outro commit e devem ser
 conferidas no deploy manual correspondente.
@@ -81,17 +84,20 @@ repositório público `odethemets/litro_de_ouro_app`. Configurados e conferidos:
 secret cifrado `RETENCAO_DATABASE_URL` e variável `RETENCAO_BANCO_ESPERADO`.
 Senhas, URLs com credenciais e tokens não constam do relatório ou do código.
 
-A prévia de retenção encontrou `AuthError`; a conferência específica confirmou
-`expired_access_token`. Zero arquivos foram removidos. O código agora permite
+A primeira prévia de retenção encontrou `AuthError`; a conferência confirmou
+`expired_access_token`. O código agora permite
 OAuth com renovação automática, usado tanto em fotos privadas/totens quanto no
 executor de retenção. O token legado continua compatível. Configuração parcial
 de renovação é recusada, sem cair silenciosamente no token expirado.
 
-O painel Dropbox exige login. O usuário já autorizou o acesso ao aplicativo do
-projeto; a autenticação deve ser concluída na aba segura, sem enviar senha/token
-pelo chat. Depois, falta concluir a autorização OAuth existente, configurar os
-valores de renovação no Render e no workflow, executar a prévia e só aplicar os
-arquivos elegíveis após sua conferência. Não foi criado novo cron.
+Após o login, a conta não tinha aplicativo ou pastas de fotos do projeto. O TiDB
+também não tinha referências de fotos: 17 preços sem foto e zero solicitações.
+Com autorização específica, o usuário criou `LitroDeOuroFotos`, restrito à própria
+pasta, aceitou os termos e confirmou as cinco permissões e o acesso OAuth.
+As credenciais renováveis foram configuradas no ambiente local, no Render e nos
+secrets do GitHub Actions. A prévia autenticada local e no Actions retornou zero
+candidatos e zero erros. Não foi criado novo cron. Detalhes e evidências ficam
+no [relatório Dropbox/retenção](DROPBOX_RETENCAO.md).
 
 Preparação operacional: instalar `back_end/requirements-operacao.txt` no ambiente
 administrativo para configurar secrets cifrados pela API oficial. A chave e o
@@ -102,20 +108,21 @@ O SDK usa o refresh token conforme o
 
 ## Verificação
 
-- Runner completo: **61 arquivos aprovados, 823 casos unittest em 59 suítes e
+- Runner completo: **61 arquivos aprovados, 826 casos unittest em 59 suítes e
   dois scripts de assertivas**, sem acesso a banco real nesses testes offline.
 - Dois desses casos verificam escape da conexão e ausência de credenciais no
   relatório de configuração. A CI do commit enviado é acompanhada separadamente.
-- Pyright: 174 arquivos, zero erros e zero avisos.
+- Pyright: 175 arquivos, zero erros e zero avisos.
 - A CI instala também a dependência opcional de XLSX da ANP, evitando omitir
   os testes desse formato. O gerador local de certificados importa os OIDs
   explicitamente, compatível com a versão instalada no runner Linux.
 - Cobertura nova: campos ausentes, fórmulas/URLs indevidas, extração sem execução
   de scripts, identidade física, proximidade ambígua, endereços divergentes e
-  autenticação Dropbox renovável/legada sem expor valores nos erros.
+  autenticação Dropbox renovável/legada sem expor valores nos erros. Três casos
+  adicionais conferem os links modernos e o reconhecimento deles pela retenção.
 - Ensaios reais locais e leituras de produção descritos acima são evidências
-  adicionais e não são somados aos 823 casos.
+  adicionais e não são somados aos 826 casos.
 - Testes de aparelho, permissões e uso humano permanecem fora do escopo pedido.
 
 Os resultados de CI e o SHA final enviado são informados na entrega. Este
-registro não presume concluída a autenticação Dropbox ou a limpeza externa.
+registro distingue as imagens sintéticas removidas dos arquivos reais de usuário.

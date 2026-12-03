@@ -2,6 +2,7 @@ import os
 import dropbox
 import uuid
 from services.cliente_dropbox import criar_cliente, disponivel
+from services.links_dropbox import url_imagem
 
 def upload_foto_totem(file_stream, filename):
     if not disponivel(os.environ):
@@ -26,8 +27,8 @@ def upload_foto_totem(file_stream, filename):
             return None
         link = resposta.url
         
-        # Troca 'dl=0' por 'raw=1' para renderizar direto na web se precisarmos
-        link_direto = link.replace("?dl=0", "?raw=1")
+        # Links modernos incluem rlkey antes de dl; trata a query por parâmetro.
+        link_direto = url_imagem(link)
         
         return link_direto
     except Exception as e:

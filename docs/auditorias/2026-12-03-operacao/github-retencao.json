@@ -2,10 +2,14 @@
   "status": "configurado",
   "aplicar": true,
   "nomes_secrets": [
-    "RETENCAO_DATABASE_URL"
+    "RETENCAO_DATABASE_URL",
+    "RETENCAO_DROPBOX_APP_KEY",
+    "RETENCAO_DROPBOX_REFRESH_TOKEN"
   ],
   "variavel": "RETENCAO_BANCO_ESPERADO",
   "secrets_configurados": [
-    "RETENCAO_DATABASE_URL"
+    "RETENCAO_DATABASE_URL",
+    "RETENCAO_DROPBOX_APP_KEY",
+    "RETENCAO_DROPBOX_REFRESH_TOKEN"
   ]
 }

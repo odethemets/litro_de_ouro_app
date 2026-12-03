@@ -102,7 +102,7 @@
   {
     "suite": "test_dropbox_totem.py",
     "codigo": 0,
-    "casos": 3
+    "casos": 5
   },
   {
     "suite": "test_entradas_operacionais.py",
@@ -267,7 +267,7 @@
   {
     "suite": "test_retencao.py",
     "codigo": 0,
-    "casos": 13
+    "casos": 14
   },
   {
     "suite": "test_revisar_osm.py",

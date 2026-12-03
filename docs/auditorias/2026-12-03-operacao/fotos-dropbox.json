@@ -1,0 +1,36 @@
+{
+  "criado_em_utc": "2026-12-03T15:40:52.713588+00:00",
+  "status": "ok",
+  "imagem_sintetica_sha256": "c8d8e663e61c0ce270c62d17742ac0c159f299e1069538e8a397b9c34d470e55",
+  "removidos": 2,
+  "foto_privada": {
+    "upload": "ok",
+    "leitura": "ok",
+    "links_publicos": 0
+  },
+  "fase": "ler_link_publico",
+  "url_totem_diagnostico": {
+    "host": "www.dropbox.com",
+    "parametros": [
+      "rlkey",
+      "raw"
+    ]
+  },
+  "http_publico": {
+    "status": 200,
+    "tipo": "image/jpeg",
+    "bytes": 4766,
+    "igual_ao_jpeg": true,
+    "redirecionamentos": [
+      {
+        "http": 302,
+        "host": "www.dropbox.com"
+      }
+    ]
+  },
+  "foto_totem": {
+    "upload": "ok",
+    "link_publico_http": 200,
+    "conteudo_conferido": true
+  }
+}

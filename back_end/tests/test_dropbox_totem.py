@@ -24,6 +24,16 @@ class DropboxTotemTests(unittest.TestCase):
         retorno = MagicMock(url="https://exemplo.invalid/foto?dl=0")
         self.assertEqual(self.executar(retorno)[0], "https://exemplo.invalid/foto?raw=1")
 
+    def test_link_moderno_preserva_chave_e_renderiza_imagem(self):
+        retorno = MagicMock(url="https://www.dropbox.com/scl/fi/id-sintetico/foto.jpg?rlkey=chave-sintetica&dl=0")
+        self.assertEqual(self.executar(retorno)[0],
+                         "https://www.dropbox.com/scl/fi/id-sintetico/foto.jpg?rlkey=chave-sintetica&raw=1")
+
+    def test_link_com_download_e_raw_repetidos_tem_um_unico_modo(self):
+        retorno = MagicMock(url="https://www.dropbox.com/s/id-sintetico/foto.jpg?dl=1&raw=0&raw=1&rlkey=a%2Bb")
+        self.assertEqual(self.executar(retorno)[0],
+                         "https://www.dropbox.com/s/id-sintetico/foto.jpg?rlkey=a%2Bb&raw=1")
+
     def test_resposta_ausente(self):
         self.assertIsNone(self.executar()[0])
 

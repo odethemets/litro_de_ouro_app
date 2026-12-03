@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+from services.links_dropbox import url_imagem
 
 PASTAS = {'servico': '/litro_de_ouro_servicos', 'totem': '/litro_de_ouro_totens'}
 
@@ -85,7 +86,7 @@ def contexto_imagem(cursor,cliente,categoria,meta,politica,agora):
     for link in links.links:
         url=getattr(link,'url',None)
         if isinstance(url,str) and len(url)<=500:
-            urls.update((url,url.replace('?dl=0','?raw=1')))
+            urls.update((url,url_imagem(url),url.replace('?dl=0','?raw=1')))
     refs=[]
     if urls:
         marcas=','.join(['%s']*len(urls))
