@@ -33,14 +33,14 @@ def certificados():
     from cryptography import x509
     from cryptography.hazmat.primitives import hashes, serialization
     from cryptography.hazmat.primitives.asymmetric import rsa
-    from cryptography.x509.oid import NameOID
+    from cryptography.x509.oid import ExtendedKeyUsageOID, NameOID
     pasta=PASTA/'certs'; pasta.mkdir(parents=True,exist_ok=True)
     chave=rsa.generate_private_key(public_exponent=65537,key_size=2048)
     nome=x509.Name([x509.NameAttribute(NameOID.COMMON_NAME,'Litro de Ouro ensaio local')])
     agora=datetime.now(timezone.utc)
     ca=x509.CertificateBuilder().subject_name(nome).issuer_name(nome).public_key(chave.public_key()).serial_number(x509.random_serial_number()).not_valid_before(agora-timedelta(minutes=5)).not_valid_after(agora+timedelta(days=2)).add_extension(x509.BasicConstraints(ca=True,path_length=0),critical=True).add_extension(x509.KeyUsage(digital_signature=True,key_encipherment=False,content_commitment=False,data_encipherment=False,key_agreement=False,key_cert_sign=True,crl_sign=True,encipher_only=False,decipher_only=False),critical=True).add_extension(x509.SubjectKeyIdentifier.from_public_key(chave.public_key()),critical=False).sign(chave,hashes.SHA256())
     server_key=rsa.generate_private_key(public_exponent=65537,key_size=2048)
-    server=x509.CertificateBuilder().subject_name(x509.Name([x509.NameAttribute(NameOID.COMMON_NAME,'localhost')])).issuer_name(nome).public_key(server_key.public_key()).serial_number(x509.random_serial_number()).not_valid_before(agora-timedelta(minutes=5)).not_valid_after(agora+timedelta(days=2)).add_extension(x509.SubjectAlternativeName([x509.DNSName('localhost'),x509.IPAddress(ipaddress.ip_address('127.0.0.1'))]),critical=False).add_extension(x509.BasicConstraints(ca=False,path_length=None),critical=True).add_extension(x509.AuthorityKeyIdentifier.from_issuer_public_key(chave.public_key()),critical=False).add_extension(x509.ExtendedKeyUsage([x509.oid.ExtendedKeyUsageOID.SERVER_AUTH]),critical=False).sign(chave,hashes.SHA256())
+    server=x509.CertificateBuilder().subject_name(x509.Name([x509.NameAttribute(NameOID.COMMON_NAME,'localhost')])).issuer_name(nome).public_key(server_key.public_key()).serial_number(x509.random_serial_number()).not_valid_before(agora-timedelta(minutes=5)).not_valid_after(agora+timedelta(days=2)).add_extension(x509.SubjectAlternativeName([x509.DNSName('localhost'),x509.IPAddress(ipaddress.ip_address('127.0.0.1'))]),critical=False).add_extension(x509.BasicConstraints(ca=False,path_length=None),critical=True).add_extension(x509.AuthorityKeyIdentifier.from_issuer_public_key(chave.public_key()),critical=False).add_extension(x509.ExtendedKeyUsage([ExtendedKeyUsageOID.SERVER_AUTH]),critical=False).sign(chave,hashes.SHA256())
     (pasta/'ca.pem').write_bytes(ca.public_bytes(serialization.Encoding.PEM))
     (pasta/'server.pem').write_bytes(server.public_bytes(serialization.Encoding.PEM))
     (pasta/'server-key.pem').write_bytes(server_key.private_bytes(serialization.Encoding.PEM,serialization.PrivateFormat.PKCS8,serialization.NoEncryption()))

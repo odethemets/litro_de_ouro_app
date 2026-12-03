@@ -33,7 +33,7 @@ jobs:
       - name: Instalar ambiente de testes
         run: |
           python -m venv venv
-          venv/bin/python -m pip install -r requirements-docker.txt
+          venv/bin/python -m pip install -r requirements-docker.txt -r services/anp/requirements-anp.txt
       - name: Executar suites isoladas e assertivas offline
         run: venv/bin/python -B scripts/testar_ci.py
       - name: Checar todos os tipos do backend

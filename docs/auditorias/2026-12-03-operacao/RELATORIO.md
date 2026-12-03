@@ -107,6 +107,9 @@ O SDK usa o refresh token conforme o
 - Dois desses casos verificam escape da conexão e ausência de credenciais no
   relatório de configuração. A CI do commit enviado é acompanhada separadamente.
 - Pyright: 174 arquivos, zero erros e zero avisos.
+- A CI instala também a dependência opcional de XLSX da ANP, evitando omitir
+  os testes desse formato. O gerador local de certificados importa os OIDs
+  explicitamente, compatível com a versão instalada no runner Linux.
 - Cobertura nova: campos ausentes, fórmulas/URLs indevidas, extração sem execução
   de scripts, identidade física, proximidade ambígua, endereços divergentes e
   autenticação Dropbox renovável/legada sem expor valores nos erros.
