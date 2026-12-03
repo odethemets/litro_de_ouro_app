@@ -26,5 +26,19 @@
       "imagens": [],
       "recibos_limpeza_removidos": 0
     }
+  },
+  "previa_codigo_final": {
+    "sha": "43012f251d46918336ba18c51287086d516f3064",
+    "run_id": 47143090524,
+    "conclusion": "success",
+    "resultado": {
+      "status": "ok",
+      "aplicar": false,
+      "criado_em_utc": "2026-12-03T15:49:10.492209+00:00",
+      "candidatos": 0,
+      "removidos": 0,
+      "erros": [],
+      "imagens": []
+    }
   }
 }

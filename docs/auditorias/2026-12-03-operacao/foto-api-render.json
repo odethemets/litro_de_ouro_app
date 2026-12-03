@@ -1,0 +1,15 @@
+{
+  "criado_em_utc": "2026-12-03T16:01:49.488561+00:00",
+  "sha": "43012f251d46918336ba18c51287086d516f3064",
+  "status": "ok",
+  "http_previa": 200,
+  "comprovante_retornado": true,
+  "http_imagem": 200,
+  "tipo_imagem": "image/jpeg",
+  "imagem_sintetica_removida": true,
+  "precos_karma_solicitacoes_preservados": true,
+  "/health/live": 200,
+  "/health/ready": 200,
+  "combustiveis_sinteticos_lidos": 4,
+  "deploy_render": "dep-dc8p46utlv9c73djoujg"
+}
