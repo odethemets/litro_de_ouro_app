@@ -1,0 +1,3 @@
+-r requirements-retencao.txt
+# Configuração de secrets via API oficial GitHub (não usado pelo servidor).
+PyNaCl==1.6.0

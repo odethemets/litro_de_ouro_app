@@ -1,0 +1,1408 @@
+{
+  "planilha_sha256": "b7828eed8864b99f477de878e87e9575cea5b9470ffcf938185d7401f3a61617",
+  "cadastros": [
+    {
+      "id_no_app": 60001,
+      "consultado_em_utc": "2026-12-03T02:44:48.108632+00:00",
+      "dados_fonte": {
+        "activationPrice": 2,
+        "address": "R. Manoel Rufino da Silva, 155 - Lot. Ideal, João Pessoa - PB, 58076-005, Brazil",
+        "averagePower": "58.07",
+        "chargingAccessHours": null,
+        "chargingBusinesses": null,
+        "chargingSiteDetails": null,
+        "chargingTariffs": null,
+        "city": "joão pessoa",
+        "country": "brasil",
+        "displayAddress": null,
+        "displayName": "BR Super Carga - Carajás - João Pessoa",
+        "enabled": true,
+        "hasDynamicPricing": null,
+        "hours": "Segunda à sábado 8h - 20h\nDomingo 8h - 18h",
+        "id": 9331,
+        "isBlockedByAdmin": false,
+        "isInactive": false,
+        "latitude": "-7.1716468467740535",
+        "longitude": "-34.87078908594099",
+        "majorityNetworkId": 1734,
+        "maxReportedPower": 90,
+        "name": "BR Super Carga - Carajás - 90kW - João Pessoa",
+        "openingTimes": [
+          {
+            "isFromCommunity": false,
+            "periodBegin1": null,
+            "periodBegin2": null,
+            "periodBegin3": null,
+            "periodBegin4": null,
+            "periodBegin5": null,
+            "periodBegin6": null,
+            "periodBegin7": null,
+            "periodEnd1": null,
+            "periodEnd2": null,
+            "periodEnd3": null,
+            "periodEnd4": null,
+            "periodEnd5": null,
+            "periodEnd6": null,
+            "periodEnd7": null,
+            "weekday1": null,
+            "weekday2": null,
+            "weekday3": null,
+            "weekday4": null,
+            "weekday5": null,
+            "weekday6": null,
+            "weekday7": null
+          }
+        ],
+        "priceKwh": "1.7",
+        "priceKwhComment": null,
+        "rede_publicada": "BR Super Carga",
+        "reverseGeocodedAddressComponents": [
+          {
+            "administrativeArea1": "PB",
+            "administrativeArea2": "João Pessoa"
+          }
+        ],
+        "sourceUnderRepairAt": null,
+        "state": "paraíba (pb)",
+        "stations": [
+          {
+            "id": 8360989,
+            "killowatts": null,
+            "networkId": 1734,
+            "outlets": [
+              {
+                "connector": 20,
+                "connectorName": "CCS2",
+                "id": 9901037,
+                "kilowatts": null,
+                "prices": []
+              },
+              {
+                "connector": 20,
+                "connectorName": "CCS2",
+                "id": 9901038,
+                "kilowatts": null,
+                "prices": []
+              }
+            ]
+          }
+        ],
+        "updatedAt": {
+          "data": 1796265054180
+        }
+      },
+      "estado": "inserir",
+      "html_sha256": "254dbccc5aaf0029a74c4756ce3144594b8aada992e9a03e703ea9b1ddadcefd",
+      "linha": 5,
+      "mapbox_id": "manual:eletroposto:carregados_9331",
+      "nome": "BR Super Carga - Carajás - João Pessoa",
+      "tarifa_fonte_nao_cadastrada": "1.7",
+      "url": "https://carregados.com.br/estacoes/estacao-br-super-carga-carajas-joao-pessoa-9331"
+    },
+    {
+      "id_no_app": 60002,
+      "consultado_em_utc": "2026-12-03T02:44:48.112500+00:00",
+      "dados_fonte": {
+        "activationPrice": null,
+        "address": "Av. Pres. Epitácio Pessoa, 3020 - Tambauzinho, João Pessoa - PB, 58042-006, Brazil",
+        "averagePower": 68,
+        "chargingAccessHours": null,
+        "chargingBusinesses": null,
+        "chargingSiteDetails": null,
+        "chargingTariffs": null,
+        "city": "joão pessoa",
+        "country": "brasil",
+        "displayAddress": null,
+        "displayName": "Audi Center João Pessoa",
+        "enabled": true,
+        "hasDynamicPricing": null,
+        "hours": "Eletro posto 24 horas",
+        "id": 192,
+        "isBlockedByAdmin": false,
+        "isInactive": false,
+        "latitude": "-7.120024778938205",
+        "longitude": "-34.84307661652565",
+        "majorityNetworkId": 1337,
+        "maxReportedPower": 68,
+        "name": "Audi Center João Pessoa",
+        "openingTimes": [
+          {
+            "isFromCommunity": false,
+            "periodBegin1": null,
+            "periodBegin2": null,
+            "periodBegin3": null,
+            "periodBegin4": null,
+            "periodBegin5": null,
+            "periodBegin6": null,
+            "periodBegin7": null,
+            "periodEnd1": null,
+            "periodEnd2": null,
+            "periodEnd3": null,
+            "periodEnd4": null,
+            "periodEnd5": null,
+            "periodEnd6": null,
+            "periodEnd7": null,
+            "weekday1": null,
+            "weekday2": null,
+            "weekday3": null,
+            "weekday4": null,
+            "weekday5": null,
+            "weekday6": null,
+            "weekday7": null
+          }
+        ],
+        "priceKwh": "3.5",
+        "priceKwhComment": null,
+        "rede_publicada": "Enel X Way",
+        "reverseGeocodedAddressComponents": [
+          {
+            "administrativeArea1": "PB",
+            "administrativeArea2": "João Pessoa"
+          }
+        ],
+        "sourceUnderRepairAt": null,
+        "state": "paraíba (pb)",
+        "stations": [
+          {
+            "id": 8364315,
+            "killowatts": null,
+            "networkId": 1337,
+            "outlets": [
+              {
+                "connector": 20,
+                "connectorName": "CCS2",
+                "id": 9905270,
+                "kilowatts": null,
+                "prices": []
+              },
+              {
+                "connector": 20,
+                "connectorName": "CCS2",
+                "id": 9905271,
+                "kilowatts": null,
+                "prices": []
+              }
+            ]
+          }
+        ],
+        "updatedAt": {
+          "data": 1796196702313
+        }
+      },
+      "estado": "inserir",
+      "html_sha256": "d2f5a444a1a885826a7fb9e09a394fe424c3a99cf1982887338c232b2842a800",
+      "linha": 7,
+      "mapbox_id": "manual:eletroposto:carregados_192",
+      "nome": "Audi Center João Pessoa",
+      "tarifa_fonte_nao_cadastrada": "3.5",
+      "url": "https://carregados.com.br/estacoes/estacao-audi-center-jo%C3%A3o-pessoa-192"
+    },
+    {
+      "id_no_app": 60003,
+      "consultado_em_utc": "2026-12-03T02:44:49.400299+00:00",
+      "dados_fonte": {
+        "activationPrice": "1.5",
+        "address": "R. Bacharel José de Oliveira Curchatuz, 850 - Jardim Oceania, João Pessoa - PB, 58037-432, Brazil",
+        "averagePower": "58.5",
+        "chargingAccessHours": null,
+        "chargingBusinesses": null,
+        "chargingSiteDetails": null,
+        "chargingTariffs": null,
+        "city": "joão pessoa",
+        "country": "brasil",
+        "displayAddress": null,
+        "displayName": "Parahyba Mall",
+        "enabled": true,
+        "hasDynamicPricing": null,
+        "hours": "Seg - Sab: 10h às 22h\nDom: 12h às 22h",
+        "id": 5923,
+        "isBlockedByAdmin": false,
+        "isInactive": false,
+        "latitude": "-7.081107299999999",
+        "longitude": "-34.8393403",
+        "majorityNetworkId": 1718,
+        "maxReportedPower": 60,
+        "name": "Parahyba Mall",
+        "openingTimes": [
+          {
+            "isFromCommunity": false,
+            "periodBegin1": null,
+            "periodBegin2": null,
+            "periodBegin3": null,
+            "periodBegin4": null,
+            "periodBegin5": null,
+            "periodBegin6": null,
+            "periodBegin7": null,
+            "periodEnd1": null,
+            "periodEnd2": null,
+            "periodEnd3": null,
+            "periodEnd4": null,
+            "periodEnd5": null,
+            "periodEnd6": null,
+            "periodEnd7": null,
+            "weekday1": null,
+            "weekday2": null,
+            "weekday3": null,
+            "weekday4": null,
+            "weekday5": null,
+            "weekday6": null,
+            "weekday7": null
+          }
+        ],
+        "priceKwh": 2,
+        "priceKwhComment": null,
+        "rede_publicada": "Tupinambá",
+        "reverseGeocodedAddressComponents": [
+          {
+            "administrativeArea1": "PB",
+            "administrativeArea2": "João Pessoa"
+          }
+        ],
+        "sourceUnderRepairAt": null,
+        "state": "paraíba (pb)",
+        "stations": [
+          {
+            "id": 8362663,
+            "killowatts": null,
+            "networkId": 1718,
+            "outlets": [
+              {
+                "connector": 20,
+                "connectorName": "CCS2",
+                "id": 9903168,
+                "kilowatts": null,
+                "prices": []
+              },
+              {
+                "connector": 20,
+                "connectorName": "CCS2",
+                "id": 9903169,
+                "kilowatts": null,
+                "prices": []
+              }
+            ]
+          }
+        ],
+        "updatedAt": {
+          "data": 1796216362256
+        }
+      },
+      "estado": "inserir",
+      "html_sha256": "e44bac4dbe0728f5c8cdced4f9c67c1949b4a12210a351fe89b411f5288bb733",
+      "linha": 9,
+      "mapbox_id": "manual:eletroposto:carregados_5923",
+      "nome": "Parahyba Mall",
+      "tarifa_fonte_nao_cadastrada": 2,
+      "url": "https://carregados.com.br/estacoes/estacao-parahyba-mall-5923"
+    },
+    {
+      "id_no_app": 60004,
+      "consultado_em_utc": "2026-12-03T02:44:49.470971+00:00",
+      "dados_fonte": {
+        "activationPrice": null,
+        "address": "R. Maria José Noronha Teixeira, S/N - Aeroclube, João Pessoa - PB, 58036-575, Brazil",
+        "averagePower": "32.33",
+        "chargingAccessHours": null,
+        "chargingBusinesses": null,
+        "chargingSiteDetails": null,
+        "chargingTariffs": null,
+        "city": "joão pessoa",
+        "country": "brasil",
+        "displayAddress": null,
+        "displayName": "Tcharge - Parque Parahyba",
+        "enabled": true,
+        "hasDynamicPricing": null,
+        "hours": "24h",
+        "id": 10860,
+        "isBlockedByAdmin": false,
+        "isInactive": false,
+        "latitude": "-7.086519143726562",
+        "longitude": "-34.84048608696364",
+        "majorityNetworkId": null,
+        "maxReportedPower": 120,
+        "name": "Tcharge - Parque Parahyba 3 - 120kW/30kW/7kW",
+        "openingTimes": [
+          {
+            "isFromCommunity": false,
+            "periodBegin1": null,
+            "periodBegin2": null,
+            "periodBegin3": null,
+            "periodBegin4": null,
+            "periodBegin5": null,
+            "periodBegin6": null,
+            "periodBegin7": null,
+            "periodEnd1": null,
+            "periodEnd2": null,
+            "periodEnd3": null,
+            "periodEnd4": null,
+            "periodEnd5": null,
+            "periodEnd6": null,
+            "periodEnd7": null,
+            "weekday1": null,
+            "weekday2": null,
+            "weekday3": null,
+            "weekday4": null,
+            "weekday5": null,
+            "weekday6": null,
+            "weekday7": null
+          }
+        ],
+        "priceKwh": "1.64",
+        "priceKwhComment": null,
+        "rede_publicada": null,
+        "reverseGeocodedAddressComponents": [
+          {
+            "administrativeArea1": "PB",
+            "administrativeArea2": "João Pessoa"
+          }
+        ],
+        "sourceUnderRepairAt": null,
+        "state": "paraíba (pb)",
+        "stations": [
+          {
+            "id": 8358307,
+            "killowatts": null,
+            "networkId": null,
+            "outlets": [
+              {
+                "connector": 20,
+                "connectorName": "CCS2",
+                "id": 9897805,
+                "kilowatts": null,
+                "prices": []
+              }
+            ]
+          },
+          {
+            "id": 8358308,
+            "killowatts": null,
+            "networkId": null,
+            "outlets": [
+              {
+                "connector": 20,
+                "connectorName": "CCS2",
+                "id": 9897806,
+                "kilowatts": null,
+                "prices": []
+              }
+            ]
+          },
+          {
+            "id": 8358309,
+            "killowatts": null,
+            "networkId": null,
+            "outlets": [
+              {
+                "connector": 7,
+                "connectorName": "Type 2",
+                "id": 9897807,
+                "kilowatts": null,
+                "prices": []
+              }
+            ]
+          },
+          {
+            "id": 8358310,
+            "killowatts": null,
+            "networkId": null,
+            "outlets": [
+              {
+                "connector": 7,
+                "connectorName": "Type 2",
+                "id": 9897808,
+                "kilowatts": null,
+                "prices": []
+              }
+            ]
+          },
+          {
+            "id": 8358311,
+            "killowatts": null,
+            "networkId": null,
+            "outlets": [
+              {
+                "connector": 7,
+                "connectorName": "Type 2",
+                "id": 9897809,
+                "kilowatts": null,
+                "prices": []
+              }
+            ]
+          }
+        ],
+        "updatedAt": {
+          "data": 1796235964386
+        }
+      },
+      "estado": "inserir",
+      "html_sha256": "b4c8004f6a67c1bcba253f044fbe6e68993eb7a56de56c32707f1223641d09be",
+      "linha": 10,
+      "mapbox_id": "manual:eletroposto:carregados_10860",
+      "nome": "Tcharge - Parque Parahyba",
+      "tarifa_fonte_nao_cadastrada": "1.64",
+      "url": "https://carregados.com.br/estacoes/estacao-tcharge-parque-parahyba-3-10860"
+    },
+    {
+      "id_no_app": 60005,
+      "consultado_em_utc": "2026-12-03T02:44:50.739859+00:00",
+      "dados_fonte": {
+        "activationPrice": 0,
+        "address": "Rua Dr. Oswaldo Brayne, 147 - Estados, João Pessoa - PB, 58030-210, Brazil",
+        "averagePower": "58.71",
+        "chargingAccessHours": null,
+        "chargingBusinesses": null,
+        "chargingSiteDetails": null,
+        "chargingTariffs": null,
+        "city": "joão pessoa",
+        "country": "Brasil",
+        "displayAddress": null,
+        "displayName": "Joy Energy João Pessoa",
+        "enabled": true,
+        "hasDynamicPricing": null,
+        "hours": "Seg-sex 8:00 as 18:00\nSab 08:00 as 12:00",
+        "id": 563366,
+        "isBlockedByAdmin": false,
+        "isInactive": false,
+        "latitude": "-7.111034389950197",
+        "longitude": "-34.85408540815115",
+        "majorityNetworkId": 5043,
+        "maxReportedPower": 60,
+        "name": "JOY ENERGY JOÃO PESSOA 60KW + 30KW",
+        "openingTimes": [
+          {
+            "isFromCommunity": true,
+            "periodBegin1": null,
+            "periodBegin2": null,
+            "periodBegin3": null,
+            "periodBegin4": null,
+            "periodBegin5": null,
+            "periodBegin6": null,
+            "periodBegin7": null,
+            "periodEnd1": null,
+            "periodEnd2": null,
+            "periodEnd3": null,
+            "periodEnd4": null,
+            "periodEnd5": null,
+            "periodEnd6": null,
+            "periodEnd7": null,
+            "weekday1": null,
+            "weekday2": null,
+            "weekday3": null,
+            "weekday4": null,
+            "weekday5": null,
+            "weekday6": null,
+            "weekday7": null
+          }
+        ],
+        "priceKwh": "1.59",
+        "priceKwhComment": null,
+        "rede_publicada": "Joy Energy Brasil",
+        "reverseGeocodedAddressComponents": [
+          {
+            "administrativeArea1": "PB",
+            "administrativeArea2": "João Pessoa"
+          }
+        ],
+        "sourceUnderRepairAt": null,
+        "state": "paraíba (pb)",
+        "stations": [
+          {
+            "id": 8353350,
+            "killowatts": null,
+            "networkId": 5043,
+            "outlets": [
+              {
+                "connector": 20,
+                "connectorName": "CCS2",
+                "id": 9891838,
+                "kilowatts": null,
+                "prices": []
+              },
+              {
+                "connector": 20,
+                "connectorName": "CCS2",
+                "id": 9891839,
+                "kilowatts": null,
+                "prices": []
+              }
+            ]
+          },
+          {
+            "id": 8353351,
+            "killowatts": null,
+            "networkId": 5043,
+            "outlets": [
+              {
+                "connector": 20,
+                "connectorName": "CCS2",
+                "id": 9891840,
+                "kilowatts": null,
+                "prices": []
+              }
+            ]
+          },
+          {
+            "id": 8353352,
+            "killowatts": null,
+            "networkId": 5043,
+            "outlets": [
+              {
+                "connector": 7,
+                "connectorName": "Type 2",
+                "id": 9891841,
+                "kilowatts": null,
+                "prices": []
+              }
+            ]
+          }
+        ],
+        "updatedAt": {
+          "data": 1796239196998
+        }
+      },
+      "estado": "inserir",
+      "html_sha256": "d5cdf38a8624a68e84c5ae40ce2bba86abd3adfaff5c001a74886d47338216d7",
+      "linha": 16,
+      "mapbox_id": "manual:eletroposto:carregados_563366",
+      "nome": "Joy Energy João Pessoa",
+      "tarifa_fonte_nao_cadastrada": "1.59",
+      "url": "https://carregados.com.br/estacoes/estacao-joy-energy-joao-pessoa-60kw-563366"
+    },
+    {
+      "id_no_app": 60006,
+      "consultado_em_utc": "2026-12-03T02:44:51.910524+00:00",
+      "dados_fonte": {
+        "activationPrice": "1.8",
+        "address": "Rua Edgar Sales de Miranda Henrique, 400 - Aeroclube, João Pessoa - PB, 58036-880, Brazil",
+        "averagePower": "4.33",
+        "chargingAccessHours": null,
+        "chargingBusinesses": null,
+        "chargingSiteDetails": null,
+        "chargingTariffs": null,
+        "city": "joão pessoa",
+        "country": "brasil",
+        "displayAddress": null,
+        "displayName": "ChargeOn - Atacadão João Pessoa Bessa",
+        "enabled": true,
+        "hasDynamicPricing": null,
+        "hours": "Segunda a Sábado - 07:00 às 22:00\nDomingo - 07:00 às 20:00",
+        "id": 7644,
+        "isBlockedByAdmin": false,
+        "isInactive": false,
+        "latitude": "-7.091338237835447",
+        "longitude": "-34.84725226806201",
+        "majorityNetworkId": 1996,
+        "maxReportedPower": 10,
+        "name": "ChargeOn - Atacadão João Pessoa Bessa",
+        "openingTimes": [
+          {
+            "isFromCommunity": false,
+            "periodBegin1": null,
+            "periodBegin2": null,
+            "periodBegin3": null,
+            "periodBegin4": null,
+            "periodBegin5": null,
+            "periodBegin6": null,
+            "periodBegin7": null,
+            "periodEnd1": null,
+            "periodEnd2": null,
+            "periodEnd3": null,
+            "periodEnd4": null,
+            "periodEnd5": null,
+            "periodEnd6": null,
+            "periodEnd7": null,
+            "weekday1": null,
+            "weekday2": null,
+            "weekday3": null,
+            "weekday4": null,
+            "weekday5": null,
+            "weekday6": null,
+            "weekday7": null
+          }
+        ],
+        "priceKwh": "1.49",
+        "priceKwhComment": null,
+        "rede_publicada": "ChargeOn",
+        "reverseGeocodedAddressComponents": [
+          {
+            "administrativeArea1": "PB",
+            "administrativeArea2": "João Pessoa"
+          }
+        ],
+        "sourceUnderRepairAt": null,
+        "state": "paraíba (pb)",
+        "stations": [
+          {
+            "id": 8352309,
+            "killowatts": null,
+            "networkId": 1996,
+            "outlets": [
+              {
+                "connector": 7,
+                "connectorName": "Type 2",
+                "id": 9890506,
+                "kilowatts": null,
+                "prices": []
+              }
+            ]
+          },
+          {
+            "id": 8352310,
+            "killowatts": null,
+            "networkId": 1996,
+            "outlets": [
+              {
+                "connector": 7,
+                "connectorName": "Type 2",
+                "id": 9890507,
+                "kilowatts": null,
+                "prices": []
+              }
+            ]
+          }
+        ],
+        "updatedAt": {
+          "data": 1796235530038
+        }
+      },
+      "estado": "inserir",
+      "html_sha256": "c77b72a8f1a35e5b1fe66e7ff9e5c8ebf63dda8f4c747cb18eb3fc0b298c4e79",
+      "linha": 28,
+      "mapbox_id": "manual:eletroposto:carregados_7644",
+      "nome": "ChargeOn - Atacadão João Pessoa Bessa",
+      "tarifa_fonte_nao_cadastrada": "1.49",
+      "url": "https://carregados.com.br/estacoes/estacao-atacadao-br-cabedelo-7644"
+    },
+    {
+      "id_no_app": 60007,
+      "consultado_em_utc": "2026-12-03T02:44:52.458826+00:00",
+      "dados_fonte": {
+        "activationPrice": 2,
+        "address": "R. Severino Garcia Galvão, 110 - Cabo Branco, João Pessoa - PB, 58045-205, Brazil",
+        "averagePower": 39,
+        "chargingAccessHours": null,
+        "chargingBusinesses": null,
+        "chargingSiteDetails": null,
+        "chargingTariffs": null,
+        "city": "joão pessoa",
+        "country": "Brasil",
+        "displayAddress": null,
+        "displayName": "Altiplano",
+        "enabled": true,
+        "hasDynamicPricing": null,
+        "hours": "24h - todos os dias",
+        "id": 884750,
+        "isBlockedByAdmin": false,
+        "isInactive": false,
+        "latitude": "-7.127629692696328",
+        "longitude": "-34.82775617390871",
+        "majorityNetworkId": 1862,
+        "maxReportedPower": 40,
+        "name": "EV PONTO - Altiplano",
+        "openingTimes": [
+          {
+            "isFromCommunity": true,
+            "periodBegin1": null,
+            "periodBegin2": null,
+            "periodBegin3": null,
+            "periodBegin4": null,
+            "periodBegin5": null,
+            "periodBegin6": null,
+            "periodBegin7": null,
+            "periodEnd1": null,
+            "periodEnd2": null,
+            "periodEnd3": null,
+            "periodEnd4": null,
+            "periodEnd5": null,
+            "periodEnd6": null,
+            "periodEnd7": null,
+            "weekday1": null,
+            "weekday2": null,
+            "weekday3": null,
+            "weekday4": null,
+            "weekday5": null,
+            "weekday6": null,
+            "weekday7": null
+          }
+        ],
+        "priceKwh": "1.8",
+        "priceKwhComment": null,
+        "rede_publicada": "movE",
+        "reverseGeocodedAddressComponents": [
+          {
+            "administrativeArea1": "PB",
+            "administrativeArea2": "João Pessoa"
+          }
+        ],
+        "sourceUnderRepairAt": null,
+        "state": "paraíba (pb)",
+        "stations": [
+          {
+            "id": 8356118,
+            "killowatts": null,
+            "networkId": 1862,
+            "outlets": [
+              {
+                "connector": 20,
+                "connectorName": "CCS2",
+                "id": 9895143,
+                "kilowatts": null,
+                "prices": []
+              }
+            ]
+          }
+        ],
+        "updatedAt": {
+          "data": 1796241842195
+        }
+      },
+      "estado": "inserir",
+      "html_sha256": "4fb92d270fb52ca05ea8e98910008d60ab85087507743262a1313e34936bc8c7",
+      "linha": 30,
+      "mapbox_id": "manual:eletroposto:carregados_884750",
+      "nome": "Altiplano",
+      "tarifa_fonte_nao_cadastrada": "1.8",
+      "url": "https://carregados.com.br/estacoes/estacao-ev-ponto-altiplano-884750"
+    },
+    {
+      "id_no_app": 60008,
+      "consultado_em_utc": "2026-12-03T02:44:52.988012+00:00",
+      "dados_fonte": {
+        "activationPrice": 2,
+        "address": "Av. Valdemar Naziazeno, 436 - Ernesto Geisel, João Pessoa - PB, 58075-400, Brazil",
+        "averagePower": 43,
+        "chargingAccessHours": null,
+        "chargingBusinesses": null,
+        "chargingSiteDetails": null,
+        "chargingTariffs": null,
+        "city": "joão pessoa",
+        "country": "Brasil",
+        "displayAddress": null,
+        "displayName": "VAPT - Jampa Imobiliária - Unidade Geisel",
+        "enabled": true,
+        "hasDynamicPricing": null,
+        "hours": "24h",
+        "id": 885206,
+        "isBlockedByAdmin": false,
+        "isInactive": false,
+        "latitude": "-7.174052555426158",
+        "longitude": "-34.874153696000576",
+        "majorityNetworkId": 4048,
+        "maxReportedPower": 60,
+        "name": "VAPT - Jampa Imobiliária- Unidade Geisel - 60 kW - João Pessoa/PB",
+        "openingTimes": [
+          {
+            "isFromCommunity": true,
+            "periodBegin1": null,
+            "periodBegin2": null,
+            "periodBegin3": null,
+            "periodBegin4": null,
+            "periodBegin5": null,
+            "periodBegin6": null,
+            "periodBegin7": null,
+            "periodEnd1": null,
+            "periodEnd2": null,
+            "periodEnd3": null,
+            "periodEnd4": null,
+            "periodEnd5": null,
+            "periodEnd6": null,
+            "periodEnd7": null,
+            "weekday1": null,
+            "weekday2": null,
+            "weekday3": null,
+            "weekday4": null,
+            "weekday5": null,
+            "weekday6": null,
+            "weekday7": null
+          }
+        ],
+        "priceKwh": "1.7",
+        "priceKwhComment": null,
+        "rede_publicada": "VAPT",
+        "reverseGeocodedAddressComponents": [
+          {
+            "administrativeArea1": "PB",
+            "administrativeArea2": "João Pessoa"
+          }
+        ],
+        "sourceUnderRepairAt": null,
+        "state": "paraíba (pb)",
+        "stations": [
+          {
+            "id": 8358959,
+            "killowatts": null,
+            "networkId": 4048,
+            "outlets": [
+              {
+                "connector": 20,
+                "connectorName": "CCS2",
+                "id": 9898578,
+                "kilowatts": null,
+                "prices": []
+              },
+              {
+                "connector": 20,
+                "connectorName": "CCS2",
+                "id": 9898579,
+                "kilowatts": null,
+                "prices": []
+              }
+            ]
+          }
+        ],
+        "updatedAt": {
+          "data": 1796265350434
+        }
+      },
+      "estado": "inserir",
+      "html_sha256": "661dc8a66895d79ce03e324a9da407c3b05b1bdcfa01fae5aa090b8e7e46721f",
+      "linha": 33,
+      "mapbox_id": "manual:eletroposto:carregados_885206",
+      "nome": "VAPT - Jampa Imobiliária - Unidade Geisel",
+      "tarifa_fonte_nao_cadastrada": "1.7",
+      "url": "https://carregados.com.br/estacoes/estacao-vapt-jampa-imobiliaria-unidade-geisel-885206"
+    },
+    {
+      "id_no_app": 60009,
+      "consultado_em_utc": "2026-12-03T02:44:54.701012+00:00",
+      "dados_fonte": {
+        "activationPrice": "5.1",
+        "address": "Av. Arthur Monteiro de Paiva, 1114 - Bessa, João Pessoa - PB, 58035-010, Brazil",
+        "averagePower": 27,
+        "chargingAccessHours": null,
+        "chargingBusinesses": null,
+        "chargingSiteDetails": null,
+        "chargingTariffs": null,
+        "city": "joão pessoa",
+        "country": "Brasil",
+        "displayAddress": null,
+        "displayName": "HCS / Bessa Grill",
+        "enabled": true,
+        "hasDynamicPricing": null,
+        "hours": "Todos os dias das 06:00 hs às 23:00 hs.",
+        "id": 246415,
+        "isBlockedByAdmin": false,
+        "isInactive": false,
+        "latitude": "-7.065382658667166",
+        "longitude": "-34.840002434834574",
+        "majorityNetworkId": 1718,
+        "maxReportedPower": 29,
+        "name": "ELETROPOSTO HCS / BESSA GRILL",
+        "openingTimes": [
+          {
+            "isFromCommunity": false,
+            "periodBegin1": null,
+            "periodBegin2": null,
+            "periodBegin3": null,
+            "periodBegin4": null,
+            "periodBegin5": null,
+            "periodBegin6": null,
+            "periodBegin7": null,
+            "periodEnd1": null,
+            "periodEnd2": null,
+            "periodEnd3": null,
+            "periodEnd4": null,
+            "periodEnd5": null,
+            "periodEnd6": null,
+            "periodEnd7": null,
+            "weekday1": null,
+            "weekday2": null,
+            "weekday3": null,
+            "weekday4": null,
+            "weekday5": null,
+            "weekday6": null,
+            "weekday7": null
+          }
+        ],
+        "priceKwh": "1.72",
+        "priceKwhComment": null,
+        "rede_publicada": "Tupinambá",
+        "reverseGeocodedAddressComponents": [
+          {
+            "administrativeArea1": "PB",
+            "administrativeArea2": "João Pessoa"
+          }
+        ],
+        "sourceUnderRepairAt": null,
+        "state": "paraíba (pb)",
+        "stations": [
+          {
+            "id": 8357082,
+            "killowatts": null,
+            "networkId": 1718,
+            "outlets": [
+              {
+                "connector": 20,
+                "connectorName": "CCS2",
+                "id": 9896301,
+                "kilowatts": null,
+                "prices": []
+              }
+            ]
+          }
+        ],
+        "updatedAt": {
+          "data": 1796237117536
+        }
+      },
+      "estado": "inserir",
+      "html_sha256": "ad788dbd14c429a88b57556138ff6a707e6c4b2c0708e9079b3705ef0bc1e481",
+      "linha": 40,
+      "mapbox_id": "manual:eletroposto:carregados_246415",
+      "nome": "HCS / Bessa Grill",
+      "tarifa_fonte_nao_cadastrada": "1.72",
+      "url": "https://carregados.com.br/estacoes/estacao-eletroposto-hcs-bessa-grill-246415"
+    },
+    {
+      "id_no_app": 60010,
+      "consultado_em_utc": "2026-12-03T02:44:55.208242+00:00",
+      "dados_fonte": {
+        "activationPrice": "1.99",
+        "address": "Av. Min. José Américo de Almeida, 601 - Torre, João Pessoa - PB, 58040-300, Brazil",
+        "averagePower": "47.6",
+        "chargingAccessHours": null,
+        "chargingBusinesses": null,
+        "chargingSiteDetails": null,
+        "chargingTariffs": null,
+        "city": "joão pessoa",
+        "country": "Brasil",
+        "displayAddress": null,
+        "displayName": "ZeH Motoca",
+        "enabled": true,
+        "hasDynamicPricing": null,
+        "hours": "24h",
+        "id": 1371015,
+        "isBlockedByAdmin": false,
+        "isInactive": false,
+        "latitude": "-7.125925264553763",
+        "longitude": "-34.86448485014855",
+        "majorityNetworkId": 1718,
+        "maxReportedPower": 60,
+        "name": "ON ENERGY - ZEH MOTOCA",
+        "openingTimes": [
+          {
+            "isFromCommunity": true,
+            "periodBegin1": null,
+            "periodBegin2": null,
+            "periodBegin3": null,
+            "periodBegin4": null,
+            "periodBegin5": null,
+            "periodBegin6": null,
+            "periodBegin7": null,
+            "periodEnd1": null,
+            "periodEnd2": null,
+            "periodEnd3": null,
+            "periodEnd4": null,
+            "periodEnd5": null,
+            "periodEnd6": null,
+            "periodEnd7": null,
+            "weekday1": null,
+            "weekday2": null,
+            "weekday3": null,
+            "weekday4": null,
+            "weekday5": null,
+            "weekday6": null,
+            "weekday7": null
+          }
+        ],
+        "priceKwh": "1.99",
+        "priceKwhComment": null,
+        "rede_publicada": "Tupinambá",
+        "reverseGeocodedAddressComponents": [
+          {
+            "administrativeArea1": "PB",
+            "administrativeArea2": "João Pessoa"
+          }
+        ],
+        "sourceUnderRepairAt": null,
+        "state": "paraíba (pb)",
+        "stations": [
+          {
+            "id": 8361004,
+            "killowatts": null,
+            "networkId": 1718,
+            "outlets": [
+              {
+                "connector": 20,
+                "connectorName": "CCS2",
+                "id": 9901058,
+                "kilowatts": null,
+                "prices": []
+              }
+            ]
+          },
+          {
+            "id": 8361005,
+            "killowatts": null,
+            "networkId": 1718,
+            "outlets": [
+              {
+                "connector": 20,
+                "connectorName": "CCS2",
+                "id": 9901059,
+                "kilowatts": null,
+                "prices": []
+              }
+            ]
+          }
+        ],
+        "updatedAt": {
+          "data": 1796250911911
+        }
+      },
+      "estado": "inserir",
+      "html_sha256": "8b61f50f5e1ffa63bf00a63633611a6fb495bccba434d3dfebf29b0071aa306c",
+      "linha": 41,
+      "mapbox_id": "manual:eletroposto:carregados_1371015",
+      "nome": "ZeH Motoca",
+      "tarifa_fonte_nao_cadastrada": "1.99",
+      "url": "https://carregados.com.br/estacoes/estacao-zeh-motoca-1371015"
+    },
+    {
+      "id_no_app": 60011,
+      "consultado_em_utc": "2026-12-03T02:44:55.800662+00:00",
+      "dados_fonte": {
+        "activationPrice": 2,
+        "address": "Rua Adalgisa Carneiro Cavalcante, 554 - Cuiá, João Pessoa - PB, 58077-274, Brazil",
+        "averagePower": 80,
+        "chargingAccessHours": null,
+        "chargingBusinesses": null,
+        "chargingSiteDetails": null,
+        "chargingTariffs": null,
+        "city": "joão pessoa",
+        "country": "Brasil",
+        "displayAddress": null,
+        "displayName": "VIP Recharge 80kW - Escritório",
+        "enabled": true,
+        "hasDynamicPricing": null,
+        "hours": "24hrs",
+        "id": 2077581,
+        "isBlockedByAdmin": false,
+        "isInactive": false,
+        "latitude": "-7.1806945568663805",
+        "longitude": "-34.86052505671978",
+        "majorityNetworkId": null,
+        "maxReportedPower": 80,
+        "name": "VIP Recharge Escritório",
+        "openingTimes": [
+          {
+            "isFromCommunity": true,
+            "periodBegin1": null,
+            "periodBegin2": null,
+            "periodBegin3": null,
+            "periodBegin4": null,
+            "periodBegin5": null,
+            "periodBegin6": null,
+            "periodBegin7": null,
+            "periodEnd1": null,
+            "periodEnd2": null,
+            "periodEnd3": null,
+            "periodEnd4": null,
+            "periodEnd5": null,
+            "periodEnd6": null,
+            "periodEnd7": null,
+            "weekday1": null,
+            "weekday2": null,
+            "weekday3": null,
+            "weekday4": null,
+            "weekday5": null,
+            "weekday6": null,
+            "weekday7": null
+          }
+        ],
+        "priceKwh": "1.49",
+        "priceKwhComment": null,
+        "rede_publicada": null,
+        "reverseGeocodedAddressComponents": [
+          {
+            "administrativeArea1": "PB",
+            "administrativeArea2": "João Pessoa"
+          }
+        ],
+        "sourceUnderRepairAt": null,
+        "state": "paraíba (pb)",
+        "stations": [
+          {
+            "id": 8366228,
+            "killowatts": null,
+            "networkId": null,
+            "outlets": [
+              {
+                "connector": 20,
+                "connectorName": "CCS2",
+                "id": 9907719,
+                "kilowatts": null,
+                "prices": []
+              }
+            ]
+          },
+          {
+            "id": 8366959,
+            "killowatts": null,
+            "networkId": null,
+            "outlets": [
+              {
+                "connector": 20,
+                "connectorName": "CCS2",
+                "id": 9908605,
+                "kilowatts": null,
+                "prices": []
+              }
+            ]
+          }
+        ],
+        "updatedAt": {
+          "data": 1796253889543
+        }
+      },
+      "estado": "inserir",
+      "html_sha256": "4fb64c2b9b0c248e3afdb6e48a7353f921c0711ccb5fb666dc8ec5900d779a66",
+      "linha": 60,
+      "mapbox_id": "manual:eletroposto:carregados_2077581",
+      "nome": "VIP Recharge 80kW - Escritório",
+      "tarifa_fonte_nao_cadastrada": "1.49",
+      "url": "https://carregados.com.br/estacoes/estacao-vip-recharge-escritorio-2077581"
+    },
+    {
+      "id_no_app": 60012,
+      "consultado_em_utc": "2026-12-03T02:44:59.207903+00:00",
+      "dados_fonte": {
+        "activationPrice": 0,
+        "address": "Rua Tubal da Silva Brandão 33, Bancários, João Pessoa - Paraíba, 58051-240, Brasil",
+        "averagePower": null,
+        "chargingAccessHours": {
+          "exceptionalClosings": [],
+          "exceptionalOpenings": [],
+          "regular": [],
+          "timeZone": "America/Sao_Paulo",
+          "twentyFourSeven": true
+        },
+        "chargingBusinesses": {
+          "operator": {
+            "logo": "https://evbk.fly.storage.tigris.dev/charging-business-logos/8057f3e7a332edd72e877af58d5cd07f.webp",
+            "name": "evMax",
+            "website": "https://evmax.app/"
+          },
+          "owner": {
+            "logo": "https://evbk.fly.storage.tigris.dev/charging-business-logos/046abe5a1f0772f4176601871bb8f9fa.webp",
+            "name": "Viva Electrics",
+            "website": null
+          },
+          "suboperator": null
+        },
+        "chargingSiteDetails": {
+          "chargingWhenClosed": true,
+          "directions": [],
+          "entrances": [],
+          "facilities": [],
+          "images": [],
+          "points": [
+            {
+              "directions": [],
+              "floorLevel": null,
+              "images": [],
+              "label": "Ponto 1",
+              "physicalReference": null,
+              "schedule": []
+            },
+            {
+              "directions": [],
+              "floorLevel": null,
+              "images": [],
+              "label": "Ponto 2",
+              "physicalReference": null,
+              "schedule": []
+            }
+          ],
+          "supportPhone": null,
+          "timeZone": "America/Sao_Paulo",
+          "version": 1
+        },
+        "chargingTariffs": {
+          "activationPrice": 0,
+          "groups": [
+            {
+              "points": [
+                "Ponto 1",
+                "Ponto 2"
+              ],
+              "tariffs": [
+                {
+                  "conditional": true,
+                  "currency": "BRL",
+                  "elements": [
+                    {
+                      "conditions": [],
+                      "rates": [
+                        {
+                          "price": 180,
+                          "stepSize": 60,
+                          "taxIncluded": true,
+                          "type": "PARKING_TIME"
+                        }
+                      ],
+                      "restrictions": {}
+                    },
+                    {
+                      "conditions": [],
+                      "rates": [
+                        {
+                          "price": 2,
+                          "stepSize": 1,
+                          "taxIncluded": true,
+                          "type": "ENERGY"
+                        }
+                      ],
+                      "restrictions": {}
+                    }
+                  ],
+                  "key": "[\"BR\",\"EVX\",\"81fe09e4-fb34-44ce-8adf-05e687e97926\"]",
+                  "rules": [],
+                  "schedule": {
+                    "timeZone": "America/Sao_Paulo",
+                    "validFrom": null,
+                    "validUntil": null
+                  },
+                  "texts": [
+                    {
+                      "language": "pt",
+                      "text": "Há cobrança por ociosidade enquanto o veículo permanece conectado sem carregar. A tolerância de ociosidade é de 20 min."
+                    }
+                  ],
+                  "type": null,
+                  "url": null
+                }
+              ]
+            }
+          ],
+          "isMinimum": true,
+          "perKwh": 2,
+          "version": 1
+        },
+        "city": "joão pessoa",
+        "country": "brasil",
+        "displayAddress": null,
+        "displayName": null,
+        "enabled": true,
+        "hasDynamicPricing": null,
+        "hours": "24 horas, todos os dias",
+        "id": 2078387,
+        "isBlockedByAdmin": false,
+        "isInactive": false,
+        "latitude": "-7.147909",
+        "longitude": "-34.842803",
+        "majorityNetworkId": 1000000001,
+        "maxReportedPower": null,
+        "name": "Praça da Paz",
+        "openingTimes": [],
+        "priceKwh": 2,
+        "priceKwhComment": null,
+        "rede_publicada": "evMax",
+        "reverseGeocodedAddressComponents": [],
+        "sourceUnderRepairAt": null,
+        "state": "paraíba (pb)",
+        "stations": [
+          {
+            "id": 8367633,
+            "killowatts": null,
+            "networkId": 1000000001,
+            "outlets": [
+              {
+                "connector": 20,
+                "connectorName": "CCS2",
+                "id": 9909459,
+                "kilowatts": 60,
+                "prices": []
+              }
+            ]
+          },
+          {
+            "id": 8367634,
+            "killowatts": null,
+            "networkId": 1000000001,
+            "outlets": [
+              {
+                "connector": 20,
+                "connectorName": "CCS2",
+                "id": 9909460,
+                "kilowatts": 60,
+                "prices": []
+              }
+            ]
+          }
+        ],
+        "updatedAt": {
+          "data": 1796202438039
+        }
+      },
+      "estado": "inserir",
+      "html_sha256": "059e1cda955cd590f81ebbbf8d3bf5aa865861108ad01d132be555bd298fe562",
+      "linha": 98,
+      "mapbox_id": "manual:eletroposto:carregados_2078387",
+      "nome": "Praça da Paz",
+      "tarifa_fonte_nao_cadastrada": 2,
+      "url": "https://carregados.com.br/estacoes/estacao-praca-da-paz-2078387"
+    },
+    {
+      "id_no_app": 60013,
+      "consultado_em_utc": "2026-12-03T02:44:59.548530+00:00",
+      "dados_fonte": {
+        "activationPrice": "1.5",
+        "address": "Avenida Senador Ruy Carneiro 595, Tambaú, João Pessoa - Paraíba, 58039-181, Brasil",
+        "averagePower": null,
+        "chargingAccessHours": null,
+        "chargingBusinesses": null,
+        "chargingSiteDetails": null,
+        "chargingTariffs": null,
+        "city": "joão pessoa",
+        "country": "Brasil",
+        "displayAddress": null,
+        "displayName": "Turbo Charge - Av. Ruy Carneiro - Martins Auto",
+        "enabled": true,
+        "hasDynamicPricing": null,
+        "hours": "24 horas",
+        "id": 2077220,
+        "isBlockedByAdmin": false,
+        "isInactive": false,
+        "latitude": "-7.112435359608213",
+        "longitude": "-34.82825458524886",
+        "majorityNetworkId": null,
+        "maxReportedPower": null,
+        "name": "TURBO CHARGE - Av. Ruy Carneiro - MARTINS AUTO",
+        "openingTimes": [],
+        "priceKwh": "1.59",
+        "priceKwhComment": "Cupom de 10% direto no app, exibe quando vai recarregar!",
+        "rede_publicada": "Outro",
+        "reverseGeocodedAddressComponents": [],
+        "sourceUnderRepairAt": null,
+        "state": "paraíba (pb)",
+        "stations": [
+          {
+            "id": 8365586,
+            "killowatts": 40,
+            "networkId": 99991,
+            "outlets": [
+              {
+                "connector": 20,
+                "connectorName": "CCS2",
+                "id": 9906882,
+                "kilowatts": null,
+                "prices": []
+              }
+            ]
+          }
+        ],
+        "updatedAt": {
+          "data": 1796202379535
+        }
+      },
+      "estado": "inserir",
+      "html_sha256": "262f1ff4a819d7e1de0f5bb1237074d951fdbfcb467e3356800799620cb8ef05",
+      "linha": 105,
+      "mapbox_id": "manual:eletroposto:carregados_2077220",
+      "nome": "Turbo Charge - Av. Ruy Carneiro - Martins Auto",
+      "tarifa_fonte_nao_cadastrada": "1.59",
+      "url": "https://carregados.com.br/estacoes/estacao-turbo-charge-av-ruy-carneiro-martins-auto-2077220"
+    }
+  ]
+}

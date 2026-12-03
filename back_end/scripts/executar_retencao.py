@@ -10,6 +10,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from services import retencao
 from services.database import config_from_mapping, get_db_connection
+from services.cliente_dropbox import criar_cliente, disponivel
 
 
 def main(argv=None):
@@ -30,9 +31,7 @@ def main(argv=None):
     try:
         politica=retencao.politica_env(os.environ)
         if args.imagens:
-            import dropbox
-            token=os.environ.get('DROPBOX_TOKEN','').strip()
-            if not token: raise ValueError('DROPBOX_TOKEN ausente')
+            if not disponivel(os.environ): raise ValueError('Autenticação Dropbox ausente ou incompleta')
             cfg=config_from_mapping(os.environ)
             conn=get_db_connection(config=cfg,read_only=not args.aplicar)
             with conn.cursor() as cursor:
@@ -40,7 +39,7 @@ def main(argv=None):
                 destino=cursor.fetchone()
                 if not destino or destino['banco'] != (args.banco or cfg.database):
                     raise ValueError('Banco diferente do destino esperado.')
-            cliente=dropbox.Dropbox(token,timeout=15,max_retries_on_error=1,max_retries_on_rate_limit=1,
+            cliente=criar_cliente(timeout=15,max_retries_on_error=1,max_retries_on_rate_limit=1,
                 user_agent='LitroDeOuro-Retencao/1.0')
             itens=retencao.planejar_imagens(conn,cliente,politica,limite=args.limite)
             conn.rollback()

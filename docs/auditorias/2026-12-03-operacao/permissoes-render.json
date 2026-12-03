@@ -1,0 +1,9 @@
+{
+  "http": 200,
+  "politica": {
+    "administrativo": true,
+    "exige_gps": false,
+    "idempotencia_disponivel": true,
+    "karma_por_preco": 0
+  }
+}

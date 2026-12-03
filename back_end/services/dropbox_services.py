@@ -1,16 +1,16 @@
 import os
 import dropbox
 import uuid
+from services.cliente_dropbox import criar_cliente, disponivel
 
 def upload_foto_totem(file_stream, filename):
-    token = os.getenv("DROPBOX_TOKEN")
-    if not token:
-        print("Aviso: DROPBOX_TOKEN não configurado no .env")
+    if not disponivel(os.environ):
+        print("Aviso: autenticação Dropbox não configurada")
         return None
 
     try:
         # Liga ao Dropbox
-        dbx = dropbox.Dropbox(token)
+        dbx = criar_cliente()
         
         # Gera um nome único para a imagem não sobrescrever outras
         extensao = filename.split('.')[-1]

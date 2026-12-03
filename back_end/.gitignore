@@ -11,6 +11,7 @@ __pycache__/
 .env.tidb
 # Backups consistentes e certificados/configuração dos ensaios locais.
 /backups/
+/relatorios/retencao/
 # Configurações de IDEs
 .vscode/
 .idea/

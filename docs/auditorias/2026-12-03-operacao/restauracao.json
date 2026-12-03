@@ -1,0 +1,239 @@
+{
+  "status": "ok",
+  "dados_reais_modificados": false,
+  "etapa": "concorrencia",
+  "backup_sha256": "e8b16048a29e6712d9e0a818f8a2e03c18c0b2d223aa81241973a836d934b8b7",
+  "tabelas": {
+    "combustiveis": {
+      "linhas": 6,
+      "colunas": [
+        "codigo",
+        "nome",
+        "unidade"
+      ],
+      "sha256": "ee32fe64498538531b8c9ee51c323830c84651406b8cc1e92c6639bbd468267f"
+    },
+    "eventos_preco": {
+      "linhas": 16,
+      "colunas": [
+        "registo_id",
+        "preco_anterior",
+        "criado_em",
+        "processado_em"
+      ],
+      "sha256": "28631721806bb352f23ee816ec2f78b3822b860d5db8d788975e545aba57ce95"
+    },
+    "favoritos_combustiveis": {
+      "linhas": 6,
+      "colunas": [
+        "usuario_id",
+        "combustivel_codigo",
+        "criado_em"
+      ],
+      "sha256": "9d757df89cf86666b68bd7a1380a8f96b0ca90cc70418f944707ccc29676556e"
+    },
+    "favoritos_postos": {
+      "linhas": 7,
+      "colunas": [
+        "usuario_id",
+        "posto_id",
+        "criado_em"
+      ],
+      "sha256": "8aee07032f0a50107d4208bafaecc2e428e4a46a028f3b523736f585023502c2"
+    },
+    "historico_karma": {
+      "linhas": 1,
+      "colunas": [
+        "id",
+        "usuario_id",
+        "origem",
+        "motivo",
+        "pontos",
+        "saldo_apos",
+        "registo_id",
+        "criado_em"
+      ],
+      "sha256": "761308482373f235492202ca0bd6d8591bbe700f7dcaead00b2350e5e5b891a1"
+    },
+    "notificacoes": {
+      "linhas": 13,
+      "colunas": [
+        "id",
+        "usuario_id",
+        "registo_id",
+        "posto_id",
+        "combustivel_codigo",
+        "preco_anterior",
+        "preco_novo",
+        "criado_em",
+        "lida_em"
+      ],
+      "sha256": "d6ff42c2d20c3592526f178917f5e6d302ca64724085f6939b1c4e21e24f15a8"
+    },
+    "postos": {
+      "linhas": 67,
+      "colunas": [
+        "id",
+        "mapbox_id",
+        "nome",
+        "endereco",
+        "bairro",
+        "cidade",
+        "uf",
+        "latitude",
+        "longitude",
+        "horario_funcionamento",
+        "tipo_posto",
+        "marca",
+        "marca_origem"
+      ],
+      "sha256": "6b544efaab30472f013c452b33569f9d94e3fdf12685a7cea484516f70bbdb38"
+    },
+    "postos_combustiveis": {
+      "linhas": 21,
+      "colunas": [
+        "posto_id",
+        "combustivel_codigo",
+        "disponivel_osm",
+        "osm_verificado_em",
+        "disponivel_manual",
+        "manual_atualizado_em",
+        "manual_atualizado_por"
+      ],
+      "sha256": "524fc0e316acf9231e4659e6f76c8dfa1da0618d82757b392014bad6ed2c87e1"
+    },
+    "preferencias_alertas": {
+      "linhas": 1,
+      "colunas": [
+        "usuario_id",
+        "ativo",
+        "somente_quedas",
+        "intervalo_minutos"
+      ],
+      "sha256": "85b4ad03ec77ed3517369c30914df386624ee9cdf4d1d48d95db743e9d3667ce"
+    },
+    "referencias_medias_iniciais": {
+      "linhas": 214,
+      "colunas": [
+        "posto_id",
+        "combustivel_codigo",
+        "preco",
+        "municipio_referencia",
+        "uf_referencia",
+        "periodo_inicio",
+        "periodo_fim",
+        "amostra",
+        "fonte_sha256",
+        "snapshot_sha256",
+        "criado_em"
+      ],
+      "sha256": "e356b29b0c381b4eb1ef6e094ed9f6b03f4daf2094cc30e2aca77c8e14a07f93"
+    },
+    "registos_preco": {
+      "linhas": 16,
+      "colunas": [
+        "id",
+        "posto_id",
+        "usuario_id",
+        "tipo_combustivel",
+        "preco",
+        "confianca_score",
+        "data_registro",
+        "foto_url"
+      ],
+      "sha256": "838c7fcc7594835d43548eb70bd7eb91fbbf9c14f19909d86009f1768034e78b"
+    },
+    "schema_migrations": {
+      "linhas": 6,
+      "colunas": [
+        "versao",
+        "sha256",
+        "estado",
+        "iniciada_em",
+        "aplicada_em",
+        "ultimo_passo",
+        "erro_tipo"
+      ],
+      "sha256": "d96fbca6f7c0696057d5a0ea75e82c3f4982609f361f4ab5bc05cf92df09fa87"
+    },
+    "solicitacoes_servicos": {
+      "linhas": 0,
+      "colunas": [
+        "id",
+        "usuario_id",
+        "posto_id",
+        "combustivel_codigo",
+        "chave_cliente",
+        "foto_arquivo",
+        "foto_sha256",
+        "observacao",
+        "distancia_m",
+        "precisao_m",
+        "estado",
+        "criado_em",
+        "revisado_em",
+        "revisado_por",
+        "motivo"
+      ],
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "trocas_email": {
+      "linhas": 0,
+      "colunas": [
+        "usuario_id",
+        "novo_email",
+        "codigo_hash",
+        "expira_em",
+        "solicitado_em",
+        "tentativas"
+      ],
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "usuarios": {
+      "linhas": 7,
+      "colunas": [
+        "id",
+        "nome",
+        "email",
+        "senha",
+        "criado_em",
+        "plano",
+        "karma",
+        "email_verificado",
+        "token_verificacao",
+        "token_recuperacao",
+        "token_expiracao",
+        "versao_token",
+        "tentativas_codigo",
+        "codigo_emitido_em",
+        "falhas_login",
+        "login_bloqueado_ate"
+      ],
+      "sha256": "14033b88a8b2e6ccd43217e2c7698f5d5720558ea6f27b024c2d0b9652fdaefa"
+    },
+    "votos_registos": {
+      "linhas": 0,
+      "colunas": [
+        "id",
+        "registo_id",
+        "usuario_id",
+        "tipo_voto",
+        "created_at"
+      ],
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  },
+  "restauracao_integral": "conferida_por_contagem_e_hash",
+  "migracoes_locais": [
+    "007_idempotencia_precos",
+    "008_retencao_arquivos"
+  ],
+  "idempotencia_mysql": {
+    "repeticoes_concorrentes": 2,
+    "precos_criados": 1,
+    "recibos": 1,
+    "karma": 5,
+    "consulta_recibo": 200
+  },
+  "container_descartado": true
+}

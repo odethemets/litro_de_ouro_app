@@ -62,6 +62,7 @@ def capturar():
             arq.write('-- Backup privado: contém dados de contas. Não publicar.\nSET NAMES utf8mb4;\nSET time_zone=\'+00:00\';\nSET FOREIGN_KEY_CHECKS=0;\n')
             for tabela in tabelas:
                 cursor.execute('SHOW CREATE TABLE '+q(tabela)); row=cursor.fetchone()
+                if row is None: raise ValueError('DDL da captura ausente.')
                 ddl=next(v for k,v in row.items() if k.lower()=='create table')
                 cursor.execute('SELECT * FROM '+q(tabela))
                 dados=list(cursor.fetchall()); colunas=[c[0] for c in cursor.description]
@@ -114,9 +115,11 @@ def exercitar(cfg):
     with conn.cursor() as c:
         for tabela,where in (('registos_preco','usuario_id'),('historico_karma','usuario_id'),('pedidos_preco','usuario_id')):
             c.execute('SELECT COUNT(*) AS n FROM '+q(tabela)+' WHERE '+where+'=%s',(usuario,))
-            if c.fetchone()['n']!=1: raise AssertionError('Duplicação de efeitos em '+tabela)
+            quantidade=c.fetchone()
+            if not quantidade or quantidade['n']!=1: raise AssertionError('Duplicação de efeitos em '+tabela)
         c.execute('SELECT karma FROM usuarios WHERE id=%s',(usuario,))
-        if c.fetchone()['karma']!=5: raise AssertionError('Karma duplicado.')
+        saldo=c.fetchone()
+        if not saldo or saldo['karma']!=5: raise AssertionError('Karma duplicado.')
     conn.rollback();conn.close()
     return {'repeticoes_concorrentes':2,'precos_criados':1,'recibos':1,'karma':5,'consulta_recibo':200}
 

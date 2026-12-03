@@ -1,0 +1,11 @@
+{
+  "status": "configurado",
+  "aplicar": true,
+  "nomes_secrets": [
+    "RETENCAO_DATABASE_URL"
+  ],
+  "variavel": "RETENCAO_BANCO_ESPERADO",
+  "secrets_configurados": [
+    "RETENCAO_DATABASE_URL"
+  ]
+}

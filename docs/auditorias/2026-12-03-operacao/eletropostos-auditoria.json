@@ -1,0 +1,105 @@
+{
+  "status": "ok",
+  "capturado_em_utc": "2026-12-03T14:17:42.136505+00:00",
+  "totais": {
+    "total": 80,
+    "eletropostos": "25"
+  },
+  "novos": [
+    {
+      "id": 60001,
+      "mapbox_id": "manual:eletroposto:carregados_9331",
+      "postos": 1,
+      "ofertas": 1,
+      "disponivel": 1
+    },
+    {
+      "id": 60002,
+      "mapbox_id": "manual:eletroposto:carregados_192",
+      "postos": 1,
+      "ofertas": 1,
+      "disponivel": 1
+    },
+    {
+      "id": 60003,
+      "mapbox_id": "manual:eletroposto:carregados_5923",
+      "postos": 1,
+      "ofertas": 1,
+      "disponivel": 1
+    },
+    {
+      "id": 60004,
+      "mapbox_id": "manual:eletroposto:carregados_10860",
+      "postos": 1,
+      "ofertas": 1,
+      "disponivel": 1
+    },
+    {
+      "id": 60005,
+      "mapbox_id": "manual:eletroposto:carregados_563366",
+      "postos": 1,
+      "ofertas": 1,
+      "disponivel": 1
+    },
+    {
+      "id": 60006,
+      "mapbox_id": "manual:eletroposto:carregados_7644",
+      "postos": 1,
+      "ofertas": 1,
+      "disponivel": 1
+    },
+    {
+      "id": 60007,
+      "mapbox_id": "manual:eletroposto:carregados_884750",
+      "postos": 1,
+      "ofertas": 1,
+      "disponivel": 1
+    },
+    {
+      "id": 60008,
+      "mapbox_id": "manual:eletroposto:carregados_885206",
+      "postos": 1,
+      "ofertas": 1,
+      "disponivel": 1
+    },
+    {
+      "id": 60009,
+      "mapbox_id": "manual:eletroposto:carregados_246415",
+      "postos": 1,
+      "ofertas": 1,
+      "disponivel": 1
+    },
+    {
+      "id": 60010,
+      "mapbox_id": "manual:eletroposto:carregados_1371015",
+      "postos": 1,
+      "ofertas": 1,
+      "disponivel": 1
+    },
+    {
+      "id": 60011,
+      "mapbox_id": "manual:eletroposto:carregados_2077581",
+      "postos": 1,
+      "ofertas": 1,
+      "disponivel": 1
+    },
+    {
+      "id": 60012,
+      "mapbox_id": "manual:eletroposto:carregados_2078387",
+      "postos": 1,
+      "ofertas": 1,
+      "disponivel": 1
+    },
+    {
+      "id": 60013,
+      "mapbox_id": "manual:eletroposto:carregados_2077220",
+      "postos": 1,
+      "ofertas": 1,
+      "disponivel": 1
+    }
+  ],
+  "precos_criados_nestes_postos": 0,
+  "http_catalogo": 200,
+  "novos_visiveis_na_api": 13,
+  "ausentes_api": []
+}

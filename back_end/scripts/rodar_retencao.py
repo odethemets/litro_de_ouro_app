@@ -5,6 +5,8 @@ from pathlib import Path
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from services.cliente_dropbox import disponivel
 
 
 def main(env=None,executar=None):
@@ -12,7 +14,7 @@ def main(env=None,executar=None):
     executar=executar or subprocess.run
     banco=env.get('RETENCAO_BANCO_ESPERADO','').strip()
     modo=env.get('RETENCAO_APLICAR','false').lower()
-    if modo not in {'true','false'} or not banco or not all(env.get(k,'').strip() for k in ('DATABASE_URL','DROPBOX_TOKEN')):
+    if modo not in {'true','false'} or not banco or not env.get('DATABASE_URL','').strip() or not disponivel(env):
         print(json.dumps({'status':'configuracao_incompleta'})); return 2
     raiz=Path(__file__).resolve().parents[1]
     comando=[sys.executable,'-B',str(raiz/'scripts/executar_retencao.py'),'--imagens','--banco',banco,

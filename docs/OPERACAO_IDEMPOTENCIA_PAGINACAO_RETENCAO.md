@@ -4,6 +4,12 @@ Atualizado em 02/12/2026 (America/Fortaleza). A implementação e os testes são
 locais e isolados. Este documento não registra aplicação de migrações, limpeza
 no Dropbox ou alteração de configuração de produção.
 
+> Atualização de 03/12/2026: migrações 007/008 aplicadas no TiDB após backup e
+> ensaio de restauração; idempotência ativa e conferida no Render. A conexão da
+> retenção foi configurada como secret cifrado no GitHub com autorização
+> específica. O token Dropbox existente expirou e sua renovação exige login do
+> responsável. Ver [resultado operacional](auditorias/2026-12-03-operacao/RELATORIO.md).
+
 ## Publicação gradual
 
 1. Implantar o código da main, mantendo `IDEMPOTENCIA_PRECOS_ATIVA` ausente ou
@@ -23,7 +29,7 @@ no Dropbox ou alteração de configuração de produção.
    migrações anteriores nem alteram os preços existentes.
 3. Depois de conferir as migrações e os testes de concorrência nesse banco,
    definir `IDEMPOTENCIA_PRECOS_ATIVA=true` no backend e reiniciá-lo. Confirmar
-   `/health/ready` e a capacidade `idempotencia_disponivel` em `/precos/politica`.
+   `/health/ready` e a capacidade `idempotencia_disponivel` em `/precos/permissoes`.
    A saúde exige a 007 quando a função está ativa. Migrações opcionais já
    presentes continuam sujeitas à conferência de hash/estado; versões
    desconhecidas, divergentes ou em execução não são ignoradas.
@@ -101,6 +107,11 @@ O workflow **Retencao - previa e limpeza manual** só executa por
 
 - Secrets `RETENCAO_DATABASE_URL`, `RETENCAO_DROPBOX_TOKEN` e
   `RETENCAO_DB_CA_PEM` quando a CA específica for necessária.
+- Para autenticação renovável, preferir `RETENCAO_DROPBOX_REFRESH_TOKEN` e
+  `RETENCAO_DROPBOX_APP_KEY`. `RETENCAO_DROPBOX_APP_SECRET` é opcional no fluxo
+  PKCE e necessário quando o aplicativo usa o fluxo confidencial correspondente.
+  No Render, os nomes equivalentes são `DROPBOX_REFRESH_TOKEN`,
+  `DROPBOX_APP_KEY` e, quando necessário, `DROPBOX_APP_SECRET`.
 - Variable `RETENCAO_BANCO_ESPERADO`, com o nome exato do banco revisado.
 - Variáveis de dias, se diferentes dos padrões; mesmas definições na API.
 - Migração 008 aplicada e permissões mínimas do usuário do banco e do token

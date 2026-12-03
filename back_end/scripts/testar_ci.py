@@ -1,5 +1,6 @@
 """Executa somente testes offline, em processos isolados, sem carregar .env."""
 from pathlib import Path
+import argparse
 import json
 import re
 import subprocess
@@ -8,8 +9,11 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def main():
-    saida = ROOT / 'relatorios/ci'
+def main(argv=None):
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--saida',type=Path,default=ROOT/'relatorios/ci')
+    args=parser.parse_args(argv)
+    saida = args.saida
     saida.mkdir(parents=True, exist_ok=True)
     resultados = []
     for teste in sorted((ROOT / 'tests').glob('test_*.py')):

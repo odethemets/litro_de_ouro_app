@@ -100,7 +100,9 @@ def extrair(html):
 
 
 def consultar(linha,pasta):
-    chave=re.search(r'-(\d+)$',urlsplit(linha['url']).path).group(1)
+    match=re.search(r'-(\d+)$',urlsplit(linha['url']).path)
+    if match is None: raise ValueError('URL sem identificador de estação.')
+    chave=match.group(1)
     arquivo=pasta/(chave+'.json')
     if arquivo.exists(): return json.loads(arquivo.read_text(encoding='utf-8'))
     item={k:v for k,v in linha.items() if k!='campos_planilha'}

@@ -40,6 +40,9 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.RETENCAO_DATABASE_URL }}
           DROPBOX_TOKEN: ${{ secrets.RETENCAO_DROPBOX_TOKEN }}
+          DROPBOX_REFRESH_TOKEN: ${{ secrets.RETENCAO_DROPBOX_REFRESH_TOKEN }}
+          DROPBOX_APP_KEY: ${{ secrets.RETENCAO_DROPBOX_APP_KEY }}
+          DROPBOX_APP_SECRET: ${{ secrets.RETENCAO_DROPBOX_APP_SECRET }}
           RETENCAO_DB_CA_PEM: ${{ secrets.RETENCAO_DB_CA_PEM }}
           RETENCAO_BANCO_ESPERADO: ${{ vars.RETENCAO_BANCO_ESPERADO }}
           RETENCAO_APLICAR: ${{ inputs.aplicar }}

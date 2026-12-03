@@ -1,5 +1,4 @@
 """Comprovantes privados no Dropbox, separados dos links públicos dos totens."""
-import os
 import re
 import uuid
 
@@ -18,12 +17,10 @@ def _caminho(nome):
 
 
 def _cliente():
-    import dropbox
-
-    token = os.getenv("DROPBOX_TOKEN", "").strip()
-    if not token:
-        raise FotoServicoIndisponivel("Armazenamento de comprovantes indisponível.")
-    return dropbox.Dropbox(token, timeout=15)
+    from services.cliente_dropbox import criar_cliente, ConfiguracaoDropboxInvalida
+    try: return criar_cliente(timeout=15)
+    except ConfiguracaoDropboxInvalida:
+        raise FotoServicoIndisponivel("Armazenamento de comprovantes indisponível.") from None
 
 
 def guardar(jpeg):

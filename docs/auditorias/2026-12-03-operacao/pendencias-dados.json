@@ -1,0 +1,853 @@
+[
+  {
+    "consultado_em_utc": "2026-12-03T02:35:28.793547+00:00",
+    "estado": "incompleto",
+    "html_sha256": "253c62bf307d1f4d5ae247c4ddabdacf1599c0fad892e3bc9950fa8b20629de7",
+    "linha": 2,
+    "motivo": "Horário completo não informado.",
+    "nome": "Posto Pichilau",
+    "url": "https://carregados.com.br/estacoes/estacao-posto-pichilau-(corredor-verde-neoenergia)-74"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:35:28.795694+00:00",
+    "estado": "incompleto",
+    "html_sha256": "93e3b9d2ec07d0a09ac7fb992bf85d23bd070bfb93aa5f3d1cf6f32db0f56d48",
+    "linha": 3,
+    "motivo": "Horário completo não informado.",
+    "nome": "Manaíra Shopping",
+    "url": "https://carregados.com.br/estacoes/estacao-mana%C3%ADra-shopping-173"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:35:30.209364+00:00",
+    "estado": "incompleto",
+    "html_sha256": "ebc991373fdf442f63ef59619236a386064f393c62050eafdf85ee720cb331e8",
+    "linha": 4,
+    "motivo": "Horário completo não informado.",
+    "nome": "Pátio Altiplano Shopping",
+    "url": "https://carregados.com.br/estacoes/estacao-zletric---p%C3%A1tio-altiplano-shopping-175"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:35:31.687125+00:00",
+    "estado": "incompleto",
+    "html_sha256": "15fdf0b23fa37f79a7908a6d0a5db4442220757dace7562b94fd44fdb7d43355",
+    "linha": 6,
+    "motivo": "Horário completo não informado.",
+    "nome": "Intense Body Center",
+    "url": "https://carregados.com.br/estacoes/estacao-vapt---intense-body-6561"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:35:33.014156+00:00",
+    "estado": "incompleto",
+    "html_sha256": "54528863389a287d675a40bd7bc811e721e8cab40f3b06cb4f73008ef36ac12c",
+    "linha": 8,
+    "motivo": "Horário completo não informado.",
+    "nome": "Grupo Centry",
+    "url": "https://carregados.com.br/estacoes/estacao-vapt---recarga-r%C3%A1pida-6501"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:35:34.432545+00:00",
+    "estado": "incompleto",
+    "html_sha256": "8076803b4e9a11f67169059914c743d48137ab7599aeefd854c49dc09cfe4666",
+    "linha": 11,
+    "motivo": "Horário completo não informado.",
+    "nome": "Fc Barbosa",
+    "url": "https://carregados.com.br/estacoes/estacao-ecocarga-fc-barbosa-409157"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:35:35.582420+00:00",
+    "estado": "incompleto",
+    "html_sha256": "492cccaaf9fb069ddd7927a220f6f7e424fa5562b49dbef334721eb812642ada",
+    "linha": 12,
+    "motivo": "Estação indisponível ou em manutenção na fonte.",
+    "nome": "VAPT - Padaria La Panetteria",
+    "url": "https://carregados.com.br/estacoes/estacao-vapt-padaria-la-panetteria-9090"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:35:35.693641+00:00",
+    "estado": "incompleto",
+    "html_sha256": "e90009bf56fb159d0e4494cf6132a13dee26154ee751fe2623f77ab7df43dd5c",
+    "linha": 13,
+    "motivo": "Horário completo não informado.",
+    "nome": "EcoCarga MAG Shopping Center Cinema Lojas Restaurantes",
+    "url": "https://carregados.com.br/estacoes/estacao-ecocarga-mag-shopping-center-cinema-lojas-restaurantes-1326130"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:35:36.841361+00:00",
+    "estado": "incompleto",
+    "html_sha256": "b90feb3f8d5d43166bb373f6c72ba20ec8c0085ce132366ddca03996e9cc5163",
+    "linha": 14,
+    "motivo": "Horário completo não informado.",
+    "nome": "Sinapse - Giacomo Porto",
+    "url": "https://carregados.com.br/estacoes/estacao-sinapse-giacomo-porto-885200"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:44:50.329290+00:00",
+    "estado": "incompleto",
+    "html_sha256": "6c44bc7d70593b80e4b2591ffb0c1d4c56ff8ca8ca75b459e06592243f1d38d3",
+    "linha": 15,
+    "motivo": "Endereço diverge de fonte oficial: não cadastrar sem localização consistente.",
+    "nome": "BYD Parvi João Pessoa",
+    "url": "https://carregados.com.br/estacoes/estacao-byd-parvi-jo%C3%A3o-pessoa-5688",
+    "validacao_externa": {
+      "endereco_publicado": "Rua Aviador Mário Vieira de Melo, 1500, João Agripino, João Pessoa/PB",
+      "estado": "divergente",
+      "fonte": "https://www.parvibyd.com.br/quem-somos",
+      "motivo": "Logradouro e número diferentes do diretório; não foi inferida nova coordenada.",
+      "verificado_em_utc": "2026-12-03T14:03:54.547132+00:00"
+    }
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:35:38.320124+00:00",
+    "estado": "incompleto",
+    "html_sha256": "437abe87ce9b9d275198b9edf96103d7ef23c764d3e740873fa33c02cc2897ba",
+    "linha": 17,
+    "motivo": "Horário completo não informado.",
+    "nome": "LB Busto De Tamandaré",
+    "url": "https://carregados.com.br/estacoes/estacao-lb-busto-de-tamandare-1905565"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:35:39.173114+00:00",
+    "estado": "incompleto",
+    "html_sha256": "a9a40046057aefae56cec9148a5332d52bd80307d926a1b9bd4f07eacf20319b",
+    "linha": 18,
+    "motivo": "Horário completo não informado.",
+    "nome": "Pirâmide Shopping Tambaú",
+    "url": "https://carregados.com.br/estacoes/estacao-piramide-shopping-tambau-1430919"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:35:39.445121+00:00",
+    "estado": "incompleto",
+    "html_sha256": "34af28192dc2e8ff4963df1f44fb97fb564a9312ccfa4e7dda4b3d37b5fe443e",
+    "linha": 19,
+    "motivo": "Horário completo não informado.",
+    "nome": "Vapt - Reuel Pet Shop",
+    "url": "https://carregados.com.br/estacoes/estacao-vapt-reuel-pet-shop-563362"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:44:51.292501+00:00",
+    "estado": "incompleto",
+    "html_sha256": "5a12abcc3ccbe3a60b72b1ee317a5d9f77ae5ae3f759d92d2dfb64df45813052",
+    "linha": 20,
+    "motivo": "Horário precisa de revisão de abreviação.",
+    "nome": "Eco Business Center",
+    "url": "https://carregados.com.br/estacoes/estacao-eco-business-center-216"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:35:40.611022+00:00",
+    "estado": "incompleto",
+    "html_sha256": "f1b5e2cc73fca0258665519c8c5d6618d7acd018b57b3a1128f14c5566a592a9",
+    "linha": 21,
+    "motivo": "Horário completo não informado.",
+    "nome": "Eletrojoy",
+    "url": "https://carregados.com.br/estacoes/estacao-eletrojoy-2072696"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:35:41.385915+00:00",
+    "estado": "incompleto",
+    "html_sha256": "b1fd1e15286e899dbca47569d6a356da89f47a721b6ca6ea4cff09f105e75307",
+    "linha": 22,
+    "motivo": "Horário completo não informado.",
+    "nome": "Tcharge - Altiplano",
+    "url": "https://carregados.com.br/estacoes/estacao-tcharge-altiplano-885210"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:35:41.681220+00:00",
+    "estado": "incompleto",
+    "html_sha256": "6a38dce6853b020efa402c89e9abcfd1933527f92d2c135c79d44e66e9368b1b",
+    "linha": 23,
+    "motivo": "Horário completo não informado.",
+    "nome": "Flash Recarga | Maison Imobiliária",
+    "url": "https://carregados.com.br/estacoes/estacao-flash-recarga-maison-imobiliaria-1243478"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:35:42.669164+00:00",
+    "estado": "incompleto",
+    "html_sha256": "81f170a0f53cf7f4e44213d4a6604581b8eefad74d6abb089388cf245d59a67c",
+    "linha": 24,
+    "motivo": "Bairro não informado.",
+    "nome": "Centro De Tecnologia - UFPB",
+    "url": "https://carregados.com.br/estacoes/estacao-ufpb-7638"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:35:42.856476+00:00",
+    "estado": "incompleto",
+    "html_sha256": "da594924b91febc88042d5586374a5633278edf94906338a69f364cb16450e96",
+    "linha": 25,
+    "motivo": "Horário completo não informado.",
+    "nome": "Shopping Sul",
+    "url": "https://carregados.com.br/estacoes/estacao-shopping-sul-2071968"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:35:43.858498+00:00",
+    "estado": "incompleto",
+    "html_sha256": "0b789b11ec6b732dd0c51408aa14b7085acf4cc478f84aa781e0fa5a5c616dd3",
+    "linha": 26,
+    "motivo": "Horário completo não informado.",
+    "nome": "Sinapse - The Poke",
+    "url": "https://carregados.com.br/estacoes/estacao-sinapse-the-poke-885203"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:35:44.410876+00:00",
+    "estado": "incompleto",
+    "html_sha256": "36811920b43ceac8939dc57353091d3bca481588ef7b55caf482ef1ccf1f491b",
+    "linha": 27,
+    "motivo": "Horário completo não informado.",
+    "nome": "Bancários Grill - João Pessoa/PB",
+    "url": "https://carregados.com.br/estacoes/estacao-bancarios-grill-joao-pessoa-2071971"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:35:45.583598+00:00",
+    "estado": "incompleto",
+    "html_sha256": "260785fae53c48d6a2d3bb01a485578cf0920843e8f44caf3cbcb604db137965",
+    "linha": 29,
+    "motivo": "Horário completo não informado.",
+    "nome": "Hotel Manaíra",
+    "url": "https://carregados.com.br/estacoes/estacao-hotel-mana%C3%ADra-310"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:35:46.788979+00:00",
+    "estado": "incompleto",
+    "html_sha256": "58cecd515f1539c09cf4d60d98379262ab0d559f4181d3e3f7caf720dfaffbff",
+    "linha": 31,
+    "motivo": "Horário completo não informado.",
+    "nome": "Sinapse Solar - Atrás Do Mundial Lanches",
+    "url": "https://carregados.com.br/estacoes/estacao-sinapse-solar-atras-do-mundial-lanches-2074833"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:35:47.207525+00:00",
+    "estado": "incompleto",
+    "html_sha256": "6ca2ebf2b85de57eeae45c537e0296268903771519f9eb61a08261e5d62f70b6",
+    "linha": 32,
+    "motivo": "Horário completo não informado.",
+    "nome": "Trevo Motel",
+    "url": "https://carregados.com.br/estacoes/estacao-trevo-motel-129"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:35:48.314440+00:00",
+    "estado": "incompleto",
+    "html_sha256": "9266a5ee8eb22f87977992799e6761d887e3b1590dcfc4c063056c3dcce54849",
+    "linha": 34,
+    "motivo": "Horário completo não informado.",
+    "nome": "VAPT - Tião Auto Center",
+    "url": "https://carregados.com.br/estacoes/estacao-vapt-tiao-auto-center-663940"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:44:53.530055+00:00",
+    "estado": "incompleto",
+    "html_sha256": "a892df11ca40575b9b775ac2c57450ae7ca8a2ed7ce5c3672d3eb8ddceb79990",
+    "linha": 35,
+    "motivo": "Horário completo não informado.",
+    "nome": "Bar Do Cuscuz - João Pessoa",
+    "url": "https://carregados.com.br/estacoes/estacao-ative-recharge-bar-do-cuscuz-joao-pessoa-1430917"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:44:54.085660+00:00",
+    "correspondencias": [
+      {
+        "distancia_m": "622.43",
+        "estado": "pendente",
+        "id": 30009,
+        "mapbox_id": "manual:eletroposto:pg_prime_epitacio_pessoa",
+        "motivo": "identidade_fisica_ambigua",
+        "nome": "Eletroposto PG Prime João Pessoa"
+      }
+    ],
+    "estado": "pendente_identidade",
+    "html_sha256": "15c10aa991433135d213dd5a1227532b854763c3b8b24351ac63eadbcf4f6507",
+    "linha": 36,
+    "nome": "PG Prime Volvo",
+    "url": "https://carregados.com.br/estacoes/estacao-pg-prime-volvo-193"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:35:50.212137+00:00",
+    "estado": "incompleto",
+    "html_sha256": "14c68f25119a92f8c7822d7d1a144f9277d230ac44782f2010d69bbf66ab8505",
+    "linha": 37,
+    "motivo": "Horário completo não informado.",
+    "nome": "Actimove - João Pessoa",
+    "url": "https://carregados.com.br/estacoes/estacao-actimove-joao-pessoa-884752"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:35:50.624047+00:00",
+    "estado": "incompleto",
+    "html_sha256": "453c8c609606410b61f7762b3f5415a73af15a1f752d59cb849dd8e56b98da18",
+    "linha": 38,
+    "motivo": "Horário completo não informado.",
+    "nome": "Atacadão",
+    "url": "https://carregados.com.br/estacoes/estacao-atacadao-1139446"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:35:51.296045+00:00",
+    "estado": "incompleto",
+    "html_sha256": "58b586c9acf01983236cb29c63a55f7b30ee763893729e38c7b3cee461c0c352",
+    "linha": 39,
+    "motivo": "Horário completo não informado.",
+    "nome": "Colégio E Curso Link",
+    "url": "https://carregados.com.br/estacoes/estacao-vapt-colegio-e-curso-link-940806"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:35:52.863675+00:00",
+    "estado": "incompleto",
+    "html_sha256": "b7cf81620d73c0646bb5a4e86dffdc3158cf92e5ae67e107e697c98518354fa8",
+    "linha": 42,
+    "motivo": "Horário completo não informado.",
+    "nome": "Luz Mobilidade Elétrica",
+    "url": "https://carregados.com.br/estacoes/estacao-luz-mobilidade-eletrica-2074837"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:35:53.563069+00:00",
+    "estado": "incompleto",
+    "html_sha256": "2d96df5bec30a1a679ee0f8379559261f8252120aed705052652efd7208041b2",
+    "linha": 43,
+    "motivo": "Horário completo não informado.",
+    "nome": "Bem Conecta - João Pessoa/PB",
+    "url": "https://carregados.com.br/estacoes/estacao-bem-conecta-joao-pessoapb-2072079"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:35:53.963395+00:00",
+    "estado": "incompleto",
+    "html_sha256": "4b34323f05d2b54f33b6b521182ea04b944849363d3c07b3ae9ef3d0ee6b51ad",
+    "linha": 44,
+    "motivo": "Horário completo não informado.",
+    "nome": "Boi E Brasa João Pessoa",
+    "url": "https://carregados.com.br/estacoes/estacao-boi-e-brasa-joao-pessoa-2072880"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:35:54.738361+00:00",
+    "estado": "incompleto",
+    "html_sha256": "b18e7fe50a01b98fd63318622e1dff79cdeeeda2822777f78a33e2c8b9897867",
+    "linha": 45,
+    "motivo": "Horário completo não informado.",
+    "nome": "Gulliver Mar Restaurante",
+    "url": "https://carregados.com.br/estacoes/estacao-gulliver-mar-restaurante-82"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:35:55.077839+00:00",
+    "estado": "incompleto",
+    "html_sha256": "1ca23f2500659be7ff1f8e15653938118956848a37ec48600d7c951c0287b598",
+    "linha": 46,
+    "motivo": "Horário completo não informado.",
+    "nome": "Eldorado Eletrônica - Vapt",
+    "url": "https://carregados.com.br/estacoes/estacao-eldorado-eletronica-vapt-2073729"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:35:55.847668+00:00",
+    "estado": "incompleto",
+    "html_sha256": "0cde3b524299f4d63b482b165ef65693965aa1b18d8c8c73f18d852d218738da",
+    "linha": 47,
+    "motivo": "Horário completo não informado.",
+    "nome": "Lb Cargasolar Manaíra Bracol",
+    "url": "https://carregados.com.br/estacoes/estacao-lb-cargasolar-manaira-bracol-2073730"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:35:56.106024+00:00",
+    "estado": "incompleto",
+    "html_sha256": "187298159471ccd35e14c8cb449cda4d84f798470c34d5e4a9a60bdb0d89939c",
+    "linha": 48,
+    "motivo": "Horário completo não informado.",
+    "nome": "Posto Shell Av. Maranhão - João Pessoa",
+    "url": "https://carregados.com.br/estacoes/estacao-zon-pb-posto-shell-av-maranhao-joao-pessoa-2072697"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:35:57.011158+00:00",
+    "estado": "incompleto",
+    "html_sha256": "bcae4ca4e12217ec34ca37cae4ba7e67f8e0413694c2f950f7cd7c01a813a4eb",
+    "linha": 49,
+    "motivo": "Horário completo não informado.",
+    "nome": "Sinapse - Lucre Imóveis",
+    "url": "https://carregados.com.br/estacoes/estacao-sinapse-lucre-imoveis-2072883"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:35:57.281689+00:00",
+    "estado": "incompleto",
+    "html_sha256": "4d6440ba554533d0925531869b1b15ce3a1be429dad4f09cf44982a05ec387b9",
+    "linha": 50,
+    "motivo": "Horário completo não informado.",
+    "nome": "Sinapse Solar DCT",
+    "url": "https://carregados.com.br/estacoes/estacao-sinapse-solar-dct-2076166"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:35:58.089746+00:00",
+    "estado": "incompleto",
+    "html_sha256": "bd0f372ca2aee481deaf6941b207f3b8962b8cbbea2d0d2718b70d84874898fa",
+    "linha": 51,
+    "motivo": "Horário completo não informado.",
+    "nome": "Upzz Posto Excel",
+    "url": "https://carregados.com.br/estacoes/estacao-upzz-posto-excel-2073848"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:35:58.378757+00:00",
+    "estado": "incompleto",
+    "html_sha256": "24e7e84a886b410b402dff48a0bdf67c7a3239cadccb6f049e8d33f04a51ceab",
+    "linha": 52,
+    "motivo": "Horário completo não informado.",
+    "nome": "Clubjob Woods Coworking - João Pessoa/PB",
+    "url": "https://carregados.com.br/estacoes/estacao-clubjob-woods-coworking-joao-pessoapb-1702124"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:35:59.281018+00:00",
+    "estado": "incompleto",
+    "html_sha256": "bf2f00cf5b34427ac76ba1006f17ff0c403df6a41b19363af818079acfe620e7",
+    "linha": 53,
+    "motivo": "Horário completo não informado.",
+    "nome": "Liv Mall",
+    "url": "https://carregados.com.br/estacoes/estacao-liv-mall-2072286"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:35:59.631271+00:00",
+    "estado": "incompleto",
+    "html_sha256": "e59b41e1efe915b06cc49c1377a3044090ecb1f5c4e462c4d2082dde1df251ff",
+    "linha": 54,
+    "motivo": "Horário completo não informado.",
+    "nome": "Loopfit Ph",
+    "url": "https://carregados.com.br/estacoes/estacao-loopfit-ph-2072285"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:00.463647+00:00",
+    "estado": "incompleto",
+    "html_sha256": "1f23ee07c3ea6fe1d07d7d1d2f6084c21cd72cc57878e1648fdcbffc8ad66e10",
+    "linha": 55,
+    "motivo": "Horário completo não informado.",
+    "nome": "Posto São José",
+    "url": "https://carregados.com.br/estacoes/estacao-posto-sao-jose-2073066"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:00.805476+00:00",
+    "estado": "incompleto",
+    "html_sha256": "83b380e2107e8edf850c4a057d54dd1795f202395d72d17873e102ca41c4d1c2",
+    "linha": 56,
+    "motivo": "Horário completo não informado.",
+    "nome": "Sinapse Solar - CatDog",
+    "url": "https://carregados.com.br/estacoes/estacao-sinapse-solar-catdog-1757999"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:01.608940+00:00",
+    "estado": "incompleto",
+    "html_sha256": "06fba6552a81976362c92f41084a84c7e9ec2b32cef1677331586af7689e45ac",
+    "linha": 57,
+    "motivo": "Horário completo não informado.",
+    "nome": "SmartSun - CT Letsvibe Bessa",
+    "url": "https://carregados.com.br/estacoes/estacao-smartsun-ct-letsvibe-bessa-2076165"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:01.960494+00:00",
+    "estado": "incompleto",
+    "html_sha256": "c64a5ac9a72d72c63a73ffcc2bcfbc640d997fb95b66661834a5ca3580fba032",
+    "linha": 58,
+    "motivo": "Horário completo não informado.",
+    "nome": "Upzz",
+    "url": "https://carregados.com.br/estacoes/estacao-upzz-2074109"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:02.883337+00:00",
+    "estado": "incompleto",
+    "html_sha256": "29922e0fe57eeaf21062e7cf34f8dd7a4b2bf395381209a049f9c6974419adbc",
+    "linha": 59,
+    "motivo": "Horário completo não informado.",
+    "nome": "VAPT Tambiá",
+    "url": "https://carregados.com.br/estacoes/estacao-vapt-tambia-2072514"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:04.046590+00:00",
+    "estado": "incompleto",
+    "html_sha256": "ff39e076757d61ebac445e9df9fcb674f0d68093259c66c49b94e73a0c6f991c",
+    "linha": 61,
+    "motivo": "Horário completo não informado.",
+    "nome": "Viella Móveis",
+    "url": "https://carregados.com.br/estacoes/estacao-viella-moveis-1758000"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:04.427532+00:00",
+    "estado": "incompleto",
+    "html_sha256": "4bddd3433fa77b374773fbb652f89ad97002ff4256f762c46a6929013134b15d",
+    "linha": 62,
+    "motivo": "Horário completo não informado.",
+    "nome": "Ative Charge o Cestão (Geisel) João Pessoa",
+    "url": "https://carregados.com.br/estacoes/estacao-ative-charge-o-cestao-geisel-joao-pessoa-2073850"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:05.314423+00:00",
+    "estado": "incompleto",
+    "html_sha256": "1cb87d15dfda4c1ac9640fbf5c10dd89434bd224f8c55cf468cdc27159469bef",
+    "linha": 63,
+    "motivo": "Horário completo não informado.",
+    "nome": "Carregador Lento",
+    "url": "https://carregados.com.br/estacoes/estacao-carregador-lento-2075521"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:05.622513+00:00",
+    "estado": "incompleto",
+    "html_sha256": "583ed4b3200a8ced9e565a2f72dea461c3b1b6c80d4dba5951668da98fce1204",
+    "linha": 64,
+    "motivo": "Horário completo não informado.",
+    "nome": "Hotel Ambassador",
+    "url": "https://carregados.com.br/estacoes/estacao-hotel-ambassador-7293"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:06.441723+00:00",
+    "estado": "incompleto",
+    "html_sha256": "fb2252f6d81bc8fa898f4617194937a51fed71a153ff5c189c0dc8dc0af1e432",
+    "linha": 65,
+    "motivo": "Horário completo não informado.",
+    "nome": "Casa Dos Criadores",
+    "url": "https://carregados.com.br/estacoes/estacao-casa-dos-criadores-9328"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:06.743637+00:00",
+    "estado": "incompleto",
+    "html_sha256": "78d16acd50b9345404a821753812899ddbd595930adf944a9616fa7e951f0f11",
+    "linha": 66,
+    "motivo": "Horário completo não informado.",
+    "nome": "Janeide Cabeleireiros",
+    "url": "https://carregados.com.br/estacoes/estacao-janeide-cabeleireiros-984964"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:44:56.221513+00:00",
+    "estado": "incompleto",
+    "html_sha256": "62cddc448b1ec986ee28142e6706e90d2ccd908e24c24fb8a2afe37b73efe56a",
+    "linha": 67,
+    "motivo": "Horário completo não informado.",
+    "nome": "Matrix",
+    "url": "https://carregados.com.br/estacoes/estacao-matrix-1758003"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:07.872369+00:00",
+    "estado": "incompleto",
+    "html_sha256": "6f6f144397ea9efd9cb9bb0960918ca589f041e9e11add728cb14c2d4ea7742d",
+    "linha": 68,
+    "motivo": "Horário completo não informado.",
+    "nome": "UPZZ Posto Costa Do Sol",
+    "url": "https://carregados.com.br/estacoes/estacao-upzz-posto-costa-do-sol-2075660"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:08.725877+00:00",
+    "estado": "incompleto",
+    "html_sha256": "7673927fe24b91cb318f4d1f21e239115b90c5ea59c56c6f0dce94fda17283b6",
+    "linha": 69,
+    "motivo": "Horário completo não informado.",
+    "nome": "Volvo - Sam's Club - Aeroclube",
+    "url": "https://carregados.com.br/estacoes/estacao-volvo-sams-club-aeroclube-2075463"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:09.033514+00:00",
+    "estado": "incompleto",
+    "html_sha256": "d801251043d4c9f17929a0c1700abd9237978be31e435837b0529a4ede86845b",
+    "linha": 70,
+    "motivo": "Horário completo não informado.",
+    "nome": "Zon (Pb) Posto Shell Rodoviária João Pessoa",
+    "url": "https://carregados.com.br/estacoes/estacao-zon-pb-posto-shell-rodoviaria-joao-pessoa-2072695"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:44:56.978201+00:00",
+    "estado": "incompleto",
+    "html_sha256": "352c431d3d865e6caa2af77b87a43124c303a6ff6c2231937d9e4b25c6bdfbf9",
+    "linha": 71,
+    "motivo": "Tarifa por kWh não informada.",
+    "nome": "EV Ponto - Cond Palazzo Milleluci",
+    "url": "https://carregados.com.br/estacoes/estacao-cond-palazzo-milleluci-2071970"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:10.210829+00:00",
+    "estado": "incompleto",
+    "html_sha256": "d685aec9c070d9431490e698df3b7139c8901eb38473926366df20a16d2556c4",
+    "linha": 72,
+    "motivo": "Horário completo não informado.",
+    "nome": "Escola Luz Ii | João Pessoa - Pb",
+    "url": "https://carregados.com.br/estacoes/estacao-escola-luz-ii-joao-pessoa-pb-2072882"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:11.086685+00:00",
+    "estado": "incompleto",
+    "html_sha256": "4e2f126c5693786622df090259041dd9f442d8420e5cab12f836979a65572ccb",
+    "linha": 73,
+    "motivo": "Horário completo não informado.",
+    "nome": "Hardman Hotel",
+    "url": "https://carregados.com.br/estacoes/estacao-hardman-hotel-10129"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:11.424073+00:00",
+    "estado": "incompleto",
+    "html_sha256": "2c605e51c6be2d7c1f197ed1f89fe0ddca71b9f503bcdcefb2e7b3e978216d25",
+    "linha": 74,
+    "motivo": "Horário completo não informado.",
+    "nome": "Mercado Da Hora - João Pessoa - PB",
+    "url": "https://carregados.com.br/estacoes/estacao-ative-charge-mercado-da-hora-2074832"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:12.182705+00:00",
+    "estado": "incompleto",
+    "html_sha256": "38f7bdfa9627b3005993b2c19913b285d7aad77b59a4830ccd0eceb5210eabab",
+    "linha": 75,
+    "motivo": "Horário completo não informado.",
+    "nome": "Sicredi Evolução Epitácio Pessoa",
+    "url": "https://carregados.com.br/estacoes/estacao-sicredi-evolu%C3%A7%C3%A3o-epit%C3%A1cio-pessoa-308"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:12.621824+00:00",
+    "estado": "incompleto",
+    "html_sha256": "1c65da8331157088013c283833bab54ad44d29b6d4e898bdca15e860ff83ab6f",
+    "linha": 76,
+    "motivo": "Horário completo não informado.",
+    "nome": "Amigo Fiel Pet Shop",
+    "url": "https://carregados.com.br/estacoes/estacao-amigo-fiel-pet-shop-2077433"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:13.269217+00:00",
+    "estado": "incompleto",
+    "html_sha256": "b8716f34f23677afd2a8d82424adb38b3f4ab3d06141f951b28616ba4ab5b446",
+    "linha": 77,
+    "motivo": "Horário completo não informado.",
+    "nome": "Ative Charge - Academia 153 - João Pessoa - PB",
+    "url": "https://carregados.com.br/estacoes/estacao-ative-charge-academia-153-joao-pessoa-pb-2077997"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:13.782647+00:00",
+    "estado": "incompleto",
+    "html_sha256": "637bdff0a8d4673ea53967f7144e79d522f31ffb166f6772693437ca9f291ad1",
+    "linha": 78,
+    "motivo": "Horário completo não informado.",
+    "nome": "Bottarga Cozinha - João Pessoa - PB",
+    "url": "https://carregados.com.br/estacoes/estacao-ative-charge-bottarga-cozinha-joao-pessoa-pb-2078076"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:14.409020+00:00",
+    "estado": "incompleto",
+    "html_sha256": "455d5c8fbe0e26259d39b7b16b3e2ec34c5e0d79ae20fc993f3b5d30c237dda1",
+    "linha": 79,
+    "motivo": "Horário completo não informado.",
+    "nome": "Dna Mercado",
+    "url": "https://carregados.com.br/estacoes/estacao-dna-mercado-5693"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:14.980011+00:00",
+    "estado": "incompleto",
+    "html_sha256": "d4c655035cefb1f09ec15ec972ae7ad1a896019f9e9b17e3ca6bf8f9526d2292",
+    "linha": 80,
+    "motivo": "Horário completo não informado.",
+    "nome": "Posto Cruzeiro do Sul",
+    "url": "https://carregados.com.br/estacoes/estacao-posto-cruzeiro-do-sul-2073728"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:15.569478+00:00",
+    "estado": "incompleto",
+    "html_sha256": "c670fd382a5cdcf911a8a2fc4d60ccbbbd52503d6b3ba3c19b5c9d8fa4a8c7a7",
+    "linha": 81,
+    "motivo": "Horário completo não informado.",
+    "nome": "VAPT Clinic Allure - João Pessoa - PB",
+    "url": "https://carregados.com.br/estacoes/estacao-vapt-clinic-allure-joao-pessoa-pb-2076720"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:16.083160+00:00",
+    "estado": "incompleto",
+    "html_sha256": "9954249e94c490a668541a4f49aea7682e1aab77dfe4ab8b7b5562c79580df5a",
+    "linha": 82,
+    "motivo": "Horário completo não informado.",
+    "nome": "VAPT Ilha Do Bispo",
+    "url": "https://carregados.com.br/estacoes/estacao-vapt-ilha-do-bispo-2074355"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:16.769447+00:00",
+    "estado": "incompleto",
+    "html_sha256": "826aeba5485100eb798230b408c0bba9436a6d72c40e947bbb5369a4bf68429c",
+    "linha": 83,
+    "motivo": "Horário completo não informado.",
+    "nome": "Ative Charge - GV Car",
+    "url": "https://carregados.com.br/estacoes/estacao-ative-charge-gv-car-2074835"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:17.247706+00:00",
+    "estado": "incompleto",
+    "html_sha256": "b6b2c14eb50ff877fa62d34a778e32bef468bebc64ff7ce2a9750d9970f0c59b",
+    "linha": 84,
+    "motivo": "Horário completo não informado.",
+    "nome": "Berg Car | João Pessoa - PB",
+    "url": "https://carregados.com.br/estacoes/estacao-berg-car-joao-pessoa-pb-2078922"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:17.912292+00:00",
+    "estado": "incompleto",
+    "html_sha256": "34e2d9864541feaabcae43e09997504e79b5eabe0af1827ef227d92436c3a36a",
+    "linha": 85,
+    "motivo": "Horário completo não informado.",
+    "nome": "EPC",
+    "url": "https://carregados.com.br/estacoes/estacao-epc-1035477"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:18.355884+00:00",
+    "estado": "incompleto",
+    "html_sha256": "af56158a1c9d244f4d2b890a3a2c0da1e9f6ea909ddb11349336e72c24834d33",
+    "linha": 86,
+    "motivo": "Horário completo não informado.",
+    "nome": "GS Paratibe",
+    "url": "https://carregados.com.br/estacoes/estacao-gs-paratibe-2078038"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:18.992632+00:00",
+    "estado": "incompleto",
+    "html_sha256": "1c3ac1a7f39086ed039829c76833eba7602fde9823a7e78eaae4d49baf032ecc",
+    "linha": 87,
+    "motivo": "Horário completo não informado.",
+    "nome": "Krika Cosméticos",
+    "url": "https://carregados.com.br/estacoes/estacao-krika-cosmeticos-2076083"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:19.488467+00:00",
+    "estado": "incompleto",
+    "html_sha256": "26e6ca88cdf00f9d3bcbf6471f3e31d0af3afc776a042adcaf6c0affc380e7cc",
+    "linha": 88,
+    "motivo": "Horário completo não informado.",
+    "nome": "Residencial Araçagi",
+    "url": "https://carregados.com.br/estacoes/estacao-residencial-aracagi-2073145"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:20.145049+00:00",
+    "estado": "incompleto",
+    "html_sha256": "ac5f471420a4cc7c94bc8577aac23639ebec625b8942a8e4e37e2c1252b780cc",
+    "linha": 89,
+    "motivo": "Horário completo não informado.",
+    "nome": "Residencial Beija Flor",
+    "url": "https://carregados.com.br/estacoes/estacao-residencial-beija-flor-3982"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:20.618549+00:00",
+    "estado": "incompleto",
+    "html_sha256": "0ba15e619ba64adc7f8f9f362c59a21477dc7f0d0dffc268a2b609f8ed86c24c",
+    "linha": 90,
+    "motivo": "Horário completo não informado.",
+    "nome": "Ative Charge - RC Fit - João Pessoa - PB",
+    "url": "https://carregados.com.br/estacoes/estacao-ative-charge-rc-fit-joao-pessoa-pb-2078544"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:44:57.287397+00:00",
+    "estado": "incompleto",
+    "html_sha256": "4b8d9e87c0bf5899d4c045284964fe825945f9245e96f9a6e4e8f0bdf9f532a8",
+    "linha": 91,
+    "motivo": "Estação indisponível ou em manutenção na fonte.",
+    "nome": "BM Barbearia",
+    "url": "https://carregados.com.br/estacoes/estacao-bm-barbearia-2074408"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:44:58.105782+00:00",
+    "estado": "incompleto",
+    "html_sha256": "914a69db06acbd0b42a54c7adf31d8f2ed0f66371682029450cbd05958121598",
+    "linha": 92,
+    "motivo": "Endereço diverge de fonte oficial: não cadastrar sem localização consistente.",
+    "nome": "BYD | Parvi João Pessoa (Epitácio)",
+    "url": "https://carregados.com.br/estacoes/estacao-parvi-byd-joao-pessoa-epitacio-2076774",
+    "validacao_externa": {
+      "endereco_publicado": "Avenida Presidente Epitácio Pessoa, 92, Torre, João Pessoa/PB",
+      "estado": "divergente",
+      "fonte": "https://www.parvibyd.com.br/quem-somos",
+      "motivo": "A fonte oficial difere de Avenida Marechal Deodoro da Fonseca, 58, Centro, informada no diretório.",
+      "verificado_em_utc": "2026-12-03T14:03:54.547151+00:00"
+    }
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:22.291107+00:00",
+    "estado": "incompleto",
+    "html_sha256": "0af89a050df43b34b08833d4338285bec139bd1352ca2d9e3a60bf9dd931afa0",
+    "linha": 93,
+    "motivo": "Estação indisponível ou em manutenção na fonte.",
+    "nome": "Ba'Ra Hotel",
+    "url": "https://carregados.com.br/estacoes/estacao-bara-hotel-2074384"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:22.902173+00:00",
+    "estado": "incompleto",
+    "html_sha256": "56125f7daa8f9d68455cff148bc0e3b73169c5225e7cb4ee0fae2b123df4e7b7",
+    "linha": 94,
+    "motivo": "Horário completo não informado.",
+    "nome": "Breeze",
+    "url": "https://carregados.com.br/estacoes/estacao-breeze-9808"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:23.425226+00:00",
+    "estado": "incompleto",
+    "html_sha256": "39a069b497cf52f5c172224b06bd87426a1132bf8f139646081cea622d74e536",
+    "linha": 95,
+    "motivo": "Horário completo não informado.",
+    "nome": "Flat Beach Haus",
+    "url": "https://carregados.com.br/estacoes/estacao-flat-beach-haus-663941"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:44:58.414296+00:00",
+    "estado": "incompleto",
+    "html_sha256": "00f06ea2ceaa0bf6304ee6d7ac6923869f88930e164d0fbfc5f1ebd388e12141",
+    "linha": 96,
+    "motivo": "Horário completo não informado.",
+    "nome": "Luciano",
+    "url": "https://carregados.com.br/estacoes/estacao-carregador-tipo-2---luciano-4329"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:24.477652+00:00",
+    "estado": "incompleto",
+    "html_sha256": "0c032d3a4d2eb1473557ecc8efe9920785bb7b836e3cb51dc7948bd77ad6b45c",
+    "linha": 97,
+    "motivo": "Horário completo não informado.",
+    "nome": "Posto Independência - Maceió - AL",
+    "url": "https://carregados.com.br/estacoes/estacao-posto-independencia-maceio-al-2078924"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:25.627774+00:00",
+    "estado": "incompleto",
+    "html_sha256": "903448c87b4748bfd8336c5639db2e96d3ca187b8a54d833e82f7f53a51499b3",
+    "linha": 99,
+    "motivo": "Horário completo não informado.",
+    "nome": "Private",
+    "url": "https://carregados.com.br/estacoes/estacao-private-70"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:26.118527+00:00",
+    "estado": "incompleto",
+    "html_sha256": "19af8e606f1645673f5eeed6b2fa37f96e6fa69087b678d5763d2f60691f101b",
+    "linha": 100,
+    "motivo": "Horário completo não informado.",
+    "nome": "Rangel",
+    "url": "https://carregados.com.br/estacoes/estacao-rangel-8554"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:26.759909+00:00",
+    "estado": "incompleto",
+    "html_sha256": "433af0a504dfd62a5e311b63962245e53465f40c9933cb420543d4d23b4e5586",
+    "linha": 101,
+    "motivo": "Horário completo não informado.",
+    "nome": "Sinapse - Tábua De Carne",
+    "url": "https://carregados.com.br/estacoes/estacao-sinapse-tabua-de-carne-2072884"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:27.245204+00:00",
+    "estado": "incompleto",
+    "html_sha256": "58c4862368f5726342980cee6917b7b04b5a084098cb5a2a08b18b1299ad6673",
+    "linha": 102,
+    "motivo": "Horário completo não informado.",
+    "nome": "Sinapse Solar - Estacionamento da Academia LoopFit",
+    "url": "https://carregados.com.br/estacoes/estacao-sinapse-solar-estacionamento-da-academia-loopfit-2078623"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:27.869962+00:00",
+    "estado": "incompleto",
+    "html_sha256": "1e9db637cdebc82ddd1aabd856cba46b3f587dca7d6c1c6ef9b4db7de4b31db0",
+    "linha": 103,
+    "motivo": "Estação indisponível ou em manutenção na fonte.",
+    "nome": "Super Fácil Atacado",
+    "url": "https://carregados.com.br/estacoes/estacao-estao-da-gente-super-fcil-atacado-1757923"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:28.355922+00:00",
+    "estado": "incompleto",
+    "html_sha256": "5fe22b786bc817984933b9400f91851fd587a92913253a43edebc8bf37347c62",
+    "linha": 104,
+    "motivo": "Horário completo não informado.",
+    "nome": "Sávio IEV20",
+    "url": "https://carregados.com.br/estacoes/estacao-s%C3%A1vio-iev20-114"
+  },
+  {
+    "consultado_em_utc": "2026-12-03T02:36:29.483769+00:00",
+    "estado": "incompleto",
+    "html_sha256": "31a90f13cc07880f9b7ce7acc697d308e43b0cc9629b8edb02ddca0034676b6d",
+    "linha": 106,
+    "motivo": "Horário completo não informado.",
+    "nome": "VAPT Comfort | João Pessoa - PB",
+    "url": "https://carregados.com.br/estacoes/estacao-vapt-comfort-joao-pessoa-2074829"
+  }
+]
