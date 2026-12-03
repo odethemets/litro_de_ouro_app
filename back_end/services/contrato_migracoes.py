@@ -18,6 +18,8 @@ FILES = (
     "004_atividade_alertas.sql",
     "005_solicitacoes_servicos.sql",
     "006_referencias_medias_iniciais.sql",
+    "007_idempotencia_precos.sql",
+    "008_retencao_arquivos.sql",
 )
 
 TABLES = (
@@ -37,6 +39,8 @@ TABLES = (
     "notificacoes",
     "solicitacoes_servicos",
     "referencias_medias_iniciais",
+    "pedidos_preco",
+    "retencao_arquivos",
 )
 
 ESTRUTURAS_004 = {
@@ -257,6 +261,8 @@ def load_migrations(folder: Path) -> list[dict]:
         (
             r"CREATE\s+TABLE\s+referencias_medias_iniciais\s*\(",
         ),
+        (r"CREATE\s+TABLE\s+pedidos_preco\s*\(",),
+        (r"CREATE\s+TABLE\s+retencao_arquivos\s*\(",),
     )
 
     for name, patterns in zip(FILES, allowed):

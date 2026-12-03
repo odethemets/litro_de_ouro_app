@@ -47,9 +47,9 @@ def normalizar_check(valor):
     return "".join(partes)
 
 
-def _check_no_ddl(sql):
+def _check_no_ddl(sql, nome="ck_ss_estado"):
     inicio = re.search(
-        r"\bCONSTRAINT\s+`?ck_ss_estado`?\s+CHECK\s*\(", sql, re.I
+        r"\bCONSTRAINT\s+`?"+re.escape(nome)+r"`?\s+CHECK\s*\(", sql, re.I
     )
     if not inicio:
         raise MigrationError("CHECK ck_ss_estado não vinculado à tabela.")

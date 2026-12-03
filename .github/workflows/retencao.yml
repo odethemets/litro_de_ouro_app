@@ -1,0 +1,56 @@
+name: Retencao - previa e limpeza manual
+
+on:
+  workflow_dispatch:
+    inputs:
+      aplicar:
+        description: Aplicar limpeza de ate 25 imagens apos revisar a previa?
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: retencao-producao
+  cancel-in-progress: false
+
+jobs:
+  retencao:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: back_end
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Instalar dependencias
+        run: python -m pip install -r requirements-retencao.txt
+      - name: Testar limpeza offline
+        run: |
+          python -B -m unittest discover -s tests -p 'test_retencao.py'
+          python -B -m unittest discover -s tests -p 'test_executar_retencao.py'
+      - name: Conferir ou aplicar lote limitado
+        env:
+          DATABASE_URL: ${{ secrets.RETENCAO_DATABASE_URL }}
+          DROPBOX_TOKEN: ${{ secrets.RETENCAO_DROPBOX_TOKEN }}
+          RETENCAO_DB_CA_PEM: ${{ secrets.RETENCAO_DB_CA_PEM }}
+          RETENCAO_BANCO_ESPERADO: ${{ vars.RETENCAO_BANCO_ESPERADO }}
+          RETENCAO_APLICAR: ${{ inputs.aplicar }}
+          RETENCAO_IMAGENS_DIAS: ${{ vars.RETENCAO_IMAGENS_DIAS || '30' }}
+          RETENCAO_ORFAOS_DIAS: ${{ vars.RETENCAO_ORFAOS_DIAS || '7' }}
+        run: python -B scripts/rodar_retencao.py
+      - name: Guardar resumo sem imagens ou caminhos privados
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: retencao-${{ github.run_id }}-${{ github.run_attempt }}
+          path: back_end/relatorios/retencao/resultado.json
+          if-no-files-found: warn
+          retention-days: 14

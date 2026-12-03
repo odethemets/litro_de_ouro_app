@@ -1,10 +1,15 @@
 """Histórico e fila transacionais; transporte push é uma integração separada."""
 from services.catalogo_postos import NOMES
+from services.servicos_postos import administradores
 
 
 # Aplica pontos uma vez por origem; o chamador controla lock da conta e commit.
-def registrar_karma(cursor, usuario_id, pontos, origem, motivo, registo_id):
+def registrar_karma(cursor, usuario_id, pontos, origem, motivo, registo_id, *, estorno=False):
     # O chamador deve deter o lock da conta. A origem protege reprocessamentos.
+    # Administrador não recebe nem perde pontos em novas contribuições/avaliações.
+    # Estorno só desfaz pontos efetivamente registrados antes da exclusão de voto.
+    if not estorno and usuario_id in administradores():
+        return
     cursor.execute("SELECT id FROM historico_karma WHERE usuario_id=%s AND origem=%s", (usuario_id, origem))
     if cursor.fetchone():
         return

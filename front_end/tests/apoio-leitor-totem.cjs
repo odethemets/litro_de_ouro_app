@@ -1,4 +1,3 @@
-/* global __dirname */
 // Simula hooks/JSX/foco/picker/API; não renderiza React Native nem abre a galeria.
 const fs = require("node:fs"), path = require("node:path"), vm = require("node:vm");
 const ts = require("typescript"), assert = require("node:assert/strict");

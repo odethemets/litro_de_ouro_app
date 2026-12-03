@@ -25,6 +25,7 @@ export interface AvisoPreco {
 export interface CentralAvisos {
   itens: AvisoPreco[];
   nao_lidas: number;
+  proximo_cursor?: string | null;
 }
 
 export interface EventoKarma {
@@ -39,6 +40,14 @@ export interface EventoKarma {
 export interface DadosKarma {
   saldo: number;
   itens: EventoKarma[];
+  proximo_cursor?: string | null;
+}
+
+export function paginaContaValida(itens: { id: number }[], cursor: unknown) {
+  if (cursor === undefined) return true; // Compatibilidade com API anterior.
+  return itens.every((item, i) => i === 0 || item.id < itens[i - 1].id) &&
+    (cursor === null || (typeof cursor === "string" && /^[1-9][0-9]{0,18}$/.test(cursor) &&
+      itens.length > 0 && cursor === String(itens[itens.length - 1].id)));
 }
 
 export function favoritosValidos(valor: unknown): FavoritosConta {

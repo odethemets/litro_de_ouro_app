@@ -15,6 +15,7 @@ from werkzeug.security import check_password_hash
 from app.db import get_db_connection
 from app.utils.decorator import token_required
 from services.email_services import enviar_email_codigo
+from services.exclusao_conta import retirar_votos
 
 
 conta_bp = Blueprint("conta", __name__)
@@ -440,6 +441,8 @@ def apagar_conta(usuario_id):
                     "temporariamente bloqueadas."
                 )
             ), 403
+
+        retirar_votos(cursor, usuario_id)
 
         # Preserva os postos e a disponibilidade revisada.
         cursor.execute(

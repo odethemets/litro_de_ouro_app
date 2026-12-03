@@ -1,5 +1,5 @@
 import { Text } from "react-native";
-import { Notice, Surface, useAppTheme } from "../../components/design";
+import { AppButton, Notice, Surface, useAppTheme } from "../../components/design";
 import { ListaConta } from "../../components/lista-conta";
 import { useConsultaConta } from "../../hooks/useConsultaConta";
 import { carregarKarma, pontosFormatados } from "../../services/karma";
@@ -7,7 +7,7 @@ import { dataEvento, type EventoKarma } from "../../services/participacao";
 
 export default function HistoricoKarma() {
   const { colors } = useAppTheme();
-  const consulta = useConsultaConta(carregarKarma);
+  const consulta = useConsultaConta(carregarKarma, true, true);
 
   return (
     <ListaConta<EventoKarma>
@@ -19,7 +19,14 @@ export default function HistoricoKarma() {
       atualizar={consulta.atualizar}
       atualizarLabel="Atualizar Karma"
       vazio="Nenhum evento de Karma registrado para esta conta."
-      rodape="Até 100 eventos recentes. O saldo anterior reúne os pontos que já existiam quando o histórico foi ativado."
+      rodape="O saldo anterior reúne os pontos que já existiam quando o histórico foi ativado."
+      acaoRodape={<>
+        {consulta.erroMais ? <Notice error>Falha ao carregar mais eventos. O histórico exibido foi preservado.</Notice> : null}
+        {consulta.dados?.proximo_cursor ? <AppButton
+          label="Carregar eventos anteriores" secondary busy={consulta.loadingMais}
+          disabled={consulta.loading} onPress={() => { void consulta.carregarMais(); }}
+        /> : null}
+      </>}
       keyExtractor={(item) => String(item.id)}
       renderItem={({ item }) => (
         <Surface>

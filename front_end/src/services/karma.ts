@@ -1,5 +1,5 @@
 import { api } from "./API";
-import type { DadosKarma, EventoKarma } from "./participacao";
+import { paginaContaValida, type DadosKarma, type EventoKarma } from "./participacao";
 import { instanteExplicito } from "./datas";
 
 export interface ParticipanteRanking {
@@ -36,16 +36,20 @@ function eventoValido(valor: unknown): valor is EventoKarma {
 export function validarKarma(valor: unknown): DadosKarma {
   if (
     !objeto(valor) ||
+    (valor.proximo_cursor !== undefined && valor.proximo_cursor !== null &&
+      (typeof valor.proximo_cursor !== "string" || !/^[1-9][0-9]{0,18}$/.test(valor.proximo_cursor))) ||
     !inteiro(valor.saldo) ||
     !Array.isArray(valor.itens) ||
     valor.itens.length > 100 ||
     !valor.itens.every(eventoValido) ||
+    !paginaContaValida(valor.itens, valor.proximo_cursor) ||
     new Set(valor.itens.map((item) => item.id)).size !== valor.itens.length
   ) {
     throw new Error("A API não retornou um histórico de Karma válido.");
   }
 
-  return { saldo: valor.saldo, itens: valor.itens };
+  return { saldo: valor.saldo, itens: valor.itens,
+    ...(valor.proximo_cursor !== undefined ? { proximo_cursor: valor.proximo_cursor as string | null } : {}) };
 }
 
 function participanteValido(valor: unknown): valor is ParticipanteRanking {
@@ -75,8 +79,8 @@ export function validarRanking(valor: unknown): ParticipanteRanking[] {
   return valor;
 }
 
-export async function carregarKarma(signal: AbortSignal) {
-  return validarKarma((await api.get("/atividade/karma", { signal })).data);
+export async function carregarKarma(signal: AbortSignal, antes?: string) {
+  return validarKarma((await api.get("/atividade/karma", { signal, ...(antes ? { params: { antes } } : {}) })).data);
 }
 
 export async function carregarRanking(signal: AbortSignal) {

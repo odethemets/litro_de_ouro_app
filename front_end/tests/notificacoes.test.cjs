@@ -1,4 +1,3 @@
-/* global __dirname */
 // Axios e fontes reais; hooks, navegação e transporte HTTP simulados.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");

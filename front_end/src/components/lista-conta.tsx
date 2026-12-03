@@ -17,6 +17,7 @@ interface Props<T> {
   renderItem: ListRenderItem<T>;
   keyExtractor(item: T, index: number): string;
   children?: ReactNode;
+  acaoRodape?: ReactNode;
 }
 
 function Separador() {
@@ -36,6 +37,7 @@ export function ListaConta<T>({
   renderItem,
   keyExtractor,
   children,
+  acaoRodape,
 }: Props<T>) {
   const { colors } = useAppTheme();
 
@@ -105,6 +107,7 @@ export function ListaConta<T>({
         }
         ListFooterComponent={
           <View style={{ marginTop: 20, paddingBottom: 16 }}>
+            {acaoRodape}
             <Notice>{rodape}</Notice>
           </View>
         }

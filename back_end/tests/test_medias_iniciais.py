@@ -682,7 +682,7 @@ class MediasTests(unittest.TestCase):
     def test_migracao_006_e_um_create_sem_reescrever_sql_anterior(self):
         migracoes = load_migrations(
             ROOT / "migrations"
-        )
+        )[:6]
 
         self.assertEqual(
             migracoes[-1]["versao"],
@@ -810,7 +810,7 @@ class MediasTests(unittest.TestCase):
                 [
                     load_migrations(
                         ROOT / "migrations"
-                    )[-1]
+                    )[5]
                 ],
             )
 

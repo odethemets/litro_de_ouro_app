@@ -1,0 +1,13 @@
+✔ HTTP carregado do dotenv bloqueia o export antes de compilar (90.3032ms)
+✔ HTTPS validado é o mesmo enviado ao Expo, com precedência do ambiente (80.2547ms)
+✔ URL com segredo não é impressa na mensagem de configuração (69.8673ms)
+✔ runtime web corresponde ao inicializador nativo e não incorpora configuração privada (100.8824ms)
+✔ inicializador envia pronto, usa o elemento da instância e remove mapa/temporizador (0.6487ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 627.4326

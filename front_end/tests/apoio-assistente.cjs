@@ -1,4 +1,3 @@
-/* global __dirname */
 // Simula hooks/JSX, foco, API e voz. Não renderiza React ou React Native reais.
 const fs = require("node:fs");
 const path = require("node:path");

@@ -96,6 +96,7 @@ function FormularioPreco({
   token: string;
 }) {
   const navigation = useNavigation<NavigationProp<Abas>>();
+  const { perfil } = useAuth();
   const { colors } = useAppTheme();
   const { filtros, recarregar } = useFiltrosPostos();
   const desktop = useWindowDimensions().width >= design.desktop;
@@ -122,6 +123,7 @@ function FormularioPreco({
       ]);
     },
     politica,
+    perfil?.id,
   );
 
   const atividade = () =>
@@ -448,6 +450,8 @@ function FormularioPreco({
 
                 {form.incerto ? (
                   <>
+                    {form.podeConferirEnvio ? <AppButton label="Conferir confirmação do envio" busy={form.enviando}
+                      onPress={() => { void form.conferirEnvio(); }} /> : null}
                     <AppButton
                       label="Conferir meus preços"
                       onPress={atividade}

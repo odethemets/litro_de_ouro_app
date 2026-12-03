@@ -4,9 +4,19 @@ Referência: 02/12/2026. Estado inicial: pendente de execução manual. Testes a
 
 Registrar por execução: versão/commit, URL, aparelho/SO, navegador, conta de teste, data, resultado e evidência. Usar ambiente e dados de homologação; operações com banco/provedores reais não foram realizadas na auditoria.
 
+## 0. Preparação para o Render — antes dos testes de 03/12/2026
+
+Pontos conferidos no código em 02/12/2026. Configuração efetivamente aplicada no Render/Vercel ainda precisa ser confirmada; nenhuma destas caixas significa configuração online já validada.
+
+- [ ] **Disponibilidade antes do login:** aquecer `/health/live` e `/health/ready` na API escolhida e aguardar ambas responderem 200 antes de abrir/restaurar a sessão. `front_end/src/services/API.ts` usa 15 s; `front_end/src/contexts/AuthContext.tsx` usa 10 s em `/auth/perfil`. Se houver partida após hibernação, esse tempo pode ser insuficiente. Distinguir timeout/rede de credencial inválida; não aumentar os limites como correção presumida. Registrar o aquecimento e testar partida a frio separadamente, se fizer parte do aceite. Saúde 200 não comprova login ou provedores.
+- [ ] **Origem web e bundle:** confirmar `APP_ENV=production` e `CORS_ORIGINS` com a origem HTTPS exata do frontend, incluindo porta não padrão quando houver, sem caminhos, credenciais ou `*`. Origens múltiplas são separadas por vírgula. Conferir a origem de preview/túnel efetivamente usada. Confirmar `EXPO_PUBLIC_API_URL` no ambiente do build; mudar a variável exige reconstruir e publicar o bundle antes de validar o navegador. O script existente é `npm run vercel-build`, executado em `front_end`; a configuração Vercel também executa `node scripts/check-vercel-env.cjs` antes dele. CORS é uma verificação do navegador, distinta da conectividade do aplicativo nativo.
+- [ ] **Geofence real:** confirmar `GEOFENCE_RAIO_M=500` no processo ativo do Render antes do teste de usuário comum. `back_end/app/utils/geofence.py` tem padrão 500 m; 50000 m é configuração laboratorial e invalida a homologação do limite normal. Registrar a configuração aplicada e testar dentro/fora do raio com GPS real; não deduzir o valor remoto pelo `.env` local.
+- [ ] **Provedores:** conferir a configuração no Render sem copiar valores secretos para relatórios: `GOOGLE_SCRIPT_URL` e `GOOGLE_SCRIPT_SECRET` para e-mail; `GEMINI_API_KEY` e modelo/permissões disponíveis para voz e leitura do totem; `DROPBOX_TOKEN` e permissões de armazenamento para comprovantes e fotos privadas. Os módulos Dropbox são `back_end/services/dropbox_services.py` e `back_end/services/fotos_servicos.py`. Depois de conferir a presença, validar os fluxos com dados de homologação: presença de variável não comprova validade da chave, quota ou disponibilidade do provedor.
+- [ ] **Banco e versão implantada:** identificar o banco conectado ao Render e separar contas/postos de homologação antes de publicar preços, votar ou processar alertas, pois essas operações persistem dados. Não executar exclusão de conta. Registrar os commits efetivamente implantados no Render e Vercel e compará-los com o código escolhido. O merge local `3dc3c42` incorpora a `main` remota `56d2cda`; o código funcional e workflows conferidos coincidem com o remoto. Portanto, um deploy no commit remoto correspondente pode ser equivalente sem conter o SHA do merge local. Ainda é necessário comprovar o commit implantado; não assumir deploy ou enviar os relatórios/backups locais apenas para igualar SHAs.
+
 ## 1. Preparação e acesso — P0
 
-- [ ] Conciliar versão local/remota preservando o trabalho local; identificar o commit e eventuais alterações usadas na demonstração.
+- [x] Conciliar versão local/remota preservando o trabalho local: merge `3dc3c42`, conferido em 02/12/2026. Ver `docs/conciliacao/2026-12-02/RELATORIO_CODEX.md`. A implantação online continua pendente de conferência na seção 0.
 - [ ] Abrir a versão escolhida no celular e na web; conferir API e endereço acessível pela rede do aparelho.
 - [ ] Confirmar contexto HTTPS para os recursos web que dependem de permissões.
 - [ ] Disponibilizar duas contas comuns e uma administrativa, sem dados pessoais reais no roteiro.
@@ -63,6 +73,17 @@ Registrar por execução: versão/commit, URL, aparelho/SO, navegador, conta de 
 - [ ] Ensaiar restauração completa do schema atual antes de usar qualquer procedimento de migração/recuperação.
 
 ## Registro de resultados
+
+Etapa posterior: idempotência durável, paginação e retenção implementadas, com
+ensaios offline. Ver [relatório e condições de publicação](../2026-12-02-idempotencia-paginacao-retencao/RELATORIO.md).
+Migrações e integração real continuam sujeitas à homologação; os testes locais
+não preenchem automaticamente as caixas externas deste checklist.
+
+Atualização técnica posterior em 02/12/2026: exclusão/votos e Karma administrativo
+corrigidos e testados em SQLite isolado; build HTTPS e mapa web corrigidos e
+observados localmente. Ver [evidências das correções](../2026-12-02-correcoes-221002/RELATORIO_CORRECOES.md).
+O usuário escolheu ambiente local isolado. Isso não marca como executadas as
+caixas de aparelho físico, provedores, Render/Vercel ou TiDB real acima.
 
 | Cenário | Ambiente / versão | Resultado | Evidência / problema | Responsável / próxima ação |
 | --- | --- | --- | --- | --- |

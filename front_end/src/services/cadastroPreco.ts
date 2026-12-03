@@ -6,6 +6,7 @@ import {
 } from "./catalogoPostos";
 
 export interface PedidoCadastro {
+  chaveCliente?: string;
   posto: PostoCatalogo;
   combustivel: Combustivel;
   textoPreco: string;
@@ -39,6 +40,7 @@ export class FalhaCadastro extends Error {
   constructor(
     readonly tipo: "validacao" | "gps" | "sessao" | "rejeitado" | "incerto",
     mensagem: string,
+    readonly semGravacaoConfirmada = false,
   ) {
     super(mensagem);
     this.name = "FalhaCadastro";
@@ -243,6 +245,7 @@ export function criarEnvioPreco(deps: {
   postar(
     payload: PayloadPreco | PayloadPrecoRemoto,
     token: string,
+    chave?: string,
   ): Promise<{ status: number; data: unknown }>;
 }) {
   let ocupado = false;
@@ -310,7 +313,7 @@ export function criarEnvioPreco(deps: {
         };
 
         try {
-          resposta = await deps.postar(payload, pedido.token);
+          resposta = await deps.postar(payload, pedido.token, original.chaveCliente);
         } catch (erro) {
           const r = (
             erro as {

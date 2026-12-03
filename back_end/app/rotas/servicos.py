@@ -2,6 +2,7 @@
 import base64
 from datetime import datetime, timedelta, timezone
 import hashlib
+import os
 from services.datas import serializar_data
 
 from flask import Blueprint, current_app, jsonify, request
@@ -10,6 +11,7 @@ from app.db import get_db_connection
 from app.utils.decorator import token_required
 from app.utils.geofence import GeofenceError, validar_proximidade
 from services import fotos_servicos
+from services.retencao import foto_expirada, politica_env
 from services.leitura_totem import FotoTotemInvalida, MAX_BYTES, preparar_imagem
 from services.servicos_postos import (
     RecusaServico, administradores, exigir_admin, oferta_efetiva,
@@ -405,6 +407,9 @@ def comprovante(usuario_id, solicitacao_id):
 
         if not item:
             raise RecusaServico("Solicitação não encontrada.", 404)
+
+        if foto_expirada(item, politica_env(os.environ)):
+            raise RecusaServico("O prazo de retenção desta foto terminou.", 410, "FOTO_EXPIRADA")
 
         nome = item["foto_arquivo"]
 

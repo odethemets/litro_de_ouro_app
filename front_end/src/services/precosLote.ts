@@ -19,6 +19,7 @@ export interface ItemPrecoLote {
 }
 
 export interface PedidoPrecosLote {
+  chaveCliente?: string;
   posto: PostoCatalogo;
   itens: ItemPrecoLote[];
   token: string;
@@ -293,6 +294,7 @@ function recusa(status: number, data: unknown): FalhaCadastro {
     return new FalhaCadastro(
       "rejeitado",
       mensagem ?? "O servidor recusou o lote. Revise os preços selecionados.",
+      status !== 409,
     );
   }
 
@@ -309,6 +311,7 @@ export function criarEnvioPrecosLote(deps: {
   postar(
     payload: PayloadPrecosLote | PayloadPrecosLoteRemoto,
     token: string,
+    chave?: string,
   ): Promise<{ status: number; data: unknown }>;
 }) {
   let ocupado = false;
@@ -365,7 +368,7 @@ export function criarEnvioPrecosLote(deps: {
         };
 
         try {
-          resposta = await deps.postar(payload, atual.token);
+          resposta = await deps.postar(payload, atual.token, pedido.chaveCliente);
         } catch (erro) {
           const r =
             objeto(erro) && objeto(erro.response) ? erro.response : null;

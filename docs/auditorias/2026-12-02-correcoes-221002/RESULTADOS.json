@@ -1,0 +1,34 @@
+{
+  "referencia": "2026-12-02",
+  "base_local": "3dc3c42c68941e4a8eed97433449d4521d3cf4c4",
+  "backend": {
+    "arquivos": 52,
+    "suites_unittest": 50,
+    "casos": 767,
+    "scripts_assertivas": 2,
+    "falhas": 0
+  },
+  "frontend": {
+    "casos": 304,
+    "aprovados": 304,
+    "falhas": 0
+  },
+  "pyright": {
+    "erros": 0,
+    "avisos": 0
+  },
+  "typescript_exit": 0,
+  "lint_max_warnings_zero_exit": 0,
+  "build_padrao_exit": 0,
+  "banco_real_usado": false,
+  "migracao_executada": false,
+  "deploy_executado": false,
+  "aparelho_fisico_testado": false,
+  "tiles_publicos_testados": false,
+  "diagnostico_tiles_local": {
+    "antes_referer": false,
+    "depois_referer": true
+  },
+  "export_abriu_tela_entrada": true,
+  "perfil_producao_local_configurado": true
+}

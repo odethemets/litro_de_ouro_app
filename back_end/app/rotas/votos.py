@@ -51,7 +51,12 @@ def votos(usuario_id, registo_id):
                 # Descarta o snapshot da consulta inicial antes de aguardar locks.
                 # Trocas concorrentes devem enxergar todo o histórico já confirmado.
                 conn.rollback()
-                cursor.execute("SELECT id FROM usuarios WHERE id=%s FOR UPDATE", (autor,))
+                # Inclui quem vota: exclusão da conta e troca de voto não podem
+                # passar uma pela outra. Ordem estável entre as duas contas.
+                for conta_id in sorted({autor, usuario_id}):
+                    cursor.execute("SELECT id FROM usuarios WHERE id=%s FOR UPDATE", (conta_id,))
+                    if not cursor.fetchone():
+                        return jsonify(error="Conta removida. Atualize a sessão."), 409
                 cursor.execute("SELECT usuario_id FROM registos_preco WHERE id=%s FOR UPDATE", (registo_id,))
                 if not cursor.fetchone():
                     return jsonify(error="Registro de preço não encontrado."), 404

@@ -227,7 +227,7 @@ class InfraTests(unittest.TestCase):
                     "Origin": "https://app.exemplo",
                     "Access-Control-Request-Method": metodo,
                     "Access-Control-Request-Headers": (
-                        "authorization,content-type"
+                        "authorization,content-type,idempotency-key"
                     ),
                 },
             )
@@ -243,6 +243,7 @@ class InfraTests(unittest.TestCase):
 
             self.assertIn("authorization", cabecalhos)
             self.assertIn("content-type", cabecalhos)
+            self.assertIn("idempotency-key", cabecalhos)
             self.assertNotIn(
                 "Access-Control-Allow-Credentials",
                 r.headers,
@@ -261,6 +262,18 @@ class InfraTests(unittest.TestCase):
             "Access-Control-Allow-Origin",
             r.headers,
         )
+
+    def test_deploy_gradual_sem_tabelas_opcionais_e_flag_exige_recibos(self):
+        antigo=Banco([r for r in registros() if not r['versao'].startswith(('007','008'))])
+        cliente,_,_=self.cliente(banco=antigo)
+        self.assertEqual(cliente.get('/health/ready').status_code,200)
+        cliente,_,_=self.cliente(banco=antigo,ambiente={'IDEMPOTENCIA_PRECOS_ATIVA':'true'})
+        self.assertEqual(cliente.get('/health/ready').status_code,503)
+
+    def test_opcional_aplicada_com_hash_divergente_continua_falhando(self):
+        banco=Banco(); banco.linhas[-1]['sha256']='0'*64
+        cliente,_,_=self.cliente(banco=banco)
+        self.assertEqual(cliente.get('/health/ready').status_code,503)
 
     def test_live_nao_consulta_banco(self):
         conectar = Mock(
@@ -304,7 +317,7 @@ class InfraTests(unittest.TestCase):
             linhas = registros()
 
             if tipo == "ausente":
-                linhas.pop()
+                linhas.pop(0)  # Migração obrigatória, mesmo durante ativação gradual.
             elif tipo == "desconhecida":
                 linhas.append({
                     "versao": "999_futura",

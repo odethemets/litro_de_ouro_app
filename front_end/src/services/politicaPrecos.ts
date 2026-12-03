@@ -2,6 +2,7 @@ export interface PoliticaPrecos {
   administrativo: boolean;
   exigeGps: boolean;
   karmaPorPreco: number;
+  idempotenciaDisponivel?: boolean;
 }
 
 export const POLITICA_COMUM: PoliticaPrecos = {
@@ -31,5 +32,6 @@ export function lerPoliticaPrecos(valor: unknown): PoliticaPrecos {
     administrativo: v.administrativo,
     exigeGps: !v.administrativo,
     karmaPorPreco: v.administrativo ? 0 : 5,
+    ...(v.idempotencia_disponivel === true ? { idempotenciaDisponivel: true } : {}),
   };
 }

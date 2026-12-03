@@ -50,12 +50,14 @@
     "typescript": "~6.0.3"
   },
   "scripts": {
+    "prestart": "node scripts/gerar-mapa-web.cjs",
+    "preweb": "node scripts/gerar-mapa-web.cjs",
     "start": "expo start",
     "reset-project": "node ./scripts/reset-project.js",
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "vercel-build": "expo export --platform web",
+    "vercel-build": "node scripts/export-web.cjs",
     "lint": "expo lint"
   },
   "private": true

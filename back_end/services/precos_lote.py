@@ -2,7 +2,8 @@
 import math
 from decimal import Decimal, InvalidOperation
 
-from flask import current_app, jsonify
+from flask import current_app, jsonify, request
+from services import idempotencia_precos as idempotencia
 
 from app.utils.geofence import GeofenceError, validar_proximidade
 from services.catalogo_postos import NOMES
@@ -288,6 +289,18 @@ def registrar_lote_validado(usuario_id, dados):
             politica["administrativo"],
         )
 
+        cabecalho = request.headers.get("Idempotency-Key")
+        corpo_chave = dados.get("chave_cliente")
+        if cabecalho and corpo_chave is not None and cabecalho != corpo_chave:
+            raise idempotencia.ConflitoIdempotencia("Chaves de envio divergentes.")
+        chave = cabecalho or corpo_chave
+        if chave is not None:
+            idempotencia.validar_chave(chave)
+            if not politica.get("idempotencia_disponivel"):
+                raise RecusaLote("Confirmação de envios ainda não habilitada. Atualize antes de enviar.",
+                                 503, "IDEMPOTENCIA_INDISPONIVEL")
+        hash_pedido = idempotencia.assinatura(posto_id, itens) if chave else None
+
         conn = regras.get_db_connection()
         conn.begin()
 
@@ -306,6 +319,14 @@ def registrar_lote_validado(usuario_id, dados):
                     401,
                     "SESSAO_INVALIDA",
                 )
+
+            if chave:
+                anterior = idempotencia.consultar(cursor, usuario_id, chave, hash_pedido)
+                if anterior is not None:
+                    conn.rollback()
+                    resposta = jsonify(anterior)
+                    resposta.headers["Idempotency-Replayed"] = "true"
+                    return resposta, 201
 
             cursor.execute("""
                 SELECT latitude, longitude, nome, tipo_posto
@@ -356,22 +377,22 @@ def registrar_lote_validado(usuario_id, dados):
                 for item in itens
             ]
 
+            resultado = dict(
+                posto_id=posto_id, registros=registros, total=len(registros),
+                karma_ganho=sum(r["karma_ganho"] for r in registros),
+                administrativo=politica["administrativo"],
+                distancia_verificada_metros=(round(proximidade.distancia_m, 2) if proximidade is not None else None),
+            )
+            if chave:
+                idempotencia.guardar(cursor, usuario_id, chave, hash_pedido, resultado)
+
         conn.commit()
 
-        return jsonify(
-            posto_id=posto_id,
-            registros=registros,
-            total=len(registros),
-            karma_ganho=sum(
-                r["karma_ganho"] for r in registros
-            ),
-            administrativo=politica["administrativo"],
-            distancia_verificada_metros=(
-                round(proximidade.distancia_m, 2)
-                if proximidade is not None
-                else None
-            ),
-        ), 201
+        return jsonify(resultado), 201
+
+    except idempotencia.ConflitoIdempotencia as erro:
+        _reverter(conn)
+        return jsonify(error=str(erro), codigo="IDEMPOTENCIA_CONFLITO"), 409
 
     except (RecusaLote, GeofenceError, RecusaServico) as erro:
         _reverter(conn)

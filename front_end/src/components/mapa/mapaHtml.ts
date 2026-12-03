@@ -23,18 +23,20 @@ export const MAPA_BASE_URL =
   process.env.EXPO_PUBLIC_MAPA_BASE_URL ?? "https://localhost/";
 
 // Escapa "<" para que o JSON embutido no <script> nunca possa fechar a tag.
-const CFG = JSON.stringify({
+export const CONFIG_MAPA = {
   centro: [-7.115, -34.861],
   zoom: 13,
   tileUrl: TILE_URL,
   atribuicao: ATRIBUICAO,
   precisaoMaxM: PRECISAO_MAPA_MAX_M,
-}).replace(/</g, "\\u003c");
+};
+const CFG = JSON.stringify(CONFIG_MAPA).replace(/</g, "\\u003c");
 
 export const MAPA_HTML = String.raw`<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"/>
+<meta name="referrer" content="origin"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <style>

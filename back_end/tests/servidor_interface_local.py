@@ -28,6 +28,8 @@ for codigo in ("gasolina_aditivada", "diesel", "gnv", "recarga_eletrica"):
 
 
 class Handler(BaseHTTPRequestHandler):
+    tiles = 0
+    referer_presente = False
     def responder(self, status, dados):
         corpo = json.dumps(dados, ensure_ascii=False).encode()
         self.send_response(status)
@@ -40,6 +42,23 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         caminho = urlsplit(self.path).path
+        if caminho.startswith("/tiles/"):
+            Handler.tiles += 1
+            Handler.referer_presente = bool(self.headers.get("Referer"))
+            corpo = (b'<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256">'
+                b'<rect width="256" height="256" fill="#e9edf1" stroke="#888"/>'
+                b'<text x="20" y="128" fill="#333">Mapa simulado local</text></svg>')
+            self.send_response(200)
+            self.send_header("Content-Type", "image/svg+xml")
+            self.send_header("Content-Length", str(len(corpo)))
+            self.send_header("Cache-Control", "public, max-age=3600")
+            self.end_headers()
+            self.wfile.write(corpo)
+            return
+        if caminho == "/diagnostico/mapa":
+            self.responder(200, {"tiles_simulados": Handler.tiles,
+                "referer_presente": Handler.referer_presente})
+            return
         self.responder(200, POSTOS) if caminho == "/postos" else self.responder(404, {"erro": "Rota não simulada"})
 
     def do_OPTIONS(self):

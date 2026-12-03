@@ -1,5 +1,12 @@
 # Litro de Ouro — pendências para apresentação e testes no celular/web
 
+> Atualização posterior autorizada: [idempotência, paginação, retenção e publicação](../2026-12-02-idempotencia-paginacao-retencao/RELATORIO.md).
+
+> Auditoria histórica. A conciliação resolveu a divergência de tipos, e uma nova
+> execução corrigiu favoritos, lint, build, mapa, efeitos da exclusão de conta e
+> Karma administrativo: [relatório das correções](../2026-12-02-correcoes-221002/RELATORIO_CORRECOES.md).
+> Essas correções locais não marcam a homologação física ou implantação como feitas.
+
 Referência: 02/12/2026. Destinatário técnico: Codex. Escopo escolhido pelo usuário: apresentação e testes no celular/web. Esta revisão não implementa correções nem autoriza publicação ou alterações de dados reais.
 
 ## Conclusão

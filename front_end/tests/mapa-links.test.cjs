@@ -1,4 +1,3 @@
-/* global __dirname */
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { existsSync, readFileSync } = require("node:fs");

@@ -37,7 +37,7 @@ export default function Notificacoes({ navigation }: Props) {
 
 function ConteudoNotificacoes({ navigation }: Pick<Props, "navigation">) {
   const { colors } = useAppTheme();
-  const consulta = useConsultaConta(carregarAvisos);
+  const consulta = useConsultaConta(carregarAvisos, true, true);
 
   const { busy, erro, setErro, run } = useAcao(
     "Não foi possível confirmar a leitura. Atualize a central.",
@@ -151,7 +151,11 @@ function ConteudoNotificacoes({ navigation }: Pick<Props, "navigation">) {
         );
       })}
 
-      <Notice>Até 100 avisos recentes, disponíveis nesta central.</Notice>
+      {consulta.erroMais ? <Notice error>Não foi possível carregar mais avisos. Os atuais foram preservados.</Notice> : null}
+      {consulta.dados?.proximo_cursor ? <AppButton
+        label="Carregar avisos anteriores" secondary busy={consulta.loadingMais}
+        disabled={consulta.loading || busy} onPress={() => { void consulta.carregarMais(); }}
+      /> : null}
     </Page>
   );
 }

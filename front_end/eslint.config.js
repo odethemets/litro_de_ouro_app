@@ -5,6 +5,10 @@ const expoConfig = require('eslint-config-expo/flat');
 module.exports = defineConfig([
   expoConfig,
   {
-    ignores: ['dist/*'],
+    files: ['tests/**/*.cjs', 'scripts/**/*.cjs'],
+    languageOptions: { globals: { __dirname: 'readonly' } },
+  },
+  {
+    ignores: ['dist/*', 'src/components/mapa/mapaRuntime.gerado.js'],
   },
 ]);

@@ -1,4 +1,3 @@
-/* global __dirname */
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs"),
@@ -103,6 +102,7 @@ function tela(arquivo) {
         });
     },
     useCallback: (fn) => fn,
+    useMemo: (fn) => fn(),
   };
 
   const posto = {
@@ -150,6 +150,9 @@ function tela(arquivo) {
     const module = { exports: {} };
     const imports = {
       react: hooks,
+      "@react-native-async-storage/async-storage": { __esModule: true, default: {
+        getItem: async () => null, setItem: async () => {}, removeItem: async () => {},
+      } },
       "react/jsx-runtime": { jsx, jsxs: jsx },
       "react-native": {
         View: "View",

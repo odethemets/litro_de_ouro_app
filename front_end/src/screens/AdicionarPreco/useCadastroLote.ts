@@ -1,4 +1,6 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { pendenciasPreco, identidadePedido, type PendenciaPreco } from "../../services/pendenciasPreco";
 import { api } from "../../services/API";
 import { FalhaCadastro, produtosCadastro } from "../../services/cadastroPreco";
 import type { Combustivel, PostoCatalogo } from "../../services/catalogoPostos";
@@ -8,6 +10,7 @@ import {
 } from "../../services/politicaPrecos";
 import {
   criarEnvioPrecosLote,
+  confirmarPrecosLote,
   validarPedidoLote,
   type ConfirmacaoPrecosLote,
   type PedidoPrecosLote,
@@ -27,6 +30,7 @@ export function useCadastroLote(
   token: string,
   atualizar: () => void | Promise<unknown>,
   politica: PoliticaPrecos | null = POLITICA_COMUM,
+  usuarioId?: number,
 ) {
   const [itens, setItens] = useState<RascunhoPreco[]>([]);
   const [texto, setTexto] = useState("");
@@ -46,6 +50,13 @@ export function useCadastroLote(
   const gpsOcupado = useRef(false);
   const emEnvio = useRef(false);
   const envio = useRef<ReturnType<typeof criarEnvioPrecosLote> | null>(null);
+  const pendencia = useRef<PendenciaPreco | null>(null);
+  const versaoPendencia = useRef(0);
+  const postoId = posto?.id;
+  const apiBase = api.defaults?.baseURL ?? "";
+  const idempotente = politica?.idempotenciaDisponivel === true;
+  const storage = useMemo(() => idempotente && usuarioId && postoId ? pendenciasPreco(AsyncStorage, apiBase, usuarioId, postoId) : null,
+    [idempotente, usuarioId, postoId, apiBase]);
 
   const incerto = falha?.tipo === "incerto";
   const bloqueado =
@@ -57,6 +68,20 @@ export function useCadastroLote(
       montado.current = false;
     };
   }, []);
+
+  useEffect(() => {
+    pendencia.current = null;
+    const versao = ++versaoPendencia.current;
+    let cancelado = false;
+    if (storage) void storage.ler().then((salvo) => {
+      if (cancelado || lerTokenAtivo() !== token || versao !== versaoPendencia.current) return;
+      pendencia.current = salvo;
+      if (salvo) setFalha(new FalhaCadastro("incerto", "Existe um envio salvo. Confira a confirmação antes de registrar novamente."));
+    }).catch(() => {
+      if (!cancelado && versao === versaoPendencia.current) setFalha(new FalhaCadastro("incerto", "Não foi possível ler a pendência salva. Confira sua atividade."));
+    });
+    return () => { cancelado = true; };
+  }, [storage, token]);
 
   useEffect(() => {
     if (!posto) return;
@@ -119,10 +144,10 @@ export function useCadastroLote(
         return gps;
       },
 
-      postar: (payload, sessao) =>
+      postar: (payload, sessao, chave) =>
         api.post("/precos/lote", payload, {
           timeout: 45000,
-          headers: { Authorization: "Bearer " + sessao },
+          headers: { Authorization: "Bearer " + sessao, ...(chave ? { "Idempotency-Key": chave } : {}) },
         }),
     });
 
@@ -249,6 +274,7 @@ export function useCadastroLote(
       return;
 
     emEnvio.current = true;
+    versaoPendencia.current++;
     setEnviando(true);
     setFalha(null);
     setAviso("");
@@ -256,7 +282,14 @@ export function useCadastroLote(
     const pedido = revisao;
 
     try {
-      const resultado = await servico.enviar(pedido);
+      if (storage) {
+        const salvo = await storage.ler();
+        if (salvo && identidadePedido(salvo.pedido) !== identidadePedido(pedido)) {
+          throw new FalhaCadastro("incerto", "Confira o envio salvo antes de alterar o lote.");
+        }
+        pendencia.current = salvo ?? await storage.gravar(pedido);
+      }
+      const resultado = await servico.enviar({ ...pedido, chaveCliente: pendencia.current?.chave });
       if (!montado.current || lerTokenAtivo() !== token) return;
 
       setConfirmacao(resultado);
@@ -264,6 +297,10 @@ export function useCadastroLote(
       setItens((atuais) =>
         atuais.map((i) => ({ ...i, textoPreco: "", fotoUrl: null })),
       );
+      if (storage) {
+        try { await storage.limpar(); pendencia.current = null; }
+        catch { setAviso("Preços confirmados. A confirmação poderá ser consultada novamente neste dispositivo."); }
+      }
 
       // Falha ao recarregar não transforma cadastro confirmado em incerto.
       try {
@@ -277,6 +314,11 @@ export function useCadastroLote(
       }
     } catch (erro) {
       if (montado.current && lerTokenAtivo() === token) {
+        if (storage && erro instanceof FalhaCadastro &&
+            (erro.semGravacaoConfirmada || erro.tipo === "gps" || erro.tipo === "validacao")) {
+          try { await storage.limpar(); pendencia.current = null; }
+          catch { setAviso("Não foi possível limpar o rascunho. Confira a pendência antes de alterar os valores."); }
+        }
         setFalha(
           erro instanceof FalhaCadastro
             ? erro
@@ -286,6 +328,38 @@ export function useCadastroLote(
               ),
         );
       }
+    } finally {
+      emEnvio.current = false;
+      if (montado.current) setEnviando(false);
+    }
+  }
+
+  async function conferirEnvio() {
+    if (emEnvio.current || !storage) return;
+    emEnvio.current = true;
+    versaoPendencia.current++;
+    setEnviando(true);
+    try {
+      const salvo = pendencia.current ?? await storage.ler();
+      if (!salvo) throw new Error("Não há identificador salvo neste dispositivo. Confira sua atividade.");
+      pendencia.current = salvo;
+      const resposta = await api.get(`/precos/pedidos/${salvo.chave}`);
+      if (!montado.current || lerTokenAtivo() !== token) return;
+      const administrativo = (resposta.data as { administrativo?: boolean }).administrativo === true;
+      const resultado = confirmarPrecosLote(201, resposta.data, { ...salvo.pedido, token }, administrativo);
+      setConfirmacao(resultado);
+      setRevisao(null);
+      setFalha(null);
+      try { await storage.limpar(); pendencia.current = null; } catch { /* Recibo permanece recuperável. */ }
+      try { await atualizar(); } catch { setAviso("Envio confirmado. Atualize o catálogo para conferir os valores."); }
+    } catch (erro) {
+      if (!montado.current || lerTokenAtivo() !== token) return;
+      const status = (erro as { response?: { status?: number } })?.response?.status;
+      if (status === 404 && pendencia.current) {
+        setRevisao({ ...pendencia.current.pedido, token });
+        setFalha(null);
+        setAviso("Ainda não há confirmação. Revise e tente novamente: a mesma chave será preservada.");
+      } else setFalha(new FalhaCadastro("incerto", "Não foi possível conferir o envio. A chave foi preservada; não faça outro cadastro."));
     } finally {
       emEnvio.current = false;
       if (montado.current) setEnviando(false);
@@ -346,6 +420,7 @@ export function useCadastroLote(
     checandoGps,
     enviando,
     incerto,
+    podeConferirEnvio: !!storage,
     bloqueado,
     alterar,
     receberFoto,
@@ -353,6 +428,7 @@ export function useCadastroLote(
     preencher,
     revisar,
     enviar,
+    conferirEnvio,
     verificarGps,
     limparComprovante,
     novo,

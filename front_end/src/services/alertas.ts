@@ -3,6 +3,7 @@ import { api } from "./API";
 import { COMBUSTIVEIS, type Combustivel } from "./catalogoPostos";
 import {
   favoritosValidos,
+  paginaContaValida,
   type AvisoPreco,
   type CentralAvisos,
   type FavoritosConta,
@@ -50,9 +51,12 @@ function avisoValido(valor: unknown): valor is AvisoPreco {
 export function validarCentralAvisos(valor: unknown): CentralAvisos {
   if (
     !objeto(valor) ||
+    (valor.proximo_cursor !== undefined && valor.proximo_cursor !== null &&
+      (typeof valor.proximo_cursor !== "string" || !/^[1-9][0-9]{0,18}$/.test(valor.proximo_cursor))) ||
     !Array.isArray(valor.itens) ||
     valor.itens.length > 100 ||
     !valor.itens.every(avisoValido) ||
+    !paginaContaValida(valor.itens, valor.proximo_cursor) ||
     typeof valor.nao_lidas !== "number" ||
     !Number.isSafeInteger(valor.nao_lidas) ||
     valor.nao_lidas < 0 ||
@@ -61,12 +65,13 @@ export function validarCentralAvisos(valor: unknown): CentralAvisos {
     throw new Error("A API não retornou notificações válidas.");
   }
 
-  return { itens: valor.itens, nao_lidas: valor.nao_lidas };
+  return { itens: valor.itens, nao_lidas: valor.nao_lidas,
+    ...(valor.proximo_cursor !== undefined ? { proximo_cursor: valor.proximo_cursor as string | null } : {}) };
 }
 
-export async function carregarAvisos(signal: AbortSignal) {
+export async function carregarAvisos(signal: AbortSignal, antes?: string) {
   return validarCentralAvisos(
-    (await api.get("/notificacoes", { signal })).data,
+    (await api.get("/notificacoes", { signal, ...(antes ? { params: { antes } } : {}) })).data,
   );
 }
 

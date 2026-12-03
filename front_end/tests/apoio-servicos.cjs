@@ -1,4 +1,3 @@
-/* global __dirname */
 // Componentes reais com hooks, JSX, rede e GPS simulados.
 const fs = require("node:fs");
 const path = require("node:path");
@@ -61,6 +60,13 @@ const hooks = {
     }
 
     return dono.slots[i].fn;
+  },
+
+  useMemo(fn, deps) {
+    const memo = hooks.useCallback(() => ({ valor: fn() }), deps);
+    const ref = hooks.useRef(null);
+    if (ref.current?.fn !== memo) ref.current = { fn: memo, valor: memo().valor };
+    return ref.current.valor;
   },
 
   useEffect(fn, deps) {
@@ -134,6 +140,7 @@ function ambiente() {
     chamadas: [],
     recargas: 0,
     token: "sessao-sintetica",
+    armazenamento: new Map(),
   };
 
   e.pick = async () => ({
@@ -210,6 +217,10 @@ function ambiente() {
       Map,
     })(
       (nome) => {
+        if (nome === "@react-native-async-storage/async-storage") {
+          return { __esModule: true, default: { getItem: async (k) => e.armazenamento.get(k) ?? null,
+            setItem: async (k,v) => { e.armazenamento.set(k,v); }, removeItem: async (k) => { e.armazenamento.delete(k); } } };
+        }
         if (nome === "react") {
           return hooks;
         }
@@ -339,6 +350,7 @@ function ambiente() {
     painel: "components/servicos/painel-servicos.tsx",
     leitor: "components/leitor-totem.tsx",
     cadastro: "screens/AdicionarPreco/useCadastroLote.ts",
+    consulta: "hooks/useConsultaConta.ts",
   };
 
   for (const [nome, arquivo] of Object.entries(componentes)) {

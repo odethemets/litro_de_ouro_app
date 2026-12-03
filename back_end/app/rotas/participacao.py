@@ -6,9 +6,26 @@ from app.db import get_db_connection
 from app.utils.decorator import token_required
 from services.catalogo_postos import CATALOGO
 from services.datas import serializar_data
+from services.paginacao import parametros as parametros_pagina, pagina
 
 
 participacao_bp = Blueprint("participacao", __name__)
+
+
+@participacao_bp.get('/politica-retencao')
+def politica_retencao():
+    import os
+    from dataclasses import asdict
+    from services.retencao import politica_env
+    try:
+        resposta=jsonify(**asdict(politica_env(os.environ)),
+            pendentes='Preservadas até a revisão administrativa.',
+            recibos_precos='Preservados até a exclusão da conta para impedir duplicações.',
+            limpeza='Limpeza física depende da execução do procedimento de retenção; a expiração restringe o acesso à foto privada.')
+        resposta.headers['Cache-Control']='no-store'
+        return resposta
+    except ValueError:
+        return jsonify(error='Política de retenção indisponível.'),503
 
 
 def _executar(usuario_id, acao):
@@ -269,6 +286,11 @@ def preferencias(usuario_id):
 )
 @token_required
 def notificacoes(usuario_id):
+    try:
+        antes, limite = parametros_pagina(request.args)
+    except ValueError as erro:
+        return jsonify(error=str(erro)), 400
+
     def consultar(conn, cursor):
         cursor.execute(
             """
@@ -277,13 +299,13 @@ def notificacoes(usuario_id):
                    n.preco_novo,n.criado_em,n.lida_em
             FROM notificacoes n
             JOIN postos p ON p.id=n.posto_id
-            WHERE n.usuario_id=%s
+            WHERE n.usuario_id=%s AND (%s IS NULL OR n.id < %s)
             ORDER BY n.id DESC
-            LIMIT 100
+            LIMIT %s
             """,
-            (usuario_id,),
+            (usuario_id, antes, antes, limite + 1),
         )
-        itens = cursor.fetchall()
+        itens, proximo_cursor = pagina(cursor.fetchall(), limite)
 
         for item in itens:
             for campo in ("preco_anterior", "preco_novo"):
@@ -308,6 +330,7 @@ def notificacoes(usuario_id):
         return jsonify(
             itens=itens,
             nao_lidas=cursor.fetchone()["total"],
+            proximo_cursor=proximo_cursor,
         ), 200
 
     return _executar(usuario_id, consultar)
@@ -356,6 +379,11 @@ def marcar_lida(usuario_id, notificacao_id):
 )
 @token_required
 def karma(usuario_id):
+    try:
+        antes, limite = parametros_pagina(request.args)
+    except ValueError as erro:
+        return jsonify(error=str(erro)), 400
+
     def consultar(conn, cursor):
         cursor.execute(
             """
@@ -370,18 +398,18 @@ def karma(usuario_id):
             """
             SELECT id,motivo,pontos,saldo_apos,registo_id,criado_em
             FROM historico_karma
-            WHERE usuario_id=%s
+            WHERE usuario_id=%s AND (%s IS NULL OR id < %s)
             ORDER BY id DESC
-            LIMIT 100
+            LIMIT %s
             """,
-            (usuario_id,),
+            (usuario_id, antes, antes, limite + 1),
         )
-        itens = cursor.fetchall()
+        itens, proximo_cursor = pagina(cursor.fetchall(), limite)
 
         for item in itens:
             item["criado_em"] = serializar_data(item["criado_em"], origem_utc=True)
 
-        return jsonify(saldo=saldo, itens=itens), 200
+        return jsonify(saldo=saldo, itens=itens, proximo_cursor=proximo_cursor), 200
 
     return _executar(usuario_id, consultar)
 

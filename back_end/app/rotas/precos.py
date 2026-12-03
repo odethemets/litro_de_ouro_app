@@ -8,6 +8,7 @@ from app.utils.decorator import token_required
 from services.atividade_alertas import registrar_karma
 from services.politica_precos import politica_precos
 from services.servicos_postos import RecusaServico
+from services import idempotencia_precos
 
 precos_bp = Blueprint("precos", __name__)
 
@@ -236,3 +237,32 @@ def registrar_precos_lote(usuario_id_token):
         usuario_id_token,
         request.get_json(silent=True),
     )
+
+
+@precos_bp.get("/pedidos/<chave>")
+@token_required
+def consultar_pedido(usuario_id_token, chave):
+    try:
+        idempotencia_precos.validar_chave(chave)
+    except idempotencia_precos.ConflitoIdempotencia as erro:
+        return jsonify(error=str(erro)), 400
+    conn = None
+    try:
+        conn = get_db_connection(read_only=True)
+        with conn.cursor() as cursor:
+            # Consulta não precisa bloquear para ler somente recibos confirmados.
+            cursor.execute("SELECT assinatura,resposta FROM pedidos_preco WHERE usuario_id=%s AND chave=%s",
+                (usuario_id_token, chave))
+            item = cursor.fetchone()
+            if not item:
+                return jsonify(error="Envio ainda não confirmado.", codigo="PEDIDO_AUSENTE"), 404
+            import json
+            resultado = json.loads(item["resposta"]) if isinstance(item["resposta"], (str, bytes)) else item["resposta"]
+        resposta = jsonify(resultado)
+        resposta.headers["Cache-Control"] = "no-store"
+        return resposta, 200
+    except Exception:
+        return jsonify(error="Não foi possível consultar o recibo. Não repita com outra chave."), 503
+    finally:
+        if conn is not None:
+            conn.close()

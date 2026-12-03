@@ -15,6 +15,7 @@ import { useAuth } from "../../contexts/AuthContext";
 import { api } from "../../services/API";
 import { chaveFavoritos } from "../../services/favoritos";
 import { limparPostosVistos } from "../../services/historicoVistos";
+import { limparPendenciasConta } from "../../services/pendenciasPreco";
 
 export default function ApagarConta() {
   const { perfil, signOut } = useAuth();
@@ -59,6 +60,7 @@ export default function ApagarConta() {
 
           if (perfil.id) {
             await limparPostosVistos(perfil.id);
+            await limparPendenciasConta(AsyncStorage, api.defaults.baseURL ?? "", perfil.id);
           }
         } finally {
           await signOut();
@@ -89,6 +91,8 @@ export default function ApagarConta() {
             <Notice error>
               Esta ação remove sua conta, seus preços e seus votos do banco
               ativo. Você perderá o acesso e o saldo de Karma desta conta.
+              Os efeitos dos seus votos sobre a confiança e o Karma de outros
+              autores também serão desfeitos.
             </Notice>
 
             <Notice>

@@ -4,6 +4,7 @@ import { AvaliacaoApp } from "../../components/avaliacao-app";
 import { AppButton, Notice, Page, Surface } from "../../components/design";
 import { CentralServicos } from "../../components/servicos/central-servicos";
 import type { ContaPilha } from "../../routes/app.routes";
+import { PoliticaRetencao } from "../../components/politica-retencao";
 
 type Props = NativeStackScreenProps<ContaPilha, "Definicoes">;
 
@@ -43,7 +44,7 @@ export default function Configuracoes({ navigation }: Props) {
           onPress={() => navigation.navigate("Favoritos")}
         />
 
-        <Notice>Escolha os postos para salvar neste dispositivo.</Notice>
+        <Notice>Escolha os postos para acompanhar na sua conta.</Notice>
       </Surface>
 
       <Surface>
@@ -79,6 +80,7 @@ export default function Configuracoes({ navigation }: Props) {
       </Surface>
 
       <CentralServicos />
+      <PoliticaRetencao />
       <AvaliacaoApp />
     </Page>
   );

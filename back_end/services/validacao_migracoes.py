@@ -175,6 +175,48 @@ def _index(
 
 
 def validate_structure(cursor, schema, version):
+    if version.startswith("008"):
+        table = "retencao_arquivos"
+        if str(schema["tables"].get(table, "")).lower() != "innodb":
+            raise MigrationError("Fila de retenção ausente ou não transacional.")
+        for nome,tipo,nulo in (("id","char(64)",False),("categoria","varchar(16)",False),
+                ("caminho","varchar(500)",False),("versao","varchar(128)",False),
+                ("contexto","json",False),("estado","varchar(16)",False),
+                ("criado_em","datetime",False),("removido_em","datetime",True)):
+            _column(schema,table,nome,tipo,nulo)
+        _index(schema,table,"PRIMARY",("id",),True)
+        _index(schema,table,"idx_retencao_estado",("estado","id"))
+        for nome in ('id','categoria','estado'):
+            if schema['columns'][(table,nome)].get('collation')!='ascii_bin':
+                raise MigrationError('Collation divergente na fila de retenção.')
+        from services.validacao_servicos import normalizar_check, _check_no_ddl
+        cursor.execute('SHOW CREATE TABLE retencao_arquivos')
+        row=cursor.fetchone() or {}
+        sql=next((v for k,v in row.items() if k.lower()=='create table'),'')
+        if not isinstance(sql,str) or normalizar_check(_check_no_ddl(sql,'ck_retencao_estado'))!="estadoin'planejado','removido'":
+            raise MigrationError('CHECK de estados da retenção divergente.')
+        return
+
+    if version.startswith("007"):
+        table = "pedidos_preco"
+        if str(schema["tables"].get(table, "")).lower() != "innodb":
+            raise MigrationError("Tabela de recibos ausente ou não transacional.")
+        for nome, tipo in (("usuario_id", "int"), ("chave", "char(32)"),
+                           ("assinatura", "char(64)"), ("resposta", "json"), ("criado_em", "datetime")):
+            _column(schema, table, nome, tipo, False)
+        _index(schema, table, "PRIMARY", ("usuario_id", "chave"), True)
+        for nome in ('chave','assinatura'):
+            if schema['columns'][(table,nome)].get('collation')!='ascii_bin':
+                raise MigrationError('Collation divergente nos recibos.')
+        cursor.execute("""SELECT k.REFERENCED_TABLE_NAME AS tabela,k.REFERENCED_COLUMN_NAME AS coluna,
+            r.DELETE_RULE AS exclusao FROM information_schema.KEY_COLUMN_USAGE k
+            JOIN information_schema.REFERENTIAL_CONSTRAINTS r ON r.CONSTRAINT_SCHEMA=k.CONSTRAINT_SCHEMA
+            AND r.TABLE_NAME=k.TABLE_NAME AND r.CONSTRAINT_NAME=k.CONSTRAINT_NAME
+            WHERE k.TABLE_SCHEMA=DATABASE() AND k.TABLE_NAME='pedidos_preco' AND k.COLUMN_NAME='usuario_id'""")
+        if cursor.fetchall() != [{"tabela": "usuarios", "coluna": "id", "exclusao": "CASCADE"}]:
+            raise MigrationError("Chave estrangeira dos recibos divergente.")
+        return
+
     if version.startswith("006"):
         from services.validacao_medias import validar_estrutura
 

@@ -212,7 +212,13 @@ def make_plan(cursor, migrations):
         else:
             pending_seen = True
 
-            if version.startswith("006"):
+            if version.startswith("008"):
+                partial = "retencao_arquivos" in schema["tables"]
+
+            elif version.startswith("007"):
+                partial = "pedidos_preco" in schema["tables"]
+
+            elif version.startswith("006"):
                 partial = (
                     "referencias_medias_iniciais"
                     in schema["tables"]

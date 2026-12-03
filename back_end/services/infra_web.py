@@ -111,12 +111,14 @@ class Prontidao:
         esperadas,
         conectar,
         relogio=time.monotonic,
+        opcionais=(),
     ):
         self.esperadas = {
             m["versao"]: m["sha256"]
             for m in esperadas
         }
         self.conectar = conectar
+        self.opcionais = set(opcionais)
         self.relogio = relogio
         self.erro_tipo = None
         self._resultado = None
@@ -157,11 +159,13 @@ class Prontidao:
 
             pronto = (
                 bool(self.esperadas)
-                and len(linhas) == len(atuais) == len(self.esperadas)
+                and len(linhas) == len(atuais)
+                and set(atuais).issubset(self.esperadas)
                 and all(
-                    versao in atuais
-                    and atuais[versao]["sha256"] == sha
-                    and atuais[versao]["estado"] == "aplicada"
+                    (versao not in atuais and versao in self.opcionais)
+                    or (versao in atuais
+                        and atuais[versao]["sha256"] == sha
+                        and atuais[versao]["estado"] == "aplicada")
                     for versao, sha in self.esperadas.items()
                 )
             )
@@ -196,14 +200,15 @@ def configurar_web(app, ambiente=None, conectar=None):
             "por configurar_web(app)."
         )
 
-    origens = origens_permitidas(
-        os.environ if ambiente is None else ambiente
-    )
+    ambiente = os.environ if ambiente is None else ambiente
+    origens = origens_permitidas(ambiente)
     esperadas = load_migrations(ROOT / "migrations")
 
     prontidao = Prontidao(
         esperadas,
         conectar or conectar_leitura,
+        opcionais=[m['versao'] for m in esperadas if m['versao'].startswith('008') or
+                   (m['versao'].startswith('007') and ambiente.get('IDEMPOTENCIA_PRECOS_ATIVA','').lower()!='true')],
     )
     app.extensions["ldo_prontidao"] = prontidao
 
@@ -225,7 +230,8 @@ def configurar_web(app, ambiente=None, conectar=None):
             "DELETE",
             "OPTIONS",
         ],
-        allow_headers=["Authorization", "Content-Type"],
+        allow_headers=["Authorization", "Content-Type", "Idempotency-Key"],
+        expose_headers=["Idempotency-Replayed"],
         supports_credentials=False,
         always_send=False,
         vary_header=True,
