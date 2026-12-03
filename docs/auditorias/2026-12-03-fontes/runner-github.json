@@ -1,0 +1,90 @@
+{
+  "sha_codigo_testado": "963c902e85b040f284a4fb0a989bbaba1406f667",
+  "ci": {
+    "run_id": 47189449852,
+    "url": "https://github.com/odethemets/litro_de_ouro_app/actions/runs/47189449852",
+    "status": "success",
+    "casos_backend": 846,
+    "scripts_assertivas_backend": 2,
+    "casos_frontend": 316,
+    "tipos_backend": "success",
+    "tipos_frontend": "success",
+    "lint": "success",
+    "exportacao": "success"
+  },
+  "osm": {
+    "run_id": 47189464736,
+    "url": "https://github.com/odethemets/litro_de_ouro_app/actions/runs/47189464736",
+    "status": "success",
+    "aplicar": false,
+    "fonte": {
+      "status": "ok",
+      "etapa": "concluido",
+      "servidor": "https://ovp.dresel.systems/api-sa/interpreter",
+      "protocolo_solicitado": "HTTP/1.1",
+      "ipv6_solicitado": false,
+      "consulta_sha256": "681e2e606ce1a64be30ec47baa0047899671e3c619d8ae24722a5bc4ebb151d4",
+      "osm_area_id_consultada": 3600301405,
+      "consulta_municipal_validada": true,
+      "mysql_consultado": false,
+      "gravacao_banco_habilitada": false,
+      "atribuicao": "© OpenStreetMap contributors — ODbL",
+      "licenca_url": "https://www.openstreetmap.org/copyright",
+      "tentativas": [
+        {
+          "servidor": "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+          "codigo_curl": 0,
+          "status_http": 504,
+          "duracao_s": 0.935195,
+          "retry_after_presente": false
+        },
+        {
+          "servidor": "https://ovp.dresel.systems/api-sa/interpreter",
+          "codigo_curl": 0,
+          "status_http": 200,
+          "duracao_s": 1.505182,
+          "retry_after_presente": false
+        }
+      ],
+      "codigo_curl": 0,
+      "status_http": 200,
+      "verificacao_tls": 0,
+      "duracao_s": 1.505182,
+      "http_version_negociada": "1.1",
+      "familia_ip_remota": "IPv4",
+      "municipio_ibge": "2507507",
+      "elementos_locais": 88,
+      "data_base_fonte_utc": "2026-12-01T20:58:13+00:00",
+      "sha256_fonte": "e30460da52dbc67fc9b5eeb8d6d7d952069b9539f01a629fe9be399b8474ea2d"
+    },
+    "previa": {
+      "status": "ok",
+      "fase": "preparar",
+      "metadados_planejados": 0,
+      "metadados_aplicados": 0,
+      "ambiguos_exportados": 9,
+      "ignorados_exportados": 24,
+      "decisoes_preenchidas": 0
+    },
+    "artefatos": [
+      {
+        "id": 15767121800,
+        "nome": "osm-fonte-47189464736-1",
+        "zip_sha256": "791c71c893f5f6f668d9ca330572b8e7c0c4600979efd0cbce2e499baff38e24"
+      },
+      {
+        "id": 15767940103,
+        "nome": "osm-operacao-47189464736-1",
+        "zip_sha256": "84c87173eed25aa0f3a2bf2e2e694091eb1feb8694df4b631b068135bf6087ab"
+      }
+    ]
+  },
+  "configuracoes_existentes_preservadas": {
+    "OSM_OPERACAO_AGENDADA": "true",
+    "OSM_ESCRITA_AGENDADA": "true",
+    "OSM_MAX_NOVOS": "20",
+    "OSM_MAX_METADADOS": "1000",
+    "cron_alterado": false,
+    "secrets_alterados": false
+  }
+}

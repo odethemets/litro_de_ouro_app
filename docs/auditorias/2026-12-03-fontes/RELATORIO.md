@@ -98,8 +98,19 @@ o Pyright analisou 178 arquivos com zero erros e zero avisos.
 
 Os dados já estão visíveis em produção. A configuração da captura utilizada
 pelos workflows será aplicada pelo código enviado à `main`, sem exigir novo
-secret ou mudança de cron. A validação no runner GitHub é registrada após o
-push. Não há nova configuração obrigatória de Render/TiDB para esses cadastros.
+secret ou mudança de cron. Não há nova configuração obrigatória de
+Render/TiDB para esses cadastros.
+
+A [CI 47189449852](https://github.com/odethemets/litro_de_ouro_app/actions/runs/47189449852)
+aprovou backend, frontend (316 casos), tipos, lint e exportação. A
+[operação OSM 47189464736](https://github.com/odethemets/litro_de_ouro_app/actions/runs/47189464736)
+também terminou com sucesso, sem escrita. O VK respondeu 504; o fallback Dresel
+respondeu 200 em 1,51 segundo, com TLS verificado e a mesma fonte regional
+arquivada nesta auditoria. A prévia propôs zero ajustes adicionais. Os hashes
+e a data-base original estão em [runner-github.json](runner-github.json).
+Os agendamentos OSM já estavam ativos; suas variáveis, limites e cron foram
+preservados. A falha transitória do VK não foi tratada como indisponibilidade
+mundial do serviço.
 
 As pendências restantes dependem de informação publicada suficiente e coerente:
 horários, tarifas, bairro, acesso público ou identidade física. Não foram
