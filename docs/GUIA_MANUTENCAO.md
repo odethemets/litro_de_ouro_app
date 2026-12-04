@@ -158,6 +158,22 @@ rede compatível e posição até 60 m. Os valores originais ficam na proveniên
 isso não atualiza automaticamente registros já existentes. O parser limita a
 captura a 48 horas e a data de geração do mapa a 30 dias, verificadas separadamente.
 
+Para fichas arquivadas do diretório rotas.ninja, use
+`scripts/complementar_rotas.py --capturas PASTA_PRINCIPAL --fichas PASTA_HTML --saida ARQUIVO_NOVO`.
+O seletor trabalha sem rede ou banco, confere os bytes pelo hash e interpreta
+somente o JSON publicado na ficha, sem executar JavaScript. Após a revisão,
+o resultado pode ser incluído como `fontes-adicionais.json` na pasta da captura.
+O importador concilia esse complemento com o Vatts e mantém a origem por campo.
+Tarifas divergentes, identidades múltiplas, estação indisponível e acesso público
+não confirmado bloqueiam a seleção. Texto “24h” com flag `open247=false` não
+completa horário; tarifa secundária também não vira preço observado de usuário.
+
+A API pública de revendedores da ANP pode apoiar a investigação de endereços
+e CNPJs OSM. Confira a paginação, a data de obtenção, o sistema de coordenadas
+e o campo de validação geográfica. Consulta recente não torna uma coordenada
+antiga validada; ausência de CNPJ na resposta não comprova fechamento. Esses
+dados não autorizam fundir objetos próximos ou escolher automaticamente o pino.
+
 Para um pino manual comprovadamente incorreto, use a prévia de
 `scripts/reconciliar_pino_eletroposto.py` e consulte `--help`. O procedimento
 exige município e logradouro/número iguais, vínculo seguro com a fonte oficial,

@@ -1,5 +1,8 @@
 # Manutenção e continuação da revisão de fontes
 
+Continuação posterior: [novas fontes para as 76 pendências](../2026-12-03-novas-fontes/RELATORIO.md).
+As contagens abaixo registram o estado desta rodada anterior.
+
 O [guia de uso e manutenção do aplicativo](../../GUIA_MANUTENCAO.md) foi criado
 antes desta rodada de cargas. Reúne acompanhamento, uso administrativo, testes,
 fontes, fotos, retenção, publicação e recuperação. O guia OSM foi alinhado à

@@ -1,0 +1,199 @@
+{
+  "ambiguidades_anteriores": 4,
+  "ambiguidades_atuais": [
+    {
+      "id_externo": "osm:node:973662367",
+      "nome": "Master Gás",
+      "categoria": "ambiguos",
+      "acao": "ignorar",
+      "motivo": "Candidatos próximos, conflitantes ou já vinculados a outro identificador.",
+      "posto_id": null,
+      "candidatos": [
+        {
+          "id": "entrada:osm:way:262608966",
+          "distancia_m": 48.4
+        }
+      ]
+    },
+    {
+      "id_externo": "osm:node:4525208690",
+      "nome": "Posto A Gauchinha",
+      "categoria": "ambiguos",
+      "acao": "ignorar",
+      "motivo": "Candidatos próximos, conflitantes ou já vinculados a outro identificador.",
+      "posto_id": null,
+      "candidatos": [
+        {
+          "id": "entrada:osm:way:505487452",
+          "distancia_m": 77.5
+        }
+      ]
+    },
+    {
+      "id_externo": "osm:way:262608966",
+      "nome": "BR",
+      "categoria": "ambiguos",
+      "acao": "ignorar",
+      "motivo": "Candidatos próximos, conflitantes ou já vinculados a outro identificador.",
+      "posto_id": null,
+      "candidatos": [
+        {
+          "id": "entrada:osm:node:973662367",
+          "distancia_m": 48.4
+        }
+      ]
+    },
+    {
+      "id_externo": "osm:way:505487452",
+      "nome": "Posto Fanmah",
+      "categoria": "ambiguos",
+      "acao": "ignorar",
+      "motivo": "Candidatos próximos, conflitantes ou já vinculados a outro identificador.",
+      "posto_id": null,
+      "candidatos": [
+        {
+          "id": "entrada:osm:node:4525208690",
+          "distancia_m": 77.5
+        }
+      ]
+    }
+  ],
+  "fonte_osm_anterior_reutilizada": {
+    "status": "ok",
+    "etapa": "concluido",
+    "servidor": "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+    "protocolo_solicitado": "HTTP/1.1",
+    "ipv6_solicitado": false,
+    "consulta_sha256": "681e2e606ce1a64be30ec47baa0047899671e3c619d8ae24722a5bc4ebb151d4",
+    "osm_area_id_consultada": 3600301405,
+    "consulta_municipal_validada": true,
+    "mysql_consultado": false,
+    "gravacao_banco_habilitada": false,
+    "atribuicao": "© OpenStreetMap contributors — ODbL",
+    "licenca_url": "https://www.openstreetmap.org/copyright",
+    "tentativas": [
+      {
+        "servidor": "https://maps.vk.com/osm/tools/overpass/api/interpreter",
+        "codigo_curl": 0,
+        "status_http": 200,
+        "duracao_s": 17.043504,
+        "retry_after_presente": false
+      }
+    ],
+    "codigo_curl": 0,
+    "status_http": 200,
+    "verificacao_tls": 0,
+    "duracao_s": 17.043504,
+    "http_version_negociada": "1.1",
+    "familia_ip_remota": "IPv4",
+    "municipio_ibge": "2507507",
+    "elementos_locais": 88,
+    "data_base_fonte_utc": "2026-12-03T20:35:49+00:00",
+    "sha256_fonte": "b5158e2315a21374367c433ca369c72a2839bee8cc8922504bcae795ba844f9c"
+  },
+  "nova_captura_osm_nesta_rodada": false,
+  "api_oficial": "https://revendedoresapi.anp.gov.br/v1/combustivel",
+  "documentacao": "https://www.gov.br/anp/pt-br/centrais-de-conteudo/paineis-dinamicos-da-anp/paineis-dinamicos-do-abastecimento/painel-dinamico-de-relatorio-de-revenda",
+  "recorte_municipal": {
+    "metadados": {
+      "url": "https://revendedoresapi.anp.gov.br/v1/combustivel?uf=PB&municipio=JOAO%20PESSOA&numeropagina=1",
+      "consultado_em_utc": "2026-12-04T00:56:22.199961+00:00",
+      "http": 200,
+      "html_sha256": "9367a472561f494ff0d1307197b0400f169c16eb13088919e928b379cdd36341",
+      "bytes": 142044,
+      "status": "ok",
+      "textos": [],
+      "scripts": [],
+      "links": []
+    },
+    "paginacao": {
+      "filtroPesquisa": "",
+      "numeroPagina": 1,
+      "tamanhoPagina": 5000,
+      "totalRegistro": 122,
+      "totalPagina": 1
+    },
+    "registros": 122
+  },
+  "cadastros_relacionados": [
+    {
+      "cnpj": "01420327000266",
+      "razaoSocial": "MOTOGAS INDUSTRIA DE COMPRESSAO E COMERCIO DE GAS NATURAL LTDA",
+      "endereco": "AVENIDA EPITACIO PESSOA,  3313",
+      "bairro": "TAMBAUZINHO",
+      "uf": "PB",
+      "municipio": "JOAO PESSOA",
+      "distribuidora": "BANDEIRA BRANCA",
+      "latitude": "-7.1194133",
+      "longitude": "-34.8406844",
+      "validacao": "Posição Geográfica não validada",
+      "dataObtencao": "28/08/2026",
+      "origemInformacao": "Agente de fiscalização da ANP",
+      "srid": "4674",
+      "src": "SIRGAS2000",
+      "statusSIGAF": ""
+    },
+    {
+      "cnpj": "06299899000171",
+      "razaoSocial": "JS COMERCIO DE COMBUSTIVEL E DERIVADOS DE PETROLEO LTDA",
+      "endereco": "RODOVIA BR-230,  1000",
+      "bairro": "ERNANI SATIRO",
+      "uf": "PB",
+      "municipio": "JOAO PESSOA",
+      "distribuidora": "VIBRA",
+      "latitude": "-7.1663526",
+      "longitude": "-34.8886628",
+      "validacao": "Posição Geográfica não validada",
+      "dataObtencao": "23/01/2018",
+      "origemInformacao": "Agente de fiscalização da ANP",
+      "srid": "4674",
+      "src": "SIRGAS2000",
+      "statusSIGAF": ""
+    },
+    {
+      "cnpj": "11601184000242",
+      "razaoSocial": "ARLINDO DA FONSECA LINS & CIA LTDA",
+      "endereco": "RUA LUIZ CARLOS CRISPIM PIMENTEL,  00631",
+      "bairro": "COSTA E SILVA",
+      "uf": "PB",
+      "municipio": "JOAO PESSOA",
+      "distribuidora": "DISLUB",
+      "latitude": "-7.1738119",
+      "longitude": "-34.8980119",
+      "validacao": "Posição Geográfica não validada",
+      "dataObtencao": "02/08/2023",
+      "origemInformacao": "Agente de fiscalização da ANP",
+      "srid": "4674",
+      "src": "SIRGAS2000",
+      "statusSIGAF": ""
+    },
+    {
+      "cnpj": "47306638000119",
+      "razaoSocial": "EPITACIO PESSOA COMERCIO DE COMBUSTIVEIS LTDA",
+      "endereco": "AV PRESIDENTE EPITÁCIO PESSOA,  3280",
+      "bairro": "MIRAMAR",
+      "uf": "PB",
+      "municipio": "JOAO PESSOA",
+      "distribuidora": "VIBRA",
+      "latitude": "-7.11991731",
+      "longitude": "-34.8409441",
+      "validacao": "Posição Geográfica não validada",
+      "dataObtencao": "14/11/2018",
+      "origemInformacao": "Sucessão da empresa - indicada por analista do SIMP",
+      "srid": "4674",
+      "src": "SIRGAS2000",
+      "statusSIGAF": ""
+    }
+  ],
+  "limites": [
+    "Coordenadas ANP marcadas como não validadas, com datas de obtenção preservadas de 2018 a 2026.",
+    "MasterGás e Epitácio Pessoa possuem endereços e CNPJs distintos; a associação definitiva aos objetos físicos OSM ainda não foi aplicada.",
+    "O cadastro ANP associado historicamente a Fanmah, CNPJ 06299899000171, aponta BR-230 1000, cerca de 1,25 km do nó A Gauchinha. Não reposiciona nem renomeia automaticamente o polígono OSM.",
+    "O CNPJ 24828887000250 não retornou dados na consulta específica; isto não comprova fechamento.",
+    "O mapa no site MasterGás usa coordenadas de centro/viewport; não foram tratadas como marcador confirmado."
+  ],
+  "insercoes_osm": 0,
+  "fusoes": 0,
+  "cron_alterado": false,
+  "timeouts_alterados": false
+}

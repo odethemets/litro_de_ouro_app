@@ -82,7 +82,12 @@ def ler_vatts(captura,agora=None):
 
 
 def combinar(principal,complementar,agora=None):
-    identidade=preparar_identidade(principal);v=ler_vatts(complementar,agora)
+    return combinar_campos(principal,ler_vatts(complementar,agora))
+
+
+def combinar_campos(principal,v):
+    """Concilia valores publicados sem escolher uma tarifa conflitante."""
+    identidade=preparar_identidade(principal)
     a,b=tokens(identidade['nome']),tokens(v['nome']);comuns=a&b
     nome_igual=normalizar(identidade['nome'])==normalizar(v['nome'])
     compativel=(nome_igual or (len(comuns)>=2 and (a<=b or b<=a))) and bool(comuns-REDES)

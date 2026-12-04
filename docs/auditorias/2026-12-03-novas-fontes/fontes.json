@@ -1,0 +1,823 @@
+{
+  "capturas": [
+    {
+      "url": "https://revendedoresapi.anp.gov.br/v1/combustivel?cnpj=47306638000119",
+      "consultado_em_utc": "2026-12-03T21:51:35.867380+00:00",
+      "http": 200,
+      "html_sha256": "80e2c603079df2f8117aba0ca1e76c34dce37a3ad2f2dfc3e42aa996fc912b9b",
+      "bytes": 1440,
+      "status": "ok"
+    },
+    {
+      "url": "https://revendedoresapi.anp.gov.br/v1/combustivel?cnpj=24828887000250",
+      "consultado_em_utc": "2026-12-03T21:52:08.871667+00:00",
+      "http": 200,
+      "html_sha256": "ee3fa6df075393479c03a8ff5ad47f5f158bd3577358f06e6b0275b910ac0f04",
+      "bytes": 74,
+      "status": "ok"
+    },
+    {
+      "url": "https://revendedoresapi.anp.gov.br/v1/combustivel?cnpj=11601184000242",
+      "consultado_em_utc": "2026-12-03T21:52:07.549612+00:00",
+      "http": 200,
+      "html_sha256": "75462485a5dfbb6ecb26956307263db2d6f8ee2c677f420552f758be59d9f1bb",
+      "bytes": 1528,
+      "status": "ok"
+    },
+    {
+      "url": "https://revendedoresapi.anp.gov.br/v1/combustivel?cnpj=01420327000266",
+      "consultado_em_utc": "2026-12-03T21:51:34.341795+00:00",
+      "http": 200,
+      "html_sha256": "ca05a7571ea0ed71da7bf5b631e1c43bb8af6456f32c951142a3d77868616c47",
+      "bytes": 1347,
+      "status": "ok"
+    },
+    {
+      "url": "https://revendedoresapi.anp.gov.br/v1/combustivel?uf=PB&municipio=JOAO%20PESSOA&numeropagina=1",
+      "consultado_em_utc": "2026-12-04T00:56:22.199961+00:00",
+      "http": 200,
+      "html_sha256": "9367a472561f494ff0d1307197b0400f169c16eb13088919e928b379cdd36341",
+      "bytes": 142044,
+      "status": "ok"
+    },
+    {
+      "url": "https://www.mastergas.com.br/joao-pessoa-pb/",
+      "consultado_em_utc": "2026-12-03T21:49:02.157206+00:00",
+      "http": 200,
+      "html_sha256": "b06fb626ae6cc5c6f835a3906af0ae3dee8beeeebb37a5de0cf41a0fe495d3a7",
+      "bytes": 42946,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/1108126846-centro-de-tecnologia-ufpb-v44x-wm-conj-pres-castelo-branco-iii-joao-pessoa-pb-58",
+      "consultado_em_utc": "2026-12-03T21:50:53.305224+00:00",
+      "http": 200,
+      "html_sha256": "6f90645d0c3191f3178320a8126f7d02acf210933c40eb0649c646c206b93e5f",
+      "bytes": 6734,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/1134774918-flash-recarga-maison-imobiliaria-r-rad-antonio-assuncao-de-jesus-366-jardim-cida",
+      "consultado_em_utc": "2026-12-03T21:50:56.253539+00:00",
+      "http": 200,
+      "html_sha256": "3dee58ab993dd30f4a7dbb2a5a77130034a67ef3e7c4968edfcd48da78a5034f",
+      "bytes": 7508,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/1269386345-vapt-jampa-imobiliaria-unidade-geisel-60-kw-joao-pessoa-pb-58075-000-av-valdemar",
+      "consultado_em_utc": "2026-12-03T21:51:03.344198+00:00",
+      "http": 200,
+      "html_sha256": "dab56873c002b21eb9dc73eeaf77fc8008263c67f9adf090cb9bc943606a4110",
+      "bytes": 7037,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/1282103559-ecocarga-viella-moveis-r-abelardo-targino-da-fonseca-400-cuia-joao-pessoa-pb-580",
+      "consultado_em_utc": "2026-12-03T21:50:54.703282+00:00",
+      "http": 200,
+      "html_sha256": "0c697e64d7e060fb65fe49edae6c69fb8adcd918e79d872c21a4f0c42e8c8860",
+      "bytes": 7307,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/1301269908-casa-dos-criadores-av-barao-de-mamanguape-150-torre-joao-pessoa-pb-58040-330-bra",
+      "consultado_em_utc": "2026-12-03T21:50:53.278108+00:00",
+      "http": 200,
+      "html_sha256": "e4bdd21f212e878d9c1dd82c17bbc56c2789d9940d908a1886101818bc09934a",
+      "bytes": 6694,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/1339990394-volvo-sam-s-club-aeroclube-rua-edgar-sales-de-miranda-henrique-400-aeroclube-joa",
+      "consultado_em_utc": "2026-12-03T21:51:04.139226+00:00",
+      "http": 200,
+      "html_sha256": "10f53ed328fabab5ad0ce89454aae6bc902c616f5466da179c2bc347342e1efb",
+      "bytes": 7494,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/1394558470-betinho-car-wash-lava-jato-av-fernando-luiz-henriques-dos-santos-388-jardim-ocea",
+      "consultado_em_utc": "2026-12-03T21:50:52.533367+00:00",
+      "http": 200,
+      "html_sha256": "07be530675a0141ad64fb606dc48ad9b6eb893a7fb5aed6a0a6d0d752a0a5935",
+      "bytes": 7352,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/1515133485-loopfit-academia-unidade-ph-av-mascarenhas-de-morais-445-mandacaru-joao-pessoa-p",
+      "consultado_em_utc": "2026-12-03T21:50:58.364076+00:00",
+      "http": 200,
+      "html_sha256": "2a95e6c0dba5045cdccbee96a9cfd5e557040f896b5305f1b121a4db5be6e5fc",
+      "bytes": 7434,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/1537172971-liv-mall-fury-charger-60kw-av-gov-flavio-ribeiro-coutinho-n-500-sala-731-liv-mal",
+      "consultado_em_utc": "2026-12-03T21:50:57.700713+00:00",
+      "http": 200,
+      "html_sha256": "e940b8e92a95feb5667e4b81e7cbc4abaaac254f634bbda08db1f725146c2c21",
+      "bytes": 7559,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/1549790142-chargeon-atacadao-joao-pessoa-bessa-rua-edgar-sales-de-miranda-henrique-400-aero",
+      "consultado_em_utc": "2026-12-03T21:50:54.002245+00:00",
+      "http": 200,
+      "html_sha256": "46bdcb316408cd98ea7cb37e43cd0e35a1af574996eb66986671296ba72059f0",
+      "bytes": 6809,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/1672980601-ative-charge-o-cestao-geisel-joao-pessoa-av-valdemar-naziazeno-630-ernesto-geise",
+      "consultado_em_utc": "2026-12-03T21:50:51.754055+00:00",
+      "http": 200,
+      "html_sha256": "eb1bf7b8974d5073c92a9b51aefc75d0ef2b04792d842f8152eabbe6a52dc3db",
+      "bytes": 7535,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/1676427866-byd-parvi-r-prof-osvaldo-de-miranda-pereira-1048-1072-joao-agripino-joao-pessoa-",
+      "consultado_em_utc": "2026-12-03T21:50:52.651345+00:00",
+      "http": 200,
+      "html_sha256": "d248d041b62390bb039cb9b22c9be257c7d2ada06ba0d59bbc1ace6fe72164e7",
+      "bytes": 6720,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/1789680170-zon-pb-posto-shell-rodoviaria-joao-pessoa-40kw-r-des-trindade-249-varadouro-joao",
+      "consultado_em_utc": "2026-12-03T21:51:05.605498+00:00",
+      "http": 200,
+      "html_sha256": "a428281d73ac701dcb91506973472650009eb9c8c11e153f71b490a8f8fa94f0",
+      "bytes": 7480,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/1824976343-smartsun-ct-letsvibe-bessa-24hrs-av-gov-argemiro-de-figueiredo-1816-jardim-ocean",
+      "consultado_em_utc": "2026-12-03T21:51:01.821595+00:00",
+      "http": 200,
+      "html_sha256": "0a18e7af587c863a4a2f2669c77e0958ff518d013e0cd81ca9da0a286d5288d0",
+      "bytes": 7520,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/184444816-sinapse-solar-dct-r-empresario-clovis-rolim-2051-bairro-dos-ipes-joao-pessoa-pb",
+      "consultado_em_utc": "2026-12-03T21:51:01.283352+00:00",
+      "http": 200,
+      "html_sha256": "857e3aab459fb3a574ccedf114276e66cd29d31fdb44a3c1990ea43e917b26a7",
+      "bytes": 7662,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/1846183100-zon-pb-posto-shell-av-maranhao-joao-pessoa-40kw-av-maranhao-665-estados-joao-pes",
+      "consultado_em_utc": "2026-12-03T21:51:04.858472+00:00",
+      "http": 200,
+      "html_sha256": "96b862a792d807419ada0efa56e764b5cd57cf799af39726d1793a66cdf0c1b3",
+      "bytes": 7469,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/1858454465-vapt-colegio-e-curso-link-60-kw-joao-pessoa-pb-r-mario-botelho-18-mangabeira-joa",
+      "consultado_em_utc": "2026-12-03T21:51:02.825444+00:00",
+      "http": 200,
+      "html_sha256": "095a302dcbe846106026cf10a71554690fd70e470875a693bc87afe8bc77276b",
+      "bytes": 6888,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/1977616658-posto-99-shell-av-pres-epitacio-pessoa-3663-miramar-joao-pessoa-pb-58032-000-bra",
+      "consultado_em_utc": "2026-12-03T21:50:59.199744+00:00",
+      "http": 200,
+      "html_sha256": "044b3a95c4082f4d53d1d9d7d5bda8035e37285f91fa3ee534976283892d7c40",
+      "bytes": 7199,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/2015199456-zon-pb-ba-ra-hotel-3-joao-pessoa-22kw-av-cabo-branco-1148-cabo-branco-joao-pesso",
+      "consultado_em_utc": "2026-12-03T21:51:04.413320+00:00",
+      "http": 200,
+      "html_sha256": "25b01d7064224a43195f6feb4eb82595e62406e930e98e2ee25075c7b757add5",
+      "bytes": 6799,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/2073596166-upzz-posto-excel-br-230-km27-1-sn-loja-101-cristo-redentor-joao-pessoa-pb-58087-",
+      "consultado_em_utc": "2026-12-03T21:51:02.442301+00:00",
+      "http": 200,
+      "html_sha256": "b808390239bc2917efad728043ce49b8e0ea5fc2e7f935adeab8d4efdeb76cd5",
+      "bytes": 7278,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/2110885481-ative-charge-bar-do-cuscuz-joao-pessoa-80kw-rua-gregorio-pessoa-oliveira-cabo-br",
+      "consultado_em_utc": "2026-12-03T21:50:51.753913+00:00",
+      "http": 200,
+      "html_sha256": "acd35d2fed2248f9b0b1ee479ff73504375d00f3ce306dacf0de899fbb165899",
+      "bytes": 7476,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/2162891344-janeide-cabeleireiros-r-universitario-walber-belo-rabelo-pessoa-da-costa-131-man",
+      "consultado_em_utc": "2026-12-03T21:50:57.659702+00:00",
+      "http": 200,
+      "html_sha256": "fc969c1d9539c937d16e2413ab923828dffbadba8a577f87c37324c15a481980",
+      "bytes": 6741,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/2174295325-lb-cargasolar-manaira-bracol-60kw-av-gen-edson-ramalho-221-manaira-joao-pessoa-p",
+      "consultado_em_utc": "2026-12-03T21:50:57.693271+00:00",
+      "http": 200,
+      "html_sha256": "5c2e672290d0fa991807adbc1d9eec9445a44ba40bac179e53b528b0dcaf69b5",
+      "bytes": 7551,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/2255704686-matrix-eletroposto-30-kw-r-severino-antonio-de-sousa-174-mangabeira-joao-pessoa-",
+      "consultado_em_utc": "2026-12-03T21:50:58.492351+00:00",
+      "http": 200,
+      "html_sha256": "3bb5847317a7aed3b4a879ae99549237658921b839e569bc629b4098299419ef",
+      "bytes": 7317,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/225574468-eletroposto-joy-energy-manaira-av-monteiro-da-franca-45-manaira-joao-pessoa-pb-5",
+      "consultado_em_utc": "2026-12-03T21:50:55.496331+00:00",
+      "http": 200,
+      "html_sha256": "6be2a41d41fa0c749e41d40f5f90b8b7f598f7e94d893618e46908de89823f46",
+      "bytes": 7820,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/2307845474-eco-carga-60kw-shopping-sul-av-flamboyant-bancarios-joao-pessoa-pb",
+      "consultado_em_utc": "2026-12-03T21:50:54.132715+00:00",
+      "http": 200,
+      "html_sha256": "4f595230e3c7b65bde126c449615c09ddc11b5af2d17081e3f5e85a7185a65ee",
+      "bytes": 7294,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/2390573806-gulliver-mar-restaurante-av-cabo-branco-5160-cabo-branco-joao-pessoa-pb-58045-01",
+      "consultado_em_utc": "2026-12-03T21:50:56.273622+00:00",
+      "http": 200,
+      "html_sha256": "f5cdc21f3db19a8d0b1f18f03879cbba3348c642103d9a67a637f8d2f031831e",
+      "bytes": 6705,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/2475536440-parahyba-mall-r-bacharel-jose-de-oliveira-curchatuz-850-jardim-oceania-joao-pess",
+      "consultado_em_utc": "2026-12-03T21:50:59.051796+00:00",
+      "http": 200,
+      "html_sha256": "a2931a491038364fc639964f1eaf312bf7aa7a36ea24b6c444caf01b7a07512b",
+      "bytes": 7435,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/2650457401-amigo-fiel-pet-shop-70kwh-rua-cep-r-cel-benevenuto-goncalves-da-costa-590-mangab",
+      "consultado_em_utc": "2026-12-03T21:50:51.753085+00:00",
+      "http": 200,
+      "html_sha256": "10b2cf1dd8095f9a2ab6d85ca5b27a8fafaa627e3a9900f6ec48c1a8aa5163fa",
+      "bytes": 6832,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/2677568309-residencial-aracagi-2-7-kwh-r-maria-emilia-de-sousa-pereira-95-mangabeira-joao-p",
+      "consultado_em_utc": "2026-12-03T21:50:59.884734+00:00",
+      "http": 200,
+      "html_sha256": "20ca9d94c44656f3496cebb59dfc8accc30628ee54807a160ad01342eaae88d3",
+      "bytes": 6758,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/2685735225-posto-pichilau-corredor-verde-rod-governador-mario-covas-315-costa-e-silva-joao-",
+      "consultado_em_utc": "2026-12-03T21:50:59.767867+00:00",
+      "http": 200,
+      "html_sha256": "618ec9dd04eccd76bceaa30475a3d97cc87a37494076b77edc4fc07cb0a30a29",
+      "bytes": 7466,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/2838628176-chargeon-atacadao-joao-pessoa-r-dr-manoel-lopes-de-carvalho-200-ernesto-geisel-j",
+      "consultado_em_utc": "2026-12-03T21:50:53.424364+00:00",
+      "http": 200,
+      "html_sha256": "cf19cdb420f9b31e7d18d0ac706948e65eb3c0d16f1129e2d3b72f5e67aff98e",
+      "bytes": 6786,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/2850377736-br-super-carga-carajas-90kw-joao-pessoa-rua-motorista-aldovandro-amancio-r-ten-s",
+      "consultado_em_utc": "2026-12-03T21:50:52.607155+00:00",
+      "http": 200,
+      "html_sha256": "d83c84da6f0872025e916af0a03d7e2eec2e9a20ecad4011575c0a68b073df27",
+      "bytes": 7005,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/301009460-zon-pb-posto-shell-folha-joao-pessoa-60kw-av-fernando-luiz-henriques-dos-santos-",
+      "consultado_em_utc": "2026-12-03T21:51:05.141586+00:00",
+      "http": 200,
+      "html_sha256": "3e0e7204936207c133ea849acc278790e0f0d5574b98ba44381ee11182c5df5e",
+      "bytes": 7562,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/3111304487-zon-pb-posto-pichilau-distrito-60kw-r-industrial-luis-carlos-crispim-pimentel-48",
+      "consultado_em_utc": "2026-12-03T21:51:04.716704+00:00",
+      "http": 200,
+      "html_sha256": "3356801059535b776cd6f4c5406c9823330c76793558a367f8b28e1fb7fbf3c9",
+      "bytes": 6925,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/3121412676-lucre-imoveis-r-francisco-claudino-pereira-261-manaira-joao-pessoa-pb-58038-430-",
+      "consultado_em_utc": "2026-12-03T21:50:58.483983+00:00",
+      "http": 200,
+      "html_sha256": "0feffc989190b72601f4588d7f0e0d2c66aa3cc8095a5b776a5b80ea5421379c",
+      "bytes": 6704,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/3196753817-vapt-escola-luz-unidade-ii-60kw-joao-pessoa-pb-rua-hevangelina-francisca-diniz-2",
+      "consultado_em_utc": "2026-12-03T21:51:03.083033+00:00",
+      "http": 200,
+      "html_sha256": "a0209a8bc1eb26543333b4c409a2760041336adf867e2186fe76ad52db703b1e",
+      "bytes": 7067,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/3269608928-sinapse-solar-catdog-30-kw-r-josefa-taveira-2049-mangabeira-joao-pessoa-pb-58055",
+      "consultado_em_utc": "2026-12-03T21:51:01.125117+00:00",
+      "http": 200,
+      "html_sha256": "be007fdb8205e84392438e6edd61b5d8628fa6e400923eed31dbd4aaa75fbfb6",
+      "bytes": 7317,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/32877028-sinapse-tabua-de-carne-av-olinda-100-joao-pessoa-pb",
+      "consultado_em_utc": "2026-12-03T21:51:00.577713+00:00",
+      "http": 200,
+      "html_sha256": "f303f366e36e5b3bec2817e7883c37f135c8d7f9a568fb733a36ddb769fc97cf",
+      "bytes": 7176,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/3315176905-hotel-ambassador-av-cabo-branco-1890-cabo-branco-joao-pessoa-pb-58045-010-brazil",
+      "consultado_em_utc": "2026-12-03T21:50:56.969586+00:00",
+      "http": 200,
+      "html_sha256": "8f4005cf2a8f8cb20534b76a7dfe391d929cf1ea1d1436797e0f2d0c11032199",
+      "bytes": 7319,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/3419763440-ev-ponto-altiplano-cabo-branco-avenida-joao-cirilo-da-silva-504-altiplano-cabo-b",
+      "consultado_em_utc": "2026-12-03T21:50:55.537712+00:00",
+      "http": 200,
+      "html_sha256": "9529df1f124ce65928c34a85b339f74f45503261bfad8a5048d90eb4deb597ff",
+      "bytes": 6799,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/3443128089-vapt-clubjob-woods-coworking-40-kw-joao-pessoa-pb-av-guarabira-932-cxpst-084-man",
+      "consultado_em_utc": "2026-12-03T21:51:02.664461+00:00",
+      "http": 200,
+      "html_sha256": "c7bd2a1dd5761d785a9721c07240c1aeda334207d95c48466c17c7a59bacad39",
+      "bytes": 6897,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/359787312-zon-pb-ba-ra-hotel-1-joao-pessoa-40kw-av-cabo-branco-1148-cabo-branco-joao-pesso",
+      "consultado_em_utc": "2026-12-03T21:51:06.140987+00:00",
+      "http": 200,
+      "html_sha256": "898fa69c940cb3e1eaf1cd5e7327994340b002991799b80b19fbe525dfc1d175",
+      "bytes": 7404,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/3599228053-zon-pb-ba-ra-hotel-2-joao-pessoa-22kw-av-cabo-branco-1148-cabo-branco-joao-pesso",
+      "consultado_em_utc": "2026-12-03T21:51:06.313459+00:00",
+      "http": 200,
+      "html_sha256": "56a48346302ec951510e146aeb8527b5288430863be342faf30e893090c62d61",
+      "bytes": 7468,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/3626497519-upzz-posto-costa-do-sol-30kw-av-gov-antonio-da-silva-mariz-297-portal-do-sol-joa",
+      "consultado_em_utc": "2026-12-03T21:51:02.137003+00:00",
+      "http": 200,
+      "html_sha256": "8410b861110aa792b60e9f3f7c0f269fdba42f6901965aa5d818d957257c703f",
+      "bytes": 7361,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/368054271-zon-pb-posto-shell-select-joao-pessoa-60kw-av-nego-196-tambau-joao-pessoa-pb-580",
+      "consultado_em_utc": "2026-12-03T21:51:05.846205+00:00",
+      "http": 200,
+      "html_sha256": "58e9ccbb419537f82b76e9c152ff8249381fc9fba08be974bec5d54fdc8fe0a9",
+      "bytes": 7516,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/3683293478-zon-pb-posto-shell-freeway-joao-pessoa-60kw-av-sen-ruy-carneiro-98-miramar-joao-",
+      "consultado_em_utc": "2026-12-03T21:51:05.436157+00:00",
+      "http": 200,
+      "html_sha256": "32e27ae873f5fe7abaff58b5f8180115bcd7015056f98945810f03cf7e254879",
+      "bytes": 7531,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/3766162927-sinapse-solar-posto-caminho-do-sol-r-domingos-jose-da-paixao-1170-mucumagro-joao",
+      "consultado_em_utc": "2026-12-03T21:51:01.314007+00:00",
+      "http": 200,
+      "html_sha256": "918dcc1443b44f8e92c9d67b78beef596d56295df0dd429c297a957f73fe56f9",
+      "bytes": 7389,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/379844678-hotel-manaira-av-gen-edson-ramalho-1131-manaira-joao-pessoa-pb-58038-100",
+      "consultado_em_utc": "2026-12-03T21:50:56.973764+00:00",
+      "http": 200,
+      "html_sha256": "1cb6d7786d460165cb2bd3523bb00299423475d3a81fb7a708b0de5bf4a81682",
+      "bytes": 6626,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/3853335549-eletroposto-hcs-bessa-grill-av-arthur-monteiro-de-paiva-1190-praia-do-bessa-joao",
+      "consultado_em_utc": "2026-12-03T21:50:55.490519+00:00",
+      "http": 200,
+      "html_sha256": "6d8b7bdd8bf8451e3f84a83e4dbee666d1d1986df4b4e6f1a939c3b8230b6d50",
+      "bytes": 7342,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/3921183491-shopping-tambia-r-dep-odon-bezerra-184-tambia-joao-pessoa-pb-58020-500-brasil",
+      "consultado_em_utc": "2026-12-03T21:50:59.933241+00:00",
+      "http": 200,
+      "html_sha256": "62aa1780048afe58a81dc8885cac8173d8b29f803ed424df732b88a1e19617bb",
+      "bytes": 6664,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/4077523707-vapt-manaira-shopping-manoel-arruda-cavalcanti-805-manaira-joao-pessoa-pb-58038-",
+      "consultado_em_utc": "2026-12-03T21:51:03.495725+00:00",
+      "http": 200,
+      "html_sha256": "4f618331d9d3ffdee5dba86b3f5e987a4d9dc9ebabdb1fdfc9056d944d25b36b",
+      "bytes": 7602,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/4146521494-flash-recarga-krika-cosmeticos-30kw-r-flodoaldo-peixoto-filho-41-conj-valentina-",
+      "consultado_em_utc": "2026-12-03T21:50:56.240693+00:00",
+      "http": 200,
+      "html_sha256": "d4cf814cf1a366ed63e3a8c190d38ac803613b8fec641a686a7cf9d59fd7185a",
+      "bytes": 7414,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/4239574861-piramide-shopping-tambau-120-kw-60-kw-av-antonio-lira-300-tambau-joao-pessoa-pb",
+      "consultado_em_utc": "2026-12-03T21:50:59.188843+00:00",
+      "http": 200,
+      "html_sha256": "0ceee668c9e0711d4b82252e426d00cfe4b72fa4afbc2164581cf9f66244724b",
+      "bytes": 7770,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/4257316458-eco-business-center-r-antonio-rabelo-junior-161-miramar-joao-pessoa-pb-58032-090",
+      "consultado_em_utc": "2026-12-03T21:50:54.081871+00:00",
+      "http": 200,
+      "html_sha256": "e8992068918aac38f3eeca7e8a448c82c3314ada8a66f92b202bbc18b1ab72ad",
+      "bytes": 6761,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/466525320-ecocarga-120kw-mag-shopping-center-cinema-lojas-restaurantes-av-gov-flavio-ribei",
+      "consultado_em_utc": "2026-12-03T21:50:54.795499+00:00",
+      "http": 200,
+      "html_sha256": "d6a28c3e0003898ad50f7e7305928784a44d98118ff953bd05285bb08706794f",
+      "bytes": 7566,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/599143605-teccel-antony-cabeleireiros-r-marcionila-da-conceicao-1520-cabo-branco-joao-pess",
+      "consultado_em_utc": "2026-12-03T21:51:01.996503+00:00",
+      "http": 200,
+      "html_sha256": "4da88f9f96a9757b9ceaee0914570f1e4cd32f9b69ee414f79f18246a28cce38",
+      "bytes": 7452,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/635541449-hardman-hotel-av-joao-mauricio-1341-manaira-joao-pessoa-pb-58038-000-brazil",
+      "consultado_em_utc": "2026-12-03T21:50:56.947146+00:00",
+      "http": 200,
+      "html_sha256": "48806fbffd506fc1a10b9c64c6a555a5cd80a8176a283f20a554afd853cc53f9",
+      "bytes": 6707,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/651113905-vapt-padaria-la-panetteria-r-juvenal-mario-da-silva-755-manaira-joao-pessoa-pb-5",
+      "consultado_em_utc": "2026-12-03T21:51:03.757645+00:00",
+      "http": 200,
+      "html_sha256": "66c5faff43bee3de3cee6a6e79bd4d2c16115cb0ea54748fa676d528ca3a50e9",
+      "bytes": 6749,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/835990008-vapt-reuel-pet-shop-60-kw-joao-pessoa-pb-r-gen-francisco-de-assis-a-bezerra-116-",
+      "consultado_em_utc": "2026-12-03T21:51:04.020167+00:00",
+      "http": 200,
+      "html_sha256": "e386956215fead44be1d5ea7f49f136b1b2ae6b63b4ffcd8f0795200a1951df0",
+      "bytes": 6930,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/89379958-sinapse-lucre-imoveis-rua-francisco-claudino-pereira-261-manaira-joao-pessoa-pb",
+      "consultado_em_utc": "2026-12-03T21:51:00.439070+00:00",
+      "http": 200,
+      "html_sha256": "69ea7e7f70be8b3043eadd80edfaa0c64dd1f6b429fbfd796536a567d833ccc4",
+      "bytes": 7400,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/955504199-eldorado-eletronica-vapt-60-kw-av-maria-rosa-850-manaira-joao-pessoa-pb-58038-46",
+      "consultado_em_utc": "2026-12-03T21:50:54.803667+00:00",
+      "http": 200,
+      "html_sha256": "ce36d2839b62385b903c669679fdceb676b8534641cfbf6ade7a80da0fda281f",
+      "bytes": 7290,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/976435595-sinapse-solar-atras-do-mundial-lanches-60kw-r-manuel-miguel-morais-48-bancarios-",
+      "consultado_em_utc": "2026-12-03T21:51:00.601603+00:00",
+      "http": 200,
+      "html_sha256": "5e024a431e75ee75553668091aae389211a9042e72405cc9ae32d5fd6ed73e2c",
+      "bytes": 7593,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregador/3211071782-ative-charge-academia-153-joao-pessoa-pb-7-2196387-34-8332819",
+      "consultado_em_utc": "2026-12-03T21:48:57.076945+00:00",
+      "http": 200,
+      "html_sha256": "9d759350b7b821e5eb160622c85eb77282d959e56a16470d8cb60286980bb313",
+      "bytes": 7036,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/carregadores/joao-pessoa-pb",
+      "consultado_em_utc": "2026-12-03T21:50:08.708446+00:00",
+      "http": 200,
+      "html_sha256": "eadb71beed42f032aabe129b6506adbe6a2aac8ff86aba7630655f9402f2998f",
+      "bytes": 107540,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/",
+      "consultado_em_utc": "2026-12-03T21:49:44.128590+00:00",
+      "http": 200,
+      "html_sha256": "499656a45532ab0df01a0cee5c04d70c0724f83f445e4a44b254eb9353bd05c1",
+      "bytes": 6516,
+      "status": "ok"
+    },
+    {
+      "url": "https://rotas.ninja/robots.txt",
+      "consultado_em_utc": "2026-12-03T21:49:42.978442+00:00",
+      "http": 200,
+      "html_sha256": "fc3e6393b850ce159e3465b481dfc29e3e0782675f71910687ba1e7f884537ca",
+      "bytes": 747,
+      "status": "ok"
+    },
+    {
+      "url": "https://station.tupinambaeenergia.com.br/target/ativecharge/Ative0028",
+      "consultado_em_utc": "2026-12-03T21:52:06.991527+00:00",
+      "status": "pendente",
+      "erro_tipo": "ConnectionError"
+    },
+    {
+      "url": "https://tupimob.com/",
+      "consultado_em_utc": "2026-12-03T21:52:24.463986+00:00",
+      "status": "pendente",
+      "erro_tipo": "ReadTimeout"
+    },
+    {
+      "url": "https://api.tupinambaenergia.com.br/stationsShortVersion?plugTypes=%5B%5D&fast=false&searchText=&filterNear=%7B%22lat%22%3A-7.12%2C%22lng%22%3A-34.86%2C%22radiusInMeters%22%3A20000%7D",
+      "consultado_em_utc": "2026-12-04T00:51:11.456780+00:00",
+      "http": 403,
+      "status": "pendente",
+      "erro_tipo": "ValueError"
+    },
+    {
+      "url": "https://eletropostos-tupi.web.app/_next/static/chunks/app/page-99eb4651a74164e9.js",
+      "consultado_em_utc": "2026-12-04T00:50:45.328303+00:00",
+      "http": 200,
+      "html_sha256": "ae660934ed51d20868dc452f2f43ed22675ea945a5bd6e69f1ecc83814500350",
+      "bytes": 15434,
+      "status": "ok"
+    },
+    {
+      "url": "https://eletropostos-tupi.web.app/",
+      "consultado_em_utc": "2026-12-04T00:50:02.538955+00:00",
+      "http": 200,
+      "html_sha256": "4af029ddb8af19608979248dcce2886eae9e9fa344556844b666a737fb118738",
+      "bytes": 7742,
+      "status": "ok"
+    }
+  ],
+  "complementos_preparados": [
+    {
+      "id_fonte": "2076165",
+      "estado": "complemento_adicional",
+      "proveniencia": {
+        "campos": {
+          "tarifa": 1.39
+        },
+        "fontes_adicionais": [
+          {
+            "campos": {
+              "tarifa": 1.39
+            },
+            "distancia_m": 0.0,
+            "fonte": {
+              "url": "https://rotas.ninja/carregador/1824976343-smartsun-ct-letsvibe-bessa-24hrs-av-gov-argemiro-de-figueiredo-1816-jardim-ocean",
+              "html_sha256": "0a18e7af587c863a4a2f2669c77e0958ff518d013e0cd81ca9da0a286d5288d0",
+              "consultado_em_utc": "2026-12-03T21:51:01.821595+00:00",
+              "nome": "SmartSun - CT Letsvibe Bessa 24hrs",
+              "endereco": "Av. Gov. Argemiro de Figueiredo, 1816, Jardim Oceania, João Pessoa - PB",
+              "latitude": -7.081105700480361,
+              "longitude": -34.8315046571746
+            },
+            "fonte_principal_sha256": "02bacc7887cbb1248b4eb4cb88c381e5bb78f737b686e7b8ada125843e68781f",
+            "tipo_fonte": "rotas_ninja_ficha_publica",
+            "campos_acrescentados": {
+              "tarifa": 1.39
+            },
+            "campos_ignorados": {
+              "horario": "Texto 24h sem confirmação consistente da flag open247; não utilizado."
+            },
+            "limite": "Diretório secundário; captura pública não representa disponibilidade futura nem inspeção humana."
+          }
+        ]
+      }
+    },
+    {
+      "id_fonte": "1758000",
+      "estado": "complemento_adicional",
+      "proveniencia": {
+        "campos": {
+          "tarifa": 1.7
+        },
+        "fontes_adicionais": [
+          {
+            "campos": {
+              "tarifa": 1.7
+            },
+            "distancia_m": 0.0,
+            "fonte": {
+              "url": "https://rotas.ninja/carregador/1282103559-ecocarga-viella-moveis-r-abelardo-targino-da-fonseca-400-cuia-joao-pessoa-pb-580",
+              "html_sha256": "0c697e64d7e060fb65fe49edae6c69fb8adcd918e79d872c21a4f0c42e8c8860",
+              "consultado_em_utc": "2026-12-03T21:50:54.703282+00:00",
+              "nome": "ECOCARGA - Viella Móveis",
+              "endereco": "R. Abelardo Targino da Fonseca, 400 - Cuiá, João Pessoa - PB, 58077-038",
+              "latitude": -7.179843466263173,
+              "longitude": -34.864870368351255
+            },
+            "fonte_principal_sha256": "f2b6eda428fc9c09d6b8d9c80b0698b92e5195c9a9c33404ab91d70b0814b173",
+            "tipo_fonte": "rotas_ninja_ficha_publica",
+            "campos_acrescentados": {
+              "tarifa": 1.7
+            },
+            "campos_ignorados": {
+              "horario": "Texto 24h sem confirmação consistente da flag open247; não utilizado."
+            },
+            "limite": "Diretório secundário; captura pública não representa disponibilidade futura nem inspeção humana."
+          }
+        ]
+      }
+    },
+    {
+      "id_fonte": "2075660",
+      "estado": "complemento_adicional",
+      "proveniencia": {
+        "campos": {
+          "tarifa": 1.6,
+          "horario": "Diário 06h-22h"
+        },
+        "distancia_m": 0.0,
+        "fonte": {
+          "url": "https://vatts.com.br/eletropostos/pb/joao-pessoa/upzz-posto-costa-do-sol/",
+          "html_sha256": "4b47169ddce9bc63513328368d9c18a60d0bb685e84668d16e008e582ffc7557",
+          "consultado_em_utc": "2026-12-03T19:20:56.442214+00:00",
+          "nome": "Upzz Posto Costa do Sol",
+          "endereco": "Av. Gov. Antonio da Silva Mariz, 297 - Portal do Sol, João Pessoa - PB, 58046-518",
+          "latitude": -7.1597902372888536,
+          "longitude": -34.81912046670914
+        },
+        "fonte_principal_sha256": "0ada1025e1b78588848ed8bff444c961713b4149519c629393bb45ee8f532b1d",
+        "fontes_adicionais": [
+          {
+            "campos": {
+              "horario": "Diário 06h-22h",
+              "tarifa": 1.6
+            },
+            "distancia_m": 0.0,
+            "fonte": {
+              "url": "https://rotas.ninja/carregador/3626497519-upzz-posto-costa-do-sol-30kw-av-gov-antonio-da-silva-mariz-297-portal-do-sol-joa",
+              "html_sha256": "8410b861110aa792b60e9f3f7c0f269fdba42f6901965aa5d818d957257c703f",
+              "consultado_em_utc": "2026-12-03T21:51:02.137003+00:00",
+              "nome": "UPZZ POSTO COSTA DO SOL 30kW",
+              "endereco": "Av. Gov. Antonio da Silva Mariz, 297 - Portal do Sol, João Pessoa - PB, 58046-518, Brasil",
+              "latitude": -7.1597902372888536,
+              "longitude": -34.81912046670914
+            },
+            "fonte_principal_sha256": "0ada1025e1b78588848ed8bff444c961713b4149519c629393bb45ee8f532b1d",
+            "tipo_fonte": "rotas_ninja_ficha_publica",
+            "campos_acrescentados": {
+              "horario": "Diário 06h-22h"
+            },
+            "campos_ignorados": {},
+            "limite": "Diretório secundário; captura pública não representa disponibilidade futura nem inspeção humana."
+          }
+        ]
+      }
+    },
+    {
+      "id_fonte": "2075463",
+      "estado": "complemento_adicional",
+      "proveniencia": {
+        "campos": {
+          "tarifa": 2.9
+        },
+        "fontes_adicionais": [
+          {
+            "campos": {
+              "tarifa": 2.9
+            },
+            "distancia_m": 0.0,
+            "fonte": {
+              "url": "https://rotas.ninja/carregador/1339990394-volvo-sam-s-club-aeroclube-rua-edgar-sales-de-miranda-henrique-400-aeroclube-joa",
+              "html_sha256": "10f53ed328fabab5ad0ce89454aae6bc902c616f5466da179c2bc347342e1efb",
+              "consultado_em_utc": "2026-12-03T21:51:04.139226+00:00",
+              "nome": "Volvo - Sam's Club - Aeroclube",
+              "endereco": "Rua Edgar Sales de Miranda Henrique, 400 - Aeroclube, João Pessoa - PB",
+              "latitude": -7.090736237126929,
+              "longitude": -34.84649241621645
+            },
+            "fonte_principal_sha256": "a7050e58bec31c0a8c7112126f1c07e8140cd4f55793551f41c930d1aa4f07f0",
+            "tipo_fonte": "rotas_ninja_ficha_publica",
+            "campos_acrescentados": {
+              "tarifa": 2.9
+            },
+            "campos_ignorados": {},
+            "limite": "Diretório secundário; captura pública não representa disponibilidade futura nem inspeção humana."
+          }
+        ]
+      }
+    },
+    {
+      "id_fonte": "2077997",
+      "estado": "complemento_adicional",
+      "proveniencia": {
+        "campos": {
+          "horario": "24h",
+          "tarifa": 1.69
+        },
+        "distancia_m": 0.0,
+        "fonte": {
+          "url": "https://vatts.com.br/eletropostos/pb/joao-pessoa/ative-charge-academia-153-joao-pessoa-pb/",
+          "html_sha256": "664d868ea089e0cc54b76c64ad0405551e4a9d815063bf6719d3fe6f7a7bac83",
+          "consultado_em_utc": "2026-12-03T19:20:22.364001+00:00",
+          "nome": "Ative Charge - Academia 153 - João Pessoa - PB",
+          "endereco": "-7.2196387, -34.8332819",
+          "latitude": -7.2195963,
+          "longitude": -34.8331357
+        },
+        "fonte_principal_sha256": "19e2d1f4a9d12aa6e186899adb21f00251d12208f1a7c98de77adebaf331e287",
+        "fontes_adicionais": [
+          {
+            "campos": {
+              "tarifa": 1.69
+            },
+            "distancia_m": 0.0,
+            "fonte": {
+              "url": "https://rotas.ninja/carregador/3211071782-ative-charge-academia-153-joao-pessoa-pb-7-2196387-34-8332819",
+              "html_sha256": "9d759350b7b821e5eb160622c85eb77282d959e56a16470d8cb60286980bb313",
+              "consultado_em_utc": "2026-12-03T21:48:57.076945+00:00",
+              "nome": "Ative Charge - Academia 153 - João Pessoa - PB",
+              "endereco": "-7.2196387, -34.8332819",
+              "latitude": -7.2195963,
+              "longitude": -34.8331357
+            },
+            "fonte_principal_sha256": "19e2d1f4a9d12aa6e186899adb21f00251d12208f1a7c98de77adebaf331e287",
+            "tipo_fonte": "rotas_ninja_ficha_publica",
+            "campos_acrescentados": {
+              "tarifa": 1.69
+            },
+            "campos_ignorados": {
+              "horario": "Texto 24h sem confirmação consistente da flag open247; não utilizado."
+            },
+            "limite": "Diretório secundário; captura pública não representa disponibilidade futura nem inspeção humana."
+          }
+        ]
+      }
+    }
+  ],
+  "politica": "Capturas de 48 horas com datas originais, sem execução de JavaScript, sem converter tarifas externas em preços observados. Horários contraditórios não utilizados; tarifas conflitantes bloqueiam a seleção.",
+  "tupi_mapa_ui": "Busca pública por Academia 153 sem resultados; não comprova inexistência. API do mapa retornou 403 neste ambiente. Nenhum contorno ou login."
+}

@@ -26,6 +26,8 @@ def capturas(pasta):
     complementos=json.loads(complemento.read_text(encoding='utf-8')).get('fontes_por_id',{}) if complemento.exists() else {}
     operadores=pasta/'operadores.json'
     fontes_operadores=json.loads(operadores.read_text(encoding='utf-8')).get('fontes_por_id',{}) if operadores.exists() else {}
+    adicionais=pasta/'fontes-adicionais.json'
+    fontes_adicionais=json.loads(adicionais.read_text(encoding='utf-8')).get('fontes_por_id',{}) if adicionais.exists() else {}
     linhas=[]
     for linha in dados['estacoes']:
         if linha.get('status')=='ok': linha=extras.get(str(linha['dados']['id']),linha)
@@ -35,6 +37,8 @@ def capturas(pasta):
             linha={**linha,'fonte_complementar':complementos[str(linha['dados']['id'])]}
         if linha.get('status')=='ok' and str(linha['dados']['id']) in fontes_operadores:
             linha={**linha,'fonte_operador':fontes_operadores[str(linha['dados']['id'])]}
+        if linha.get('status')=='ok' and str(linha['dados']['id']) in fontes_adicionais:
+            linha={**linha,'fonte_adicional':fontes_adicionais[str(linha['dados']['id'])]}
         data=datetime.fromisoformat(linha['consultado_em_utc'])
         if data.tzinfo is None or not datetime.now(timezone.utc)-timedelta(hours=48)<=data<=datetime.now(timezone.utc)+timedelta(minutes=5):
             raise ValueError('Captura expirada: reconsultar a fonte.')

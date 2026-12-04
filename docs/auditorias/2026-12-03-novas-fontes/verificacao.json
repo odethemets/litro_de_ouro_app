@@ -1,0 +1,87 @@
+{
+  "unittest_total": 883,
+  "scripts_assertivas": 2,
+  "arquivos_suites": 65,
+  "primeira_execucao_falhas": [
+    {
+      "suite": "test_infra_banco.py",
+      "codigo": 1,
+      "casos": 23
+    },
+    {
+      "suite": "test_transferencia_tidb.py",
+      "codigo": 1,
+      "casos": 27
+    }
+  ],
+  "retestes_isolados": {
+    "test_infra_banco.py": {
+      "casos": 23,
+      "resultado": "OK",
+      "motivo": "Hardlinks bloqueados pelo sandbox Windows; repetido com permissão."
+    },
+    "test_transferencia_tidb.py": {
+      "casos": 27,
+      "resultado": "OK",
+      "motivo": "Hardlinks bloqueados pelo sandbox Windows; repetido pelo modo de descoberta da CI com permissão."
+    },
+    "test_fontes_rotas.py": {
+      "casos": 14,
+      "resultado": "OK"
+    }
+  },
+  "pyright": {
+    "filesAnalyzed": 186,
+    "errorCount": 0,
+    "warningCount": 0,
+    "informationCount": 0,
+    "timeInSec": 18.825
+  },
+  "api": {
+    "consultado_em_utc": "2026-12-04T01:04:29.226260+00:00",
+    "rotas": {
+      "/health/live": {
+        "http": 200,
+        "resposta": {
+          "status": "ok"
+        }
+      },
+      "/health/ready": {
+        "http": 200,
+        "resposta": {
+          "status": "pronto"
+        }
+      },
+      "/postos": {
+        "http": 200,
+        "eletropostos_visiveis": 38,
+        "novo_presente": true,
+        "nome": "Ative Charge - Academia 153 - João Pessoa - PB",
+        "sem_preco_observado": true
+      }
+    }
+  },
+  "primeira_consulta_api": {
+    "consultado_em_utc": "2026-12-04T01:02:44.602182+00:00",
+    "rotas": {
+      "/health/live": {
+        "erro_tipo": "ReadTimeout"
+      },
+      "/health/ready": {
+        "http": 200,
+        "resposta": {
+          "status": "pronto"
+        }
+      },
+      "/postos": {
+        "http": 200,
+        "eletropostos_visiveis": 38,
+        "novo_presente": true,
+        "nome": "Ative Charge - Academia 153 - João Pessoa - PB",
+        "sem_preco_observado": true
+      }
+    }
+  },
+  "precos_inseridos": 0,
+  "karma_adicionado": 0
+}

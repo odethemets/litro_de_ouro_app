@@ -113,6 +113,9 @@ def preparar_registro(captura):
     if captura.get('fonte_complementar'):
         from services.fontes_eletropostos import combinar
         complemento=combinar(captura,captura['fonte_complementar'])
+    if captura.get('fonte_adicional'):
+        from services.fontes_rotas import combinar_rotas
+        complemento=combinar_rotas(captura,captura['fonte_adicional'],complemento)
     extras=complemento.get('campos',{})
     horario=d.get('hours') or extras.get('horario')
     if not horario or normalizar(horario) in ('9','a combinar') or normalizar(horario).startswith('ate as'):

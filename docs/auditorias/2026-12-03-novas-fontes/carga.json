@@ -1,0 +1,178 @@
+{
+  "aplicacao": {
+    "contagem": {
+      "duplicado": 29,
+      "incompleto": 69,
+      "inserir": 1,
+      "pendente_identidade": 6
+    },
+    "eventos_preco": 0,
+    "karma_adicionado": 0,
+    "mapeamento": [
+      {
+        "id": 150001,
+        "mapbox_id": "manual:eletroposto:carregados_2077997"
+      }
+    ],
+    "plano_sha256": "ba67caf91c3a2bac68595f8910da0c63b5c4566595ccac1da3bfcb48793a07b7",
+    "precos_inseridos": 0,
+    "status": "aplicado"
+  },
+  "previa_sha256": "ba67caf91c3a2bac68595f8910da0c63b5c4566595ccac1da3bfcb48793a07b7",
+  "backup_antes_da_escrita": true,
+  "estacoes_confirmadas": [
+    {
+      "complemento_aplicado": {
+        "campos": {
+          "horario": "24h",
+          "tarifa": "1.69"
+        },
+        "distancia_m": "0.0",
+        "fonte": {
+          "consultado_em_utc": "2026-12-03T19:20:22.364001+00:00",
+          "endereco": "-7.2196387, -34.8332819",
+          "html_sha256": "664d868ea089e0cc54b76c64ad0405551e4a9d815063bf6719d3fe6f7a7bac83",
+          "latitude": "-7.2195963",
+          "longitude": "-34.8331357",
+          "nome": "Ative Charge - Academia 153 - João Pessoa - PB",
+          "url": "https://vatts.com.br/eletropostos/pb/joao-pessoa/ative-charge-academia-153-joao-pessoa-pb/"
+        },
+        "fonte_principal_sha256": "19e2d1f4a9d12aa6e186899adb21f00251d12208f1a7c98de77adebaf331e287",
+        "fontes_adicionais": [
+          {
+            "campos": {
+              "tarifa": "1.69"
+            },
+            "campos_acrescentados": {
+              "tarifa": "1.69"
+            },
+            "campos_ignorados": {
+              "horario": "Texto 24h sem confirmação consistente da flag open247; não utilizado."
+            },
+            "distancia_m": "0.0",
+            "fonte": {
+              "consultado_em_utc": "2026-12-03T21:48:57.076945+00:00",
+              "endereco": "-7.2196387, -34.8332819",
+              "html_sha256": "9d759350b7b821e5eb160622c85eb77282d959e56a16470d8cb60286980bb313",
+              "latitude": "-7.2195963",
+              "longitude": "-34.8331357",
+              "nome": "Ative Charge - Academia 153 - João Pessoa - PB",
+              "url": "https://rotas.ninja/carregador/3211071782-ative-charge-academia-153-joao-pessoa-pb-7-2196387-34-8332819"
+            },
+            "fonte_principal_sha256": "19e2d1f4a9d12aa6e186899adb21f00251d12208f1a7c98de77adebaf331e287",
+            "limite": "Diretório secundário; captura pública não representa disponibilidade futura nem inspeção humana.",
+            "tipo_fonte": "rotas_ninja_ficha_publica"
+          }
+        ]
+      },
+      "consultado_em_utc": "2026-12-03T19:41:42.386624+00:00",
+      "dados_fonte": {
+        "acesso_publicado": "Público",
+        "activationPrice": null,
+        "address": "R. Maria Lívia Alves Coelho, 14 - Muçumagro, João Pessoa - PB, 58066-222, Brazil",
+        "averagePower": 30,
+        "chargingAccessHours": null,
+        "chargingBusinesses": null,
+        "chargingSiteDetails": null,
+        "chargingTariffs": null,
+        "city": "joão pessoa",
+        "country": "Brasil",
+        "displayAddress": null,
+        "displayName": "Ative Charge - Academia 153 - João Pessoa - PB",
+        "enabled": true,
+        "hasDynamicPricing": null,
+        "hours": null,
+        "id": 2077997,
+        "isBlockedByAdmin": false,
+        "isInactive": false,
+        "latitude": "-7.2195963",
+        "longitude": "-34.8331357",
+        "majorityNetworkId": 1718,
+        "maxReportedPower": 30,
+        "name": "Ative Charge - Academia 153 - João Pessoa - PB",
+        "openingTimes": [
+          {
+            "isFromCommunity": false,
+            "periodBegin1": null,
+            "periodBegin2": null,
+            "periodBegin3": null,
+            "periodBegin4": null,
+            "periodBegin5": null,
+            "periodBegin6": null,
+            "periodBegin7": null,
+            "periodEnd1": null,
+            "periodEnd2": null,
+            "periodEnd3": null,
+            "periodEnd4": null,
+            "periodEnd5": null,
+            "periodEnd6": null,
+            "periodEnd7": null,
+            "weekday1": null,
+            "weekday2": null,
+            "weekday3": null,
+            "weekday4": null,
+            "weekday5": null,
+            "weekday6": null,
+            "weekday7": null
+          }
+        ],
+        "priceKwh": null,
+        "priceKwhComment": null,
+        "rede_publicada": "Tupinambá",
+        "reverseGeocodedAddressComponents": [
+          {
+            "administrativeArea1": "PB",
+            "administrativeArea2": "João Pessoa"
+          }
+        ],
+        "sourceUnderRepairAt": null,
+        "state": "paraíba (pb)",
+        "stations": [
+          {
+            "id": 8366916,
+            "killowatts": null,
+            "networkId": 1718,
+            "outlets": [
+              {
+                "connector": 20,
+                "connectorName": "CCS2",
+                "id": 9908545,
+                "kilowatts": null,
+                "prices": []
+              }
+            ]
+          }
+        ],
+        "updatedAt": {
+          "data": 1796260458200
+        }
+      },
+      "estado": "inserir",
+      "html_sha256": "19e2d1f4a9d12aa6e186899adb21f00251d12208f1a7c98de77adebaf331e287",
+      "linha": 77,
+      "mapbox_id": "manual:eletroposto:carregados_2077997",
+      "nome": "Ative Charge - Academia 153 - João Pessoa - PB",
+      "tarifa_fonte_nao_cadastrada": "1.69",
+      "url": "https://carregados.com.br/estacoes/estacao-ative-charge-academia-153-joao-pessoa-pb-2077997"
+    }
+  ],
+  "auditoria": {
+    "status": "ok",
+    "resumo": {
+      "aparecem_no_catalogo": 1,
+      "conferidas": 1,
+      "estacoes": 1,
+      "precos_existentes": 0
+    },
+    "totais": {
+      "eletropostos": "38",
+      "postos": 93
+    },
+    "identificadores_duplicados": []
+  },
+  "repeticao": {
+    "incompleto": 69,
+    "pendente_identidade": 6,
+    "duplicado": 30
+  }
+}
